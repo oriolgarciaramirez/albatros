@@ -9,7 +9,9 @@ Tot es va consultar el 22/12/2026. Cada dada d'una fitxa porta la seva pròpia f
 | [Federació Catalana de Golf](https://www.catgolf.com/ca/camps) | Directori, contacte, coordenades | Només dades factuals. Cap text ni imatge |
 | [Federació Catalana de Pitch and Putt](https://www.pitch.cat/camps/index.php) | Directori, contacte, coordenades | Només dades factuals. Cap text ni imatge |
 | [RFEG](https://rfegolf.es/jugar-golf/clubes-golf-espana) | Par, hàndicap, metres, course rating, slope, serveis | Només dades factuals |
-| Webs dels clubs | Preus, lloguers, horaris | Només dades factuals, amb enllaç a cada fitxa |
+| Webs dels clubs | Preus, lloguers, horaris, requisits | Només dades factuals. L'enllaç és al fitxer de cada camp |
+| [1golf.eu](https://www.1golf.eu/) | Preus orientatius de set camps, marcats amb ≈ | Només la xifra, vista als resultats de cerca |
+| [Leading Courses](https://www.leadingcourses.com/) | Nota mitjana i nombre d'opinions | Només dades factuals, amb enllaç. Cap text d'opinions |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Posicions de tees, greens i obstacles; municipis via Nominatim | ODbL 1.0, amb atribució |
 
 La base de dades de posicions és una obra derivada d'OpenStreetMap i es distribueix amb la mateixa llicència, ODbL 1.0.
@@ -21,6 +23,10 @@ Institut Cartogràfic i Geològic de Catalunya, servei WMTS Mapa Base (`https://
 ## Temps
 
 [Open-Meteo](https://open-meteo.com/), dades amb CC BY 4.0. Gratuït per a ús no comercial i menys de 10.000 consultes al dia, sense clau. Si l'app passés a ser comercial, caldria contractar-lo.
+
+## Comptes
+
+[Firebase](https://firebase.google.com/pricing), pla Spark: Authentication amb correu i contrasenya, i Firestore. Límits gratuïts diaris de Firestore: 50.000 lectures, 20.000 escriptures i 1 GB desat. Si s'arriba al límit, les dades es queden al telèfon i es pugen l'endemà. No es fa servir Storage ni Functions, que demanen targeta.
 
 ## Regles
 
@@ -38,4 +44,4 @@ Institut Cartogràfic i Geològic de Catalunya, servei WMTS Mapa Base (`https://
 
 ## Programari
 
-React, Workbox i vite-plugin-pwa (MIT), Dexie (Apache 2.0) i MapLibre GL JS (BSD de 3 clàusules).
+React, Workbox i vite-plugin-pwa (MIT), Dexie i Firebase (Apache 2.0) i MapLibre GL JS (BSD de 3 clàusules).

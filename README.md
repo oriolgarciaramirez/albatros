@@ -1,10 +1,27 @@
-# Albatros
+# Riu's Golf
 
-App de golf i pitch and putt de Catalunya per a iPhone, en català. És una PWA estàtica: no té servidor, ni comptes, ni claus. Les dades de qui la fa servir no surten del seu telèfon.
+App de golf i pitch and putt de Catalunya per a iPhone, en català, castellà i anglès. És una PWA estàtica a GitHub Pages. Les dades es desen primer al telèfon i, si s'activen els comptes, se sincronitzen amb Firebase (pla gratuït Spark).
 
 App publicada: https://oriolgarciaramirez.github.io/albatros/
 
+El repositori i l'adreça es diuen `albatros`, el nom de la versió 1. No es canvien, perquè qui ja la té instal·lada perdria les dades.
+
 Per a qui juga, la guia és a [GUIA.md](GUIA.md). L'estat de cada requisit és a [PROGRES.md](PROGRES.md), les decisions a [DECISIONS.md](DECISIONS.md) i les fonts a [FONTS.md](FONTS.md).
+
+## Activar els comptes
+
+Mentre `src/firebase.config.ts` tingui `CONFIG = null`, l'app funciona en mode convidat i la pantalla Compte ho diu. Per activar-los:
+
+1. Entra a https://console.firebase.google.com amb un compte de Google.
+2. Prem Crea un projecte i posa-hi `rius-golf`. No activis Google Analytics.
+3. A Authentication, prem Comença, tria Correu electrònic/contrasenya, activa només la primera opció i desa.
+4. A Authentication, Configuració, Dominis autoritzats, afegeix `oriolgarciaramirez.github.io`.
+5. A Firestore Database, prem Crea base de dades, edició Standard, ubicació `europe-southwest1` (Madrid), mode producció.
+6. A la pestanya Regles, esborra el que hi ha, enganxa-hi tot el contingut de [`firestore.rules`](firestore.rules) i prem Publica.
+7. A la configuració del projecte, a Les teves apps, prem la icona web `</>`, posa-hi `Riu's Golf` i registra-la sense Firebase Hosting.
+8. Copia el bloc `firebaseConfig` a `src/firebase.config.ts`, en lloc de `null`.
+
+No canviïs mai al pla Blaze: és el que demana targeta. El bloc `firebaseConfig` és públic per disseny. El que protegeix les dades són les regles.
 
 ## Corregir un camp sense instal·lar res
 
@@ -34,12 +51,19 @@ No cal registrar-lo enlloc: la construcció llegeix tota la carpeta.
 | `tipus` | `golf` o `pitch_and_putt` |
 | `estat` | `obert`, `tancat` o `no_verificat`, amb el motiu a `estatNota` |
 | `puntCoordenades` | `club` si el punt és l'entrada o la casa club, `centre` si és el mig del camp |
-| `preus` | Una entrada per tarifa, en euros |
+| `preus` | Una entrada per tarifa, en euros. `orientatiu: true` si no surt del club: es mostra amb ≈ |
+| `preuVariable` | El club canvia el preu segons el dia o la demanda |
+| `requisits` | Què demana el club per jugar: llicència, hàndicap, roba |
+| `valoracions` | Nota, nombre d'opinions, plataforma, enllaç i data |
 | `recorreguts` | Un per volta de 9 o 18 forats, amb els tees i els forats |
 | `forats[].posicions` | Tee, entrada, centre i fons del green, i obstacles, en latitud i longitud |
 | `procedencia` | Font i data de cada grup de dades |
 
 La definició exacta és a `dades/esquema.json`. El validador comprova també la coherència: hàndicaps de forat repetits, sumes de par, coordenades fora de Catalunya, dates i preus.
+
+## Canviar un text o afegir una traducció
+
+El text en català s'escriu directament al codi, dins de tr`…`. Les traduccions són a `src/textos/es.ts` i `src/textos/en.ts`, amb el text català com a clau. `npm run textos` diu quins falten, i el desplegament s'atura si en falta algun.
 
 ## Treballar-hi en un ordinador
 
@@ -49,31 +73,44 @@ Cal Node 22.
 npm ci
 npm run dev        # servidor local
 npm run valida     # només les fitxes
-npm test           # càlculs, targeta, còpies i migracions
+npm run textos     # traduccions que falten
+npm run enllacos   # comprova els enllaços dels clubs
+npm test           # càlculs, sincronització, còpies i migracions
 npm run build      # valida, comprova tipus i construeix a dist/
 npx playwright install chromium webkit
 npm run e2e        # fluxos amb mides d'iPhone
 ```
 
+Les proves de comptes i de regles fan servir l'emulador oficial de Firebase, que necessita Java 21. No toquen cap projecte real:
+
+```
+npx firebase-tools@15 emulators:start --project demo-rius --only auth,firestore
+npm run regles
+PROVES=1 npm run e2e
+```
+
 ## Desplegament
 
-Cada canvi a `main` executa `.github/workflows/desplega.yml`: tests, fluxos amb Chromium, validació de fitxes, construcció i publicació. Si falla qualsevol pas, no es publica res. Les proves amb WebKit van a part i només informen.
+Cada canvi a `main` executa `.github/workflows/desplega.yml`: tests, traduccions, fluxos amb Chromium, validació de fitxes, construcció i publicació. Si falla qualsevol pas, no es publica res. Les proves amb WebKit i les de comptes van a part i només informen.
 
-La ruta base surt del nom del repositori. Si canvies el nom, l'adreça canvia, i l'app instal·lada amb l'adreça antiga deixa d'actualitzar-se. Abans, exporta les dades.
+La ruta base surt del nom del repositori. Si canvies el nom, l'adreça canvia, i l'app instal·lada amb l'adreça antiga deixa d'actualitzar-se.
 
 ## On és cada cosa
 
 ```
 dades/camps/      una fitxa per camp
-src/lib/          càlculs purs, base de dades, còpies, GPS, temps
+firestore.rules   qui pot llegir i escriure al núvol
+src/lib/          càlculs purs, base de dades, sincronització, còpies, GPS, temps
 src/pantalles/    una pantalla per fitxer
-src/ui/           components, icones i mapes
+src/textos/       traduccions
+src/ui/           components, partida en curs, icones i mapes
 tests/            tests unitaris
+regles/           tests de les regles de Firestore
 e2e/              fluxos amb Playwright
-eines/            validador de fitxes i generador d'icones
+eines/            validadors, enllaços, contrast i generador d'icones
 ```
 
-Canvis d'esquema de la base de dades: afegeix una versió nova a `src/lib/bd.ts` amb la seva migració. No modifiquis mai una versió ja publicada.
+Canvis d'esquema de la base de dades: afegeix una versió nova a `src/lib/bd.ts` amb la seva migració. No modifiquis mai una versió ja publicada. Si afegeixes una taula, posa-la també a `src/lib/copia.ts` i a `firestore.rules`.
 
 ## Llicències de les dades
 

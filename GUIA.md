@@ -1,6 +1,16 @@
-# Guia d'Albatros
+# Guia de Riu's Golf
 
-Albatros t'apunta les rondes, et diu què falta fins al green i et guarda els camps de golf i pitch and putt de Catalunya.
+Riu's Golf t'apunta les rondes, et diu què falta fins al green i guarda els camps de golf i pitch and putt de Catalunya.
+
+## Si ja tenies Albatros
+
+No has d'instal·lar res de nou ni perds cap dada.
+
+1. Obre Ajustos i prem **Exporta totes les dades**. És una precaució.
+2. Quan surti l'avís de versió nova, prem **Actualitza**. Si no surt, tanca l'app del tot i torna-la a obrir.
+3. Comprova que hi ha les teves rondes.
+
+El nom i la icona de la pantalla d'inici poden continuar sent els antics, perquè iOS els copia el dia que instal·les. No esborris la icona vella sense haver exportat abans: iOS n'esborra també les dades. Per canviar-la, exporta, esborra-la, instal·la-la de nou i importa la còpia.
 
 ## Instal·lar-la
 
@@ -11,24 +21,45 @@ Fes-ho abans de res. El que apuntis a Safari no passa a l'app instal·lada.
 3. Prem Comparteix (el quadrat amb la fletxa cap amunt). Si no el veus, prem abans els tres punts.
 4. Baixa per la llista i prem **Afegeix a la pantalla d'inici**.
 5. Prem **Afegeix**.
-6. Tanca Safari i obre Albatros des de la icona nova.
-7. Posa el teu nom, l'hàndicap i el tee des d'on sols jugar.
+6. Tanca Safari i obre Riu's Golf des de la icona nova.
+7. Tria l'idioma i posa el teu nom, l'hàndicap i el tee des d'on sols jugar.
 
-Obre-la un cop amb connexió abans d'anar al camp. A partir d'aquí funciona sense cobertura.
+Obre-la un cop amb connexió abans d'anar al camp. A partir d'aquí funciona sense cobertura. Aquests passos també són a Ajustos, Ajuda i instal·lació.
+
+## Compte
+
+És opcional. Sense compte, tot funciona i les dades es queden al telèfon. Amb compte, les tens a tots els teus aparells. Si la pantalla Compte diu que encara no estan activats, falta el pas de Firebase del [README](README.md).
+
+- **Crear-ne un**: Ajustos, i prem **Convidat**. Tria si vols pujar el que ja tens al telèfon.
+- **Fer-lo servir en un altre aparell**: obre-hi l'app, prem **Ja en tinc** i entra.
+- **Si no hi ha cobertura**: apunta igualment. Es puja sol quan torna la connexió.
+- **Si l'has oblidada**: escriu el correu i prem l'opció de recuperar la contrasenya. Mira també el correu brossa.
+- **Canviar d'usuari**: a Compte, **Canvia d'usuari**. Cadascú només veu les seves dades.
+- **Esborrar-lo**: a Compte, **Esborra el compte**. S'esborra tot, també al núvol, i no es pot recuperar.
 
 ## Jugar una ronda
 
 1. Prem **Jugar** i tria camp i tee.
-2. Mira l'hàndicap de joc proposat. Si no és el que toca, canvia'l amb els botons.
-3. Prem **Començar ronda**.
-4. A cada forat, prem el número gran si has fet el par. Si no, prem el teu resultat. Per a xifres més altes, **Altres cops**. Si no has acabat el forat, **Bola aixecada**. Per treure un resultat, **Altres cops** i **Esborra el resultat**.
-5. Passa al forat següent amb la fletxa o lliscant el dit cap a l'esquerra.
-6. Si t'equivoques, prem la fletxa de desfer o torna al forat.
-7. Al 18, prem **Acaba**, revisa la targeta i confirma.
+2. Tria **Jugo sol** o **Amb més jugadors**, i la modalitat: cops, Stableford, match play o skins.
+3. Mira l'hàndicap de joc proposat. Si no és el que toca, canvia'l amb els botons.
+4. Prem **Començar ronda**.
+5. A cada forat, prem el número gran si has fet el par. Si no, prem el teu resultat. Per a xifres més altes, **Altres cops**. Si no has acabat el forat, **Bola aixecada**. Per treure un resultat, **Altres cops** i **Esborra el resultat**.
+6. Passa al forat següent amb la fletxa o lliscant el dit cap a l'esquerra.
+7. Si t'equivoques, prem la fletxa de desfer o torna al forat.
+8. Al 18, prem **Acaba**, revisa la targeta i prem **Desa i acaba**.
 
 Si el camp no té targeta, copia els pars de la del club. Només ho has de fer la primera vegada. Si hi poses també l'hàndicap de cada forat, l'app reparteix bé els cops.
 
-Tot es desa a l'instant. Si tanques l'app o et quedes sense bateria, en tornar trobaràs **Continuar ronda** a l'inici.
+### Sortir a mitja partida
+
+Cada cop es desa a l'instant. Pots mirar qualsevol altra pantalla: la partida es queda en una barra a sobre de les pestanyes. Prem-la per tornar-hi. Amb els tres punts pots:
+
+- **Continua la partida**
+- **Desa i surt**: la trobaràs a la barra i a l'inici.
+- **Desa i acaba la partida**
+- **Surt sense desar**: esborra el que has apuntat, després de confirmar-ho.
+
+A la mateixa barra surten els avisos de tempesta, pluja, vent, posta de sol i forats sense apuntar. Només els veus amb l'app oberta.
 
 ## Distàncies amb GPS
 
@@ -40,13 +71,25 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta bateria. Si surt 
 
 Per mesurar un cop, prem **Mesura cop** on tens la bola, camina fins on ha anat, prem **Final** i tria el pal. Amb 5 cops d'un mateix pal, l'app ja et dona la teva mitjana.
 
-Per saber la distància fins a un punt qualsevol, per exemple on vols deixar la bola, prem **Mapa** i toca'l. Veuràs els metres fins allà i els que quedaran fins al green.
+Per saber la distància fins a un punt qualsevol, prem **Mapa** i toca'l. Veuràs els metres fins allà i els que quedaran fins al green.
 
 Molts camps encara no tenen els greens situats. Pots marcar-los tu al mapa del forat, amb **Corregeix**. Queden desats per a la propera vegada.
 
+## Camps
+
+- **Informació**: contacte, reserva, com arribar-hi, preus, horaris, requisits, serveis, temps i opinions.
+- **Forats**: el llibre del camp, forat per forat, amb mapa, distàncies i la teva nota.
+- **El meu joc**: les teves rondes, el millor resultat, la mitjana, l'evolució i els forats on perds més cops.
+
+L'estrella el posa a preferits i a l'inici. Un preu amb **≈** surt d'una guia de golf, no del club: confirma'l. **No disponible** vol dir que no hem trobat la dada publicada. Si te la diuen al club, prem **Apunta un preu**.
+
+## Personalitzar
+
+A Ajustos, **Personalitza**: tema clar o fosc, color, què s'apunta a cada forat (ràpid, normal o detallat), l'ordre de l'inici i quines estadístiques veus. L'idioma i les unitats són a Ajustos.
+
 ## Còpies de seguretat
 
-Les teves dades només són al telèfon. Si esborres l'app o canvies d'iPhone sense còpia, es perden.
+Si no tens compte, les dades només són al telèfon. Si esborres l'app o canvies d'iPhone sense còpia, es perden.
 
 Per fer-ne una:
 
@@ -60,12 +103,11 @@ Per recuperar-la:
 2. Ves a Ajustos i prem **Importa una còpia**.
 3. Tria el fitxer i confirma. La còpia substitueix el que hi hagi.
 
-L'app t'ho recorda cada 5 rondes.
+Les còpies fetes amb Albatros també serveixen.
 
 ## Coses a saber
 
 - L'hàndicap que calcula és una estimació no oficial. L'oficial és el de la federació.
-- Els preus i horaris porten la data en què es van mirar. Truca al club abans d'anar-hi.
-- **No disponible** vol dir que no hem trobat la dada en cap font fiable.
+- Els preus i horaris poden canviar. Truca al club abans d'anar-hi.
 - En una competició, activa el **Mode competició** i consulta les regles de la prova. L'ús de distàncies pot estar limitat.
-- Per saber el temps, l'app envia la posició del camp a Open-Meteo. Per als mapes, demana imatges a l'ICGC. El teu nom, les rondes i la teva posició no s'envien enlloc.
+- Per saber el temps, l'app envia la posició del camp a Open-Meteo. Per als mapes, demana imatges a l'ICGC. La teva posició no s'envia a cap d'aquests serveis.

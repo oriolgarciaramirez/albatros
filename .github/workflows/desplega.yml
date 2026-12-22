@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - name: Tests dels càlculs i de les dades
         run: npm test
+      - name: Cap text sense traduir
+        run: npm run textos
       - name: Navegador per a les proves
         run: npx playwright install --with-deps --only-shell chromium
       - name: Fluxos amb mides d'iPhone
@@ -64,3 +66,21 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps webkit
       - run: npx playwright test --project=iphone-webkit
+
+  # Comptes, sincronització i regles contra l'emulador de Firebase. Informa, però no atura el desplegament
+  comptes:
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: npm ci
+      - run: npx playwright install --with-deps --only-shell chromium
+      - run: npx -y firebase-tools@15 emulators:exec --project demo-rius --only auth,firestore "npm run regles && PROVES=1 npx playwright test --project=iphone-chromium"

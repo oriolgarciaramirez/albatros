@@ -4,7 +4,7 @@ Detalls que l'encàrrec no fixava, i què s'ha triat.
 
 ## Producte
 
-- **Nom**: Albatros. Curt, cap sota la icona i és un resultat de golf.
+- **Nom**: Riu's Golf des de la versió 2. El repositori, l'adreça i la base de dades interna conserven el nom Albatros perquè qui ja la té no perdi res.
 - **Preu de referència**: per filtrar i ordenar es fa servir el green fee general més baix. No hi compten tarifes de júnior ni de soci.
 - **Gènere del tee**: es tria al perfil, perquè el course rating i el slope d'un mateix tee canvien entre homes i dones.
 - **Acompanyants**: juguen des del mateix tee i amb el mateix percentatge. Sense hàndicap, no reben cops.
@@ -16,6 +16,42 @@ Detalls que l'encàrrec no fixava, i què s'ha triat.
 - **Mode competició**: a més de la recomanació i els consells, amaga la línia de vent de cada forat. L'app no ajusta mai distàncies per vent ni desnivell, tampoc fora d'aquest mode.
 - **Obert** vol dir que el camp surt al directori vigent de la federació catalana corresponent. No s'ha trucat als clubs.
 - **Fotos**: cap. No s'ha pogut comprovar la llicència de cap foto, i es mostra l'ortofoto de l'ICGC.
+
+## Versió 2
+
+### Comptes i sincronització
+
+- **Una base de dades per usuari** al telèfon. Així, en canviar d'usuari no es pot veure res de l'anterior.
+- **Convidat**: es pot fer servir tot sense compte. En crear-ne un, es pot triar si es pugen les dades del telèfon. El convidat només es buida quan tot és al núvol.
+- **Mateix registre canviat a dos telèfons**: es barregen camp per camp i forat per forat. Si tots dos han canviat el mateix valor, guanya l'últim que puja. Una edició guanya sobre un esborrat.
+- **Tancar la sessió** esborra les dades del telèfon si són al núvol. Si en queden per pujar o no es pot comprovar, es queden al telèfon i es pugen en tornar a entrar. L'espera té un límit de temps.
+- **Recuperar la contrasenya** respon el mateix tant si el correu té compte com si no, per no revelar qui n'és usuari.
+- **Correu sense verificar**: es pot entrar igualment. Si el correu està mal escrit, no es podrà recuperar la contrasenya.
+- **Foto de perfil** reduïda i desada amb el perfil. Firebase Storage demana targeta i no es fa servir.
+
+### Joc
+
+- **Diverses partides obertes**: es permeten. La partida es veu a tota l'app en una barra sobre les pestanyes.
+- **Avisos**: dins de l'app (ratxes de vent, pluja, posta de sol, forats sense apuntar, partida oblidada). Les notificacions amb l'app tancada necessiten un servidor i no se'n fan.
+- **Match play**: l'usuari contra cada rival per separat, amb la diferència d'hàndicaps sobre el més baix.
+- **Skins**: un empat acumula el forat per al següent. No hi ha diners.
+- **Millor i mitjana** d'un camp: només amb rondes completes de 18 forats.
+- **On perdo cops**: la suma de les parts dona exactament els cops sobre el par. No es compara amb cap referència de professionals.
+
+### Fitxes
+
+- **Fonts amagades**: la fitxa no diu d'on surt cada dada. La font i la data són al fitxer del camp. Les atribucions obligatòries són al mapa, a la foto, al costat del temps i a Crèdits.
+- **Preus orientatius**: quan el club no publica el preu i una guia de golf sí, es mostra amb ≈ i una nota. No serveixen per dir que un camp té el preu verificat.
+- **Opinions**: només la nota mitjana, el nombre i l'enllaç a la plataforma, si n'hi ha tres o més. Cap text copiat.
+- **Preus contradictoris**: «No disponible», com a Sant Cugat.
+- **Dades de fa més de 6 mesos**: surt un avís, sense la data.
+- **Webs morts o que han canviat de propietari**: no s'enllacen.
+
+### Idioma i aspecte
+
+- **El català és la clau** de les traduccions. Els noms de camps, clubs i municipis no es tradueixen.
+- **Canviar d'idioma** torna a muntar la pantalla. El que ja s'ha apuntat no es perd.
+- **Interruptors**: fan servir el control natiu de Safari. En altres navegadors es veu un de dibuixat.
 
 ## Càlculs
 
@@ -48,11 +84,11 @@ La referència és la versió de 2024 de les Regles del Sistema d'Hàndicap publ
 - **Agrupació de marcadors pròpia**: són menys de cent camps, i la de MapLibre exigeix un servei de tipografies extern.
 - **Icones pròpies** en SVG, sense SF Symbols, que tenen llicència restringida.
 - **Memòria cau dels mapes**: 1.200 imatges o 90 dies. Només es desa el que s'ha mirat.
-- **Actualitzacions**: l'usuari les accepta. L'avís no surt mentre hi ha una ronda en curs. Si tanca l'app del tot i la torna a obrir, iOS pot carregar la versió nova igualment; la ronda no canvia, perquè porta la seva còpia del camp.
+- **Actualitzacions**: l'usuari les accepta. L'avís no surt mentre es juga ni si hi ha una ronda començada en les últimes 12 hores. Si tanca l'app del tot i la torna a obrir, iOS pot carregar la versió nova igualment; la ronda no canvia, perquè porta la seva còpia del camp.
 - **Barra d'estat d'iOS** amb l'estil `default`: l'alternativa translúcida posa text blanc sobre el fons clar.
 - **Doble escriptura de la ronda**: IndexedDB és asíncrona, i una prova va perdre l'últim toc quan l'app es tancava just després. Cada canvi s'escriu abans a localStorage i es recupera en tornar a obrir.
 - **Posició del GPS caducada**: en tornar a l'app, una lectura de fa més de 10 segons es descarta. Amb més de 20 segons sense lectures, surt un avís.
 - **Pantalla que falla**: en lloc de quedar en blanc, l'app ho diu i deixa exportar les dades.
-- **Política de seguretat (CSP)**: l'app només pot connectar amb l'ICGC i Open-Meteo.
+- **Política de seguretat (CSP)**: l'app només pot connectar amb l'ICGC, Open-Meteo i els tres servidors de Firebase que fan falta per als comptes.
 - **Avisos de `npm audit`**: 4 de gravetat moderada a `glob` i `minimatch`, dins de `vite-plugin-pwa`. Només s'executen en construir i no arriben al telèfon. L'arranjament automàtic proposa tornar a una versió antiga, i no s'ha aplicat.
 - **WebKit al desplegament**: s'executa a part i no bloqueja, perquè la versió per a Linux no és exactament la de l'iPhone.
