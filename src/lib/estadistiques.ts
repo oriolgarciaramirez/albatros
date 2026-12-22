@@ -1,6 +1,8 @@
 import type { Pal, Ronda, TipusCamp } from '../tipus';
 import { copsRebuts, puntsStableford } from './handicap';
+import { nombre } from './format';
 import { foratsDeRonda, gir, jugat, troba } from './ronda';
+import { tr } from './i18n';
 
 export const MIN_COPS_MITJANA = 5;
 export const MIN_RONDES_CONSELLS = 5;
@@ -79,7 +81,7 @@ export function resum(rs: Ronda[]): Resum {
     forats: acc.forats,
     respecte18: F(acc.nResp ? (acc.resp / acc.nResp) * 18 : null, acc.nResp),
     mitjanaPar: { 3: F(mitj(...par[3]), par[3][1]), 4: F(mitj(...par[4]), par[4][1]), 5: F(mitj(...par[5]), par[5][1]) },
-    distribucio: ['Eagle o millor', 'Birdie', 'Par', 'Bogey', 'Doble o pitjor'].map((nom, i) => ({ nom, n: dis[i]! })),
+    distribucio: [tr`Eagle o millor`, tr`Birdie`, tr`Par`, tr`Bogey`, tr`Doble o pitjor`].map((nom, i) => ({ nom, n: dis[i]! })),
     carrers: F(pct(acc.carrer, acc.nCarrer), acc.nCarrer),
     carrersEsquerra: acc.esq,
     carrersDreta: acc.dre,
@@ -134,32 +136,31 @@ export type Consell = { titol: string; text: string; origen: string; pes: number
 export function consells(rs: Ronda[]): Consell[] {
   if (rs.length < MIN_RONDES_CONSELLS) return [];
   const s = resum(rs);
-  const n1 = (x: number) => x.toFixed(1).replace('.', ',');
-  const n0 = (x: number) => String(Math.round(x));
+  const n1 = (x: number) => nombre(x, 1);
+  const n0 = (x: number) => nombre(x);
   const o: Consell[] = [];
   if (s.tresPutts.valor !== null && s.tresPutts.mostra >= 36 && s.tresPutts.valor > 10)
-    o.push({ titol: 'Redueix els tres putts', text: 'Dedica part de la pràctica als putts llargs, amb l’objectiu de deixar la bola a menys d’un metre.', origen: `Fas tres putts o més en el ${n0(s.tresPutts.valor)} % dels forats (${s.tresPutts.mostra} forats amb putts apuntats). La regla salta per sobre del 10 %.`, pes: (s.tresPutts.valor / 100) * 18 });
+    o.push({ titol: tr`Redueix els tres putts`, text: tr`Dedica part de la pràctica als putts llargs, amb l'objectiu de deixar la bola a menys d'un metre.`, origen: tr`Fas tres putts o més en el ${n0(s.tresPutts.valor)} % dels forats (${s.tresPutts.mostra} forats amb putts apuntats). La regla salta per sobre del 10 %.`, pes: (s.tresPutts.valor / 100) * 18 });
   if (s.penalitats.valor !== null && s.penalitats.mostra >= 36 && s.penalitats.valor > 1.5)
-    o.push({ titol: 'Evita les penalitats', text: 'Als forats amb aigua o fora de límits, tria el pal que et deixa la bola en joc encara que quedi més curta.', origen: `Sumes ${n1(s.penalitats.valor)} cops de penalitat cada 18 forats (${s.penalitats.mostra} forats amb la dada). La regla salta per sobre d'1,5.`, pes: s.penalitats.valor });
+    o.push({ titol: tr`Evita les penalitats`, text: tr`Als forats amb aigua o fora de límits, tria el pal que et deixa la bola en joc encara que quedi més curta.`, origen: tr`Sumes ${n1(s.penalitats.valor)} cops de penalitat cada 18 forats (${s.penalitats.mostra} forats amb la dada). La regla salta per sobre d'1,5.`, pes: s.penalitats.valor });
   if (s.carrers.valor !== null && s.carrers.mostra >= 30 && s.carrers.valor < 50) {
     const falla = s.carrersEsquerra + s.carrersDreta;
     const cap = Math.max(s.carrersEsquerra, s.carrersDreta) / (falla || 1);
-    const costat = s.carrersEsquerra > s.carrersDreta ? 'esquerra' : 'dreta';
-    o.push({ titol: 'Més carrers des del tee', text: cap >= 0.65 ? `Falles sobretot per la ${costat}. Revisa l'alineació i apunta amb més marge cap a l'altre costat.` : 'Falles pels dos costats per igual. Prova un pal més curt als par 4 més estrets.', origen: `Agafes el ${n0(s.carrers.valor)} % dels carrers en ${s.carrers.mostra} sortides de par 4 i 5: ${s.carrersEsquerra} per l'esquerra i ${s.carrersDreta} per la dreta. La regla salta per sota del 50 %.`, pes: ((50 - s.carrers.valor) / 100) * 14 * 0.5 });
+    o.push({ titol: tr`Més carrers des del tee`, text: cap >= 0.65 ? (s.carrersEsquerra > s.carrersDreta ? tr`Falles sobretot per l'esquerra. Revisa l'alineació i apunta amb més marge cap a la dreta.` : tr`Falles sobretot per la dreta. Revisa l'alineació i apunta amb més marge cap a l'esquerra.`) : tr`Falles pels dos costats per igual. Prova un pal més curt als par 4 més estrets.`, origen: tr`Agafes el ${n0(s.carrers.valor)} % dels carrers en ${s.carrers.mostra} sortides de par 4 i 5: ${s.carrersEsquerra} per l'esquerra i ${s.carrersDreta} per la dreta. La regla salta per sota del 50 %.`, pes: ((50 - s.carrers.valor) / 100) * 14 * 0.5 });
   }
   if (s.scrambling.valor !== null && s.scrambling.mostra >= 30 && s.scrambling.valor < 30)
-    o.push({ titol: 'Entrena el joc curt', text: "Practica l'approach de 10 a 30 metres seguit d'un sol putt, com si fos un forat real.", origen: `Salves el par en el ${n0(s.scrambling.valor)} % dels ${s.scrambling.mostra} forats en què no has agafat el green en regulació. La regla salta per sota del 30 %.`, pes: ((30 - s.scrambling.valor) / 100) * 12 });
+    o.push({ titol: tr`Entrena el joc curt`, text: tr`Practica l'approach de 10 a 30 metres seguit d'un sol putt, com si fos un forat real.`, origen: tr`Salves el par en el ${n0(s.scrambling.valor)} % dels ${s.scrambling.mostra} forats en què no has agafat el green en regulació. La regla salta per sota del 30 %.`, pes: ((30 - s.scrambling.valor) / 100) * 12 });
   const p = ([3, 4, 5] as const).map((x) => ({ par: x, sobre: s.mitjanaPar[x].valor === null ? null : s.mitjanaPar[x].valor! - x, n: s.mitjanaPar[x].mostra })).filter((x) => x.sobre !== null && x.n >= 10);
   if (p.length >= 2) {
     const pitjor = [...p].sort((a, b) => b.sobre! - a.sobre!)[0]!;
     const resta = p.filter((x) => x !== pitjor);
     const mitjana = resta.reduce((a, x) => a + x.sobre!, 0) / resta.length;
     if (pitjor.sobre! - mitjana > 0.3)
-      o.push({ titol: `Planifica millor els par ${pitjor.par}`, text: pitjor.par === 3 ? 'Apunta al centre del green i oblida’t de la bandera.' : 'Decideix abans de sortir des de quina distància vols jugar el tercer cop o l’approach.', origen: `Hi fas ${n1(pitjor.sobre!)} cops sobre el par de mitjana (${pitjor.n} forats), contra ${n1(mitjana)} a la resta. La regla salta amb més de 0,3 cops de diferència.`, pes: (pitjor.sobre! - mitjana) * 4 });
+      o.push({ titol: tr`Planifica millor els par ${pitjor.par}`, text: pitjor.par === 3 ? tr`Apunta al centre del green i oblida't de la bandera.` : tr`Decideix abans de sortir des de quina distància vols jugar el tercer cop o l'approach.`, origen: tr`Hi fas ${n1(pitjor.sobre!)} cops sobre el par de mitjana (${pitjor.n} forats), contra ${n1(mitjana)} a la resta. La regla salta amb més de 0,3 cops de diferència.`, pes: (pitjor.sobre! - mitjana) * 4 });
   }
   if (s.gir.valor !== null && s.gir.mostra >= 36 && s.gir.valor < 30)
-    o.push({ titol: 'Agafa un pal més als greens', text: 'Compara la distància al centre del green amb la mitjana mesurada de cada pal, no amb el teu millor cop.', origen: `Agafes el ${n0(s.gir.valor)} % dels greens en regulació (${s.gir.mostra} forats amb la dada). La regla salta per sota del 30 %.`, pes: ((30 - s.gir.valor) / 100) * 10 });
+    o.push({ titol: tr`Agafa un pal més als greens`, text: tr`Compara la distància al centre del green amb la mitjana mesurada de cada pal, no amb el teu millor cop.`, origen: tr`Agafes el ${n0(s.gir.valor)} % dels greens en regulació (${s.gir.mostra} forats amb la dada). La regla salta per sota del 30 %.`, pes: ((30 - s.gir.valor) / 100) * 10 });
   if (s.puttsGir.valor !== null && s.puttsGir.mostra >= 15 && s.puttsGir.valor > 2.1)
-    o.push({ titol: 'Aprofita els greens en regulació', text: 'Treballa els putts de 2 a 4 metres: són els que converteixen un green en birdie.', origen: `Fas ${n1(s.puttsGir.valor)} putts de mitjana quan agafes el green en regulació (${s.puttsGir.mostra} greens). La regla salta per sobre de 2,1.`, pes: (s.puttsGir.valor - 2) * 5 });
+    o.push({ titol: tr`Aprofita els greens en regulació`, text: tr`Treballa els putts de 2 a 4 metres: són els que converteixen un green en birdie.`, origen: tr`Fas ${n1(s.puttsGir.valor)} putts de mitjana quan agafes el green en regulació (${s.puttsGir.mostra} greens). La regla salta per sobre de 2,1.`, pes: (s.puttsGir.valor - 2) * 5 });
   return o.sort((a, b) => b.pes - a.pes).slice(0, 3);
 }

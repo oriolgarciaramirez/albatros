@@ -1,4 +1,5 @@
 import type { Punt } from '../tipus';
+import { tr } from './i18n';
 
 const RADI = 6371008.8;
 const rad = (g: number) => (g * Math.PI) / 180;
@@ -35,3 +36,8 @@ export function ventRelatiu(direccio: number, rumbForat: number): VentRelatiu {
 export function urlComArribarHi(p: Punt): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
 }
+
+/** «Vent en contra de 12 km/h, segons la previsió» */
+export const textVent = (v: VentRelatiu, kmh: string): string =>
+  v.tipus === 'en contra' ? tr`Vent en contra de ${kmh} km/h, segons la previsió` : v.tipus === 'a favor' ? tr`Vent a favor de ${kmh} km/h, segons la previsió`
+    : v.costat === 'dreta' ? tr`Vent lateral per la dreta de ${kmh} km/h, segons la previsió` : tr`Vent lateral per l'esquerra de ${kmh} km/h, segons la previsió`;

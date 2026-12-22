@@ -1,0 +1,31 @@
+rules_version = '2';
+
+// Cada usuari només pot llegir i escriure les seves dades. Tota la resta queda tancada.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function esMeu(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Un registre és: t taula, i identificador, d contingut (JSON), e esborrat, v versió, m hora del servidor
+    function valid(id) {
+      let r = request.resource.data;
+      return r.keys().hasOnly(['t', 'i', 'd', 'e', 'v', 'm'])
+        && r.keys().hasAll(['t', 'i', 'd', 'e', 'v', 'm'])
+        && r.t in ['perfil', 'pals', 'material', 'rondes', 'campsManuals', 'preferits', 'posicions', 'preus', 'targetes', 'jugadors', 'notes']
+        && r.i is string && id == r.t + '__' + r.i
+        && r.d is string && r.d.size() <= 900000
+        && r.e is bool
+        && r.v is int && r.v > 0
+        && r.m == request.time;
+    }
+
+    match /usuaris/{uid}/dades/{id} {
+      allow read, delete: if esMeu(uid);
+      allow create: if esMeu(uid) && valid(id) && request.resource.data.v == 1;
+      // La versió ha de pujar d'un en un: així dos telèfons no es trepitgen els canvis
+      allow update: if esMeu(uid) && valid(id) && request.resource.data.v == resource.data.v + 1;
+    }
+  }
+}

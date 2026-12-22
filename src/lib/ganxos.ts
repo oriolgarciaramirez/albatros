@@ -1,10 +1,12 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useEffect, useState } from 'react';
 import type { Camp, Perfil, Punt } from '../tipus';
-import { bd } from './bd';
+import { bd, completaPerfil } from './bd';
+import { tr } from './i18n';
+import { clauUsuari } from './sessio';
 import { carregaCamps } from './camps';
 
-export const usePerfil = (): Perfil | undefined => useLiveQuery(() => bd.perfil.get('jo'));
+export const usePerfil = (): Perfil | undefined => useLiveQuery(async () => { const p = await bd.perfil.get('jo'); return p && completaPerfil(p); });
 
 /** Camps de l'app més els que ha creat l'usuari. */
 export function useCamps(): { camps: Camp[] | null; error: boolean; reintenta: () => void } {
@@ -41,18 +43,18 @@ export function useGps(actiu: boolean): EstatUbicacio {
 }
 
 // Es desa al telèfon perquè Inici sàpiga quin camp preferit és més a prop sense demanar res
-const llegeixUltima = (): Punt | null => { try { const p = JSON.parse(localStorage.getItem('ultima-ubicacio') ?? 'null'); return typeof p?.lat === 'number' && typeof p?.lng === 'number' ? p : null; } catch { return null; } };
+const llegeixUltima = (): Punt | null => { try { const p = JSON.parse(localStorage.getItem(clauUsuari('ultima-ubicacio')) ?? 'null'); return typeof p?.lat === 'number' && typeof p?.lng === 'number' ? p : null; } catch { return null; } };
 let ultima: Punt | null = llegeixUltima();
 export const ultimaUbicacio = () => ultima;
 export function ubicacioPuntual(): Promise<Punt> {
   return new Promise((ok, no) => {
-    if (!('geolocation' in navigator)) { no(new Error('no_disponible')); return; }
-    navigator.geolocation.getCurrentPosition((p) => { ultima = { lat: p.coords.latitude, lng: p.coords.longitude }; try { localStorage.setItem('ultima-ubicacio', JSON.stringify(ultima)); } catch { /* mode privat */ } ok(ultima); }, (e) => no(new Error(e.code === 1 ? 'denegat' : 'no_disponible')), { enableHighAccuracy: false, maximumAge: 300000, timeout: 15000 });
+    if (!('geolocation' in navigator)) { no(new Error(tr`no_disponible`)); return; }
+    navigator.geolocation.getCurrentPosition((p) => { ultima = { lat: p.coords.latitude, lng: p.coords.longitude }; try { localStorage.setItem(clauUsuari('ultima-ubicacio'), JSON.stringify(ultima)); } catch { /* mode privat */ } ok(ultima); }, (e) => no(new Error(e.code === 1 ? tr`denegat` : tr`no_disponible`)), { enableHighAccuracy: false, maximumAge: 300000, timeout: 15000 });
   });
 }
 export const textErrorUbicacio = (e: string) => e === 'denegat'
-  ? "No tens activat el permís d'ubicació. Obre Configuració, Privacitat i seguretat, Localització, i permet-la per a Albatros o per als llocs web de Safari."
-  : "No s'ha pogut obtenir la ubicació. Surt a cel obert i torna-ho a provar.";
+  ? tr`No tens activat el permís d'ubicació. Obre Configuració, Privacitat i seguretat, Localització, i permet-la per a Riu's Golf o per als llocs web de Safari.`
+  : tr`No s'ha pogut obtenir la ubicació. Surt a cel obert i torna-ho a provar.`;
 
 /** Pantalla encesa durant el joc. El sistema allibera el bloqueig en amagar l'app, i es torna a demanar en tornar. */
 export function usePantallaEncesa(actiu: boolean): 'actiu' | 'inactiu' | 'no_disponible' {

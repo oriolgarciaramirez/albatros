@@ -85,6 +85,10 @@ export type Camp = {
   puntCoordenades?: 'club' | 'centre';
   completesa?: { contacte: boolean; tecnica: boolean; preus: boolean; horaris: boolean; posicions: boolean };
   manual?: boolean;
+  /** Què demana el club per jugar-hi: hàndicap, llicència, reserva, roba… */
+  requisits?: (Procedencia & { text: string })[];
+  /** Puntuació mitjana d'una plataforma d'opinions, amb nom i data. Mai la nostra */
+  valoracions?: (Procedencia & { plataforma: string; nota: number; sobre: number; opinions: number | null })[];
 };
 
 export type Carrer = 'esquerra' | 'centre' | 'dreta';
@@ -112,7 +116,7 @@ export type Cop = {
   quan: string;
 };
 export type Jugador = { id: string; nom: string; hi: number | null; handicapJoc: number; jo: boolean };
-export type Modalitat = 'stroke' | 'stableford';
+export type Modalitat = 'stroke' | 'stableford' | 'match' | 'skins';
 export type Ronda = {
   id: string;
   data: string;
@@ -135,6 +139,10 @@ export type Ronda = {
   estat: 'en_curs' | 'acabada';
   foratActual: number;
   acabada: string | null;
+  /** Match play i skins: amb els cops d'hàndicap (per defecte) o a cops bruts */
+  ambHandicap?: boolean;
+  /** Temps previst en començar, per al resum */
+  temps?: { temp: number; vent: number; ratxa: number; direccio: number; codi: number } | null;
   /** Còpia de les dades del camp en el moment de jugar */
   copia: { campNom: string; tipus: TipusCamp; municipi: string; lat: number; lng: number; recorregut: Recorregut; tee: Tee };
 };
@@ -170,7 +178,21 @@ export type Perfil = {
   configurat: boolean;
   rondesDesDeCopia: number;
   ultimaCopia: string | null;
+  foto: string | null;
+  accent: Accent;
+  /** Targetes d'Inici en l'ordre triat. Les que no hi surten estan amagades */
+  inici: TargetaInici[];
+  /** Blocs d'Estadístiques amagats */
+  statsAmagades: string[];
+  detall: 'rapid' | 'normal' | 'detallat';
+  avisos: boolean;
 };
+export type Accent = 'verd' | 'blau' | 'marina' | 'lila' | 'magenta' | 'taronja';
+export type TargetaInici = 'jugar' | 'preferits' | 'temps' | 'handicap' | 'rondes';
+/** Jugador habitual, per no haver-lo d'escriure cada vegada */
+export type Habitual = { id: string; nom: string; hi: number | null; quan: string };
+/** Nota de l'usuari sobre un camp (numero null) o un forat concret */
+export type Nota = { id: string; campId: string; recorregutId: string | null; numero: number | null; text: string; quan: string; estrelles?: number };
 export type CorreccioPosicions = { clau: string; recorregutId: string; numero: number; posicions: Partial<Posicions>; quan: string };
 /** Targeta que l'usuari ha copiat del club, quan no n'hi ha cap de publicada */
 export type TargetaPropia = { campId: string; pars: number[]; hcps: (number | null)[]; quan: string };

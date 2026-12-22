@@ -3,7 +3,7 @@
   color-scheme: light;
   --fons: #f1f3ef; --carta: #ffffff; --carta2: #e9ede7; --premut: #dfe5dc;
   --text: #111713; --text2: #525c55; --text3: #626c65; --linia: rgba(28, 44, 34, 0.14);
-  --accent: #0a6b3b; --accent-fons: #0a6b3b; --sobre-accent: #ffffff; --accent-suau: #dcefe3;
+  --accent: #0a6b3b; --accent-fons: var(--accent); --sobre-accent: #ffffff; --accent-suau: color-mix(in srgb, var(--accent) 13%, #ffffff);
   --sobre: #b42318; --sobre-suau: #fbe6e3; --avis: #7a4a00; --avis-suau: #fdf0d5; --blau: #0b5cad;
   --vidre: rgba(250, 252, 249, 0.78); --vidre-vora: rgba(255, 255, 255, 0.7); --ombra: 0 6px 24px rgba(20, 40, 28, 0.14);
   --rodo: ui-rounded, 'SF Pro Rounded', -apple-system, system-ui, sans-serif;
@@ -14,13 +14,19 @@
   color-scheme: dark;
   --fons: #000000; --carta: #1a1e1b; --carta2: #282e2a; --premut: #333a35;
   --text: #f4f7f4; --text2: #b3bcb5; --text3: #9aa49d; --linia: rgba(230, 245, 235, 0.16);
-  --accent: #3ecf7e; --accent-fons: #3ecf7e; --sobre-accent: #03200f; --accent-suau: #12351f;
+  --accent: #3ecf7e; --accent-fons: var(--accent); --sobre-accent: #06140c; --accent-suau: color-mix(in srgb, var(--accent) 20%, #0c0f0d);
   --sobre: #ff8a7d; --sobre-suau: #3d1713; --avis: #ffc65c; --avis-suau: #37280a; --blau: #7cb8ff;
   --vidre: rgba(34, 40, 36, 0.76); --vidre-vora: rgba(255, 255, 255, 0.1); --ombra: 0 6px 24px rgba(0, 0, 0, 0.5);
 }
+/* Colors d'accent: cada un té una versió per a clar i una per a fosc, amb contrast comprovat (eines/contrast.mjs) */
+:root[data-accent='blau'] { --accent: #0b5cad; } :root[data-accent='blau'][data-tema='fosc'] { --accent: #7cb8ff; }
+:root[data-accent='marina'] { --accent: #0b6470; } :root[data-accent='marina'][data-tema='fosc'] { --accent: #4fd0dc; }
+:root[data-accent='lila'] { --accent: #5b3fb0; } :root[data-accent='lila'][data-tema='fosc'] { --accent: #b9a3ff; }
+:root[data-accent='magenta'] { --accent: #a3195b; } :root[data-accent='magenta'][data-tema='fosc'] { --accent: #ff8fbe; }
+:root[data-accent='taronja'] { --accent: #9a4100; } :root[data-accent='taronja'][data-tema='fosc'] { --accent: #ffab66; }
 @media (prefers-contrast: more) {
-  :root { --text2: #333b35; --text3: #3d463f; --linia: rgba(0, 0, 0, 0.45); --accent: #004d27; --accent-fons: #004d27; }
-  :root[data-tema='fosc'] { --text2: #dfe6e0; --text3: #d0d8d2; --linia: rgba(255, 255, 255, 0.5); --accent: #6ff0a6; --accent-fons: #6ff0a6; }
+  :root { --text2: #333b35; --text3: #3d463f; --linia: rgba(0, 0, 0, 0.45); }
+  :root[data-tema='fosc'] { --text2: #dfe6e0; --text3: #d0d8d2; --linia: rgba(255, 255, 255, 0.5); }
 }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 html { font: 17px/1.35 -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif; -webkit-text-size-adjust: 100%; background: var(--fons); }
@@ -318,3 +324,58 @@ details[open] > summary .cap { transform: rotate(90deg); }
 .evolucio .cursor { stroke: var(--text3); stroke-width: 0.8; }
 .evolucio polyline { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .evolucio circle { fill: var(--accent); stroke: var(--carta); stroke-width: 2; }
+
+/* Interruptor natiu d'iOS quan Safari el té (17.4 o posterior) */
+input[switch] { accent-color: var(--accent-fons); flex: none; margin: 0; transform: scale(1.05); }
+
+/* Barra de la partida en curs: sempre a sobre de les pestanyes */
+.partida { position: fixed; z-index: 29; left: 50%; transform: translateX(-50%); bottom: calc(max(calc(var(--sab) - 8px), 10px) + var(--barra) + 8px); width: min(calc(100% - 24px), 440px); display: grid; grid-template-columns: 1fr 48px; align-items: center; border-radius: 22px; background: #0b3d25; color: #f3fbf5; box-shadow: var(--ombra); overflow: hidden; animation: puja 0.3s cubic-bezier(0.2, 0.9, 0.25, 1); }
+.partida button { min-height: 56px; color: inherit; text-align: left; }
+.partida .cos { padding: 8px 4px 8px 16px; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; align-items: center; min-width: 0; }
+.partida .cos > b { font-family: var(--rodo); font-size: 1.7rem; line-height: 1; min-width: 1.2em; text-align: center; }
+.partida .cos span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 0.95rem; }
+.partida .cos small { display: block; font-weight: 450; font-size: 0.78rem; opacity: 0.88; overflow: hidden; text-overflow: ellipsis; }
+.partida .mes { display: grid; place-items: center; min-width: 48px; }
+.amb-partida .pantalla { padding-bottom: calc(var(--barra) + var(--sab) + 110px); }
+
+/* Perfil */
+.foto { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background: var(--accent-suau); color: var(--accent); font-weight: 650; font-size: 0.95rem; flex: none; overflow: hidden; }
+.foto.gran { width: 84px; height: 84px; font-size: 2rem; }
+.rodo.sencer { padding: 0; width: 44px; overflow: hidden; }
+.colors { display: flex; gap: 6px; padding: 10px 12px; flex-wrap: wrap; }
+.colors button { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; }
+.colors i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
+.colors button[aria-checked='true'] { box-shadow: inset 0 0 0 3px var(--text); }
+
+.tanca-avis { min-height: 44px; margin: -11px 0; padding: 0 6px; font-weight: 600; text-decoration: underline; }
+
+/* Filtres actius */
+.xips { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 14px; }
+.xip { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border-radius: 22px; background: var(--accent-suau); color: var(--accent); font-size: 0.86rem; font-weight: 600; }
+.xip.neteja { background: none; text-decoration: underline; }
+
+/* Fila amb un botó a la dreta que no és part de l'enllaç */
+.fila-doble { display: flex; align-items: center; position: relative; }
+.fila-doble > .fila { flex: 1; min-width: 0; padding-right: 4px; }
+.fila-doble > .estrella { width: 48px; min-height: 50px; display: grid; place-items: center; color: var(--text3); flex: none; margin-right: 6px; }
+.fila-doble > .estrella[aria-pressed='true'] { color: var(--accent); }
+
+.camp-form { display: block; width: 100%; min-height: 50px; border: 0; background: none; padding: 8px 16px; font-size: max(16px, 1rem); outline: none; color: var(--text); }
+.camp-form + .camp-form { border-top: 0.5px solid var(--linia); }
+.camp-form:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); border-radius: 12px; }
+input[type='date'], input[type='time'] { min-height: 44px; border: 0; background: var(--carta2); border-radius: 12px; padding: 0 10px; font-size: max(16px, 1rem); color: var(--text); font-family: inherit; }
+.notes-area { width: 100%; min-height: 90px; border: 0; background: none; font-size: max(16px, 1rem); outline: none; resize: vertical; color: var(--text); }
+.boto.enllac { background: none; color: var(--accent); }
+.perdua { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; padding: 12px 16px; }
+.perdua + .perdua { border-top: 0.5px solid var(--linia); }
+.perdua small { color: var(--text2); font-size: 0.82rem; }
+.perdua .barra-fina { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: var(--carta2); overflow: hidden; margin-top: 4px; }
+.perdua .barra-fina i { display: block; height: 100%; background: var(--sobre); border-radius: 4px; }
+.exercici { grid-column: 1 / -1; background: var(--accent-suau); border-radius: 14px; padding: 10px 12px; font-size: 0.9rem; margin-top: 8px; }
+.tira { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 6px; margin: 0 calc(var(--marge) * -1); padding-inline: var(--marge); scroll-snap-type: x proximity; }
+.tira > a { flex: 0 0 172px; scroll-snap-align: start; scroll-margin-left: var(--marge); background: var(--carta); border-radius: var(--r); padding: 12px 14px; color: inherit; text-decoration: none; display: grid; gap: 2px; align-content: start; min-height: 104px; }
+.tira b { font-weight: 600; line-height: 1.2; } .tira small { color: var(--text2); font-size: 0.8rem; }
+.marcador { margin: 0 0 12px; padding: 10px 14px; border-radius: 16px; background: var(--accent-suau); color: var(--accent); font-weight: 600; font-size: 0.92rem; }
+.forats-tira { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
+.forats-tira button { min-height: 44px; border-radius: 12px; background: var(--carta2); font-weight: 600; font-variant-numeric: tabular-nums; }
+.forats-tira button[aria-pressed='true'] { background: var(--accent-fons); color: var(--sobre-accent); }

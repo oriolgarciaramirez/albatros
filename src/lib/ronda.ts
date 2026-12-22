@@ -1,5 +1,6 @@
 import type { Forat, Jugador, Recorregut, ResultatForat, Ronda, Tee } from '../tipus';
 import { arrodoneix, copsRebuts, diferencial, indexosRelatius, puntsStableford, resultatAjustat } from './handicap';
+import { tr } from './i18n';
 
 export const parForat = (f: Forat, tee: Tee) => tee.parPerForat?.[f.numero - 1] ?? f.par;
 export const indexForat = (f: Forat, tee: Tee) => tee.handicapPerForat?.[f.numero - 1] ?? f.handicap;
@@ -9,7 +10,7 @@ export function errorHandicaps(h: (number | null)[]): string | null {
   const plens = h.filter((x) => x !== null).length;
   if (!plens) return null;
   if (plens === h.length && new Set(h).size === h.length && h.every((x) => x! >= 1 && x! <= h.length)) return null;
-  return `Els hàndicaps dels forats han d'anar de l'1 al ${h.length} sense repetir-se. També els pots deixar tots buits.`;
+  return tr`Els hàndicaps dels forats han d'anar de l'1 al ${h.length} sense repetir-se. També els pots deixar tots buits.`;
 }
 /**
  * Un recorregut de 9 forats jugat dues vegades. El forat amb hàndicap h passa a 2h − 1 a la primera volta i 2h a la segona,
@@ -79,14 +80,14 @@ export function totals(r: Ronda, j: Jugador): Total {
 
 export type Motiu = 'no_acabada' | 'pitch_and_putt' | 'nou_forats' | 'sense_valoracio' | 'incompleta' | 'sense_index';
 export type CalculDiferencial = { valor: number; ajustat: number } | { motiu: Motiu };
-export const TEXT_MOTIU: Record<Motiu, string> = {
-  no_acabada: "La ronda encara no s'ha acabat.",
-  pitch_and_putt: "Les rondes de pitch and putt no compten per a l'estimació.",
-  nou_forats: "Les rondes de 9 forats no compten per a l'estimació en aquesta versió.",
-  sense_valoracio: 'Aquest tee no té course rating o slope publicats, i sense aquestes dades no es pot calcular.',
-  incompleta: 'Falten resultats en algun forat.',
-  sense_index: "Falta l'hàndicap d'algun forat per aplicar el doble bogey net.",
-};
+export const textMotiu = (m: Motiu): string => ({
+  no_acabada: tr`La ronda encara no s'ha acabat.`,
+  pitch_and_putt: tr`Les rondes de pitch and putt no compten per a l'estimació.`,
+  nou_forats: tr`Les rondes de 9 forats no compten per a l'estimació en aquesta versió.`,
+  sense_valoracio: tr`Aquest tee no té course rating o slope publicats, i sense aquestes dades no es pot calcular.`,
+  incompleta: tr`Falten resultats en algun forat.`,
+  sense_index: tr`Falta l'hàndicap d'algun forat per aplicar el doble bogey net.`,
+})[m];
 /** Diferencial del jugador principal, o el motiu pel qual no es pot calcular. */
 export function diferencialRonda(r: Ronda): CalculDiferencial {
   if (r.estat !== 'acabada') return { motiu: 'no_acabada' };
@@ -115,22 +116,22 @@ export function handicapJocProposat(handicapCamp18: number | null, percentatge: 
 }
 
 export const NOM_RESULTAT = (d: number, cops: number): string => {
-  if (cops === 1) return 'Forat en un';
-  if (d <= -3) return 'Albatros';
-  return ({ [-2]: 'Eagle', [-1]: 'Birdie', 0: 'Par', 1: 'Bogey', 2: 'Doble bogey', 3: 'Triple bogey' } as Record<number, string>)[d] ?? `+${d}`;
+  if (cops === 1) return tr`Forat en un`;
+  if (d <= -3) return tr`Albatros`;
+  return ({ [-2]: tr`Eagle`, [-1]: tr`Birdie`, 0: tr`Par`, 1: tr`Bogey`, 2: tr`Doble bogey`, 3: tr`Triple bogey` } as Record<number, string>)[d] ?? `+${d}`;
 };
 
 export const csvRonda = (r: Ronda): string => {
   const esc = (s: string | number | null) => { const t = s === null ? '' : String(s); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
-  const cap = ['Jugador', 'Forat', 'Par', 'Hàndicap', 'Metres', 'Cops', 'Bola aixecada', 'Punts', 'Putts', 'Carrer', 'GIR', 'Bunker', 'Penalitats', 'Pal de sortida'];
+  const cap = [tr`Jugador`, tr`Forat`, tr`Par`, tr`Hàndicap`, tr`Metres`, tr`Cops`, tr`Bola aixecada`, tr`Punts`, tr`Putts`, tr`Carrer`, tr`GIR`, tr`Búnquer`, tr`Penalitats`, tr`Pal de sortida`];
   const fs = foratsDeRonda(r);
   const L = [cap.join(';')];
-  const siNo = (b: boolean | null) => (b === null ? '' : b ? 'sí' : 'no');
+  const siNo = (b: boolean | null) => (b === null ? '' : b ? tr`sí` : tr`no`);
   for (const j of r.jugadors) for (const f of fs) {
     const x = troba(r, j.id, f.numero);
     L.push([j.nom, f.numero, f.par, indexForat(f.forat, r.copia.tee), f.metres, x?.cops ?? null, siNo(x?.aixecada ?? false),
       jugat(x) ? puntsStableford(x.cops, x.aixecada, f.par, copsRebuts(j.handicapJoc, f.index, fs.length)) : null,
-      x?.putts ?? null, x?.carrer ?? null, siNo(gir(x, f.par)), siNo(x?.bunker ?? null), x?.penalitats ?? null, x?.palSortida ?? null].map(esc).join(';'));
+      x?.putts ?? null, x?.carrer ? ({ esquerra: tr`esquerra`, centre: tr`centre`, dreta: tr`dreta` })[x.carrer] : null, siNo(gir(x, f.par)), siNo(x?.bunker ?? null), x?.penalitats ?? null, x?.palSortida ?? null].map(esc).join(';'));
   }
   // BOM perquè Excel i Numbers llegeixin bé els accents
   return '\uFEFF' + L.join('\r\n') + '\r\n';

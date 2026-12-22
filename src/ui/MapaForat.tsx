@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react';
 import type { Posicions, Punt } from '../tipus';
 import { rumb } from '../lib/geo';
 import { Carregant, Estat } from './components';
-import { carregaGL, estil, LOCAL } from './mapes';
+import { carregaGL, estil, localMapa } from './mapes';
+import { tr } from '../lib/i18n';
 
 type Props = { posicions: Posicions; centreCamp: Punt; jo: Punt | null; editable: boolean; onCentre: (p: Punt) => void; toc: Punt | null; onToc: (p: Punt) => void };
 /** Forat sobre l'ortofoto, amb el tee a baix. En mode edició, la creu del centre marca la posició. */
@@ -22,7 +23,7 @@ export default function MapaForat({ posicions: p, centreCamp, jo, editable, onCe
     carregaGL().then((gl) => {
       if (mort || !caixa.current) return;
       const c = p.centre ?? jo ?? centreCamp;
-      m = new gl.Map({ container: caixa.current, style: estil('orto'), center: [c.lng, c.lat], zoom: p.centre ? 17 : 16, minZoom: 12, maxZoom: 20, bearing: p.tee && p.centre ? rumb(p.tee, p.centre) : 0, pitchWithRotate: false, touchPitch: false, locale: LOCAL, attributionControl: { compact: true } });
+      m = new gl.Map({ container: caixa.current, style: estil('orto'), center: [c.lng, c.lat], zoom: p.centre ? 17 : 16, minZoom: 12, maxZoom: 20, bearing: p.tee && p.centre ? rumb(p.tee, p.centre) : 0, pitchWithRotate: false, touchPitch: false, locale: localMapa(), attributionControl: { compact: true } });
       if (p.tee && p.centre) m.fitBounds([[Math.min(p.tee.lng, p.centre.lng), Math.min(p.tee.lat, p.centre.lat)], [Math.max(p.tee.lng, p.centre.lng), Math.max(p.tee.lat, p.centre.lat)]], { padding: 50, bearing: rumb(p.tee, p.centre), animate: false });
       m.on('load', () => {
         if (mort) return;
@@ -52,13 +53,13 @@ export default function MapaForat({ posicions: p, centreCamp, jo, editable, onCe
       el.setAttribute('role', 'img'); el.setAttribute('aria-label', nom);
       ks.push(new gl.Marker({ element: el }).setLngLat([q.lng, q.lat]).addTo(m));
     };
-    p.obstacles.forEach((o) => posa(o, o.tipus === 'aigua' ? '#2a7fff' : '#f0dba0', 10, o.tipus === 'aigua' ? 'Aigua' : 'Búnquer', '#10281a'));
-    posa(p.tee, '#111', 14, 'Tee');
-    posa(p.entrada, '#d7f56c', 12, 'Entrada del green', '#10281a');
-    posa(p.fons, '#d7f56c', 12, 'Fons del green', '#10281a');
-    posa(p.centre, '#d92d20', 16, 'Centre del green');
+    p.obstacles.forEach((o) => posa(o, o.tipus === 'aigua' ? '#2a7fff' : '#f0dba0', 10, o.tipus === 'aigua' ? tr`Aigua` : tr`Búnquer`, '#10281a'));
+    posa(p.tee, '#111', 14, tr`Tee`);
+    posa(p.entrada, '#d7f56c', 12, tr`Entrada del green`, '#10281a');
+    posa(p.fons, '#d7f56c', 12, tr`Fons del green`, '#10281a');
+    posa(p.centre, '#d92d20', 16, tr`Centre del green`);
     if (jo) { const el = document.createElement('div'); el.className = 'jo'; ks.push(new gl.Marker({ element: el }).setLngLat([jo.lng, jo.lat]).addTo(m)); }
-    posa(toc, '#fff', 18, 'Punt mesurat', '#111');
+    posa(toc, '#fff', 18, tr`Punt mesurat`, '#111');
     const des = jo ?? p.tee;
     const linia = [des, toc, p.centre].filter((q): q is Punt => !!q).map((q) => [q.lng, q.lat]);
     (m.getSource('linia') as GeoJSONSource).setData({ type: 'FeatureCollection', features: linia.length > 1 ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: linia } }] : [] });
@@ -68,8 +69,8 @@ export default function MapaForat({ posicions: p, centreCamp, jo, editable, onCe
   return (
     <div className="mapa-caixa" style={{ height: 'min(52dvh, 440px)' }}>
       <div ref={caixa} className="mapa" />
-      {estat === 'carregant' && <Carregant text="Carregant l'ortofoto…" />}
-      {estat === 'error' && <Estat icona="mapa" titol="Sense mapa" text="La targeta i les distàncies continuen funcionant." />}
+      {estat === 'carregant' && <Carregant text={tr`Carregant l'ortofoto…`} />}
+      {estat === 'error' && <Estat icona="mapa" titol={tr`Sense mapa`} text={tr`La targeta i les distàncies continuen funcionant.`} />}
       {estat === 'llest' && editable && (
         <svg width="54" height="54" viewBox="0 0 54 54" style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', pointerEvents: 'none', zIndex: 2 }} aria-hidden="true">
           <path d="M27 2v18M27 34v18M2 27h18M34 27h18" stroke="#000" strokeWidth="5" opacity=".5" /><path d="M27 2v18M27 34v18M2 27h18M34 27h18" stroke="#fff" strokeWidth="2.5" />

@@ -15,7 +15,7 @@ const arrencada = (): Plugin => ({
 });
 
 /** Només en construir: el servidor de desenvolupament necessita scripts en línia. */
-const CSP = ["default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https://geoserveis.icgc.cat", "connect-src 'self' https://geoserveis.icgc.cat https://api.open-meteo.com", "worker-src 'self' blob:", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ');
+const CSP = ["default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https://geoserveis.icgc.cat", `connect-src 'self' https://geoserveis.icgc.cat https://api.open-meteo.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com${process.env.PROVES === '1' ? ' http://127.0.0.1:9099 http://127.0.0.1:8085' : ''}`, "worker-src 'self' blob:", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ');
 const seguretat = (): Plugin => ({
   name: 'seguretat', apply: 'build',
   transformIndexHtml: (html) => html.replace('<meta charset', `<meta http-equiv="Content-Security-Policy" content="${CSP}" />\n    <meta charset`),
@@ -23,7 +23,7 @@ const seguretat = (): Plugin => ({
 
 export default defineConfig({
   base,
-  define: { __VERSIO__: JSON.stringify(version) },
+  define: { __VERSIO__: JSON.stringify(version), __PROVES__: JSON.stringify(process.env.PROVES === '1') },
   worker: { format: 'es' },
   build: { target: 'safari16.4', chunkSizeWarningLimit: 1300 },
   plugins: [
@@ -35,7 +35,7 @@ export default defineConfig({
       injectRegister: null,
       includeAssets: ['icona.svg', 'apple-touch-icon.png', 'icona-192.png'],
       manifest: {
-        id: base, name: 'Albatros', short_name: 'Albatros', description: 'Targeta, camps i estadístiques de golf i pitch and putt de Catalunya.',
+        id: base, name: "Riu's Golf", short_name: "Riu's Golf", description: 'Targeta, camps i estadístiques de golf i pitch and putt de Catalunya.',
         lang: 'ca', dir: 'ltr', start_url: base, scope: base, display: 'standalone', orientation: 'portrait',
         background_color: '#0b3d25', theme_color: '#f1f3ef', categories: ['sports'],
         icons: [

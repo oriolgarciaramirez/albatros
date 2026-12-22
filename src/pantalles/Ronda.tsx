@@ -1,15 +1,19 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import type { Perfil, Ronda as TipusRonda } from '../tipus';
-import { bd } from '../lib/bd';
-import { data, dist, handicap, handicapEnter, nombre, plural, respectePar } from '../lib/format';
+import { bd, nomPalDe } from '../lib/bd';
+import { codiTemps, puntCardinal } from '../lib/meteo';
+import { comparaRonda, nomModalitat, onPerdoCops, textArea, textPartida } from '../lib/partida';
+import { dataHora, dist, handicap, handicapEnter, nombre, plural, respectePar } from '../lib/format';
 import { comparteixFitxer } from '../lib/ganxos';
 import { copsRebuts, puntsStableford } from '../lib/handicap';
-import { csvRonda, diferencialRonda, foratsDeRonda, indexForat, jugat, TEXT_MOTIU, totals, troba, type ForatJugat } from '../lib/ronda';
+import { csvRonda, diferencialRonda, foratsDeRonda, indexForat, jugat, textMotiu, totals, troba, type ForatJugat } from '../lib/ronda';
 import { imatgeTargeta } from '../lib/targetaImatge';
 import { ves } from '../lib/encaminador';
 import { Carregant, Estat, Fila, Grup, Pantalla, PuntTee, Score, useAvisos } from '../ui/components';
 import { Icona } from '../ui/Icona';
+import { td, tr } from '../lib/i18n';
+import { rondesAcabades } from './Inici';
 
 export function Targeta({ r }: { r: TipusRonda }) {
   const fs = foratsDeRonda(r);
@@ -32,11 +36,11 @@ export function Targeta({ r }: { r: TipusRonda }) {
   return (
     <div className="carta">
       <table className="targeta">
-        <thead><tr><th>Forat</th><th>Par</th><th>Hcp</th>{r.jugadors.map((j) => <th key={j.id}>{j.nom}<br />{!j.jo && j.hi === null ? '' : `(${handicapEnter(j.handicapJoc)})`}</th>)}</tr></thead>
+        <thead><tr><th>{tr`Forat`}</th><th>{tr`Par`}</th><th>{tr`Hcp`}</th>{r.jugadors.map((j) => <th key={j.id}>{j.nom}<br />{!j.jo && j.hi === null ? '' : `(${handicapEnter(j.handicapJoc)})`}</th>)}</tr></thead>
         <tbody>
-          {voltes.flatMap((l, k) => [...files(l), ...(voltes.length > 1 ? [filaSuma(k === 0 ? 'Anada' : 'Tornada', l)] : [])])}
-          {filaSuma('Total', fs)}
-          <tr><th scope="row">Punts</th><td></td><td></td>{r.jugadors.map((j) => <td key={j.id}><b>{totals(r, j).punts}</b></td>)}</tr>
+          {voltes.flatMap((l, k) => [...files(l), ...(voltes.length > 1 ? [filaSuma(k === 0 ? tr`Anada` : tr`Tornada`, l)] : [])])}
+          {filaSuma(tr`Total`, fs)}
+          <tr><th scope="row">{tr`Punts`}</th><td></td><td></td>{r.jugadors.map((j) => <td key={j.id}><b>{totals(r, j).punts}</b></td>)}</tr>
         </tbody>
       </table>
     </div>
@@ -46,39 +50,49 @@ export function Targeta({ r }: { r: TipusRonda }) {
 export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
   const r = useLiveQuery(async () => (await bd.rondes.get(id)) ?? null, [id]);
   const pals = useLiveQuery(() => bd.pals.toArray()) ?? [];
+  const totes = useLiveQuery(rondesAcabades) ?? [];
   const { pregunta, torrada } = useAvisos();
   const [fent, setFent] = useState(false);
-  if (r === undefined) return <Pantalla titol="Ronda" enrereA="/"><Carregant /></Pantalla>;
-  if (!r) return <Pantalla titol="Ronda" enrereA="/"><Estat icona="avis" titol="Aquesta ronda ja no hi és" /></Pantalla>;
+  if (r === undefined) return <Pantalla titol={tr`Ronda`} enrereA="/"><Carregant /></Pantalla>;
+  if (!r) return <Pantalla titol={tr`Ronda`} enrereA="/"><Estat icona="avis" titol={tr`Aquesta ronda ja no hi és`} /></Pantalla>;
   const jo = r.jugadors.find((j) => j.jo)!;
   const t = totals(r, jo);
   const d = diferencialRonda(r);
+  const c = comparaRonda(r, totes), an = onPerdoCops([r]), txt = textPartida(r);
+  const pitjor = an.perdues[0];
   const nomFitxer = `targeta-${r.data.slice(0, 10)}`;
   const envia = async (f: () => Promise<File>) => {
     setFent(true);
-    try { const x = await comparteixFitxer(await f(), `Targeta de ${r.copia.campNom}`, () => pregunta({ titol: 'La targeta és a punt', accepta: 'Comparteix' })); if (x === 'baixat') torrada('Fitxer baixat'); }
-    catch { torrada("No s'ha pogut crear el fitxer"); }
+    try { const x = await comparteixFitxer(await f(), tr`Targeta de ${r.copia.campNom}`, () => pregunta({ titol: tr`La targeta és a punt`, accepta: tr`Comparteix` })); if (x === 'baixat') torrada(tr`Fitxer baixat`); }
+    catch { torrada(tr`No s'ha pogut crear el fitxer`); }
     finally { setFent(false); }
   };
   return (
-    <Pantalla titol={r.copia.campNom} enrereA="/rondes" subtitol={`${data(r.data)} · ${r.copia.recorregut.nom} · ${r.modalitat === 'stableford' ? 'Stableford' : 'Stroke play'}${r.competicio ? ' · Competició' : ''}`}>
+    <Pantalla titol={r.copia.campNom} enrereA="/rondes" subtitol={[dataHora(r.data), td(r.copia.recorregut.nom), nomModalitat(r.modalitat), r.competicio && tr`Competició`].filter(Boolean).join(' · ')}>
       <div className="graella-dades grup">
-        <div className="dada"><span>Cops</span><b>{t.cops || '–'}</b><small>{t.aixecades ? `${plural(t.aixecades, 'bola aixecada', 'boles aixecades')}, sense comptar` : t.complet ? 'Tots els forats' : `${t.jugats} de ${r.foratsJugats.length} forats`}</small></div>
-        <div className="dada"><span>Respecte al par</span><b>{t.jugats > t.aixecades ? respectePar(t.respecte) : '–'}</b><small>{t.net !== null ? `Net: ${t.net}` : 'Net: falten forats'}</small></div>
-        <div className="dada"><span>Punts Stableford</span><b>{t.punts}</b><small>Hàndicap de joc {handicapEnter(jo.handicapJoc)}</small></div>
-        <div className="dada"><span>Diferencial</span>{'valor' in d ? <b>{handicap(d.valor).replace('+', '−')}</b> : <b className="buit">No calculat</b>}<small>{'valor' in d ? `Resultat ajustat ${d.ajustat}. Estimació no oficial` : TEXT_MOTIU[d.motiu]}</small></div>
+        <div className="dada"><span>{tr`Cops`}</span><b>{t.cops || '–'}</b><small>{t.aixecades ? tr`${plural(t.aixecades, tr`bola aixecada`, tr`boles aixecades`)}, sense comptar` : t.complet ? tr`Tots els forats` : tr`${t.jugats} de ${r.foratsJugats.length} forats`}</small></div>
+        <div className="dada"><span>{tr`Respecte al par`}</span><b>{t.jugats > t.aixecades ? respectePar(t.respecte) : '–'}</b><small>{t.net !== null ? tr`Net: ${t.net}` : tr`Net: falten forats`}</small></div>
+        <div className="dada"><span>{tr`Punts Stableford`}</span><b>{t.punts}</b><small>{tr`Hàndicap de joc ${handicapEnter(jo.handicapJoc)}`}</small></div>
+        <div className="dada"><span>{tr`Diferencial`}</span>{'valor' in d ? <b>{handicap(d.valor).replace('+', '−')}</b> : <b className="buit">{tr`No calculat`}</b>}<small>{'valor' in d ? tr`Resultat ajustat ${d.ajustat}. Estimació no oficial` : textMotiu(d.motiu)}</small></div>
       </div>
-      <section className="grup"><h2>Targeta</h2><Targeta r={r} />
-        <p className="nota" style={{ margin: '8px 4px 0' }}>Cercle: per sota del par. Quadrat: per sobre. Doble traç: dos cops o més. Tee: <PuntTee color={r.copia.tee.color} />{r.copia.tee.nom}.</p></section>
+      {txt && <Grup titol={tr`Resultat de la partida`} peu={r.ambHandicap === false ? tr`A cops bruts.` : tr`Amb els cops d'hàndicap.`} farcit><b>{txt}</b></Grup>}
+      <Grup titol={tr`Resum`}>
+        {c && <Fila icona="grafic" titol={t.respecte < c.mitjana - 0.05 ? tr`Millor que la teva mitjana aquí` : t.respecte > c.mitjana + 0.05 ? tr`Per sobre de la teva mitjana aquí` : tr`Igual que la teva mitjana aquí`} detall={tr`Mitjana de ${c.mitjana > 0 ? '+' : ''}${nombre(c.mitjana, 1)} en ${plural(c.rondes, tr`ronda`, tr`rondes`)}.`} valor={<b className="xifra" style={{ color: 'var(--text)' }}>{respectePar(t.respecte)}</b>} />}
+        {an.forats >= 9 && pitjor && pitjor.cops > 0 ? <Fila icona="bandera" titol={tr`On has perdut més: ${textArea(pitjor.area).nom.toLowerCase()}`} detall={tr`${nombre((pitjor.cops * an.forats) / 18, 0)} cops en ${an.forats} forats amb putts apuntats.`} a="/estadistiques" />
+          : an.forats < 9 && <Fila icona="bandera" titol={tr`On perds cops`} detall={tr`Apunta els putts de 9 forats o més i t'ho podrem dir.`} />}
+        {r.temps && <Fila icona={codiTemps(r.temps.codi).icona} titol={tr`${codiTemps(r.temps.codi).text}, ${nombre(r.temps.temp)}°`} detall={<>{tr`Vent ${puntCardinal(r.temps.direccio)} de ${nombre(r.temps.vent)} km/h, ratxes de ${nombre(r.temps.ratxa)}.`} {tr`Previsió en sortir`}, <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></>} />}
+      </Grup>
+      <section className="grup"><h2>{tr`Targeta`}</h2><Targeta r={r} />
+        <p className="nota" style={{ margin: '8px 4px 0' }}>{tr`Cercle: per sota del par. Quadrat: per sobre. Doble traç: dos cops o més.`} <PuntTee color={r.copia.tee.color} />{tr`Tee: ${td(r.copia.tee.nom)}`}</p></section>
       <div className="botons grup">
-        <button className="boto" disabled={fent} onClick={() => envia(async () => new File([await imatgeTargeta(r)], `${nomFitxer}.png`, { type: 'image/png' }))}><Icona nom="comparteix" mida={20} />Imatge</button>
-        <button className="boto suau" disabled={fent} onClick={() => envia(async () => new File([csvRonda(r)], `${nomFitxer}.csv`, { type: 'text/csv' }))}><Icona nom="baixa" mida={20} />CSV</button>
+        <button className="boto" disabled={fent} onClick={() => envia(async () => new File([await imatgeTargeta(r)], `${nomFitxer}.png`, { type: 'image/png' }))}><Icona nom="comparteix" mida={20} />{tr`Comparteix`}</button>
+        <button className="boto suau" disabled={fent} onClick={() => envia(async () => new File([csvRonda(r)], `${nomFitxer}.csv`, { type: 'text/csv' }))}><Icona nom="baixa" mida={20} />{tr`CSV`}</button>
       </div>
-      {r.notes && <Grup titol="Notes" farcit>{r.notes}</Grup>}
-      {r.cops.length > 0 && <Grup titol="Cops mesurats">{r.cops.map((c) => <Fila key={c.id} titol={dist(c.metres, perfil.unitat)} detall={`Forat ${c.numeroForat} · ${pals.find((p) => p.id === c.palId)?.nom ?? 'Pal esborrat'} · ±${nombre(Math.round(c.precisio))} m`} />)}</Grup>}
+      {r.notes && <Grup titol={tr`Notes`} farcit>{r.notes}</Grup>}
+      {r.cops.length > 0 && <Grup titol={tr`Cops mesurats`}>{r.cops.map((c) => <Fila key={c.id} titol={dist(c.metres, perfil.unitat)} detall={`${tr`Forat ${c.numeroForat}`} · ${nomPalDe(pals, c.palId)} · ±${nombre(Math.round(c.precisio))} m`} />)}</Grup>}
       <Grup>
-        <Fila icona="llapis" titol="Corregeix la targeta" onClick={() => ves(`/ronda/${r.id}/joc`)} cap />
-        <Fila icona="paperera" perill titol="Esborra la ronda" onClick={async () => { if (await pregunta({ titol: 'Esborrar aquesta ronda?', text: 'Desapareixerà de les estadístiques i no es podrà recuperar.', accepta: 'Esborra', perill: true })) { await bd.rondes.delete(r.id); torrada('Ronda esborrada'); ves('/', true); } }} />
+        <Fila icona="llapis" titol={tr`Corregeix la targeta`} onClick={() => ves(`/ronda/${r.id}/joc`)} cap />
+        <Fila icona="paperera" perill titol={tr`Esborra la ronda`} onClick={async () => { if (await pregunta({ titol: tr`Esborrar aquesta ronda?`, text: tr`Desapareixerà de les estadístiques i no es podrà recuperar.`, accepta: tr`Esborra`, perill: true })) { await bd.rondes.delete(r.id); torrada(tr`Ronda esborrada`); ves('/', true); } }} />
       </Grup>
     </Pantalla>
   );

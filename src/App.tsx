@@ -3,12 +3,15 @@ import { useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { bd, inicialitza } from './lib/bd';
 import { arrel, useRuta, ves } from './lib/encaminador';
-import { nouId } from './lib/format';
 import { usePerfil } from './lib/ganxos';
 import { Avis, Carregant, Estat, Pantalla, ProveidorAvisos } from './ui/components';
 import { Icona, type NomIcona } from './ui/Icona';
 import { Xarxa } from './ui/Xarxa';
-import { Ajustos, Fonts } from './pantalles/Ajustos';
+import { Ajustos } from './pantalles/Ajustos';
+import { Ajuda, Credits, Privacitat } from './pantalles/Textos';
+import { Compte } from './pantalles/Compte';
+import { Personalitza } from './pantalles/Personalitza';
+import { BarraPartida, usePartides } from './ui/Partida';
 import { Bossa } from './pantalles/Bossa';
 import { CampNou } from './pantalles/CampNou';
 import { Camps } from './pantalles/Camps';
@@ -16,14 +19,18 @@ import { Estadistiques } from './pantalles/Estadistiques';
 import { FitxaCamp } from './pantalles/FitxaCamp';
 import { Inici, Rondes } from './pantalles/Inici';
 import { Joc } from './pantalles/Joc';
+import { Jugadors } from './pantalles/Jugadors';
 import { Jugar } from './pantalles/Jugar';
 import { PrimerUs } from './pantalles/PrimerUs';
 import { Ronda } from './pantalles/Ronda';
+import { idioma, tr } from './lib/i18n';
+import { comptesActius, sincronitzaAra, vigilaCanvis } from './lib/compte';
+import { sessio } from './lib/sessio';
 
-const PESTANYES: { r: string; t: string; i: NomIcona }[] = [
-  { r: '/', t: 'Inici', i: 'casa' }, { r: '/camps', t: 'Camps', i: 'mapa' }, { r: '/jugar', t: 'Jugar', i: 'bandera' }, { r: '/estadistiques', t: 'Estadístiques', i: 'grafic' }, { r: '/bossa', t: 'Bossa', i: 'bossa' },
+const pestanyes = (): { r: string; t: string; i: NomIcona }[] => [
+  { r: '/', t: tr`Inici`, i: 'casa' }, { r: '/camps', t: tr`Camps`, i: 'mapa' }, { r: '/jugar', t: tr`Jugar`, i: 'bandera' }, { r: '/estadistiques', t: tr`Estadístiques`, i: 'grafic' }, { r: '/bossa', t: tr`Bossa`, i: 'bossa' },
 ];
-const PARE: Record<string, string> = { '/camp-nou': '/camps', '/ronda': '/', '/rondes': '/', '/ajustos': '/' };
+const PARE: Record<string, string> = { '/camp-nou': '/camps', '/ronda': '/', '/rondes': '/', '/ajustos': '/', '/jugadors': '/', '/privacitat': '/' };
 
 function Actualitzacio({ jugant }: { jugant: boolean }) {
   const { needRefresh: [cal], updateServiceWorker } = useRegisterSW({ onRegisteredSW: (_u, r) => { if (r) setInterval(() => { if (navigator.onLine && !document.hidden) void r.update().catch(() => {}); }, 60 * 60 * 1000); } });
@@ -42,8 +49,8 @@ function Actualitzacio({ jugant }: { jugant: boolean }) {
   return (
     <div style={{ position: 'fixed', zIndex: 40, left: 12, right: 12, bottom: 'calc(var(--barra) + var(--sab) + 22px)', maxWidth: 440, margin: '0 auto' }}>
       <div className="carta" style={{ boxShadow: 'var(--ombra)', display: 'flex', alignItems: 'center', gap: 12, padding: '10px 10px 10px 16px' }}>
-        <span style={{ flex: 1 }}><b style={{ fontWeight: 600 }}>Hi ha una versió nova</b><br /><small style={{ color: 'var(--text2)' }}>Les teves dades es conserven.</small></span>
-        <button className="boto petit" disabled={fent} onClick={actualitza}>{fent ? 'Actualitzant…' : 'Actualitza'}</button>
+        <span style={{ flex: 1 }}><b style={{ fontWeight: 600 }}>{tr`Hi ha una versió nova`}</b><br /><small style={{ color: 'var(--text2)' }}>{tr`Les teves dades es conserven.`}</small></span>
+        <button className="boto petit" disabled={fent} onClick={actualitza}>{fent ? tr`Actualitzant…` : tr`Actualitza`}</button>
       </div>
     </div>
   );
@@ -51,8 +58,20 @@ function Actualitzacio({ jugant }: { jugant: boolean }) {
 
 export function App() {
   const [estat, setEstat] = useState<'carregant' | 'llest' | 'error'>('carregant');
-  useEffect(() => { inicialitza(nouId).then(() => setEstat('llest'), () => setEstat('error')); }, []);
   const perfil = usePerfil();
+  useEffect(() => {
+    (async () => {
+      // Compte obert però sense dades en aquest telèfon: primer es baixen, i només si no n'hi ha es crea un perfil nou
+      if (sessio && comptesActius && !(await bd.perfil.get('jo'))) await sincronitzaAra(true);
+      await inicialitza();
+      vigilaCanvis();
+    })().then(() => setEstat('llest'), () => setEstat('error'));
+  }, []);
+  const [llengua, setLlengua] = useState(idioma);
+  useEffect(() => { const f = () => setLlengua(idioma()); addEventListener('idioma', f); return () => removeEventListener('idioma', f); }, []);
+  const partides = usePartides();
+  const accent = perfil?.accent ?? 'verd';
+  useEffect(() => { document.documentElement.dataset.accent = accent; }, [accent]);
   const { parts, consulta, ruta } = useRuta();
   const configurat = perfil?.configurat;
   useEffect(() => { scrollTo(0, 0); }, [configurat]);
@@ -69,9 +88,9 @@ export function App() {
     return () => m.removeEventListener('change', f);
   }, [tema]);
 
-  if (estat === 'error') return <Pantalla titol="Albatros"><Estat icona="avis" titol="No es poden obrir les dades" text="Potser el telèfon no té espai o el navegador és en mode privat. Tanca l'app i torna-la a obrir."><button className="boto petit" onClick={() => location.reload()}>Torna-ho a provar</button></Estat></Pantalla>;
-  if (estat === 'carregant' || !perfil) return <main className="pantalla"><div style={{ height: '38dvh' }} /><Carregant text="" /></main>;
-  if (!perfil.configurat) return <PrimerUs perfil={perfil} />;
+  if (estat === 'error') return <Pantalla titol="Riu's Golf"><Estat icona="avis" titol={tr`No es poden obrir les dades`} text={tr`Potser el telèfon no té espai o el navegador és en mode privat. Tanca l'app i torna-la a obrir.`}><button className="boto petit" onClick={() => location.reload()}>{tr`Torna-ho a provar`}</button></Estat></Pantalla>;
+  if (estat === 'carregant' || !perfil) return <main className="pantalla"><div style={{ height: '38dvh' }} /><Carregant text={tr`Obrint…`} /></main>;
+  if (!perfil.configurat && parts[0] !== 'privacitat') return <ProveidorAvisos key={llengua}><PrimerUs perfil={perfil} /></ProveidorAvisos>;
   const [a, b, c] = parts;
   const jugant = a === 'ronda' && c === 'joc';
   const cos = () => {
@@ -84,17 +103,21 @@ export function App() {
       case 'rondes': return <Rondes />;
       case 'estadistiques': return <Estadistiques perfil={perfil} />;
       case 'bossa': return <Bossa perfil={perfil} />;
-      case 'ajustos': return b === 'fonts' ? <Fonts /> : <Ajustos perfil={perfil} />;
+      case 'ajustos': return b === 'credits' || b === 'fonts' ? <Credits /> : b === 'compte' ? <Compte /> : b === 'personalitza' ? <Personalitza perfil={perfil} /> : b === 'ajuda' ? <Ajuda /> : <Ajustos perfil={perfil} />;
+      case 'jugadors': return <Jugadors />;
+      case 'privacitat': return <Privacitat />;
     }
-    return <Pantalla titol="No hi ha res aquí" enrereA="/"><Avis to="info">L'enllaç no porta a cap pantalla d'Albatros.</Avis></Pantalla>;
+    return <Pantalla titol={tr`No hi ha res aquí`} enrereA="/"><Avis to="info">{tr`L'enllaç no porta a cap pantalla de l'app.`}</Avis></Pantalla>;
   };
   const activa = PARE[arrel(ruta)] ?? arrel(ruta);
+  const oberta = !jugant ? partides?.[0] : undefined;
   return (
-    <ProveidorAvisos>
-      <div key={ruta.split('?')[0]}><Xarxa clau={ruta}>{cos()}</Xarxa></div>
+    <ProveidorAvisos key={llengua}>
+      <div key={ruta.split('?')[0]} className={oberta ? 'amb-partida' : undefined}><Xarxa clau={ruta}>{cos()}</Xarxa></div>
+      {oberta && <BarraPartida r={oberta} perfil={perfil} />}
       {!jugant && (
-        <nav className="pestanyes" aria-label="Seccions">
-          {PESTANYES.map((p) => <a key={p.r} href={'#' + p.r} aria-current={activa === p.r ? 'page' : undefined} onClick={(e) => { e.preventDefault(); if (ruta === p.r) scrollTo({ top: 0, behavior: 'smooth' }); else ves(p.r); }}><Icona nom={p.i} mida={25} /><span>{p.t}</span></a>)}
+        <nav className="pestanyes" aria-label={tr`Seccions`}>
+          {pestanyes().map((p) => <a key={p.r} href={'#' + p.r} aria-current={activa === p.r ? 'page' : undefined} onClick={(e) => { e.preventDefault(); if (ruta === p.r) scrollTo({ top: 0, behavior: 'smooth' }); else ves(p.r); }}><Icona nom={p.i} mida={25} /><span>{p.t}</span></a>)}
         </nav>
       )}
       <Actualitzacio jugant={jugant} />

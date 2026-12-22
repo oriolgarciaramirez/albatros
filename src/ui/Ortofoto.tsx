@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Camp } from '../tipus';
 import { urlTessela } from './mapes-url';
+import { tr } from '../lib/i18n';
 
 /** Ortofoto del camp amb poques tessel·les i sense carregar el motor de mapes. */
 export function Ortofoto({ camp }: { camp: Camp }) {
@@ -17,9 +18,9 @@ export function Ortofoto({ camp }: { camp: Camp }) {
   const t: { x: number; y: number }[] = [];
   if (w) for (let x = Math.floor(x0 / 256); x * 256 < x0 + w; x++) for (let y = Math.floor(y0 / 256); y * 256 < y0 + h; y++) t.push({ x, y });
   return (
-    <figure className="orto" ref={ref} aria-label={`Ortofoto de ${camp.nom}`}>
+    <figure className="orto" ref={ref} aria-label={tr`Ortofoto de ${camp.nom}`}>
       {t.map(({ x, y }) => <img key={`${x}-${y}`} src={urlTessela('orto', z, x, y)} crossOrigin="anonymous" alt="" loading="lazy" style={{ left: x * 256 - x0, top: y * 256 - y0 }} onLoad={() => setBo((b) => b + 1)} onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }} />)}
-      <figcaption>{bo ? <>Ortofoto: <a href="https://www.icgc.cat" target="_blank" rel="noreferrer">ICGC</a>, CC BY 4.0</> : 'Ortofoto no disponible sense connexió'}</figcaption>
+      <figcaption>{bo ? <>{tr`Ortofoto`}: <a href="https://www.icgc.cat" target="_blank" rel="noreferrer">ICGC</a>, CC BY 4.0</> : tr`Ortofoto no disponible sense connexió`}</figcaption>
     </figure>
   );
 }

@@ -15,11 +15,16 @@ export async function simulaXarxa(page: Page, meteo: 'be' | 'error' = 'be') {
 export async function configura(page: Page, hi = '18,4') {
   await page.goto('./');
   await page.getByRole('button', { name: 'Continua al navegador igualment' }).click();
+  const sense = page.getByRole('button', { name: 'Continua sense compte' });
+  await expect(sense.or(page.getByRole('button', { name: 'Comença', exact: true }))).toBeVisible();
+  if (await sense.isVisible()) await sense.click();
   await page.getByLabel('Nom').fill('Pau');
   await page.getByLabel('Hàndicap index').fill(hi);
   await page.getByRole('button', { name: 'Comença', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Hola, Pau' })).toBeVisible();
 }
+export const acaba = async (page: Page) => { await page.getByRole('button', { name: 'Desa i acaba', exact: true }).tap(); await expect(page.getByRole('heading', { name: 'Resum' })).toBeVisible(); };
+export const obreOpcions = (page: Page) => page.getByRole('button', { name: 'Opcions de la ronda' }).tap();
 export async function comencaRonda(page: Page, camp: string) {
   await page.goto(`./#/jugar?camp=${camp}`);
   await page.getByRole('button', { name: 'Començar ronda' }).click();

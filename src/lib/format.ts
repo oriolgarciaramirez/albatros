@@ -1,11 +1,15 @@
 import type { Unitat } from '../tipus';
+import { idioma, local, tr } from './i18n';
 
 const IODA = 0.9144;
 export const nombre = (x: number, decimals = 0) =>
-  new Intl.NumberFormat('ca-ES', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(x).replace(/^-/, '−');
-export const fins1 = (x: number) => new Intl.NumberFormat('ca-ES', { maximumFractionDigits: 1 }).format(x).replace(/^-/, '−');
-export const euros = (x: number) =>
-  new Intl.NumberFormat('ca-ES', { minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2 }).format(x) + '\u00a0€';
+  new Intl.NumberFormat(local(), { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(x).replace(/^-/, '−');
+export const fins1 = (x: number) => new Intl.NumberFormat(local(), { maximumFractionDigits: 1 }).format(x).replace(/^-/, '−');
+/** En anglès el símbol va davant */
+export const euros = (x: number) => {
+  const n = new Intl.NumberFormat(local(), { minimumFractionDigits: Number.isInteger(x) ? 0 : 2, maximumFractionDigits: 2 }).format(x);
+  return idioma() === 'en' ? `€${n}` : `${n}\u00a0€`;
+};
 
 export const converteix = (metres: number, u: Unitat) => (u === 'yd' ? metres / IODA : metres);
 export const aMetres = (valor: number, u: Unitat) => (u === 'yd' ? valor * IODA : valor);
@@ -21,13 +25,15 @@ export const avuiISO = (d = new Date()) => `${d.getFullYear()}-${dos(d.getMonth(
 export const hora = (iso: string) => iso.slice(11, 16);
 export function dataHora(iso: string): string {
   const d = new Date(iso);
-  return `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/${d.getFullYear()} a les ${dos(d.getHours())}:${dos(d.getMinutes())}`;
+  const dia = `${dos(d.getDate())}/${dos(d.getMonth() + 1)}/${d.getFullYear()}`, h = `${dos(d.getHours())}:${dos(d.getMinutes())}`;
+  return tr`${dia} a les ${h}`;
 }
-const DIES = ['diumenge', 'dilluns', 'dimarts', 'dimecres', 'dijous', 'divendres', 'dissabte'];
-export const nomDia = (iso: string) => DIES[new Date(iso.slice(0, 10) + 'T12:00').getDay()]!;
+export const nomDia = (iso: string) => new Intl.DateTimeFormat(local(), { weekday: 'long' }).format(new Date(iso.slice(0, 10) + 'T12:00'));
+/** Dia curt per a llistes: ds. 22/12 */
+export const diaCurt = (iso: string) => new Intl.DateTimeFormat(local(), { weekday: 'short', day: 'numeric', month: 'short' }).format(new Date(iso.slice(0, 10) + 'T12:00'));
 
 /** Resultat respecte al par: −2, Par, +5 */
-export const respectePar = (d: number) => (d === 0 ? 'Par' : d > 0 ? `+${d}` : `−${Math.abs(d)}`);
+export const respectePar = (d: number) => (d === 0 ? tr`Par` : d > 0 ? `+${d}` : `−${Math.abs(d)}`);
 /** Hàndicap: els plus s'escriuen amb + */
 export const handicap = (h: number) => (h < 0 ? `+${nombre(Math.abs(h), 1)}` : nombre(h, 1));
 export const handicapEnter = (h: number) => (h < 0 ? `+${Math.abs(h)}` : String(h));

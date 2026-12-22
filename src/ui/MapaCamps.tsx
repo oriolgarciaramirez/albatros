@@ -6,7 +6,8 @@ import type { Punt } from '../tipus';
 import { euros, km } from '../lib/format';
 import { Carregant, Estat, Fila } from './components';
 import { Icona } from './Icona';
-import { carregaGL, estil, LOCAL, mostraCapa, type Capa } from './mapes';
+import { carregaGL, estil, localMapa, mostraCapa, type Capa } from './mapes';
+import { tr } from '../lib/i18n';
 
 const RADI = 42;
 export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; jo: Punt | null; onUbica: () => void }) {
@@ -20,7 +21,7 @@ export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; j
     let mort = false, m: MapaGL | undefined;
     carregaGL().then((gl) => {
       if (mort || !caixa.current) return;
-      m = new gl.Map({ container: caixa.current, style: estil('topografic'), bounds: [[0.2, 40.55], [3.3, 42.75]], fitBoundsOptions: { padding: 14 }, minZoom: 5.5, maxZoom: 19, maxBounds: [[-1.4, 39.8], [4.9, 43.6]], dragRotate: false, pitchWithRotate: false, touchPitch: false, locale: LOCAL, attributionControl: { compact: false } });
+      m = new gl.Map({ container: caixa.current, style: estil('topografic'), bounds: [[0.2, 40.55], [3.3, 42.75]], fitBoundsOptions: { padding: 14 }, minZoom: 5.5, maxZoom: 19, maxBounds: [[-1.4, 39.8], [4.9, 43.6]], dragRotate: false, pitchWithRotate: false, touchPitch: false, locale: localMapa(), attributionControl: { compact: false } });
       m.touchZoomRotate.disableRotation();
       m.on('click', () => setTriat(null));
       m.on('load', () => { if (!mort) { mapa.current = { m: m!, gl }; setEstat('llest'); } });
@@ -84,12 +85,12 @@ export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; j
   return (
     <div className="mapa-caixa gran">
       <div ref={caixa} className="mapa" />
-      {estat === 'carregant' && <Carregant text="Carregant el mapa…" />}
-      {estat === 'error' && <Estat icona="mapa" titol="No s'ha pogut obrir el mapa" text="La llista funciona igualment, també sense connexió." />}
+      {estat === 'carregant' && <Carregant text={tr`Carregant el mapa…`} />}
+      {estat === 'error' && <Estat icona="mapa" titol={tr`No s'ha pogut obrir el mapa`} text={tr`La llista funciona igualment, també sense connexió.`} />}
       {estat === 'llest' && (
         <div className="mapa-botons">
-          <button type="button" className="rodo" onClick={() => setCapa(capa === 'orto' ? 'topografic' : 'orto')} aria-pressed={capa === 'orto'} aria-label="Ortofoto"><Icona nom="capes" /></button>
-          <button type="button" className="rodo" onClick={onUbica} aria-label="La meva ubicació"><Icona nom="mira" /></button>
+          <button type="button" className="rodo" onClick={() => setCapa(capa === 'orto' ? 'topografic' : 'orto')} aria-pressed={capa === 'orto'} aria-label={tr`Ortofoto`}><Icona nom="capes" /></button>
+          <button type="button" className="rodo" onClick={onUbica} aria-label={tr`La meva ubicació`}><Icona nom="mira" /></button>
         </div>
       )}
       {f && <div className="fitxa-mapa"><Fila a={`/camps/${f.camp.id}`} titol={f.camp.nom} detall={[f.camp.municipi, f.metres !== null && km(f.metres), f.preu !== null && `des de ${euros(f.preu)}`].filter(Boolean).join(' · ')} /></div>}

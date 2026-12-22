@@ -1,63 +1,78 @@
 import { useState } from 'react';
-import { bd, canviaPerfil } from '../lib/bd';
-import { llegeixHandicap } from '../lib/format';
+import { canviaPerfil } from '../lib/bd';
+import { comptesActius } from '../lib/compte';
+import { llegeixHandicap, nombre } from '../lib/format';
 import { esIos, instalada } from '../lib/ganxos';
+import { carregaIdioma, idioma, IDIOMES, tr, type Idioma } from '../lib/i18n';
+import { sessio } from '../lib/sessio';
 import type { Perfil } from '../tipus';
 import { Avis, FilaText, FilaTria, Grup, Segment } from '../ui/components';
-import { Icona } from '../ui/Icona';
+import { FormCompte } from './Compte';
+import { PassosInstalacio } from './Textos';
 
-export const COLORS_TEE = [['negre', 'Negres'], ['blanc', 'Blanques'], ['groc', 'Grogues'], ['blau', 'Blaves'], ['vermell', 'Vermelles'], ['rosa', 'Roses'], ['taronja', 'Taronges'], ['verd', 'Verdes']].map(([v, t]) => ({ v: v!, t: t! }));
+export const COLORS_TEE = () => [['negre', tr`Negres`], ['blanc', tr`Blanques`], ['groc', tr`Grogues`], ['blau', tr`Blaves`], ['vermell', tr`Vermelles`], ['rosa', tr`Roses`], ['taronja', tr`Taronges`], ['verd', tr`Verdes`]].map(([v, t]) => ({ v: v!, t: t! }));
+export async function triaIdioma(i: Idioma) { await carregaIdioma(i); dispatchEvent(new Event('idioma')); }
+export const TriaIdioma = () => <Segment bloc etiqueta={tr`Idioma`} opcions={IDIOMES} valor={idioma()} onCanvi={(i) => void triaIdioma(i)} />;
 
+type Pas = 'instala' | 'compte' | 'dades';
+// Sobreviu al canvi d'idioma, que torna a muntar la pantalla
+let desat: Pas | null = null;
 export function PrimerUs({ perfil }: { perfil: Perfil }) {
-  const [salta, setSalta] = useState(() => instalada() || sessionStorage.getItem('navegador') === '1');
-  return salta ? <Configura perfil={perfil} /> : <Installa segueix={() => { try { sessionStorage.setItem('navegador', '1'); } catch { /* mode privat */ } setSalta(true); }} />;
-}
-
-function Installa({ segueix }: { segueix: () => void }) {
-  return (
+  const inicial: Pas = desat ?? (!instalada() && sessionStorage.getItem('navegador') !== '1' ? 'instala' : comptesActius && !sessio ? 'compte' : 'dades');
+  const [pas, setPas_] = useState<Pas>(inicial);
+  const setPas = (p: Pas) => { desat = p; setPas_(p); scrollTo(0, 0); };
+  if (pas === 'instala') return (
     <main className="pantalla">
       <img src={`${import.meta.env.BASE_URL}icona-192.png`} alt="" className="portada" />
-      <h1 className="titol-gran">Posa Albatros a la pantalla d'inici</h1>
-      <p style={{ color: 'var(--text2)' }}>Fes-ho abans de començar. L'app instal·lada i Safari desen les dades per separat, i el que apuntis aquí no passaria a l'app.</p>
-      {!esIos() && <div style={{ marginTop: 16 }}><Avis to="info">Aquests passos són per a l'iPhone. Obre aquesta mateixa adreça amb Safari al telèfon.</Avis></div>}
-      <ol className="passos">
-        <li><span>A Safari, prem <b>Comparteix</b> <Icona nom="comparteix" mida={22} />. Si no el veus, prem abans el botó dels tres punts.</span></li>
-        <li><span>Tria <b>Afegeix a la pantalla d'inici</b>. Potser has de desplaçar la llista cap avall.</span></li>
-        <li><span>Prem <b>Afegeix</b> i obre Albatros des de la icona nova.</span></li>
-      </ol>
-      <button className="boto suau" onClick={segueix}>Continua al navegador igualment</button>
-      <p className="nota" style={{ marginTop: 10, textAlign: 'center' }}>Només per fer-hi un cop d'ull. Safari pot esborrar aquestes dades si passes dies sense obrir-la.</p>
+      <TriaIdioma />
+      <h1 className="titol-gran">{tr`Posa Riu's Golf a la pantalla d'inici`}</h1>
+      <p style={{ color: 'var(--text2)' }}>{tr`Fes-ho abans de començar. L'app instal·lada i Safari desen les dades per separat, i el que apuntis aquí no passaria a l'app.`}</p>
+      {!esIos() && <div style={{ marginTop: 16 }}><Avis to="info">{tr`Aquests passos són per a l'iPhone. Obre aquesta mateixa adreça amb Safari al telèfon.`}</Avis></div>}
+      <PassosInstalacio />
+      <button className="boto suau" onClick={() => { try { sessionStorage.setItem('navegador', '1'); } catch { /* mode privat */ } setPas(comptesActius && !sessio ? 'compte' : 'dades'); }}>{tr`Continua al navegador igualment`}</button>
+      <p className="nota" style={{ marginTop: 10, textAlign: 'center' }}>{tr`Només per fer-hi un cop d'ull. Safari pot esborrar aquestes dades si passes dies sense obrir-la.`}</p>
     </main>
   );
+  if (pas === 'compte') return (
+    <main className="pantalla">
+      <img src={`${import.meta.env.BASE_URL}icona-192.png`} alt="" className="portada" />
+      <TriaIdioma />
+      <h1 className="titol-gran">{tr`Benvingut a Riu's Golf`}</h1>
+      <p className="subtitol">{tr`Amb un compte, les teves rondes es veuen a tots els teus aparells i no es perden si canvies de telèfon.`}</p>
+      <FormCompte inicial="registra" />
+      <button className="boto suau" style={{ marginTop: 10 }} onClick={() => setPas('dades')}>{tr`Continua sense compte`}</button>
+      <p className="nota" style={{ marginTop: 10, textAlign: 'center' }}>{tr`El pots crear més endavant i passar-hi tot el que hagis apuntat.`}</p>
+    </main>
+  );
+  return <Dades perfil={perfil} />;
 }
 
-function Configura({ perfil }: { perfil: Perfil }) {
+function Dades({ perfil }: { perfil: Perfil }) {
   const [nom, setNom] = useState(perfil.nom);
   const [hi, setHi] = useState('');
   const [tee, setTee] = useState(perfil.teeColor);
   const [genere, setGenere] = useState(perfil.genere);
   const [unitat, setUnitat] = useState(perfil.unitat);
-  const h = llegeixHandicap(hi);
-  const malament = Number.isNaN(h);
+  const h = llegeixHandicap(hi), malament = Number.isNaN(h);
   return (
     <main className="pantalla">
       <div style={{ height: 'calc(var(--sat) + 28px)' }} />
-      <h1 className="titol-gran">Benvingut a Albatros</h1>
-      <p className="subtitol">Quatre dades per calcular bé la targeta. Ho pots canviar tot després a Ajustos.</p>
-      <Grup><FilaText titol="Nom" valor={nom} onCanvi={setNom} lloc="El teu nom" /></Grup>
-      <Grup peu="Opcional. Si jugues amb hàndicap plus, escriu-lo amb el signe +, per exemple +1,2.">
-        <FilaText titol="Hàndicap index" valor={hi} onCanvi={setHi} lloc="18,4" error={malament ? 'Escriu un número entre +10 i 54, amb coma decimal.' : null} />
+      <h1 className="titol-gran">{tr`Qui juga?`}</h1>
+      <p className="subtitol">{tr`Quatre dades per calcular bé la targeta. Ho pots canviar tot després a Ajustos.`}</p>
+      {!comptesActius && <TriaIdioma />}
+      <Grup><FilaText titol={tr`Nom`} valor={nom} onCanvi={setNom} lloc={tr`El teu nom`} /></Grup>
+      <Grup peu={tr`Opcional. Si jugues amb hàndicap plus, escriu-lo amb el signe +, per exemple +${nombre(1.2, 1)}.`}>
+        <FilaText titol={tr`Hàndicap index`} valor={hi} onCanvi={setHi} lloc={nombre(18.4, 1)} error={malament ? tr`Escriu un número entre +10 i 54.` : null} />
       </Grup>
-      <Grup titol="Tee habitual" peu="El course rating i el slope d'un mateix tee són diferents per a homes i per a dones.">
-        <FilaTria titol="Barres" valor={tee} onCanvi={setTee} opcions={COLORS_TEE} />
-        <div className="fila"><span className="fila-cos"><Segment etiqueta="Valoració del tee" opcions={[{ v: 'home', t: 'Homes' }, { v: 'dona', t: 'Dones' }]} valor={genere} onCanvi={setGenere} /></span></div>
+      <Grup titol={tr`Tee habitual`} peu={tr`El course rating i el slope d'un mateix tee són diferents per a homes i per a dones.`}>
+        <FilaTria titol={tr`Barres`} valor={tee} onCanvi={setTee} opcions={COLORS_TEE()} />
+        <div className="fila"><span className="fila-cos"><Segment etiqueta={tr`Valoració del tee`} opcions={[{ v: 'home', t: tr`Homes` }, { v: 'dona', t: tr`Dones` }]} valor={genere} onCanvi={setGenere} /></span></div>
       </Grup>
-      <Grup titol="Distàncies"><div className="fila"><span className="fila-cos"><Segment etiqueta="Unitat de distància" opcions={[{ v: 'm', t: 'Metres' }, { v: 'yd', t: 'Iardes' }]} valor={unitat} onCanvi={setUnitat} /></span></div></Grup>
+      <Grup titol={tr`Distàncies`}><div className="fila"><span className="fila-cos"><Segment etiqueta={tr`Unitat de distància`} opcions={[{ v: 'm', t: tr`Metres` }, { v: 'yd', t: tr`Iardes` }]} valor={unitat} onCanvi={setUnitat} /></span></div></Grup>
       <button className="boto" disabled={malament} onClick={async () => {
         await canviaPerfil({ nom: nom.trim(), hi: h, teeColor: tee, genere, unitat, configurat: true });
-        if (!(await bd.perfil.get('jo'))) return;
         void navigator.storage?.persist?.();
-      }}>Comença</button>
+      }}>{tr`Comença`}</button>
     </main>
   );
 }

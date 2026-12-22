@@ -1,3 +1,4 @@
+import { tr } from '../lib/i18n';
 import type { Map as MapaGL, StyleSpecification } from 'maplibre-gl';
 import urlWorker from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url';
 
@@ -25,11 +26,11 @@ export async function carregaGL() {
   gl.setWorkerUrl(urlWorker);
   return gl;
 }
-export const LOCAL = {
-  'AttributionControl.ToggleAttribution': "Mostra o amaga l'atribució",
-  'Map.Title': 'Mapa',
-  'Marker.Title': 'Marcador',
-  'NavigationControl.ResetBearing': 'Orienta al nord',
-  'NavigationControl.ZoomIn': 'Amplia',
-  'NavigationControl.ZoomOut': 'Redueix',
-};
+export const localMapa = () => ({
+  'AttributionControl.ToggleAttribution': tr`Mostra o amaga l'atribució`,
+  'Map.Title': tr`Mapa`,
+  'Marker.Title': tr`Marcador`,
+  'NavigationControl.ResetBearing': tr`Orienta al nord`,
+  'NavigationControl.ZoomIn': tr`Amplia`,
+  'NavigationControl.ZoomOut': tr`Redueix`,
+});

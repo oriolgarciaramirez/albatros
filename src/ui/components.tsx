@@ -2,13 +2,14 @@ import { createContext, useCallback, useContext, useEffect, useId, useRef, useSt
 import { createPortal } from 'react-dom';
 import { Icona, type NomIcona } from './Icona';
 import { direccioActual, enrere, ves } from '../lib/encaminador';
+import { tr } from '../lib/i18n';
 
 export function Pantalla({ titol, titolBarra, enrereA, accions, children, subtitol }: { titol: string; titolBarra?: string; enrereA?: string; accions?: ReactNode; children: ReactNode; subtitol?: ReactNode }) {
   const h = useRef<HTMLHeadingElement>(null);
   const [fix, setFix] = useState(false);
   const [dir] = useState(direccioActual);
   useEffect(() => {
-    document.title = `${titol} · Albatros`;
+    document.title = `${titol} · Riu's Golf`;
     const o = new IntersectionObserver(([e]) => setFix(!e!.isIntersecting), { rootMargin: '-60px 0px 0px' });
     if (h.current) o.observe(h.current);
     return () => o.disconnect();
@@ -16,7 +17,7 @@ export function Pantalla({ titol, titolBarra, enrereA, accions, children, subtit
   return (
     <main className={`pantalla ${dir}`}>
       <div className={`nav ${fix ? 'fix' : ''}`}>
-        <div>{enrereA !== undefined && <button className="rodo" onClick={() => enrere(enrereA)} aria-label="Enrere"><Icona nom="enrere" /></button>}</div>
+        <div>{enrereA !== undefined && <button className="rodo" onClick={() => enrere(enrereA)} aria-label={tr`Enrere`}><Icona nom="enrere" /></button>}</div>
         <div className="nav-titol" aria-hidden="true">{titolBarra ?? titol}</div>
         <div className="nav-dreta">{accions}</div>
       </div>
@@ -72,13 +73,15 @@ export function Segment<T extends string>({ opcions, valor, onCanvi, etiqueta, b
   );
 }
 
+/** Safari 17.4 i posteriors tenen l'interruptor d'iOS de debò, amb la seva vibració. */
+const NATIU = 'switch' in HTMLInputElement.prototype;
 export function FilaInterruptor({ titol, detall, valor, onCanvi, icona }: { titol: string; detall?: string; valor: boolean; onCanvi: (v: boolean) => void; icona?: NomIcona }) {
   const id = useId();
   return (
     <div className={`fila ${icona ? 'amb-icona' : ''}`}>
       {icona && <span className="fila-icona"><Icona nom={icona} /></span>}
       <label className="fila-cos" htmlFor={id}><b>{titol}</b>{detall && <small>{detall}</small>}</label>
-      <input id={id} type="checkbox" role="switch" className="interruptor" checked={valor} onChange={(e) => onCanvi(e.target.checked)} />
+      <input id={id} type="checkbox" role="switch" className={NATIU ? undefined : 'interruptor'} {...(NATIU ? { switch: '' } : {})} checked={valor} onChange={(e) => onCanvi(e.target.checked)} />
     </div>
   );
 }
@@ -105,12 +108,20 @@ export function FilaTria({ titol, valor, onCanvi, opcions }: { titol: string; va
     </div>
   );
 }
+/** Data o hora amb la roda nativa d'iOS */
+export function FilaQuan({ titol, tipus, valor, onCanvi, min, max }: { titol: string; tipus: 'date' | 'time'; valor: string; onCanvi: (v: string) => void; min?: string; max?: string }) {
+  const id = useId();
+  return <div className="fila"><label className="fila-cos" htmlFor={id}><b>{titol}</b></label><input id={id} type={tipus} value={valor} min={min} max={max} onChange={(e) => e.target.value && onCanvi(e.target.value)} style={{ flex: 'none' }} /></div>;
+}
+export function Foto({ foto, nom, gran }: { foto: string | null; nom: string; gran?: boolean }) {
+  return foto ? <img className={`foto ${gran ? 'gran' : ''}`} src={foto} alt="" /> : <span className={`foto ${gran ? 'gran' : ''}`} aria-hidden="true">{nom.trim() ? nom.trim()[0]!.toUpperCase() : <Icona nom="persona" mida={gran ? 44 : 22} />}</span>;
+}
 export function Pas({ valor, min, max, onCanvi, etiqueta, text }: { valor: number; min: number; max: number; onCanvi: (v: number) => void; etiqueta: string; text?: string }) {
   return (
     <div className="pas" role="group" aria-label={etiqueta}>
-      <button type="button" disabled={valor <= min} onClick={() => onCanvi(valor - 1)} aria-label={`Menys: ${etiqueta}`}><Icona nom="menys" mida={20} /></button>
+      <button type="button" disabled={valor <= min} onClick={() => onCanvi(valor - 1)} aria-label={tr`Menys: ${etiqueta}`}><Icona nom="menys" mida={20} /></button>
       <b aria-live="polite">{text ?? valor}</b>
-      <button type="button" disabled={valor >= max} onClick={() => onCanvi(valor + 1)} aria-label={`Més: ${etiqueta}`}><Icona nom="mes" mida={20} /></button>
+      <button type="button" disabled={valor >= max} onClick={() => onCanvi(valor + 1)} aria-label={tr`Més: ${etiqueta}`}><Icona nom="mes" mida={20} /></button>
     </div>
   );
 }
@@ -118,7 +129,7 @@ export function Pas({ valor, min, max, onCanvi, etiqueta, text }: { valor: numbe
 export function Estat({ icona, titol, text, children }: { icona?: NomIcona; titol: string; text?: ReactNode; children?: ReactNode }) {
   return <div className="estat">{icona && <Icona nom={icona} mida={44} />}<h2>{titol}</h2>{text && <p>{text}</p>}{children}</div>;
 }
-export const Carregant = ({ text = 'Carregant…' }: { text?: string }) => <div className="estat" role="status"><span className="roda" />{text}</div>;
+export const Carregant = ({ text }: { text?: string }) => <div className="estat" role="status"><span className="roda" />{text ?? tr`Carregant…`}</div>;
 export function Avis({ to = 'avis', icona, children }: { to?: 'avis' | 'info' | 'mal'; icona?: NomIcona; children: ReactNode }) {
   return <div className={`avis-caixa ${to}`} role={to === 'mal' ? 'alert' : undefined}><Icona nom={icona ?? (to === 'info' ? 'info' : 'avis')} mida={20} /><div>{children}</div></div>;
 }
@@ -155,7 +166,7 @@ export function Full({ titol, tanca, accio, children, alt }: { titol: string; ta
           onTouchStart={(e) => { y0.current = e.touches[0]!.clientY; }}
           onTouchMove={(e) => { const d = e.touches[0]!.clientY - (y0.current ?? 0); if (ref.current) ref.current.style.transform = d > 0 ? `translateY(${d}px)` : ''; }}
           onTouchEnd={(e) => { const d = e.changedTouches[0]!.clientY - (y0.current ?? 0); if (d > 110) tanca(); else if (ref.current) ref.current.style.transform = ''; }}>
-          <span className="esquerra"><button type="button" className="rodo" onClick={tanca} aria-label="Tanca"><Icona nom="x" mida={20} /></button></span>
+          <span className="esquerra"><button type="button" className="rodo" onClick={tanca} aria-label={tr`Tanca`}><Icona nom="x" mida={20} /></button></span>
           <h2>{titol}</h2>
           <span className="dreta">{accio}</span>
         </div>
@@ -175,7 +186,7 @@ function Alerta({ p, respon }: { p: Pregunta; respon: (v: boolean) => void }) {
         <h2>{p.titol}</h2>
         {p.text && <p>{p.text}</p>}
         <button type="button" className={`boto ${p.perill ? 'perill' : ''}`} onClick={() => respon(true)}>{p.accepta}</button>
-        <button type="button" className="boto suau" onClick={() => respon(false)}>{p.cancella ?? 'Cancel·la'}</button>
+        <button type="button" className="boto suau" onClick={() => respon(false)}>{p.cancella ?? tr`Cancel·la`}</button>
       </div>
     </div>, document.body);
 }
@@ -197,8 +208,8 @@ export function ProveidorAvisos({ children }: { children: ReactNode }) {
 
 /** Notació clàssica: cercle per sota del par, quadrat per sobre, doble a partir de dos. */
 export function Score({ cops, par, aixecada }: { cops: number | null; par: number; aixecada?: boolean }) {
-  if (aixecada) return <span className="score s2" aria-label="Bola aixecada">–</span>;
-  if (cops === null) return <span className="score" aria-label="Sense apuntar">·</span>;
+  if (aixecada) return <span className="score s2" aria-label={tr`Bola aixecada`}>–</span>;
+  if (cops === null) return <span className="score" aria-label={tr`Sense apuntar`}>·</span>;
   const d = Math.max(-2, Math.min(2, cops - par));
   return <span className={`score s${d}`}>{cops}</span>;
 }

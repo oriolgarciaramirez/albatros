@@ -1,7 +1,11 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Camp, CorreccioPosicions, CorreccioPreu, Material, Pal, Perfil, Ronda, TargetaPropia } from '../tipus';
+import type { Camp, CorreccioPosicions, CorreccioPreu, Habitual, Material, Nota, Pal, Perfil, Ronda, TargetaPropia } from '../tipus';
+import { tr } from './i18n';
+import { clauUsuari, nomBd, sessio } from './sessio';
 import type { Previsio } from './meteo';
 
+/** Última versió de cada registre que coneix el núvol. No surt mai del telèfon. */
+export type Sinc = { clau: string; v: number; base: string };
 export class Bd extends Dexie {
   perfil!: EntityTable<Perfil, 'id'>;
   pals!: EntityTable<Pal, 'id'>;
@@ -13,16 +17,20 @@ export class Bd extends Dexie {
   preus!: EntityTable<CorreccioPreu, 'id'>;
   meteo!: EntityTable<Previsio, 'clau'>;
   targetes!: EntityTable<TargetaPropia, 'campId'>;
+  jugadors!: EntityTable<Habitual, 'id'>;
+  notes!: EntityTable<Nota, 'id'>;
+  sinc!: EntityTable<Sinc, 'clau'>;
 
-  constructor(nom = 'albatros') {
+  constructor(nom = nomBd(sessio?.uid ?? null)) {
     super(nom);
-    // Per canviar l'esquema: afegeix version(4) amb el seu upgrade i no toquis les anteriors.
+    // Per canviar l'esquema: afegeix version(5) amb el seu upgrade i no toquis les anteriors.
     this.version(1).stores({
       perfil: 'id', pals: 'id, ordre', material: 'id, categoria', rondes: 'id, data, estat, campId',
       campsManuals: 'id', preferits: 'campId', posicions: 'clau, recorregutId', preus: 'id, campId',
     });
     this.version(2).stores({ meteo: 'clau' });
     this.version(3).stores({ targetes: 'campId' });
+    this.version(4).stores({ jugadors: 'id', notes: 'id, campId', sinc: 'clau' });
   }
 }
 export const bd = new Bd();
@@ -30,25 +38,35 @@ export const bd = new Bd();
 export const PERFIL_INICIAL: Perfil = {
   id: 'jo', nom: '', hi: null, teeColor: 'groc', genere: 'home', unitat: 'm', tema: 'auto',
   competicio: false, pantallaEncesa: true, configurat: false, rondesDesDeCopia: 0, ultimaCopia: null,
+  foto: null, accent: 'verd', inici: ['jugar', 'preferits', 'temps', 'handicap', 'rondes'], statsAmagades: [], detall: 'normal' as const, avisos: true,
 };
+/** Els perfils de versions anteriors no tenen els camps nous. */
+export const completaPerfil = (p: Partial<Perfil>): Perfil => ({ ...PERFIL_INICIAL, ...p });
 
-export const NOM_TIPUS_PAL: Record<Pal['tipus'], string> = { driver: 'Driver', fusta: 'Fusta', hibrid: 'Híbrid', ferro: 'Ferro', wedge: 'Wedge', putter: 'Putter' };
+export const TIPUS_PAL = ['driver', 'fusta', 'hibrid', 'ferro', 'wedge', 'putter'] as const;
+export const nomTipusPal = (t: Pal['tipus']): string => ({ driver: tr`Driver`, fusta: tr`Fusta`, hibrid: tr`Híbrid`, ferro: tr`Ferro`, wedge: tr`Wedge`, putter: tr`Putter` })[t];
+/** Els pals de fàbrica es desen en català («Ferro 7»). En pantalla surten en l'idioma triat. */
+export const nomPal = (p: Pick<Pal, 'nom'>) => { const m = p.nom.match(/^(Fusta|Híbrid|Ferro) (\d+)$/); return !m ? p.nom : m[1] === 'Fusta' ? tr`Fusta ${m[2]}` : m[1] === 'Híbrid' ? tr`Híbrid ${m[2]}` : tr`Ferro ${m[2]}`; };
 /** Joc habitual, sense marques ni distàncies. */
-export function palsInicials(id: () => string): Pal[] {
+export const nomPalDe = (l: Pal[], id: string | null) => { const p = l.find((x) => x.id === id); return p ? nomPal(p) : tr`Pal esborrat`; };
+export function palsInicials(id: (ordre: number) => string): Pal[] {
   const l: [Pal['tipus'], string][] = [
     ['driver', 'Driver'], ['fusta', 'Fusta 3'], ['fusta', 'Fusta 5'], ['hibrid', 'Híbrid 4'], ['ferro', 'Ferro 5'], ['ferro', 'Ferro 6'], ['ferro', 'Ferro 7'],
     ['ferro', 'Ferro 8'], ['ferro', 'Ferro 9'], ['wedge', 'Pitching wedge'], ['wedge', 'Gap wedge'], ['wedge', 'Sand wedge'], ['wedge', 'Lob wedge'], ['putter', 'Putter'],
   ];
-  return l.map(([tipus, nom], ordre) => ({ id: id(), ordre, tipus, nom, marca: '', model: '', loft: null, vara: '', flexibilitat: '', any: null, distanciaDeclarada: null, actiu: true, notes: '' }));
+  return l.map(([tipus, nom], ordre) => ({ id: id(ordre), ordre, tipus, nom, marca: '', model: '', loft: null, vara: '', flexibilitat: '', any: null, distanciaDeclarada: null, actiu: true, notes: '' }));
 }
 
-export async function inicialitza(nouId: () => string) {
-  await bd.transaction('rw', bd.perfil, bd.pals, async () => {
-    if (!(await bd.perfil.get('jo'))) {
-      await bd.perfil.add(PERFIL_INICIAL);
-      if ((await bd.pals.count()) === 0) await bd.pals.bulkAdd(palsInicials(nouId));
-    }
+/** Perfil i bossa de sortida. Els pals tenen identificador fix: si dos telèfons els creen alhora, són els mateixos. */
+export async function sembra(db: Bd = bd) {
+  await db.transaction('rw', db.perfil, db.pals, async () => {
+    if (await db.perfil.get('jo')) return;
+    await db.perfil.add(PERFIL_INICIAL);
+    if ((await db.pals.count()) === 0) await db.pals.bulkAdd(palsInicials((n) => `inicial-${n}`));
   });
+}
+export async function inicialitza() {
+  await sembra();
   await recuperaRonda();
 }
 
@@ -57,7 +75,7 @@ export async function inicialitza(nouId: () => string) {
  * Per això cada canvi de la ronda s'escriu abans a localStorage, que és síncron, i se n'esborra
  * quan la base de dades el confirma. En arrencar, el que hi quedi es recupera.
  */
-const PENDENT = 'ronda-pendent';
+const PENDENT = clauUsuari('ronda-pendent');
 let darrera: Ronda | null = null;
 export async function desaRonda(r: Ronda) {
   darrera = r;

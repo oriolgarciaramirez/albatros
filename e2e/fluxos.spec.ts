@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { comencaRonda, configura, sensePerdua, simulaXarxa } from './ajuda';
+import { acaba, comencaRonda, configura, obreOpcions, sensePerdua, simulaXarxa } from './ajuda';
 
 test.beforeEach(async ({ page }) => { await simulaXarxa(page); });
 
@@ -56,7 +56,7 @@ test('mode avió: 18 forats, tancar, reobrir i no perdre res @chromium', async (
   for (let n = 10; n <= 17; n++) { await p2.locator('.resultats .par').tap(); await p2.getByRole('button', { name: 'Forat següent' }).tap(); }
   await p2.locator('.resultats .par').tap();
   await p2.getByRole('button', { name: 'Acaba', exact: true }).tap();
-  await p2.getByRole('button', { name: 'Confirma i acaba' }).tap();
+  await acaba(p2);
   await expect(p2.getByRole('heading', { name: 'Fontanals Golf Club' })).toBeVisible();
   await expect(p2.locator('.dada', { hasText: 'Cops' }).first()).toContainText('72');
   await expect(p2.locator('.dada', { hasText: 'Diferencial' })).toContainText('0,3'); // (72 − 71,6) × 113/137
@@ -93,7 +93,8 @@ test('exportar, esborrar i importar recupera les mateixes dades', async ({ page 
   await page.getByRole('button', { name: 'Esborra totes les dades' }).click();
   await page.getByRole('button', { name: 'Continua', exact: true }).click();
   await page.getByRole('button', { name: 'Esborra-ho tot' }).click();
-  await expect(page.getByRole('heading', { name: 'Benvingut a Albatros' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Qui juga|Benvingut/ })).toBeVisible();
+  if (await page.getByRole('button', { name: 'Continua sense compte' }).isVisible()) await page.getByRole('button', { name: 'Continua sense compte' }).click();
   await page.getByRole('button', { name: 'Comença', exact: true }).click();
   await page.goto('./#/ajustos');
   await page.getByTestId('importa').setInputFiles(cami);
@@ -106,14 +107,29 @@ test('exportar, esborrar i importar recupera les mateixes dades', async ({ page 
   expect(net(despres)).toEqual(net(abans));
 });
 
-test('fitxa: Com arribar-hi, font i data de cada preu', async ({ page }) => {
+test('fitxa: enllaços directes, preus i cap font a la vista', async ({ page }) => {
   await configura(page);
   await page.goto('./#/camps/terramar');
-  await expect(page.getByRole('link', { name: 'Com arribar-hi' })).toHaveAttribute('href', 'https://www.google.com/maps/dir/?api=1&destination=41.226856,1.781298');
+  await expect(page.getByRole('link', { name: 'Arribar-hi' })).toHaveAttribute('href', 'https://www.google.com/maps/dir/?api=1&destination=41.226856,1.781298');
+  await expect(page.getByRole('link', { name: 'Truca' })).toHaveAttribute('href', /^tel:\+34/);
   await expect(page.getByText('140 €')).toBeVisible();
-  await expect(page.locator('.grup', { hasText: 'Green fees' }).first()).toContainText('golfterramar.com, 22/12/2026');
+  await expect(page.getByText(/^Font:|Última verificació/)).toHaveCount(0);
   await page.goto('./#/camps/golf-lleida');
-  await expect(page.locator('.grup', { hasText: 'Green fees' }).first()).toContainText('No disponible');
+  await expect(page.locator('.grup', { hasText: 'Preus per jugar' }).first()).toContainText('No disponible');
+});
+
+test('llibre de forats: mapa, distàncies, nota i historial', async ({ page }) => {
+  await configura(page);
+  await page.goto('./#/camps/terramar');
+  await page.getByRole('radio', { name: 'Forats' }).click();
+  await expect(page.locator('.maplibregl-canvas')).toBeVisible();
+  await expect(page.locator('.fila', { hasText: 'Centre del green' })).toContainText('374');
+  await page.getByRole('button', { name: 'Forat 3', exact: true }).click();
+  await expect(page.locator('.forat-num')).toHaveText('3');
+  await page.getByLabel('Nota del forat 3').fill('Curt i a la dreta');
+  await comencaRonda(page, 'terramar');
+  for (let i = 0; i < 2; i++) await page.getByRole('button', { name: 'Forat següent' }).tap();
+  await expect(page.getByText('Curt i a la dreta')).toBeVisible();
 });
 
 test('el temps no pot bloquejar la targeta', async ({ page }) => {
@@ -166,11 +182,11 @@ test('els mapes es veuen: tessel·les, marques i forat', async ({ page }) => {
 test('mode competició amaga recomanacions i vent', async ({ page }) => {
   await configura(page);
   await comencaRonda(page, 'terramar');
-  await expect(page.getByText(/Vent de 14 km\/h/)).toBeVisible();
-  await page.getByRole('button', { name: 'Opcions de la ronda' }).tap();
+  await expect(page.getByText(/Vent .* 14 km\/h, segons/)).toBeVisible();
+  await obreOpcions(page);
   await page.getByRole('switch', { name: 'Mode competició' }).click();
   await page.getByRole('button', { name: 'Tanca' }).tap();
-  await expect(page.getByText(/Vent de 14 km\/h/)).toHaveCount(0);
+  await expect(page.getByText(/Vent .* 14 km\/h, segons/)).toHaveCount(0);
   await expect(page.getByText(/Mode competició\. Consulta les regles locals/)).toBeVisible();
   await expect(page.locator('.gps-tres .mig b')).toHaveText('374');
 });
@@ -187,16 +203,17 @@ test('targeta pròpia: es recorda, reparteix els cops i es pot jugar a dues volt
   await expect(page.getByText(/han d'anar de l'1 al/).first()).toBeVisible();
   for (let i = 1; i <= n; i++) await page.getByLabel(`Hàndicap del forat ${i}`, { exact: true }).fill(String(i));
   await page.getByRole('button', { name: 'Més: par del forat 1', exact: true }).click();
-  await page.getByRole('button', { name: 'Afegeix un acompanyant' }).click();
-  await page.getByLabel('Nom 1').fill('Marta');
+  await page.getByRole('radio', { name: 'Amb més jugadors' }).click();
+  await page.getByRole('button', { name: 'Jugador nou' }).click();
+  await page.getByRole('dialog').getByLabel('Nom').fill('Marta');
+  await page.getByRole('dialog').getByRole('button', { name: 'Desa' }).click();
+  await expect(page.getByRole('button', { name: /^Marta/ })).toHaveAttribute('aria-pressed', 'true');
   if (n === 9) await page.getByRole('radio', { name: '18, dues voltes' }).click();
   await page.getByRole('button', { name: 'Començar ronda' }).click();
   await expect(page.getByRole('button', { name: /Mostra tots els forats/ })).toContainText('Forat 1 de 18');
   await page.getByRole('button', { name: "Surt a l'inici. La ronda queda desada" }).click();
-  await page.goto('./#/jugar');
-  await page.getByRole('button', { name: 'Descarta-la i comença de nou' }).click();
-  await page.getByRole('button', { name: 'Descarta', exact: true }).click();
   await page.goto('./#/camps/pp-fornells');
+  await page.getByRole('radio', { name: 'Forats' }).click();
   await expect(page.getByText('Edita la teva targeta')).toBeVisible();
   await page.getByRole('button', { name: 'Jugar aquí' }).click();
   await expect(page.getByText('La teva targeta')).toBeVisible();
@@ -210,10 +227,10 @@ test('esborrar un resultat, corregir una ronda acabada i tornar-hi', async ({ pa
   await page.getByRole('button', { name: 'Esborra el resultat' }).tap();
   await expect(page.locator('.joc-peu .totals')).toContainText('–');
   await page.locator('.resultats .par').tap();
-  await page.getByRole('button', { name: 'Opcions de la ronda' }).tap();
+  await obreOpcions(page);
   await page.getByLabel('Notes de la ronda').fill('Greens ràpids');
-  await page.getByRole('button', { name: 'Acaba la ronda' }).tap();
-  await page.getByRole('button', { name: 'Confirma i acaba' }).tap();
+  await page.getByRole('button', { name: /^Desa i acaba la partida/ }).tap();
+  await acaba(page);
   await expect(page.getByText('Greens ràpids')).toBeVisible();
   await page.getByRole('button', { name: 'Corregeix la targeta' }).click();
   await page.getByRole('button', { name: '5 Bogey' }).tap();
@@ -289,7 +306,7 @@ test('camp sense targeta i camp manual', async ({ page }) => {
 for (const w of [375, 430]) test(`cap pantalla surt d'amplada i els botons fan 44 punts, a ${w}`, async ({ page }) => {
   await page.setViewportSize({ width: w, height: 812 });
   await configura(page);
-  for (const r of ['', 'camps', 'camps/terramar', 'camps/cerdanya', 'camps/pp-can-pascual', 'jugar', 'jugar?camp=cerdanya', 'estadistiques', 'bossa', 'ajustos', 'ajustos/fonts', 'camp-nou', 'rondes', 'no-existeix']) {
+  for (const r of ['', 'camps', 'camps/terramar', 'camps/cerdanya', 'camps/pp-can-pascual', 'jugar', 'jugar?camp=cerdanya', 'estadistiques', 'bossa', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'no-existeix']) {
     await page.goto(`./#/${r}`);
     await page.waitForTimeout(350);
     expect(await sensePerdua(page), r).toBeLessThanOrEqual(0);
@@ -299,3 +316,95 @@ for (const w of [375, 430]) test(`cap pantalla surt d'amplada i els botons fan 4
     expect(lletra, r).toBe(0);
   }
 });
+
+test('partida en curs: es veu a tota l\'app, es continua, es deixa i s\'esborra', async ({ page }) => {
+  await configura(page);
+  await comencaRonda(page, 'terramar');
+  await page.locator('.resultats .par').tap();
+  await page.getByRole('button', { name: /^Surt a l'inici/ }).tap();
+  for (const r of ['', 'camps', 'camps/fontanals', 'estadistiques', 'ajustos']) { await page.goto(`./#/${r}`); await expect(page.getByRole('region', { name: 'Partida en curs' })).toBeVisible(); }
+  await page.locator('.partida .cos').tap();
+  await expect(page.locator('.joc-peu .totals')).toContainText('4');
+  await obreOpcions(page);
+  await page.getByRole('button', { name: /^Desa i surt/ }).tap();
+  await page.getByRole('button', { name: 'Opcions de la partida' }).tap();
+  await page.getByRole('button', { name: /^Surt sense desar/ }).tap();
+  await page.getByRole('button', { name: 'Esborra la partida' }).tap();
+  await expect(page.locator('.partida')).toHaveCount(0);
+  await page.goto('./#/rondes');
+  await expect(page.getByText('Encara no hi ha rondes')).toBeVisible();
+});
+
+test('match play amb un jugador nou i resum final', async ({ page }) => {
+  await configura(page);
+  await page.goto('./#/jugar?camp=terramar');
+  await page.getByRole('radio', { name: 'Amb més jugadors' }).click();
+  await page.getByRole('button', { name: 'Jugador nou' }).click();
+  await page.getByRole('dialog').getByLabel('Nom').fill('Marta');
+  await page.getByRole('dialog').getByLabel('Hàndicap index').fill('18,4');
+  await page.getByRole('dialog').getByRole('button', { name: 'Desa' }).click();
+  await page.getByLabel('Modalitat').selectOption('match');
+  await page.getByRole('button', { name: 'Començar ronda' }).click();
+  for (let n = 1; n <= 10; n++) {
+    await page.getByRole('button', { name: /^\d Birdie/ }).tap();
+    await page.getByRole('button', { name: /apunta el par a Marta/ }).tap();
+    await page.getByRole('button', { name: 'Forat següent' }).tap();
+  }
+  await expect(page.locator('.marcador')).toHaveText('Pau guanya 10 i 8');
+  await obreOpcions(page);
+  await page.getByRole('button', { name: /^Desa i acaba la partida/ }).tap();
+  await acaba(page);
+  await expect(page.locator('.grup', { hasText: 'Resultat de la partida' })).toContainText('Pau guanya 10 i 8');
+});
+
+test('preferits i filtres: estrella, accés des d\'Inici i filtre visible que es treu', async ({ page }) => {
+  await configura(page);
+  await page.goto('./#/camps');
+  await page.getByRole('button', { name: 'Afegeix Club de Golf Terramar a preferits' }).click();
+  await page.getByRole('button', { name: 'Només preferits' }).click();
+  await expect(page.locator('.fila-doble')).toHaveCount(1);
+  await page.getByRole('button', { name: 'Treu el filtre Preferits' }).click();
+  expect(await page.locator('.fila-doble').count()).toBeGreaterThan(50);
+  await page.goto('./#/');
+  await page.locator('.tira a').first().click();
+  await expect(page.getByRole('heading', { name: 'Club de Golf Terramar' })).toBeVisible();
+});
+
+test('personalització: color, ordre d\'Inici i què s\'apunta', async ({ page }) => {
+  await configura(page);
+  await page.goto('./#/ajustos/personalitza');
+  await page.getByRole('radio', { name: 'Blau' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-accent', 'blau');
+  await page.getByRole('switch', { name: 'Últimes rondes' }).click();
+  await page.getByRole('radio', { name: 'Ràpid' }).click();
+  await page.goto('./#/');
+  await expect(page.getByRole('heading', { name: 'Últimes rondes' })).toHaveCount(0);
+  await comencaRonda(page, 'terramar');
+  await expect(page.getByRole('group', { name: 'Putts' })).toHaveCount(0);
+});
+
+for (const [codi, nom, titol, camps] of [['es', 'Castellano', '¿Quién juega?', 'Campos'], ['en', 'English', "Who's playing?", 'Courses']] as const)
+  test(`idioma ${codi}: cap text sense traduir en tot el recorregut`, async ({ page }) => {
+    test.skip(!process.env.PROVES, 'cal la versió de proves');
+    const falten = () => page.evaluate(() => [...((globalThis as any).__falten as Set<string>)]);
+    await page.goto('./');
+    await page.getByRole('radio', { name: nom }).click();
+    await page.locator('.boto.suau').click();
+    await page.locator('.boto.suau').last().click();
+    await expect(page.getByRole('heading', { name: titol })).toBeVisible();
+    await page.locator('input').first().fill('Pau');
+    await page.locator('main .boto').last().click();
+    await expect(page.getByRole('link', { name: camps })).toBeVisible();
+    for (const r of ['camps', 'camps/terramar', 'camps/cerdanya', 'camps/ribera-salada', 'camps/pp-can-pascual', 'jugar?camp=terramar', 'jugar?camp=pp-fornells', 'estadistiques', 'bossa', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'no-existeix']) {
+      await page.goto(`./#/${r}`); await page.waitForTimeout(200);
+      for (const b of await page.locator('.segment.bloc button').all()) { await b.click(); await page.waitForTimeout(60); }
+    }
+    await page.goto('./#/jugar?camp=terramar');
+    await page.locator('main .boto').last().click();
+    await page.locator('.resultats .par').tap();
+    await page.locator('.joc-cap .rodo').last().tap();
+    await page.waitForTimeout(200);
+    expect(await falten()).toEqual([]);
+    await page.reload();
+    await expect(page.locator('html')).toHaveAttribute('lang', codi);
+  });

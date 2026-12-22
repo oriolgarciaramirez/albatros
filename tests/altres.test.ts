@@ -92,7 +92,7 @@ describe('meteorologia', () => {
   it('resposta trencada: error, no dades falses', () => { expect(() => llegeixResposta('x', { hourly: {} })).toThrow(); expect(codiTemps(999 - 1000).text).toBe('Sense dades'); });
 });
 describe('còpia de seguretat', () => {
-  beforeEach(async () => { await esborraTot(); let n = 0; await inicialitza(() => 'id' + n++); });
+  beforeEach(async () => { await esborraTot(); await inicialitza(); });
   it('exportar, esborrar i importar recupera les mateixes dades', async () => {
     await bd.rondes.add(jugaTot(ronda(), 1));
     await bd.preferits.add({ campId: 'terramar' });
@@ -118,13 +118,13 @@ describe('tancament sobtat de l\'app', () => {
   beforeEach(async () => {
     m.clear();
     (globalThis as any).localStorage = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) };
-    await esborraTot(); await inicialitza(() => String(Math.random()));
+    await esborraTot(); await inicialitza();
   });
   const nova = () => ambResultat({ ...ronda({ id: 'viva', estat: 'en_curs' }), foratActual: 10 }, 'jo', 9, { cops: 4 });
   it('recupera l\'últim toc si IndexedDB no va arribar a escriure', async () => {
     await bd.rondes.add(ronda({ id: 'viva', estat: 'en_curs' }));
     m.set('ronda-pendent', JSON.stringify(nova()));
-    await inicialitza(() => 'x');
+    await inicialitza();
     expect(await bd.rondes.get('viva')).toEqual(nova());
     expect(m.size).toBe(0);
   });
@@ -137,14 +137,14 @@ describe('tancament sobtat de l\'app', () => {
   });
   it('no ressuscita rondes esborrades ni toca les acabades, i un text corrupte no bloqueja', async () => {
     m.set('ronda-pendent', JSON.stringify(nova()));
-    await inicialitza(() => 'x');
+    await inicialitza();
     expect(await bd.rondes.count()).toBe(0);
     await bd.rondes.add(ronda({ id: 'viva', estat: 'acabada' }));
     m.set('ronda-pendent', JSON.stringify(nova()));
-    await inicialitza(() => 'x');
+    await inicialitza();
     expect((await bd.rondes.get('viva'))!.estat).toBe('acabada');
     m.set('ronda-pendent', '{trencat');
-    await inicialitza(() => 'x');
+    await inicialitza();
   });
 });
 
@@ -184,7 +184,7 @@ describe('millores de l\'auditoria', () => {
     expect(evolucio([a, b], 1).map((p) => p.id)).toEqual(['a']);
   });
   it('una còpia de la versió anterior, sense targetes pròpies, continua servint', async () => {
-    await esborraTot(); await inicialitza(() => String(Math.random()));
+    await esborraTot(); await inicialitza();
     await bd.targetes.put({ campId: 'x', pars: Array(9).fill(3), hcps: Array(9).fill(null), quan: '2026-12-22' });
     const c: any = await exporta();
     expect(validaCopia(JSON.stringify(c)).dades.targetes).toHaveLength(1);
@@ -194,10 +194,10 @@ describe('millores de l\'auditoria', () => {
     expect(() => validaCopia(JSON.stringify({ ...c, dades: { ...c.dades, targetes: [{ campId: 'x', pars: [3], hcps: [] }] } }))).toThrow(/targeta pròpia/);
   });
   it('una correcció d\'una ronda acabada també es recupera, i la d\'una ronda en curs no la reobre', async () => {
-    await esborraTot(); await inicialitza(() => String(Math.random()));
+    await esborraTot(); await inicialitza();
     await bd.rondes.add(ronda({ id: 'f', estat: 'acabada' }));
     localStorage.setItem('ronda-pendent', JSON.stringify({ ...ronda({ id: 'f', estat: 'acabada' }), notes: 'corregida' }));
-    await inicialitza(() => String(Math.random()));
+    await inicialitza();
     expect((await bd.rondes.get('f'))!.notes).toBe('corregida');
     localStorage.setItem('ronda-pendent', JSON.stringify(ronda({ id: 'f', estat: 'en_curs' })));
     await esborraTot();
