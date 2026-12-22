@@ -22,6 +22,7 @@ import { Joc } from './pantalles/Joc';
 import { Jugadors } from './pantalles/Jugadors';
 import { Jugar } from './pantalles/Jugar';
 import { PrimerUs } from './pantalles/PrimerUs';
+import { RepteRebut, Reptes } from './pantalles/Reptes';
 import { Ronda } from './pantalles/Ronda';
 import { idioma, tr } from './lib/i18n';
 import { comptesActius, sincronitzaAra, vigilaCanvis } from './lib/compte';
@@ -31,7 +32,7 @@ const Coach = lazy(() => import('./pantalles/Coach'));
 const pestanyes = (): { r: string; t: string; i: NomIcona }[] => [
   { r: '/', t: tr`Inici`, i: 'casa' }, { r: '/camps', t: tr`Camps`, i: 'mapa' }, { r: '/jugar', t: tr`Jugar`, i: 'bandera' }, { r: '/estadistiques', t: tr`Estadístiques`, i: 'grafic' }, { r: '/bossa', t: tr`Bossa`, i: 'bossa' },
 ];
-const PARE: Record<string, string> = { '/camp-nou': '/camps', '/ronda': '/', '/rondes': '/', '/ajustos': '/', '/jugadors': '/', '/privacitat': '/', '/coach': '/estadistiques' };
+const PARE: Record<string, string> = { '/camp-nou': '/camps', '/ronda': '/', '/rondes': '/', '/ajustos': '/', '/jugadors': '/', '/privacitat': '/', '/coach': '/estadistiques', '/reptes': '/estadistiques', '/repte': '/estadistiques' };
 
 function Actualitzacio({ jugant }: { jugant: boolean }) {
   const { needRefresh: [cal], updateServiceWorker } = useRegisterSW({ onRegisteredSW: (_u, r) => { if (r) setInterval(() => { if (navigator.onLine && !document.hidden) void r.update().catch(() => {}); }, 60 * 60 * 1000); } });
@@ -91,7 +92,9 @@ export function App() {
 
   if (estat === 'error') return <Pantalla titol="Riu's Golf"><Estat icona="avis" titol={tr`No es poden obrir les dades`} text={tr`Potser el telèfon no té espai o el navegador és en mode privat. Tanca l'app i torna-la a obrir.`}><button className="boto petit" onClick={() => location.reload()}>{tr`Torna-ho a provar`}</button></Estat></Pantalla>;
   if (estat === 'carregant' || !perfil) return <main className="pantalla"><div style={{ height: '38dvh' }} /><Carregant text={tr`Obrint…`} /></main>;
-  if (!perfil.configurat && parts[0] !== 'privacitat') return <ProveidorAvisos key={llengua}><PrimerUs perfil={perfil} /></ProveidorAvisos>;
+  if (!perfil.configurat && parts[0] !== 'privacitat' && parts[0] !== 'repte') return <ProveidorAvisos key={llengua}><PrimerUs perfil={perfil} /></ProveidorAvisos>;
+  // Un repte s'ha de poder llegir abans de configurar res
+  if (!perfil.configurat && parts[0] === 'repte') return <ProveidorAvisos key={llengua}><RepteRebut consulta={consulta} perfil={perfil} /></ProveidorAvisos>;
   const [a, b, c] = parts;
   const jugant = a === 'ronda' && c === 'joc';
   const cos = () => {
@@ -106,6 +109,8 @@ export function App() {
       case 'bossa': return <Bossa perfil={perfil} />;
       case 'ajustos': return b === 'credits' || b === 'fonts' ? <Credits /> : b === 'compte' ? <Compte /> : b === 'personalitza' ? <Personalitza perfil={perfil} /> : b === 'ajuda' ? <Ajuda /> : <Ajustos perfil={perfil} />;
       case 'coach': return <Suspense fallback={<main className="pantalla"><Carregant /></main>}><Coach perfil={perfil} parts={parts.slice(1)} consulta={consulta} /></Suspense>;
+      case 'reptes': return <Reptes perfil={perfil} />;
+      case 'repte': return <RepteRebut consulta={consulta} perfil={perfil} />;
       case 'jugadors': return <Jugadors />;
       case 'privacitat': return <Privacitat />;
     }

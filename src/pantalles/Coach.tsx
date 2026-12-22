@@ -22,7 +22,7 @@ export default function Coach({ perfil, parts, consulta }: { perfil: Perfil; par
     case 'escalfament': return <Escalfament />;
     case 'rutina': return <Rutina perfil={perfil} />;
     case 'metronom': return <Metronom />;
-    case 'joc': return <JocPractica key={b} id={b ?? ''} />;
+    case 'joc': return <JocPractica key={b} id={b ?? ''} perfil={perfil} />;
   }
   return <Portada />;
 }

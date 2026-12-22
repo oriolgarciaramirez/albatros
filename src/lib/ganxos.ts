@@ -108,3 +108,9 @@ export async function comparteixFitxer(fitxer: File, titol: string, torna?: () =
   setTimeout(() => URL.revokeObjectURL(u), 10000);
   return 'baixat';
 }
+
+/** Menú de compartir del telèfon amb un text i un enllaç. Si no n'hi ha, es copia. */
+export async function comparteixText(d: { title: string; text: string; url: string }): Promise<'compartit' | 'copiat' | 'cancel·lat'> {
+  if (navigator.share) { try { await navigator.share(d); return 'compartit'; } catch (e) { if ((e as DOMException).name === 'AbortError') return 'cancel·lat'; } }
+  try { await navigator.clipboard.writeText(`${d.text} ${d.url}`); return 'copiat'; } catch { return 'cancel·lat'; }
+}

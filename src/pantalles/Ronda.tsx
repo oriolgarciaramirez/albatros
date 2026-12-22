@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { useState } from 'react';
-import type { Perfil, Ronda as TipusRonda } from '../tipus';
+import { lazy, Suspense, useMemo, useState } from 'react';
+import type { Pal, Perfil, Ronda as TipusRonda } from '../tipus';
 import { bd, nomPalDe } from '../lib/bd';
 import { metresCop, triaCops } from '../lib/cops';
 import { Traca } from '../ui/Cops';
@@ -15,7 +15,11 @@ import { ves } from '../lib/encaminador';
 import { Carregant, Estat, Fila, Grup, Pantalla, PuntTee, Score, useAvisos } from '../ui/components';
 import { Icona } from '../ui/Icona';
 import { td, tr } from '../lib/i18n';
+import { nomRecord, recordsNous, valorRecord } from '../lib/records';
 import { rondesAcabades } from './Inici';
+
+const VideoRonda = lazy(() => import('../ui/VideoRonda'));
+const CAPP: Pal[] = [], CAPR: TipusRonda[] = [];
 
 export function Targeta({ r }: { r: TipusRonda }) {
   const fs = foratsDeRonda(r);
@@ -51,11 +55,12 @@ export function Targeta({ r }: { r: TipusRonda }) {
 
 export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
   const r = useLiveQuery(async () => (await bd.rondes.get(id)) ?? null, [id]);
-  const pals = useLiveQuery(() => bd.pals.toArray()) ?? [];
-  const totes = useLiveQuery(rondesAcabades) ?? [];
+  const pals = useLiveQuery(() => bd.pals.toArray()) ?? CAPP;
+  const totes = useLiveQuery(rondesAcabades) ?? CAPR;
   const { pregunta, torrada } = useAvisos();
   const [fent, setFent] = useState(false);
-  const [traca, setTraca] = useState(false);
+  const [traca, setTraca] = useState(false), [video, setVideo] = useState(false);
+  const nous = useMemo(() => (r && r.estat === 'acabada' ? recordsNous(r, totes, pals) : []), [r, totes, pals]);
   if (r === undefined) return <Pantalla titol={tr`Ronda`} enrereA="/"><Carregant /></Pantalla>;
   if (!r) return <Pantalla titol={tr`Ronda`} enrereA="/"><Estat icona="avis" titol={tr`Aquesta ronda ja no hi és`} /></Pantalla>;
   const jo = r.jugadors.find((j) => j.jo)!;
@@ -79,6 +84,7 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
         <div className="dada"><span>{tr`Punts Stableford`}</span><b>{t.punts}</b><small>{tr`Hàndicap de joc ${handicapEnter(jo.handicapJoc)}`}</small></div>
         <div className="dada"><span>{tr`Diferencial`}</span>{'valor' in d ? <b>{handicap(d.valor).replace('+', '−')}</b> : <b className="buit">{tr`No calculat`}</b>}<small>{'valor' in d ? tr`Resultat ajustat ${d.ajustat}. Estimació no oficial` : textMotiu(d.motiu)}</small></div>
       </div>
+      {nous.length > 0 && <Grup titol={nous.length > 1 ? tr`Rècords personals nous` : tr`Rècord personal nou`}>{nous.map((x) => <Fila key={x.id} icona="trofeu" titol={nomRecord(x.id)} detall={x.numero ? tr`Forat ${x.numero}` : undefined} valor={<b className="xifra" style={{ color: 'var(--text)' }}>{valorRecord(x, perfil.unitat)}</b>} a="/reptes" />)}</Grup>}
       {txt && <Grup titol={tr`Resultat de la partida`} peu={r.ambHandicap === false ? tr`A cops bruts.` : tr`Amb els cops d'hàndicap.`} farcit><b>{txt}</b></Grup>}
       <Grup titol={tr`Resum`}>
         {c && <Fila icona="grafic" titol={t.respecte < c.mitjana - 0.05 ? tr`Millor que la teva mitjana aquí` : t.respecte > c.mitjana + 0.05 ? tr`Per sobre de la teva mitjana aquí` : tr`Igual que la teva mitjana aquí`} detall={tr`Mitjana de ${c.mitjana > 0 ? '+' : ''}${nombre(c.mitjana, 1)} en ${plural(c.rondes, tr`ronda`, tr`rondes`)}.`} valor={<b className="xifra" style={{ color: 'var(--text)' }}>{respectePar(t.respecte)}</b>} />}
@@ -88,8 +94,10 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
       </Grup>
       <section className="grup"><h2>{tr`Targeta`}</h2><Targeta r={r} />
         <p className="nota" style={{ margin: '8px 4px 0' }}>{tr`Cercle: per sota del par. Quadrat: per sobre. Doble traç: dos cops o més.`} <PuntTee color={r.copia.tee.color} />{tr`Tee: ${td(r.copia.tee.nom)}`}</p></section>
+      {t.jugats > 0 && <button className="boto grup" onClick={() => setVideo(true)}><Icona nom="video" mida={20} />{tr`Vídeo de la ronda`}</button>}
+      {video && <Suspense fallback={null}><VideoRonda r={r} pals={pals} nous={nous} perfil={perfil} tanca={() => setVideo(false)} /></Suspense>}
       <div className="botons grup">
-        <button className="boto" disabled={fent} onClick={() => envia(async () => new File([await imatgeTargeta(r)], `${nomFitxer}.png`, { type: 'image/png' }))}><Icona nom="comparteix" mida={20} />{tr`Comparteix`}</button>
+        <button className="boto suau" disabled={fent} onClick={() => envia(async () => new File([await imatgeTargeta(r)], `${nomFitxer}.png`, { type: 'image/png' }))}><Icona nom="comparteix" mida={20} />{tr`Targeta`}</button>
         <button className="boto suau" disabled={fent} onClick={() => envia(async () => new File([csvRonda(r)], `${nomFitxer}.csv`, { type: 'text/csv' }))}><Icona nom="baixa" mida={20} />{tr`CSV`}</button>
       </div>
       {r.notes && <Grup titol={tr`Notes`} farcit>{r.notes}</Grup>}

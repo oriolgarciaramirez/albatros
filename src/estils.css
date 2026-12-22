@@ -454,3 +454,6 @@ input[type='date'], input[type='time'] { min-height: 44px; border: 0; background
 .tira.videos > a, .tira.videos > .nou { flex: 0 0 122px; min-height: 0; padding: 8px 8px 10px; } .tira.videos img { width: 100%; height: 130px; object-fit: cover; border-radius: 10px; background: #000; } .tira.videos b { font-size: 0.86rem; } .tira.videos small { font-size: 0.72rem; }
 .tira .nou { background: var(--accent-suau); color: var(--accent); border-radius: var(--r); display: grid; place-content: center; justify-items: center; gap: 6px; font-weight: 600; font-size: 0.9rem; }
 .barra-fina i.neutre-accent { background: var(--accent-fons) !important; }
+.pellicula { display: block; width: auto; height: min(58dvh, 620px); max-width: 100%; aspect-ratio: 9/16; margin: 0 auto 14px; border-radius: var(--r); background: #0b3d25; }
+.repte { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 28px 18px 26px; margin-bottom: 18px; border-radius: var(--r); background: linear-gradient(170deg, #14643a, #0b3d25); color: #fff; }
+.repte > span { font-weight: 600; color: #cfe6d6; } .repte h2 { margin: 0; font-size: 1.4rem; color: #fff; } .repte b { font-size: 3.4rem; line-height: 1.1; color: #d7f56c; } .repte p { margin: 0; color: #cfe6d6; } .repte svg { color: #d7f56c; }

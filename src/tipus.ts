@@ -218,6 +218,6 @@ export type CorreccioPreu = { tipus?: 'greenfee' | 'altres'; id: string; campId:
 /** Resultat d'un joc de pràctica o d'una sessió del pla */
 export type Practica = { id: string; joc: string; quan: string; punts: number | null; detall?: number[] };
 /** Repte amb un amic. Es comparteix amb un enllaç: no hi ha cap servidor al mig */
-export type Repte = { id: string; tipus: 'drive' | 'stableford' | 'putts' | 'joc'; joc?: string; de: string; marca: number; creat: string; meu: number | null; quanMeu: string | null; rebut: boolean };
+export type Repte = { id: string; tipus: 'drive' | 'stableford' | 'putts' | 'joc'; joc?: string; de: string; marca: number; /** Quan es va acceptar o enviar: només compta el que es fa després */ creat: string; rebut: boolean };
 export type VideoSwing = { id: string; quan: string; vista: 'cara' | 'darrere'; palId: string | null; blob: Blob | { dades: ArrayBuffer; tipus: string }; durada: number; mini: string | null; nota: string; analisi: import('./lib/swing').AnalisiSwing | null; punts: import('./lib/swing').Fotograma[] | null };
 export type PlaPractica = { dies: number; minuts: number };

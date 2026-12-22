@@ -347,7 +347,7 @@ test('camp sense targeta i camp manual', async ({ page }) => {
 for (const w of [375, 430]) test(`cap pantalla surt d'amplada i els botons fan 44 punts, a ${w}`, async ({ page }) => {
   await page.setViewportSize({ width: w, height: 812 });
   await configura(page);
-  for (const r of ['', 'camps', 'camps/terramar', 'camps/cerdanya', 'camps/pp-can-pascual', 'jugar', 'jugar?camp=cerdanya', 'estadistiques', 'bossa', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'coach', 'coach/nou', 'coach/pla', 'coach/escalfament', 'coach/rutina', 'coach/metronom', 'coach/compara', 'coach/joc/par18', 'no-existeix']) {
+  for (const r of ['', 'camps', 'camps/terramar', 'camps/cerdanya', 'camps/pp-can-pascual', 'jugar', 'jugar?camp=cerdanya', 'estadistiques', 'bossa', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'coach', 'coach/nou', 'coach/pla', 'coach/escalfament', 'coach/rutina', 'coach/metronom', 'coach/compara', 'coach/joc/par18', 'reptes', 'repte?d=WzEsInN0YWJsZWZvcmQiLCIiLCJSaXUiLDI3XQ', 'repte?d=res', 'no-existeix']) {
     await page.goto(`./#/${r}`);
     await page.waitForTimeout(350);
     expect(await sensePerdua(page), r).toBeLessThanOrEqual(0);
@@ -436,7 +436,7 @@ for (const [codi, nom, titol, camps] of [['es', 'Castellano', '¿Quién juega?',
     await page.locator('input').first().fill('Pau');
     await page.locator('main .boto').last().click();
     await expect(page.getByRole('link', { name: camps })).toBeVisible();
-    for (const r of ['camps', 'camps/terramar', 'camps/cerdanya', 'camps/ribera-salada', 'camps/pp-can-pascual', 'jugar?camp=terramar', 'jugar?camp=pp-fornells', 'estadistiques', 'bossa', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'coach', 'coach/nou', 'coach/pla', 'coach/escalfament', 'coach/rutina', 'coach/metronom', 'coach/compara', 'coach/joc/par18', 'no-existeix']) {
+    for (const r of ['camps', 'camps/terramar', 'camps/cerdanya', 'camps/ribera-salada', 'camps/pp-can-pascual', 'jugar?camp=terramar', 'jugar?camp=pp-fornells', 'estadistiques', 'bossa', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'coach', 'coach/nou', 'coach/pla', 'coach/escalfament', 'coach/rutina', 'coach/metronom', 'coach/compara', 'coach/joc/par18', 'reptes', 'repte?d=WzEsInN0YWJsZWZvcmQiLCIiLCJSaXUiLDI3XQ', 'repte?d=res', 'no-existeix']) {
       await page.goto(`./#/${r}`); await page.waitForTimeout(200);
       for (const b of await page.locator('.segment.bloc button').all()) { await b.click(); await page.waitForTimeout(80); if (await page.getByRole('alertdialog').count()) await page.keyboard.press('Escape'); }
     }
@@ -502,6 +502,7 @@ test('coach: joc de putt amb puntuació, pla i sessió feta', async ({ page }) =
   await page.goto('./#/coach/pla');
   await expect(page.getByText('Encara no hi ha prou dades teves')).toBeVisible();
   await page.getByRole('button', { name: 'Marca-la com a feta' }).first().tap();
+  await expect(page.getByRole('button', { name: 'Sessió feta' })).toHaveCount(1); // ja és a la base de dades
   await page.reload();
   await expect(page.getByRole('button', { name: 'Sessió feta' })).toHaveCount(1);
 });
@@ -516,7 +517,7 @@ test('coach: metrònom i rutina', async ({ page }) => {
   await page.goto('./#/coach/rutina');
   await page.getByLabel('Pas 1', { exact: true }).fill('El meu primer pas');
   await page.getByLabel('Pas 2', { exact: true }).focus();
-  await page.waitForTimeout(300); await page.reload();
+  await expect(page.getByRole('button', { name: 'Torna a la rutina de sèrie' })).toBeVisible(); await page.reload();
   await expect(page.getByLabel('Pas 1', { exact: true })).toHaveValue('El meu primer pas');
 });
 
@@ -559,4 +560,47 @@ test('coach: analitza un vídeo sintètic amb tempo conegut @chromium', async ({
   await expect(t).toBeVisible({ timeout: 240_000 });
   const r = parseFloat((await t.locator('strong').innerText()).replace(',', '.'));
   expect(r).toBeGreaterThan(2.4); expect(r).toBeLessThan(3.8); // la veritat és 3,1
+});
+
+test('repte: qui no té l\'app el veu, l\'accepta i el supera amb un joc', async ({ page }) => {
+  const codi = Buffer.from(JSON.stringify([1, 'joc', 'rellotge', 'Núria', 7])).toString('base64url');
+  await page.goto(`./#/repte?d=${codi}`);
+  await expect(page.getByText('Núria et repta')).toBeVisible();
+  await page.getByRole('button', { name: "Comença amb Riu's Golf" }).tap();
+  await configura(page);
+  await page.goto('./#/reptes');
+  await page.getByLabel('Tens un repte?').fill('una cosa qualsevol');
+  await page.getByRole('button', { name: 'Obre el repte' }).tap();
+  await expect(page.getByText("Aquest enllaç no és un repte")).toBeVisible();
+  await page.getByLabel('Tens un repte?').fill(`Núria et repta! https://exemple.test/albatros/#/repte?d=${codi}`);
+  await page.getByRole('button', { name: 'Obre el repte' }).tap();
+  await page.getByRole('button', { name: 'Accepta el repte' }).tap();
+  await expect(page.getByRole('heading', { name: 'El rellotge', level: 1 })).toBeVisible();
+  for (let i = 0; i < 12; i++) await page.getByRole('button', { name: i < 9 ? 'Dins' : 'Fora', exact: true }).tap();
+  await expect(page.locator('.temporitzador b').first()).toContainText('9 de 12');
+  await page.goto('./#/reptes');
+  await expect(page.getByText('Superat! Núria havia fet 7 punts')).toBeVisible();
+});
+
+test('vídeo de la ronda i rècords', async ({ page, browserName }) => {
+  test.setTimeout(120_000);
+  await configura(page);
+  for (const cops of ['5', '4']) {
+    await comencaRonda(page, 'terramar');
+    await page.getByRole('button', { name: cops === '4' ? '4 Par' : '5 Bogey' }).tap();
+    await obreOpcions(page); await page.getByRole('button', { name: /^Desa i acaba la partida/ }).tap(); await acaba(page);
+    await page.waitForTimeout(1100);
+  }
+  await expect(page.getByRole('heading', { name: /Rècord.* personal/ })).toBeVisible();
+  await expect(page.locator('.fila', { hasText: 'Millor forat' })).toContainText('Par');
+  await page.getByRole('button', { name: 'Vídeo de la ronda' }).tap();
+  const c = page.locator('canvas.pellicula'); await expect(c).toBeVisible();
+  // La vista prèvia es mou
+  const foto = () => c.evaluate((x: HTMLCanvasElement) => x.toDataURL('image/jpeg', 0.4).length); const a = await foto(); await page.waitForTimeout(900); expect(await foto()).not.toBe(a);
+  const crea = page.getByRole('button', { name: 'Crea el vídeo' });
+  if (browserName === 'chromium') {
+    await crea.tap(); const boto = page.getByRole('button', { name: 'Comparteix el vídeo' }); await expect(boto).toBeVisible({ timeout: 60_000 });
+    const [d] = await Promise.all([page.waitForEvent('download'), boto.tap()]);
+    expect(readFileSync(await d.path()).length).toBeGreaterThan(50_000);
+  } else await expect(crea.or(page.getByText('Aquest navegador pot ensenyar el resum'))).toBeVisible();
 });

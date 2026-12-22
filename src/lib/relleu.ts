@@ -1,5 +1,5 @@
-import type { Punt } from '../tipus';
-import { distancia, pla } from './geo';
+import type { Posicions, Punt } from '../tipus';
+import { avanca, distancia, pla, rumb } from './geo';
 
 /** Relleu preprocessat per camp (eines/relleu.py) a partir del model d'elevacions de l'ICGC, LiDAR 2021-2023, CC BY 4.0. */
 export type Graella = { lat: number; lng: number; dlat: number; dlng: number; nx: number; ny: number; z: Float32Array };
@@ -126,3 +126,19 @@ export const carregaArbres = (campId: string) => unCop(`a:${campId}`, async () =
   const b = await descomprimeix(await fetch(URL_(`arbres/${campId}.bin`))), v = new DataView(b), d = [0, 8, 16, 24].map((o) => v.getFloat64(o, true)), u = new Uint16Array(b, 32);
   return Array.from({ length: u.length / 3 }, (_, i): Arbre => ({ lng: d[1]! + u[i * 3]! * d[3]!, lat: d[0]! + u[i * 3 + 1]! * d[2]!, alt: u[i * 3 + 2]! / 10 }));
 }).catch(() => [] as Arbre[]);
+
+/** Línia de joc probable d'un forat: del tee al green passant pel mig del carrer. */
+export function liniaJoc(pos: Posicions, contorns: Contorn[], par: number): Punt[] {
+  if (!pos.tee || !pos.centre) return [];
+  const d = distancia(pos.tee, pos.centre), r = rumb(pos.tee, pos.centre), c = contorns.filter((x) => x.t === 'c'), o: Punt[] = [pos.tee];
+  if (par >= 4 && c.length) for (const t of d > 380 ? [0.35, 0.55, 0.75] : [0.45, 0.7]) {
+    const q = avanca(pos.tee, r, d * t), l: number[] = [];
+    for (let s = -75; s <= 75; s += 5) if (c.some((x) => dinsDe(x.p, avanca(q, r + 90, s)))) l.push(s);
+    // El grup de mostres seguides més a prop de la línia
+    const grups: number[][] = []; for (const s of l) { const g = grups.at(-1); if (g && s - g.at(-1)! <= 5) g.push(s); else grups.push([s]); }
+    const m = grups.map((g) => (g[0]! + g.at(-1)!) / 2).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
+    if (m !== undefined) o.push(avanca(q, r + 90, m));
+  }
+  o.push(pos.centre);
+  return o;
+}

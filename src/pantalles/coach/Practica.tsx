@@ -13,6 +13,7 @@ import { desperta, to } from '../../lib/so';
 import { Avis, Carregant, Estat, Fila, Grup, Pantalla, Pas, Segment, useAvisos } from '../../ui/components';
 import { Icona } from '../../ui/Icona';
 import { rondesAcabades } from '../Inici';
+import { useEnviaRepte } from '../Reptes';
 
 const nomBloc = (a: BlocPla['area']) => (a === 'escalfament' ? tr`Escalfament` : a === 'joc' ? tr`Joc` : textArea(a).nom);
 export function PlaSetmanal({ perfil }: { perfil: Perfil }) {
@@ -102,7 +103,8 @@ export function Metronom() {
   );
 }
 
-export function JocPractica({ id }: { id: string }) {
+export function JocPractica({ id, perfil }: { id: string; perfil: Perfil }) {
+  const envia = useEnviaRepte(perfil);
   const j = jocs().find((x) => x.id === id), l = useLiveQuery(() => bd.practiques.where('joc').equals(id).toArray(), [id]) ?? [], [v, setV] = useState<number[]>([]), [acabat, setAcabat] = useState<number | null>(null), desat = useRef(false);
   const { torrada } = useAvisos();
   if (!j) return <Pantalla titol={tr`Jocs de pràctica`} enrereA="/coach"><Estat icona="avis" titol={tr`Aquest joc no existeix`} /></Pantalla>;
@@ -116,7 +118,7 @@ export function JocPractica({ id }: { id: string }) {
         <div className={`respostes n${j.opcions.length}`}>{j.opcions.map((o) => <button key={o.t} onClick={() => apunta(o.v)}>{o.t}</button>)}</div>
         <button className="boto enllac" disabled={!i} onClick={() => setV(v.slice(0, -1))}><Icona nom="desfes" mida={18} />{tr`Desfés`}</button>
       </div> : <div className="temporitzador"><span>{rec ? tr`Rècord personal` : tr`Resultat`}</span><b>{acabat}<small>{j.id === 'par18' ? tr` cops, par ${j.maxim}` : tr` de ${j.maxim}`}</small></b>
-        <button className="boto" onClick={() => { setV([]); setAcabat(null); desat.current = false; }}>{tr`Torna-hi`}</button></div>}
+        <button className="boto" onClick={() => { setV([]); setAcabat(null); desat.current = false; }}>{tr`Torna-hi`}</button>{(acabat > 0) && <button className="boto suau" onClick={() => void envia({ tipus: 'joc', joc: j.id, marca: acabat })}><Icona nom="comparteix" mida={20} />{tr`Repta un amic`}</button>}</div>}
       <Grup titol={tr`Historial`}>{h.partides.length ? <><Fila titol={tr`Millor`} valor={<b className="xifra" style={{ color: 'var(--text)' }}>{h.millor}</b>} /><Fila titol={tr`Mitjana de les últimes 5`} valor={<span className="xifra">{nombre(h.mitjana!, 1)}</span>} /><Fila titol={tr`Últimes partides`} detall={[...h.partides].reverse().slice(0, 6).map((p) => `${data(p.quan).slice(0, 5)}: ${p.punts}`).join(' · ')} /></> : <Fila titol={tr`Encara no hi has jugat`} />}</Grup>
     </Pantalla>
   );

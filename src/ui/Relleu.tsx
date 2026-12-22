@@ -1,8 +1,8 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { Perfil, Posicions, Punt } from '../tipus';
 import { dist, nombre } from '../lib/format';
-import { avanca, distancia, pla, rumb } from '../lib/geo';
-import { alcada, carregaContorns, carregaRelleu, dinsDe, distanciaAjustada, pendentsGreen, perfil as perfilDe, type Contorn, type Relleu } from '../lib/relleu';
+import { pla, rumb } from '../lib/geo';
+import { alcada, carregaContorns, carregaRelleu, dinsDe, distanciaAjustada, liniaJoc, pendentsGreen, perfil as perfilDe, type Contorn, type Relleu } from '../lib/relleu';
 import { tr } from '../lib/i18n';
 import { Carregant, Fila, Grup } from './components';
 import { Icona } from './Icona';
@@ -99,19 +99,5 @@ export function Green({ relleu, contorns, clau, centre, des }: { relleu: Relleu;
 export function Vista3D(p: Parameters<typeof Forat3D>[0]) {
   return <Suspense fallback={<div className="mapa-caixa" style={{ height: 320 }}><Carregant text={tr`Preparant la vista 3D…`} /></div>}><Forat3D {...p} /></Suspense>;
 }
-/** Línia de joc: passa pel mig dels carrers cartografiats, si n'hi ha. Per al vol i la vista 3D. */
-export function liniaJoc(pos: Posicions, contorns: Contorn[], par: number): Punt[] {
-  if (!pos.tee || !pos.centre) return [];
-  const d = distancia(pos.tee, pos.centre), r = rumb(pos.tee, pos.centre), c = contorns.filter((x) => x.t === 'c'), o: Punt[] = [pos.tee];
-  if (par >= 4 && c.length) for (const t of d > 380 ? [0.35, 0.55, 0.75] : [0.45, 0.7]) {
-    const q = avanca(pos.tee, r, d * t), l: number[] = [];
-    for (let s = -75; s <= 75; s += 5) if (c.some((x) => dinsDe(x.p, avanca(q, r + 90, s)))) l.push(s);
-    // El grup de mostres seguides més a prop de la línia
-    const grups: number[][] = []; for (const s of l) { const g = grups.at(-1); if (g && s - g.at(-1)! <= 5) g.push(s); else grups.push([s]); }
-    const m = grups.map((g) => (g[0]! + g.at(-1)!) / 2).sort((a, b) => Math.abs(a) - Math.abs(b))[0];
-    if (m !== undefined) o.push(avanca(q, r + 90, m));
-  }
-  o.push(pos.centre);
-  return o;
-}
+export { liniaJoc };
 
