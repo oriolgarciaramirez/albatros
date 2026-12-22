@@ -622,8 +622,10 @@ test('bossa: es tria un pal, s\'omple des del catàleg i es pot personalitzar se
   await page.getByLabel('Loft en graus').fill('31');
   await expect(page.getByText('El de sèrie fa 32,0°')).toBeVisible();
   await page.getByRole('button', { name: 'Desa', exact: true }).tap();
+  const fila = page.locator('.fila', { hasText: 'Ferro 7' });
+  await expect(fila).toContainText('Titleist · T150 · 31°');
   await page.reload();
-  await expect(page.locator('.fila', { hasText: 'Ferro 7' })).toContainText('Titleist · T150 · 31°');
+  await expect(fila).toContainText('Titleist · T150 · 31°');
   // Un model que no hi és
   await page.locator('.fila', { hasText: 'Putter' }).tap();
   await page.getByRole('button', { name: /Busca'l al catàleg/ }).tap();
