@@ -1,7 +1,7 @@
 {
   "name": "albatros",
   "private": true,
-  "version": "1.1.0",
+  "version": "1.1.1",
   "type": "module",
   "description": "PWA de golf i pitch and putt de Catalunya, en català",
   "scripts": {

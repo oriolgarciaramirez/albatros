@@ -21,7 +21,7 @@ Actualitzat el 22/12/2026. **Fet** vol dir construït i executat en proves autom
 | Ajustos, exportar, importar i esborrar | Fet | |
 | Càlculs amb tests | Fet | 65 tests unitaris |
 | Mode competició | Fet | |
-| Sense connexió i versions noves | Fet | L'avís de versió nova no s'ha provat amb una actualització real |
+| Sense connexió i versions noves | Fet | Actualització provada amb dues versions reals, també amb una ronda en curs |
 
 ## Dades
 
@@ -43,7 +43,7 @@ El repartiment pel territori queda parcial: totes 11 són de Barcelona o Girona.
 
 **Tancats, 2**: Bonmont i Can Sant Joan.
 
-## Auditoria del 22/12/2026 (versió 1.1.0)
+## Auditoria del 22/12/2026 (versió 1.1.1)
 
 Corregit:
 
@@ -53,6 +53,7 @@ Corregit:
 - Les notes es podien perdre si es tancava el full amb el teclat obert.
 - No es podia esborrar el resultat d'un forat, només canviar-lo o desfer-lo.
 - Una pantalla que fallava deixava l'app en blanc.
+- El botó Actualitza no feia res si era la primera sessió.
 - Cada toc rellegia tot l'historial. Amb 300 rondes i un processador quatre vegades més lent, el bloqueig ha passat d'uns 140 ms a cap de mesurable.
 - Quatre preus de Golf Costa Daurada i un del seu pitch and putt no coincidien amb el web.
 
