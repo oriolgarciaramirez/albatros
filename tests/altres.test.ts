@@ -1,12 +1,13 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import camps from '../src/lib/camps-dades';
-import { bd, inicialitza } from '../src/lib/bd';
+import { bd, desaRonda, inicialitza } from '../src/lib/bd';
 import { aplicaCorreccions, FILTRE_BUIT, filtraCamps, preuReferencia } from '../src/lib/camps';
 import { esborraTot, exporta, importa, validaCopia } from '../src/lib/copia';
 import { distancia, rumb, urlComArribarHi, ventRelatiu } from '../src/lib/geo';
 import { data, euros, handicap, llegeixHandicap, llegeixNombre, mesosDes, nombre, respectePar } from '../src/lib/format';
 import { codiTemps, llegeixResposta, puntCardinal, resumJoc } from '../src/lib/meteo';
+import { ambResultat } from '../src/lib/ronda';
 import { jugaTot, ronda } from './ajuda';
 
 describe('geografia', () => {
@@ -107,5 +108,40 @@ describe('còpia de seguretat', () => {
     const be = await exporta();
     for (const [t, m] of [['hola', /JSON/], ['{}', /no és una còpia/], [JSON.stringify({ ...be, versio: 9 }), /més nova/], [JSON.stringify({ ...be, dades: { ...be.dades, pals: undefined } }), /pals/], [JSON.stringify({ ...be, dades: { ...be.dades, rondes: [{ id: 'x' }] } }), /ronda 1/], [JSON.stringify({ ...be, dades: { ...be.dades, pals: [be.dades.pals[0], be.dades.pals[0]] } }), /registre 2/]] as const) expect(() => validaCopia(t)).toThrow(m);
     expect(await bd.pals.count()).toBe(14);
+  });
+});
+
+describe('tancament sobtat de l\'app', () => {
+  const m = new Map<string, string>();
+  beforeEach(async () => {
+    m.clear();
+    (globalThis as any).localStorage = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) };
+    await esborraTot(); await inicialitza(() => String(Math.random()));
+  });
+  const nova = () => ambResultat({ ...ronda({ id: 'viva', estat: 'en_curs' }), foratActual: 10 }, 'jo', 9, { cops: 4 });
+  it('recupera l\'últim toc si IndexedDB no va arribar a escriure', async () => {
+    await bd.rondes.add(ronda({ id: 'viva', estat: 'en_curs' }));
+    m.set('ronda-pendent', JSON.stringify(nova()));
+    await inicialitza(() => 'x');
+    expect(await bd.rondes.get('viva')).toEqual(nova());
+    expect(m.size).toBe(0);
+  });
+  it('escriu primer de manera síncrona i ho neteja en confirmar', async () => {
+    await bd.rondes.add(ronda({ id: 'viva', estat: 'en_curs' }));
+    const p = desaRonda(nova());
+    expect(JSON.parse(m.get('ronda-pendent')!).foratActual).toBe(10);
+    await p;
+    expect(m.size).toBe(0);
+  });
+  it('no ressuscita rondes esborrades ni toca les acabades, i un text corrupte no bloqueja', async () => {
+    m.set('ronda-pendent', JSON.stringify(nova()));
+    await inicialitza(() => 'x');
+    expect(await bd.rondes.count()).toBe(0);
+    await bd.rondes.add(ronda({ id: 'viva', estat: 'acabada' }));
+    m.set('ronda-pendent', JSON.stringify(nova()));
+    await inicialitza(() => 'x');
+    expect((await bd.rondes.get('viva'))!.estat).toBe('acabada');
+    m.set('ronda-pendent', '{trencat');
+    await inicialitza(() => 'x');
   });
 });

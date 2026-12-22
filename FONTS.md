@@ -1,0 +1,41 @@
+# Fonts, llicències i limitacions d'iOS
+
+Tot es va consultar el 22/12/2026. Cada dada d'una fitxa porta la seva pròpia font i data.
+
+## Camps
+
+| Font | Què se n'ha tret | Condicions |
+| --- | --- | --- |
+| [Federació Catalana de Golf](https://www.catgolf.com/ca/camps) | Directori, contacte, coordenades | Només dades factuals. Cap text ni imatge |
+| [Federació Catalana de Pitch and Putt](https://www.pitch.cat/camps/index.php) | Directori, contacte, coordenades | Només dades factuals. Cap text ni imatge |
+| [RFEG](https://rfegolf.es/jugar-golf/clubes-golf-espana) | Par, hàndicap, metres, course rating, slope, serveis | Només dades factuals |
+| Webs dels clubs | Preus, lloguers, horaris | Només dades factuals, amb enllaç a cada fitxa |
+| [OpenStreetMap](https://www.openstreetmap.org/copyright) | Posicions de tees, greens i obstacles; municipis via Nominatim | ODbL 1.0, amb atribució |
+
+La base de dades de posicions és una obra derivada d'OpenStreetMap i es distribueix amb la mateixa llicència, ODbL 1.0.
+
+## Mapes
+
+Institut Cartogràfic i Geològic de Catalunya, servei WMTS Mapa Base (`https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts`), capes `topografic` i `orto`, llicència CC BY 4.0. Les capes i els nivells de zoom surten del document de capacitats del mateix servei. El mapa mostra l'atribució, i no es fan descàrregues massives.
+
+## Temps
+
+[Open-Meteo](https://open-meteo.com/), dades amb CC BY 4.0. Gratuït per a ús no comercial i menys de 10.000 consultes al dia, sense clau. Si l'app passés a ser comercial, caldria contractar-lo.
+
+## Regles
+
+[Regles del Sistema d'Hàndicap, RFEG, 2024](https://media.rfegolf.es/ArticulosDocumentos/REGLAS/Reglas%202024/2024%20Reglas%20del%20Sistema%20de%20HANDICAPS.pdf).
+
+## Limitacions d'iOS
+
+- **Dades de Safari i de l'app**: van separades. Per això la primera pantalla demana instal·lar abans de desar res.
+- **Esborrat als 7 dies**: Safari pot esborrar les dades d'un web que no s'ha obert en set dies d'ús. Les apps de la pantalla d'inici en queden excloses ([WebKit](https://webkit.org/tracking-prevention/)).
+- **Pantalla encesa**: dins d'una app de la pantalla d'inici funciona a partir d'iOS 18.4 ([WebKit](https://webkit.org/blog/16574/webkit-features-in-safari-18-4/)). En versions anteriors, cal allargar el bloqueig automàtic a Configuració.
+- **GPS**: s'atura quan l'app no és en primer pla o la pantalla es bloqueja.
+- **Orientació**: iOS no deixa que un web bloquegi la rotació. L'app està pensada en vertical.
+- **Instal·lació**: iOS no permet mostrar un botó d'instal·lar. Cal fer-ho des de Comparteix.
+- **Emmagatzematge persistent**: l'app el demana, però ho decideix el sistema. Ajustos mostra si està concedit. La còpia de seguretat és l'única garantia.
+
+## Programari
+
+React, Workbox i vite-plugin-pwa (MIT), Dexie (Apache 2.0) i MapLibre GL JS (BSD de 3 clàusules).

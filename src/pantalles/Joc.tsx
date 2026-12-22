@@ -1,7 +1,7 @@
 import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
 import type { Cop, Jugador, Perfil, Posicions, Punt, ResultatForat, Ronda } from '../tipus';
-import { bd, canviaPerfil } from '../lib/bd';
+import { bd, canviaPerfil, desaRonda } from '../lib/bd';
 import { BUIDES } from '../lib/camps';
 import { recomanaPal } from '../lib/estadistiques';
 import { distancia, rumb, ventRelatiu } from '../lib/geo';
@@ -50,7 +50,7 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
     if (!amaga) { historia.current = [...historia.current.slice(-39), actual.current]; setNHist(historia.current.length); }
     actual.current = nova;
     setR(nova);
-    bd.rondes.put(nova).then(() => setErrDesa(false), () => setErrDesa(true));
+    desaRonda(nova).then(() => setErrDesa(false), () => setErrDesa(true));
   }, []);
   const desfes = () => {
     const h = historia.current.pop();

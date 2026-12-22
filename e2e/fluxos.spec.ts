@@ -63,6 +63,24 @@ test('mode avió: 18 forats, tancar, reobrir i no perdre res @chromium', async (
   await context.setOffline(false);
 });
 
+test('si iOS tanca l\'app abans que la base de dades escrigui, no es perd l\'últim toc', async ({ page, context }) => {
+  await configura(page);
+  await comencaRonda(page, 'terramar');
+  await page.evaluate(() => {
+    const put = IDBObjectStore.prototype.put;
+    IDBObjectStore.prototype.put = function (this: IDBObjectStore, ...a: any[]) { if (this.name === 'rondes') throw new Error('sense escriptura'); return put.apply(this, a as any); } as any;
+  });
+  await page.locator('.resultats .par').tap();
+  await page.getByRole('button', { name: 'Forat següent' }).tap();
+  await expect(page.locator('.forat-num')).toHaveText('2');
+  await page.close();
+  const p2 = await context.newPage();
+  await p2.goto('./');
+  await p2.getByRole('button', { name: 'Continuar ronda' }).tap();
+  await expect(p2.locator('.forat-num')).toHaveText('2');
+  await expect(p2.locator('.joc-peu .totals')).toContainText('4');
+});
+
 test('exportar, esborrar i importar recupera les mateixes dades', async ({ page }) => {
   await configura(page);
   await comencaRonda(page, 'pp-el-valles-golf');

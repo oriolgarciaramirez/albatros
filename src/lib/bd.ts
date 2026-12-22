@@ -47,5 +47,30 @@ export async function inicialitza(nouId: () => string) {
       if ((await bd.pals.count()) === 0) await bd.pals.bulkAdd(palsInicials(nouId));
     }
   });
+  await recuperaRonda();
+}
+
+/**
+ * IndexedDB és asíncrona: si iOS tanca l'app mil·lisegons després d'un toc, l'escriptura es pot perdre.
+ * Per això cada canvi de la ronda s'escriu abans a localStorage, que és síncron, i se n'esborra
+ * quan la base de dades el confirma. En arrencar, el que hi quedi es recupera.
+ */
+const PENDENT = 'ronda-pendent';
+let darrera: Ronda | null = null;
+export async function desaRonda(r: Ronda) {
+  darrera = r;
+  try { localStorage.setItem(PENDENT, JSON.stringify(r)); } catch { /* sense espai: queda IndexedDB */ }
+  await bd.rondes.put(r);
+  if (darrera === r) try { localStorage.removeItem(PENDENT); } catch { /* mode privat */ }
+}
+export async function recuperaRonda() {
+  try {
+    const t = localStorage.getItem(PENDENT);
+    if (!t) return;
+    const r = JSON.parse(t) as Ronda;
+    // Només si la ronda encara hi és i no s'ha acabat: no ha de ressuscitar res d'esborrat
+    await bd.transaction('rw', bd.rondes, async () => { if ((await bd.rondes.get(r.id))?.estat === 'en_curs') await bd.rondes.put(r); });
+    localStorage.removeItem(PENDENT);
+  } catch { /* la ronda desada a IndexedDB continua sent bona */ }
 }
 export const canviaPerfil = (c: Partial<Perfil>) => bd.perfil.update('jo', c);
