@@ -8,7 +8,7 @@ import { historialForat } from '../lib/partida';
 import { indexForat, parForat } from '../lib/ronda';
 import { rondesAcabades } from '../pantalles/Inici';
 import { Fila, Grup } from './components';
-import { Mesurador } from './Mesurador';
+import { VistesForat } from './VistesForat';
 import { Icona } from './Icona';
 import { EditaNota } from './Nota';
 
@@ -69,7 +69,7 @@ export function LlibreForats({ campId, centreCamp, r, tee, perfil }: { campId: s
       </section>
       {pos?.centre ? (
         <>
-          <Mesurador key={`${r.id}-${f.numero}`} pos={pos} centreCamp={centreCamp} jo={null} perfil={perfil} />
+          <VistesForat key={`${r.id}-${f.numero}`} campId={campId} clau={`${r.id}:${f.numero}`} titol={tr`Forat ${f.numero}, par ${parForat(f, tee)}`} par={parForat(f, tee)} pos={pos} centreCamp={centreCamp} jo={null} perfil={perfil} />
           <DistanciesTee pos={pos} perfil={perfil} />
         </>
       ) : <div className="carta farcit grup"><p><b>{tr`Mapa del forat: no disponible`}</b></p><p className="nota">{tr`Aquest green encara no està situat. El pots marcar tu durant una ronda, amb el botó Mapa.`}</p></div>}

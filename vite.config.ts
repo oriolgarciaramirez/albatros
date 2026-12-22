@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -13,6 +13,9 @@ const arrencada = (): Plugin => ({
   name: 'arrencada',
   transformIndexHtml: (html) => html.replace('<!--ARRENCADA-->', IPHONES.map(([w, h, d]) => `<link rel="apple-touch-startup-image" media="screen and (device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${d}) and (orientation: portrait)" href="${base}arrencada/${w * d}x${h * d}.png" />`).join('\n    ')),
 });
+
+/** El relleu dels camps amb forats situats va amb l'app. El dels altres es desa la primera vegada que s'obre el camp */
+const AMB_FORATS = readdirSync('public/contorns').map((f) => f.replace('.json', ''));
 
 /** Només en construir: el servidor de desenvolupament necessita scripts en línia. */
 const CSP = ["default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https://geoserveis.icgc.cat", `connect-src 'self' https://geoserveis.icgc.cat https://api.open-meteo.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com${process.env.PROVES === '1' ? ' http://127.0.0.1:9099 http://127.0.0.1:8085' : ''}`, "worker-src 'self' blob:", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ');
@@ -45,11 +48,15 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'icona-*.png'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         runtimeCaching: [{
+          urlPattern: /\/(relleu|contorns|arbres|avatar|models)\/[^/]+$/,
+          handler: 'StaleWhileRevalidate',
+          options: { cacheName: 'dades-camps', expiration: { maxEntries: 120, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+        }, {
           // Només els mosaics que l'usuari ja ha vist. Cap descàrrega en massa.
           urlPattern: /^https:\/\/geoserveis\.icgc\.cat\/servei\/catalunya\/mapa-base\/wmts\/.*\.png$/,
           handler: 'CacheFirst',

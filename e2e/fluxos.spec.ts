@@ -460,3 +460,33 @@ test('amb la xarxa lenta, mana l\'últim idioma triat', async ({ page }) => {
   await page.waitForTimeout(2000);
   await expect(page.locator('h1').first()).toContainText('Pon Riu');
 });
+
+test('relleu: perfil, vista 3D amb vol i caigudes del green, també en el mode competició', async ({ page }) => {
+  test.setTimeout(120_000);
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await configura(page);
+  await page.goto('./#/camps/terramar');
+  await page.getByRole('radio', { name: 'Forats' }).click();
+  await page.getByRole('radio', { name: 'Perfil' }).click();
+  await expect(page.locator('.perfil')).toBeVisible();
+  await expect(page.getByText(/Fins al green: [+−]?\d/)).toBeVisible();
+  await page.getByRole('radio', { name: '3D', exact: true }).click();
+  const vola = page.getByRole('button', { name: "Sobrevola'l" });
+  await expect(vola).toBeEnabled({ timeout: 40_000 });
+  await vola.click();
+  await expect(page.locator('.tres-d .retol')).toContainText('Al green en queden');
+  await page.getByRole('button', { name: 'Atura' }).click();
+  await page.getByRole('radio', { name: 'Green', exact: true }).click();
+  await expect(page.locator('svg.green')).toBeVisible();
+  await expect(page.getByText(/En conjunt cau|Sense una caiguda clara/)).toBeVisible();
+  // Distància ajustada durant la ronda, i amagada en competició
+  await comencaRonda(page, 'terramar');
+  await expect(page.locator('.juga-com')).toContainText(/Juga com a \d+/);
+  await obreOpcions(page);
+  await page.getByRole('switch', { name: 'Mode competició' }).click();
+  await page.getByRole('button', { name: 'Tanca' }).first().click();
+  await expect(page.locator('.juga-com')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Mapa' }).tap();
+  await expect(page.getByRole('radio', { name: '3D' })).toHaveCount(0);
+  expect(errors).toEqual([]);
+});

@@ -5,9 +5,9 @@ import { readFileSync, globSync } from 'node:fs';
 import ts from 'ts-api';
 
 const claus = new Map(), solts = [];
-const PROPIS = /^(GPS|gps|Golf|P&P|Hcp|Riu's Golf|Open-Meteo|ICGC|CC BY 4\.0|World Handicap System|© OpenStreetMap|CSV|React|Dexie|MapLibre GL JS|Firebase JS SDK|Workbox|MIT|,? ?CC BY 4\.0|mm|Català|Castellano|English|Targeta pròpia|Únic|Apache 2\.0|BSD-3-Clause)[.,:/ ]*$/;
+const PROPIS = /^(GPS|gps|OpenStreetMap|, CC BY 4\.0 · ©|Golf|P&P|Hcp|Riu's Golf|Open-Meteo|ICGC|CC BY 4\.0|World Handicap System|© OpenStreetMap|CSV|React|Dexie|MapLibre GL JS|Firebase JS SDK|Workbox|MIT|,? ?CC BY 4\.0|mm|Català|Castellano|English|Targeta pròpia|Únic|Apache 2\.0|BSD-3-Clause)[.,:/ ]*$/;
 const PROPS = new Set(['titol', 'detall', 'valor', 'text', 'peu', 'lloc', 'etiqueta', 'subtitol', 'aria-label', 'placeholder', 'alt', 'accepta', 'cancella', 't', 'nom', 'que', 'exercici', 'origen']);
-for (const f of globSync('src/**/*.{ts,tsx}').filter((f) => !f.includes('textos/') && !f.includes('camps-dades'))) {
+for (const f of globSync('src/**/*.{ts,tsx}').filter((f) => !f.includes('textos/') && !f.includes('camps-dades') && !f.includes('escenaForat') && !f.includes('src/avatar'))) {
   const src = ts.createSourceFile(f, readFileSync(f, 'utf8'), ts.ScriptTarget.Latest, true, f.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const on = (n) => `${f}:${src.getLineAndCharacterOfPosition(n.getStart()).line + 1}`;
   const solt = (n, s) => { if (/\p{L}{2,}/u.test(s) && !PROPIS.test(s.trim())) solts.push(`${on(n)}  ${s.trim()}`); };

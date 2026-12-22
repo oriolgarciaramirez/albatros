@@ -16,7 +16,8 @@ import { historialForat, textPartida } from '../lib/partida';
 import { foratReal, HistorialForat } from '../ui/LlibreForats';
 import { idNota } from '../ui/Nota';
 import { Traca, TriaPal } from '../ui/Cops';
-import { Mesurador } from '../ui/Mesurador';
+import { JugaCom, useRelleu } from '../ui/Relleu';
+import { VistesForat } from '../ui/VistesForat';
 import { AccionsPartida, Final, useAvisosPartida } from '../ui/Partida';
 import { Avis, Carregant, Estat, Fila, FilaInterruptor, FilaText, Full, Grup, Pantalla, Score, Segment, useAvisos } from '../ui/components';
 import { Icona } from '../ui/Icona';
@@ -248,7 +249,7 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
         </Full>
       )}
       {full === 'historial' && <Full titol={tr`Forat ${f.numero}`} tanca={() => setFull(null)}><HistorialForat campId={r.campId} r={r.copia.recorregut} numero={f.numero} rondes={acabades ?? []} tret={r.id} /></Full>}
-      {full === 'mapa' && <FullMapa f={f} pos={pos} gps={gps} centreCamp={r.copia} perfil={perfil} competicio={r.competicio} desa={desaPosicions} tanca={() => setFull(null)}
+      {full === 'mapa' && <FullMapa campId={r.campId} clau={`${r.recorregutId}:${foratReal(r.copia.recorregut, f.numero)}`} f={f} pos={pos} gps={gps} centreCamp={r.copia} perfil={perfil} competicio={r.competicio} desa={desaPosicions} tanca={() => setFull(null)}
         objectiu={(punt) => { objectiu.current = { forat: f.numero, punt }; if (aqui) setMesura({ ...aqui, objectiu: punt }); }} />}
       {full === 'cops' && <Traca r={r} perfil={perfil} inicial={f.numero} canvia={(cops) => desa({ ...actual.current, cops })} tanca={() => setFull(null)} />}
       {full === 'laser' && <FullLaser perfil={perfil} ara={laser?.forat === f.numero ? laser.metres : null} posa={(metres) => { setLaser(metres === null ? null : { forat: f.numero, metres, des: gps.punt }); setFull(null); }} tanca={() => setFull(null)} />}
@@ -283,6 +284,7 @@ function Gps({ r, pos, gps, actiu, activa, perfil, mesura, laser, cops, obreMapa
   const dcm = la !== null ? Math.round(la) : dc === null ? null : Math.round(dc);
   const rec = useMemo(() => (!r.competicio && dcm !== null && dcm > 15 && acabades ? recomanaPal(dcm, pals, [...acabades.filter((x) => x.id !== r.id), r]) : null), [r.competicio, dcm, pals, acabades, r.cops]);
   const vent = useVent(r, !r.competicio);
+  const { relleu } = useRelleu(r.competicio ? null : r.campId);
   const rel = vent && des && pos.centre ? ventRelatiu(vent.direccio, rumb(des, pos.centre)) : null;
   if (!pos.centre && !actiu) return (
     <section className="gps">
@@ -307,11 +309,12 @@ function Gps({ r, pos, gps, actiu, activa, perfil, mesura, laser, cops, obreMapa
       {actiu && p && p.precisio > PRECISIO_MAX && <div style={{ marginTop: 10 }}><Avis>{tr`El GPS és poc precís ara mateix (±${nombre(Math.round(p.precisio))} m). Espera uns segons a cel obert abans de fiar-te'n.`}</Avis></div>}
       {actiu && p && !gps.error && antic > 20 && <div style={{ marginTop: 10 }}><Avis>{tr`L'última lectura del GPS és de fa ${antic} s. Si t'has mogut, espera que s'actualitzi.`}</Avis></div>}
       {obs.length > 0 && <div className="obstacles" role="group" tabIndex={0} aria-label={tr`Obstacles`}>{obs.map((o, k) => <span className="etiqueta" key={k}><Icona nom={o.tipus === 'aigua' ? 'gota' : 'bola'} mida={14} />{o.tipus === 'aigua' ? tr`Aigua` : tr`Búnquer`} {u(o.metres)}</span>)}</div>}
+      {!r.competicio && relleu && des && pos.centre && dcm !== null && <JugaCom relleu={relleu} des={des} cap={pos.centre} metres={dcm} vent={vent && rel ? { kmh: vent.vent, angle: rel.angle } : null} perfil={perfil} />}
       {rel && vent && <p style={{ marginTop: 10, fontSize: '.9rem' }}><Icona nom="vent" mida={18} /> <span style={{ verticalAlign: 4 }}>{textVent(rel, nombre(vent.vent))}</span></p>}
       {rec && (
         <details style={{ marginTop: 8 }}>
           <summary style={{ minHeight: 44, display: 'flex', alignItems: 'center', gap: 8, fontWeight: 600 }}><Icona nom="bossa" mida={20} />{tr`Pal: ${nomPal(rec.pal)}`}<span className="cap" style={{ marginLeft: 'auto', color: 'var(--text3)' }}><Icona nom="cap" mida={16} /></span></summary>
-          <p className="nota">{tr`Tens ${dist(dcm!, perfil.unitat)} fins a l'objectiu. Amb el pal ${nomPal(rec.pal)} fas ${dist(rec.mitjana, perfil.unitat)} de mitjana en ${rec.cops} cops mesurats, amb una dispersió de ±${dist(rec.dispersio, perfil.unitat)}.`} {rec.alternativa ? tr`La segona opció és ${nomPal(rec.alternativa.pal)}, amb ${dist(rec.alternativa.mitjana, perfil.unitat)}.` : ''} {tr`No té en compte ni el vent ni el desnivell.`}</p>
+          <p className="nota">{tr`Tens ${dist(dcm!, perfil.unitat)} fins a l'objectiu. Amb el pal ${nomPal(rec.pal)} fas ${dist(rec.mitjana, perfil.unitat)} de mitjana en ${rec.cops} cops mesurats, amb una dispersió de ±${dist(rec.dispersio, perfil.unitat)}.`} {rec.alternativa ? tr`La segona opció és ${nomPal(rec.alternativa.pal)}, amb ${dist(rec.alternativa.mitjana, perfil.unitat)}.` : ''} {tr`No té en compte ni el vent ni el desnivell: mira també Juga com a.`}</p>
         </details>
       )}
       {r.competicio && <p className="nota" style={{ marginTop: 8 }}>{tr`Mode competició. Consulta les regles locals: poden prohibir els mesuradors de distància.`}</p>}
@@ -391,7 +394,7 @@ function Acompanyant({ j, f, n, r, apunta, altres }: { j: Jugador; f: ForatJugat
   );
 }
 
-function FullMapa({ f, pos, gps, centreCamp, perfil, competicio, desa, objectiu, tanca }: { f: ForatJugat; pos: Posicions; gps: EstatUbicacio; centreCamp: Punt; perfil: Perfil; competicio: boolean; desa: (p: Partial<Posicions>) => Promise<void>; objectiu: (p: Punt | null) => void; tanca: () => void }) {
+function FullMapa({ campId, clau, f, pos, gps, centreCamp, perfil, competicio, desa, objectiu, tanca }: { campId: string; clau: string; f: ForatJugat; pos: Posicions; gps: EstatUbicacio; centreCamp: Punt; perfil: Perfil; competicio: boolean; desa: (p: Partial<Posicions>) => Promise<void>; objectiu: (p: Punt | null) => void; tanca: () => void }) {
   const [edita, setEdita] = useState(!pos.centre);
   const centre = useRef<Punt | null>(null);
   const NOMS = { tee: tr`Tee`, entrada: tr`Entrada`, centre: tr`Centre`, fons: tr`Fons` };
@@ -418,7 +421,7 @@ function FullMapa({ f, pos, gps, centreCamp, perfil, competicio, desa, objectiu,
         </div>
       ) : (
         <>
-          <Mesurador pos={pos} centreCamp={centreCamp} jo={aprop} perfil={perfil} competicio={competicio} onObjectiu={objectiu} />
+          <VistesForat campId={campId} clau={clau} titol={tr`Forat ${f.numero}, par ${f.par}`} par={f.par} pos={pos} centreCamp={centreCamp} jo={aprop} perfil={perfil} competicio={competicio} onObjectiu={objectiu} />
           <p className="nota">{tr`Punt vermell: centre del green. Verds: entrada i fons. Negre: tee. Petits: búnquers i aigua.`} {tr`El punt 1 és també cap on apuntes: serveix per calcular la dispersió.`}</p>
         </>
       )}

@@ -415,3 +415,22 @@ input[type='date'], input[type='time'] { min-height: 44px; border: 0; background
 .parell.tres { grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .parell.tres .dada { padding: 12px 10px; }
 .parell.tres .dada > b { font-size: 1.45rem; white-space: nowrap; }
+
+/* Relleu */
+.perfil { width: 100%; height: auto; display: block; touch-action: pan-y; }
+.perfil text { font-size: 9.5px; fill: var(--text2); font-variant-numeric: tabular-nums; }
+.perfil .reixa { stroke: var(--linia); stroke-width: 0.7; } .perfil .terra { fill: var(--accent-suau); } .perfil .pal { stroke: var(--text); stroke-width: 1.4; }
+.perfil .cursor { stroke: var(--text3); } .perfil .punt { fill: var(--text); stroke: var(--carta); stroke-width: 2; }
+.llegenda { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 0.76rem; color: var(--text2); margin-top: 8px; }
+.llegenda span { display: inline-flex; align-items: center; gap: 5px; } .llegenda i { width: 14px; height: 10px; border-radius: 3px; box-shadow: 0 0 0 0.5px #0006; }
+.juga-com { margin-top: 10px; border-top: 0.5px solid var(--linia); }
+.juga-com summary { min-height: 52px; display: flex; align-items: center; gap: 10px; font-weight: 650; }
+.juga-com summary small { display: block; font-weight: 450; color: var(--text2); font-size: 0.8rem; } .juga-com summary .cap { margin-left: auto; color: var(--text3); }
+.calcul { list-style: none; padding: 0; margin: 0 0 8px; } .calcul li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; border-top: 0.5px solid var(--linia); font-size: 0.88rem; } .calcul b { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.green { width: 100%; max-width: 340px; margin: 0 auto; display: block; } .green .gespa { fill: #8fc07f; } .green .vora { fill: none; stroke: var(--text); stroke-width: 1.5; }
+.green .fletxa-green { fill: none; stroke: #111; stroke-width: 1.3; stroke-linecap: round; } .green text { font-size: 10px; fill: var(--text2); }
+.tres-d { position: relative; border-radius: var(--r); overflow: hidden; background: #b9d6ea; touch-action: none; }
+.tres-d canvas { display: block; width: 100%; height: 100%; }
+.tres-d .peu3d { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: space-between; align-items: end; gap: 8px; padding: 8px; pointer-events: none; }
+.tres-d .peu3d > * { pointer-events: auto; } .tres-d .credit { font-size: 10.5px; background: #ffffffd9; color: #1b241e; padding: 2px 7px; border-radius: 7px; } .tres-d .credit a { color: inherit; }
+.tres-d .retol { position: absolute; left: 12px; top: 12px; right: 12px; color: #fff; text-shadow: 0 1px 6px #000c, 0 0 2px #000; font-weight: 700; font-size: 1.15rem; pointer-events: none; } .tres-d .retol small { display: block; font-size: 0.86rem; font-weight: 550; }
