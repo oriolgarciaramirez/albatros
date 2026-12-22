@@ -10,7 +10,7 @@
  "lng": 2.817922,
  "telefon": "609 132 133",
  "correu": "golflloret@gmail.com",
- "web": "http://www.pitchandputtlloret.com/",
+ "web": null,
  "enllacReserva": null,
  "horaris": null,
  "preus": [],
@@ -20,7 +20,7 @@
  "gespa": null,
  "greens": null,
  "estat": "obert",
- "estatNota": null,
+ "estatNota": "El web antic del club porta ara a una pàgina aliena. No l'enllacem.",
  "afiliacio": [
   "FCPP"
  ],
@@ -45,15 +45,26 @@
  "verificat": "2026-12-22",
  "fonts": [
   "https://nominatim.openstreetmap.org/",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-lloret-pitch-putt",
   "https://www.pitch.cat/camps/index.php#160"
  ],
  "recorreguts": [],
  "completesa": {
-  "contacte": true,
+  "contacte": false,
   "tecnica": false,
   "preus": false,
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.0,
+   "sobre": 10,
+   "opinions": 11,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-lloret-pitch-putt",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

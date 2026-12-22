@@ -17,7 +17,80 @@
   "font": "https://gualta.com/contacte/",
   "verificat": "2026-12-22"
  },
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada baixa: laborables de novembre a març",
+   "importEur": 22.95,
+   "nota": null,
+   "font": "https://gualta.com/serveis-i-tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-par3-pp-gualta-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Temporada baixa: laborables de novembre a març",
+   "importEur": 19.95,
+   "nota": null,
+   "font": "https://gualta.com/serveis-i-tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-par3-pp-gualta-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada mitjana: laborables d'abril a octubre, excepte Setmana Santa i agost",
+   "importEur": 26.95,
+   "nota": null,
+   "font": "https://gualta.com/serveis-i-tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-par3-pp-gualta-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Temporada mitjana: laborables d'abril a octubre, excepte Setmana Santa i agost",
+   "importEur": 22.95,
+   "nota": null,
+   "font": "https://gualta.com/serveis-i-tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-par3-pp-gualta-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada alta: dissabtes, festius, ponts, Setmana Santa i agost",
+   "importEur": 27.95,
+   "nota": null,
+   "font": "https://gualta.com/serveis-i-tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-par3-pp-gualta-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Temporada alta: dissabtes, festius, ponts, Setmana Santa i agost",
+   "importEur": 23.95,
+   "nota": null,
+   "font": "https://gualta.com/serveis-i-tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-par3-pp-gualta-5"
+  }
+ ],
  "serveis": [],
  "fotos": [],
  "reglesLocals": null,
@@ -49,16 +122,28 @@
  "verificat": "2026-12-22",
  "fonts": [
   "https://gualta.com/contacte/",
+  "https://gualta.com/serveis-i-tarifes/",
   "https://nominatim.openstreetmap.org/",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/par3-gualta",
   "https://www.pitch.cat/camps/index.php#148"
  ],
  "recorreguts": [],
  "completesa": {
   "contacte": true,
   "tecnica": false,
-  "preus": false,
+  "preus": true,
   "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.4,
+   "sobre": 10,
+   "opinions": 63,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/par3-gualta",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

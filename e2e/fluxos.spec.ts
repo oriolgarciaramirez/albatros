@@ -397,7 +397,7 @@ for (const [codi, nom, titol, camps] of [['es', 'Castellano', '¿Quién juega?',
     await expect(page.getByRole('link', { name: camps })).toBeVisible();
     for (const r of ['camps', 'camps/terramar', 'camps/cerdanya', 'camps/ribera-salada', 'camps/pp-can-pascual', 'jugar?camp=terramar', 'jugar?camp=pp-fornells', 'estadistiques', 'bossa', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'no-existeix']) {
       await page.goto(`./#/${r}`); await page.waitForTimeout(200);
-      for (const b of await page.locator('.segment.bloc button').all()) { await b.click(); await page.waitForTimeout(60); }
+      for (const b of await page.locator('.segment.bloc button').all()) { await b.click(); await page.waitForTimeout(80); if (await page.getByRole('alertdialog').count()) await page.keyboard.press('Escape'); }
     }
     await page.goto('./#/jugar?camp=terramar');
     await page.locator('main .boto').last().click();

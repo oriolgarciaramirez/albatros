@@ -13,7 +13,47 @@
  "web": "https://infinitumliving.com/",
  "enllacReserva": null,
  "horaris": null,
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee Lakes o Hills",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 115,
+   "nota": "Preu d'una guia de golf, no del club. Confirma'l abans d'anar-hi",
+   "font": "https://www.1golf.eu/en/club/infinitum-golf",
+   "verificat": "2026-12-22",
+   "id": "infinitum-0",
+   "orientatiu": true
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, fins a 21 anys",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 60,
+   "nota": "Preu d'una guia de golf, no del club. Confirma'l abans d'anar-hi",
+   "font": "https://www.1golf.eu/en/club/infinitum-golf",
+   "verificat": "2026-12-22",
+   "id": "infinitum-1",
+   "orientatiu": true
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee Ruins",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 55,
+   "nota": "Preu d'una guia de golf, no del club. Confirma'l abans d'anar-hi",
+   "font": "https://www.1golf.eu/en/club/infinitum-golf",
+   "verificat": "2026-12-22",
+   "id": "infinitum-2",
+   "orientatiu": true
+  }
+ ],
  "serveis": [
   "Chipping green",
   "Putting green"
@@ -54,7 +94,9 @@
  "fonts": [
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/infinitum",
+  "https://www.1golf.eu/en/club/infinitum-golf",
   "https://www.catgolf.com/ca/camps/infinitum-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/infinitum-golf",
   "https://www.openstreetmap.org/relation/3319640"
  ],
  "recorreguts": [
@@ -1743,9 +1785,19 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
+  "preus": true,
   "horaris": false,
   "posicions": true
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.4,
+   "sobre": 10,
+   "opinions": 164,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/infinitum-golf",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

@@ -45,6 +45,7 @@
  "verificat": "2026-12-22",
  "fonts": [
   "https://nominatim.openstreetmap.org/",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/montseny-pitch-putt",
   "https://www.pitch.cat/camps/index.php#167"
  ],
  "recorreguts": [],
@@ -55,5 +56,15 @@
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.3,
+   "sobre": 10,
+   "opinions": 3,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/montseny-pitch-putt",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

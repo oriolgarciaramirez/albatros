@@ -69,9 +69,12 @@
  "verificat": "2026-12-22",
  "fonts": [
   "https://golfbarcelona.com/instalaciones-y-servicios/",
+  "https://golfbarcelona.com/normativa/",
+  "https://golfbarcelona.com/precios/",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/club-de-golf-de-barcelona",
-  "https://www.catgolf.com/ca/camps/barcelona-club-de-golf"
+  "https://www.catgolf.com/ca/camps/barcelona-club-de-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-barcelona"
  ],
  "recorreguts": [
   {
@@ -1088,5 +1091,36 @@
   "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "preuVariable": {
+  "font": "https://golfbarcelona.com/precios/",
+  "verificat": "2026-12-22"
+ },
+ "requisits": [
+  {
+   "text": "Llicència federativa en vigor",
+   "font": "https://golfbarcelona.com/normativa/",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Sabates de golf sense claus metàl·lics",
+   "font": "https://golfbarcelona.com/normativa/",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Sense texans blaus, xandall, samarretes ni roba de bany",
+   "font": "https://golfbarcelona.com/normativa/",
+   "verificat": "2026-12-22"
+  }
+ ],
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.0,
+   "sobre": 10,
+   "opinions": 130,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-barcelona",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

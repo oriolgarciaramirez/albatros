@@ -217,6 +217,7 @@
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/fontanals-golf",
   "https://www.catgolf.com/ca/camps/fontanals-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/fontanals-golf-de-cerdanya",
   "https://www.openstreetmap.org/relation/7566056"
  ],
  "recorreguts": [
@@ -1281,5 +1282,15 @@
   "horaris": true,
   "posicions": true
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.1,
+   "sobre": 10,
+   "opinions": 47,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/fontanals-golf-de-cerdanya",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

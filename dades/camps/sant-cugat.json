@@ -11,7 +11,7 @@
  "telefon": "936 743 908",
  "correu": "recepcion@golfsantcugat.com",
  "web": "https://golfsantcugat.com/",
- "enllacReserva": null,
+ "enllacReserva": "https://open.teeone.golf/es/santcugat/disponibilidad",
  "horaris": null,
  "preus": [],
  "serveis": [
@@ -66,7 +66,8 @@
  "fonts": [
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/club-de-golf-sant-cugat",
-  "https://www.catgolf.com/ca/camps/sant-cugat-club-de-golf"
+  "https://www.catgolf.com/ca/camps/sant-cugat-club-de-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-sant-cugat"
  ],
  "recorreguts": [
   {
@@ -1605,5 +1606,15 @@
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.4,
+   "sobre": 10,
+   "opinions": 14,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-sant-cugat",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

@@ -18,6 +18,7 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
   if (c.estat !== 'obert' && !c.estatNota) err("un camp tancat o no verificat necessita estatNota");
   if (new Set(c.preus.map((p) => p.id)).size !== c.preus.length) err('hi ha preus amb id repetit');
   for (const p of c.preus) if (!c.fonts.includes(p.font)) err(`la font del preu ${p.id} no és a la llista de fonts`);
+  for (const x of [...(c.requisits ?? []), ...(c.valoracions ?? []), ...(c.preuVariable ? [c.preuVariable] : [])]) if (!c.fonts.includes(x.font)) err(`font ${x.font} no és a la llista de fonts`);
   for (const r of c.recorreguts) {
     const n = r.forats.length, on = `recorregut ${r.nom}`;
     if (recs.has(r.id)) err(`${on}: id repetit`);
@@ -45,7 +46,7 @@ for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
     }
   }
   res[c.tipus]++; res[c.estat]++;
-  const gf = c.preus.some((p) => p.categoria === 'greenfee');
+  const gf = c.preus.some((p) => p.categoria === 'greenfee' && !p.orientatiu);
   if (c.recorreguts.length) res.tecnica++;
   if (gf) res.preus++;
   if (c.telefon && c.web && c.recorreguts.length && gf && c.horaris) res.completes.push(c.nom);

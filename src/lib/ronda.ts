@@ -1,6 +1,7 @@
 import type { Forat, Jugador, Recorregut, ResultatForat, Ronda, Tee } from '../tipus';
 import { arrodoneix, copsRebuts, diferencial, indexosRelatius, puntsStableford, resultatAjustat } from './handicap';
 import { tr } from './i18n';
+import { nomPal } from './pals';
 
 export const parForat = (f: Forat, tee: Tee) => tee.parPerForat?.[f.numero - 1] ?? f.par;
 export const indexForat = (f: Forat, tee: Tee) => tee.handicapPerForat?.[f.numero - 1] ?? f.handicap;
@@ -131,7 +132,7 @@ export const csvRonda = (r: Ronda): string => {
     const x = troba(r, j.id, f.numero);
     L.push([j.nom, f.numero, f.par, indexForat(f.forat, r.copia.tee), f.metres, x?.cops ?? null, siNo(x?.aixecada ?? false),
       jugat(x) ? puntsStableford(x.cops, x.aixecada, f.par, copsRebuts(j.handicapJoc, f.index, fs.length)) : null,
-      x?.putts ?? null, x?.carrer ? ({ esquerra: tr`esquerra`, centre: tr`centre`, dreta: tr`dreta` })[x.carrer] : null, siNo(gir(x, f.par)), siNo(x?.bunker ?? null), x?.penalitats ?? null, x?.palSortida ?? null].map(esc).join(';'));
+      x?.putts ?? null, x?.carrer ? ({ esquerra: tr`esquerra`, centre: tr`centre`, dreta: tr`dreta` })[x.carrer] : null, siNo(gir(x, f.par)), siNo(x?.bunker ?? null), x?.penalitats ?? null, x?.palSortida ? nomPal({ nom: x.palSortida }) : null].map(esc).join(';'));
   }
   // BOM perquè Excel i Numbers llegeixin bé els accents
   return '\uFEFF' + L.join('\r\n') + '\r\n';

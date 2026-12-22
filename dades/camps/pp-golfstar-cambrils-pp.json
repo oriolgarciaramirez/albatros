@@ -17,7 +17,68 @@
   "font": "https://golfstarcambrils.se/",
   "verificat": "2026-12-22"
  },
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 20,
+   "nota": null,
+   "font": "https://golfstarcambrils.se/spela/",
+   "verificat": "2026-12-22",
+   "id": "pp-golfstar-cambrils-pp-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 18,
+   "nota": null,
+   "font": "https://golfstarcambrils.se/spela/",
+   "verificat": "2026-12-22",
+   "id": "pp-golfstar-cambrils-pp-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 12,
+   "nota": null,
+   "font": "https://golfstarcambrils.se/spela/",
+   "verificat": "2026-12-22",
+   "id": "pp-golfstar-cambrils-pp-2"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 4,
+   "nota": null,
+   "font": "https://golfstarcambrils.se/spela/",
+   "verificat": "2026-12-22",
+   "id": "pp-golfstar-cambrils-pp-3"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 8,
+   "nota": null,
+   "font": "https://golfstarcambrils.se/spela/",
+   "verificat": "2026-12-22",
+   "id": "pp-golfstar-cambrils-pp-4"
+  }
+ ],
  "serveis": [],
  "fotos": [],
  "reglesLocals": null,
@@ -49,16 +110,40 @@
  "verificat": "2026-12-22",
  "fonts": [
   "https://golfstarcambrils.se/",
+  "https://golfstarcambrils.se/spela/",
   "https://nominatim.openstreetmap.org/",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-cambrils-pitch-putt",
   "https://www.pitch.cat/camps/index.php#225"
  ],
  "recorreguts": [],
  "completesa": {
   "contacte": true,
   "tecnica": false,
-  "preus": false,
+  "preus": true,
   "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "requisits": [
+  {
+   "text": "Cal reservar amb un compte de Golfmanager",
+   "font": "https://golfstarcambrils.se/spela/",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Només es fan rondes de 18 forats",
+   "font": "https://golfstarcambrils.se/spela/",
+   "verificat": "2026-12-22"
+  }
+ ],
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.0,
+   "sobre": 10,
+   "opinions": 4,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-cambrils-pitch-putt",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

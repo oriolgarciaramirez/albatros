@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useMemo, useState } from 'react';
 import type { Punt } from '../tipus';
 import { bd } from '../lib/bd';
-import { FILTRE_BUIT, filtraCamps, preuReferencia, type FiltreCamps, type Fila as FilaCamp, type Ordre } from '../lib/camps';
+import { FILTRE_BUIT, filtraCamps, esOrientatiu, preuReferencia, type FiltreCamps, type Fila as FilaCamp, type Ordre } from '../lib/camps';
 import { distancia } from '../lib/geo';
 import { euros, km, plural } from '../lib/format';
 import { textErrorUbicacio, ubicacioPuntual, ultimaUbicacio, useCamps, useConnexio } from '../lib/ganxos';
@@ -70,7 +70,7 @@ export function Camps() {
       <div className="eines">
         <Segment etiqueta={tr`Vista`} opcions={[{ v: 'llista', t: tr`Llista` }, { v: 'mapa', t: tr`Mapa` }]} valor={vista} onCanvi={setVista} />
         <button className="rodo" onClick={() => setF({ ...f, preferits: !f.preferits })} aria-pressed={f.preferits} aria-label={tr`Només preferits`}><Icona nom="estrella" ple={f.preferits} /></button>
-        <button className="rodo" onClick={() => setFull(true)} aria-label={tr`Filtres${actius ? `, ${actius} actius` : ''}`} aria-pressed={actius > 0}><Icona nom="filtre" />{actius > 0 && <b>{actius}</b>}</button>
+        <button className="rodo" onClick={() => setFull(true)} aria-label={actius ? tr`Filtres, ${actius} actius` : tr`Filtres`} aria-pressed={actius > 0}><Icona nom="filtre" />{actius > 0 && <b>{actius}</b>}</button>
       </div>
       {actius > 0 && (
         <div className="xips" role="group" aria-label={tr`Filtres actius`}>
@@ -84,7 +84,7 @@ export function Camps() {
           <>
             {!conn && <Avis>{tr`Sense connexió: només es veuen les zones del mapa que ja has visitat.`}</Avis>}
             <Suspense fallback={<Carregant text={tr`Carregant el mapa…`} />}><MapaCamps files={llista} jo={jo} onUbica={ubica} /></Suspense>
-            <p className="nota" style={{ marginTop: 8 }}>{plural(llista.length, tr`camp`, tr`camps`)}{tr`. G: golf. P: pitch and putt. En gris, tancats o no verificats.`}</p>
+            <p className="nota" style={{ marginTop: 8 }}>{plural(llista.length, tr`camp`, tr`camps`)}. {tr`G: golf. P: pitch and putt. En gris, tancats o sense confirmar.`}</p>
           </>
         ) : (
           <>
@@ -94,7 +94,7 @@ export function Camps() {
                 <div className="fila-doble" key={c.id}>
                   <Fila a={`/camps/${c.id}`} cap={false} titol={c.nom}
                     detall={<>{c.municipi} · {c.tipus === 'golf' ? tr`Golf` : tr`P&P`}{c.nombreForats ? `, ${tr`${c.nombreForats} forats`}` : ''} <EtiquetaEstat estat={c.estat} /></>}
-                    valor={<small className="xifra">{metres !== null && <>{km(metres)}<br /></>}{preu !== null ? tr`des de ${euros(preu)}` : metres === null ? '' : tr`Sense preu`}</small>} />
+                    valor={<small className="xifra">{metres !== null && <>{km(metres)}<br /></>}{preu !== null ? tr`des de ${(esOrientatiu(c, preus?.filter((p) => p.campId === c.id)) ? '≈ ' : '') + euros(preu)}` : metres === null ? '' : tr`Sense preu`}</small>} />
                   <Estrella campId={c.id} nom={c.nom} preferit={preferit} />
                 </div>
               ))}

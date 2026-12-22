@@ -10,7 +10,7 @@
  "lng": 2.245222,
  "telefon": "93 395 27 79",
  "correu": "castillogodmar@telefonica.net",
- "web": "http://www.pitchandputt-badalona.com",
+ "web": null,
  "enllacReserva": null,
  "horaris": null,
  "preus": [],
@@ -20,7 +20,7 @@
  "gespa": null,
  "greens": null,
  "estat": "obert",
- "estatNota": null,
+ "estatNota": "El web del club no respon. No l'enllacem.",
  "afiliacio": [
   "FCPP"
  ],
@@ -49,7 +49,7 @@
  ],
  "recorreguts": [],
  "completesa": {
-  "contacte": true,
+  "contacte": false,
   "tecnica": false,
   "preus": false,
   "horaris": false,

@@ -45,6 +45,7 @@
  "verificat": "2026-12-22",
  "fonts": [
   "https://nominatim.openstreetmap.org/",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/pitch-and-putt-sant-cebri%C3%A0",
   "https://www.openstreetmap.org/way/845807107",
   "https://www.pitch.cat/camps/index.php#144"
  ],
@@ -56,5 +57,15 @@
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "centre"
+ "puntCoordenades": "centre",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.7,
+   "sobre": 10,
+   "opinions": 10,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/pitch-and-putt-sant-cebri%C3%A0",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

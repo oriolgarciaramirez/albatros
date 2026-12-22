@@ -199,6 +199,7 @@
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/golf-costa-daurada",
   "https://www.catgolf.com/ca/camps/golf-costa-daurada",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-costa-daurada",
   "https://www.openstreetmap.org/way/268412621"
  ],
  "recorreguts": [
@@ -570,5 +571,15 @@
   "horaris": false,
   "posicions": true
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.9,
+   "sobre": 10,
+   "opinions": 136,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-costa-daurada",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

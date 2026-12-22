@@ -44,6 +44,7 @@
  "fonts": [
   "https://nominatim.openstreetmap.org/",
   "https://www.3cat.cat/3catinfo/lajuntament-de-matadepera-aprova-tancar-el-camp-de-golf-municipal-amb-una-ajustada-votacio/noticia/3333051/",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/camp-de-golf-municipal-de-matadepera",
   "https://www.openstreetmap.org/relation/7117935"
  ],
  "recorreguts": [],
@@ -54,5 +55,15 @@
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "centre"
+ "puntCoordenades": "centre",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.0,
+   "sobre": 10,
+   "opinions": 6,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/camp-de-golf-municipal-de-matadepera",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

@@ -11,9 +11,36 @@
  "telefon": "972 760 450",
  "correu": "golf@empordagolf.com",
  "web": "https://empordagolf.com",
- "enllacReserva": null,
+ "enllacReserva": "https://eu.golfmanager.com/emporda",
  "horaris": null,
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 82,
+   "nota": "Preu d'una guia de golf, no del club. Confirma'l abans d'anar-hi",
+   "font": "https://www.1golf.eu/en/club/emporda-golf-club",
+   "verificat": "2026-12-22",
+   "id": "emporda-0",
+   "orientatiu": true
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Passi de dia",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 149,
+   "nota": "Preu d'una guia de golf, no del club. Confirma'l abans d'anar-hi",
+   "font": "https://www.1golf.eu/en/club/emporda-golf-club",
+   "verificat": "2026-12-22",
+   "id": "emporda-1",
+   "orientatiu": true
+  }
+ ],
  "serveis": [
   "Camp de pràctiques",
   "Pitching green",
@@ -68,7 +95,10 @@
  "fonts": [
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/emporda-golf-club",
-  "https://www.catgolf.com/ca/camps/emporda-golf-resort"
+  "https://www.1golf.eu/en/club/emporda-golf-club",
+  "https://www.catgolf.com/ca/camps/emporda-golf-resort",
+  "https://www.empordagolf.com/en/faqs",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/empord%C3%A0-golf-resort"
  ],
  "recorreguts": [
   {
@@ -2535,9 +2565,36 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
+  "preus": true,
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "requisits": [
+  {
+   "text": "Hàndicap màxim de 36, amb certificat",
+   "font": "https://www.empordagolf.com/en/faqs",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Polo obligatori. Sense texans, xandall ni roba de bany",
+   "font": "https://www.empordagolf.com/en/faqs",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Sabates de golf sense claus metàl·lics",
+   "font": "https://www.empordagolf.com/en/faqs",
+   "verificat": "2026-12-22"
+  }
+ ],
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.3,
+   "sobre": 10,
+   "opinions": 611,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/empord%C3%A0-golf-resort",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

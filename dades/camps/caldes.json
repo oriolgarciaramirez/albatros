@@ -265,7 +265,8 @@
   "https://golfdecaldes.com/tarifas/",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/golf-de-caldes",
-  "https://www.catgolf.com/ca/camps/caldes-golf-de"
+  "https://www.catgolf.com/ca/camps/caldes-golf-de",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-de-caldes"
  ],
  "recorreguts": [
   {
@@ -602,5 +603,15 @@
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.0,
+   "sobre": 10,
+   "opinions": 13,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-de-caldes",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

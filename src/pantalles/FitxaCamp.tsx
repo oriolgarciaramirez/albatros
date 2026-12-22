@@ -151,11 +151,11 @@ function Preus({ camp: c }: { camp: Camp }) {
   const [full, setFull] = useState(false);
   const gf = c.preus.filter((p) => p.categoria === 'greenfee'), ll = c.preus.filter((p) => p.categoria === 'lloguer');
   const temporades = [...new Set(gf.map((p) => p.temporada))];
-  const fila = (p: Preu) => <Fila key={p.id} titol={td(p.concepte)} detall={[p.forats && tr`${p.forats} forats`, p.categoria === 'greenfee' && dia(p.dia), p.nota && td(p.nota)].filter(Boolean).join(' · ') || undefined} valor={<b className="xifra" style={{ color: 'var(--text)' }}>{euros(p.importEur)}</b>} />;
+  const fila = (p: Preu) => <Fila key={p.id} titol={td(p.concepte)} detall={[p.forats && tr`${p.forats} forats`, p.categoria === 'greenfee' && dia(p.dia), p.nota && td(p.nota)].filter(Boolean).join(' · ') || undefined} valor={<b className="xifra" style={{ color: 'var(--text)' }}>{p.orientatiu && '≈ '}{euros(p.importEur)}</b>} />;
   return (
     <>
       {temporades.map((t, i) => <Grup key={t ?? ''} titol={i === 0 ? tr`Preus per jugar` : undefined}>{t && <Fila titol={<small style={{ color: 'var(--text2)' }}>{td(t)}</small>} />}{gf.filter((p) => p.temporada === t).map(fila)}</Grup>)}
-      {!gf.length && <Grup titol={tr`Preus per jugar`} farcit>{nd()}. {tr`Truca al club o apunta el preu que et diguin.`}</Grup>}
+      {!gf.length && <Grup titol={tr`Preus per jugar`} farcit>{c.preuVariable ? tr`El preu canvia segons el dia i l'hora, i surt quan reserves.` : <>{nd()}. {tr`Truca al club o apunta el preu que et diguin.`}</>}</Grup>}
       <Grup titol={propis.length ? tr`Els teus preus` : undefined}>
         {propis.map((p) => <Fila key={p.id} titol={p.concepte} detall={tr`Apuntat el ${data(p.quan)}`} valor={<><b className="xifra" style={{ color: 'var(--text)' }}>{euros(p.importEur)}</b> <button className="rodo" aria-label={tr`Esborra ${p.concepte}`} onClick={() => void bd.preus.delete(p.id)}><Icona nom="paperera" mida={18} /></button></>} />)}
         <Fila icona="llapis" titol={tr`Apunta un preu`} onClick={() => setFull(true)} />

@@ -21,8 +21,10 @@ export function aplicaCorreccions(r: Recorregut, cs: CorreccioPosicions[]): Reco
 }
 export const BUIDES: Posicions = { tee: null, entrada: null, centre: null, fons: null, obstacles: [] };
 
-const REDUIT = /^(federat|sènior|majors|júnior|menors|infantil|twilight|early|all you|dia del|dilluns)|tard|a partir|jugador/i;
+const REDUIT = /^(federat|dones|sènior|majors|júnior|menors|infantil|twilight|early|all you|dia del|dilluns)|tard|a partir|jugador/i;
 export const esGreenFee = (p: Pick<CorreccioPreu, 'tipus' | 'concepte'>) => (p.tipus ? p.tipus === 'greenfee' : /green\s*-?fee/i.test(p.concepte));
+/** El preu de referència ve d'una guia i no del club? */
+export const esOrientatiu = (c: Camp, propis: Pick<CorreccioPreu, 'tipus' | 'concepte'>[] = []) => !propis.some(esGreenFee) && c.preus.some((p) => p.categoria === 'greenfee') && c.preus.filter((p) => p.categoria === 'greenfee').every((p) => p.orientatiu);
 /** Green fee general més barat publicat (18 forats si n'hi ha). null si no hi ha cap preu: mai zero. */
 export function preuReferencia(c: Camp, propis: Pick<CorreccioPreu, 'importEur' | 'tipus' | 'concepte'>[] = []): number | null {
   // Un buggy o una tarifa de júnior apuntats per l'usuari no són el preu de jugar

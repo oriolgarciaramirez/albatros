@@ -121,7 +121,8 @@
   "http://golflaroqueta.com/index.php/tarifes",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/golf-la-roqueta",
-  "https://www.catgolf.com/ca/camps/la-roqueta-golf"
+  "https://www.catgolf.com/ca/camps/la-roqueta-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-la-roqueta"
  ],
  "recorreguts": [
   {
@@ -442,5 +443,15 @@
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.7,
+   "sobre": 10,
+   "opinions": 6,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-la-roqueta",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

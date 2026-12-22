@@ -113,7 +113,8 @@
   "https://golfmoia.com/tarifas/",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/club-de-golf-montbru-moia",
-  "https://www.catgolf.com/ca/camps/montbru-moia-club-de-golf"
+  "https://www.catgolf.com/ca/camps/montbru-moia-club-de-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-moia"
  ],
  "recorreguts": [
   {
@@ -394,5 +395,15 @@
   "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.7,
+   "sobre": 10,
+   "opinions": 7,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-moia",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

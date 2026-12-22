@@ -89,6 +89,32 @@
    "font": "https://golftorremirona.com/tarifas/alquileres-y-servicios/",
    "verificat": "2026-12-22",
    "id": "torremirona-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Gener, febrer, novembre i desembre",
+   "importEur": 107,
+   "nota": "Preu d'una guia de golf, no del club. Confirma'l abans d'anar-hi",
+   "font": "https://www.1golf.eu/en/club/torremirona-golf-club/",
+   "verificat": "2026-12-22",
+   "id": "torremirona-6",
+   "orientatiu": true
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, fins a 18 anys",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Gener, febrer, novembre i desembre",
+   "importEur": 35,
+   "nota": "Preu d'una guia de golf, no del club. Confirma'l abans d'anar-hi",
+   "font": "https://www.1golf.eu/en/club/torremirona-golf-club/",
+   "verificat": "2026-12-22",
+   "id": "torremirona-7",
+   "orientatiu": true
   }
  ],
  "serveis": [
@@ -134,7 +160,9 @@
   "https://golftorremirona.com/tarifas/alquileres-y-servicios/",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/torremirona-golf-club",
-  "https://www.catgolf.com/ca/camps/torremirona-golf-club"
+  "https://www.1golf.eu/en/club/torremirona-golf-club/",
+  "https://www.catgolf.com/ca/camps/torremirona-golf-club",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/torremirona-golf-&-spa-resort"
  ],
  "recorreguts": [
   {
@@ -523,9 +551,19 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
+  "preus": true,
   "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.9,
+   "sobre": 10,
+   "opinions": 393,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/torremirona-golf-&-spa-resort",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

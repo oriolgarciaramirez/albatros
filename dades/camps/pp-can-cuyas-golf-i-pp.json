@@ -188,6 +188,7 @@
   "https://rfegolf.es/club/can-cuyas-golf",
   "https://www.cancuyasclub.com/Tarifas.html",
   "https://www.catgolf.com/ca/camps/can-cuyas-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/can-cuy%C3%A0s-golf",
   "https://www.pitch.cat/camps/index.php#153"
  ],
  "recorreguts": [
@@ -683,5 +684,15 @@
   "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.9,
+   "sobre": 10,
+   "opinions": 4,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/can-cuy%C3%A0s-golf",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

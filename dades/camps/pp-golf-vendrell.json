@@ -13,7 +13,116 @@
  "web": "https://pitchandputtvendrell.es/",
  "enllacReserva": null,
  "horaris": null,
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 17,
+   "nota": null,
+   "font": "https://pitchandputtvendrell.es/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-vendrell-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://pitchandputtvendrell.es/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-vendrell-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 12,
+   "nota": null,
+   "font": "https://pitchandputtvendrell.es/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-vendrell-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 17,
+   "nota": null,
+   "font": "https://pitchandputtvendrell.es/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-vendrell-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Happy hour, 12 h",
+   "forats": null,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 17,
+   "nota": null,
+   "font": "https://pitchandputtvendrell.es/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-vendrell-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior",
+   "forats": null,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 14,
+   "nota": null,
+   "font": "https://pitchandputtvendrell.es/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-vendrell-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Dones, dilluns",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 14,
+   "nota": null,
+   "font": "https://pitchandputtvendrell.es/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-vendrell-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 2,
+   "nota": null,
+   "font": "https://pitchandputtvendrell.es/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-vendrell-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pals, amb bossa",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 3,
+   "nota": null,
+   "font": "https://pitchandputtvendrell.es/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-vendrell-8"
+  }
+ ],
  "serveis": [],
  "fotos": [],
  "reglesLocals": {
@@ -49,6 +158,8 @@
  "verificat": "2026-12-22",
  "fonts": [
   "https://nominatim.openstreetmap.org/",
+  "https://pitchandputtvendrell.es/tarifas/",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/pitch-and-putt-vendrell",
   "https://www.openstreetmap.org/way/223261702",
   "https://www.pitch.cat/camps/index.php#140"
  ],
@@ -56,9 +167,19 @@
  "completesa": {
   "contacte": true,
   "tecnica": false,
-  "preus": false,
+  "preus": true,
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "centre"
+ "puntCoordenades": "centre",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.4,
+   "sobre": 10,
+   "opinions": 4,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/pitch-and-putt-vendrell",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

@@ -232,6 +232,7 @@
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/club-de-golf-terramar",
   "https://www.catgolf.com/ca/camps/terramar-club-de-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-terramar",
   "https://www.openstreetmap.org/relation/3344592"
  ],
  "recorreguts": [
@@ -1453,5 +1454,37 @@
   "horaris": true,
   "posicions": true
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "requisits": [
+  {
+   "text": "Llicència federativa en vigor o targeta de hàndicap",
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Un visitant hi pot jugar 6 vegades a l'any com a màxim",
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Sabates de golf sense claus metàl·lics",
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Roba de golf. Sense xandall, samarretes ni roba de bany",
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22"
+  }
+ ],
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.5,
+   "sobre": 10,
+   "opinions": 75,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-terramar",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

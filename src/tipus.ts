@@ -50,6 +50,8 @@ export type Preu = Procedencia & {
   temporada: string | null;
   importEur: number;
   nota: string | null;
+  /** D'una guia externa, no del club: es mostra amb ≈ i un avís */
+  orientatiu?: boolean;
 };
 export type Foto = { url: string; autor: string; llicencia: string; font: string };
 export type EstatCamp = 'obert' | 'tancat' | 'no_verificat';
@@ -87,6 +89,8 @@ export type Camp = {
   manual?: boolean;
   /** Què demana el club per jugar-hi: hàndicap, llicència, reserva, roba… */
   requisits?: (Procedencia & { text: string })[];
+  /** El club canvia el preu segons el dia i l'hora i només l'ensenya en reservar */
+  preuVariable?: Procedencia;
   /** Puntuació mitjana d'una plataforma d'opinions, amb nom i data. Mai la nostra */
   valoracions?: (Procedencia & { plataforma: string; nota: number; sobre: number; opinions: number | null })[];
 };

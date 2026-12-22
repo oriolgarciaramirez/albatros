@@ -12,7 +12,11 @@
  "correu": "info.teia@accura.es",
  "web": "https://clubsaccura.es/teia",
  "enllacReserva": null,
- "horaris": null,
+ "horaris": {
+  "text": "Dilluns a divendres de 8:00 a 23:00. Dissabte, diumenge i festius de 8:00 a 21:30. És l'horari del club.",
+  "font": "https://clubsaccura.es/teia",
+  "verificat": "2026-12-22"
+ },
  "preus": [],
  "serveis": [],
  "fotos": [],
@@ -44,6 +48,7 @@
  },
  "verificat": "2026-12-22",
  "fonts": [
+  "https://clubsaccura.es/teia",
   "https://nominatim.openstreetmap.org/",
   "https://www.pitch.cat/camps/index.php#170"
  ],
@@ -52,7 +57,7 @@
   "contacte": true,
   "tecnica": false,
   "preus": false,
-  "horaris": false,
+  "horaris": true,
   "posicions": false
  },
  "puntCoordenades": "club"

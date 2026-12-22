@@ -11,6 +11,7 @@
     "valida": "node eines/valida-camps.mjs",
     "test": "vitest run --dir tests",
     "textos": "node eines/textos.mjs",
+    "enllacos": "node eines/enllacos.mjs",
     "regles": "vitest run --dir regles",
     "e2e": "playwright test"
   },

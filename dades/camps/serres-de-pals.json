@@ -71,7 +71,8 @@
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/golf-playa-de-pals",
   "https://serresdepals.com/contactar/",
-  "https://www.catgolf.com/ca/camps/serres-de-pals"
+  "https://www.catgolf.com/ca/camps/serres-de-pals",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-serres-de-pals"
  ],
  "recorreguts": [
   {
@@ -734,5 +735,15 @@
   "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.4,
+   "sobre": 10,
+   "opinions": 43,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-serres-de-pals",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

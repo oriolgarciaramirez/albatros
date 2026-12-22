@@ -48,6 +48,7 @@
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/golf-lleida-country-club",
   "https://www.catgolf.com/ca/camps/raimat-golf-club",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-lleida-country-club",
   "https://www.openstreetmap.org/relation/1643090"
  ],
  "recorreguts": [
@@ -1194,5 +1195,15 @@
   "horaris": false,
   "posicions": true
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.1,
+   "sobre": 10,
+   "opinions": 16,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-lleida-country-club",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

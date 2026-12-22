@@ -23,7 +23,7 @@ export async function obtePrevisio(p: Punt, forca = false): Promise<{ previsio: 
     const ctl = new AbortController();
     const t = setTimeout(() => ctl.abort(), 12000);
     const r = await fetch(`${URL_API}?${q}`, { signal: ctl.signal }).finally(() => clearTimeout(t));
-    if (!r.ok) throw new Error(tr`Open-Meteo ${r.status}`);
+    if (!r.ok) throw new Error(`Open-Meteo ${r.status}`);
     const previsio = llegeixResposta(clau, await r.json());
     await bd.meteo.put(previsio);
     return { previsio, deCau: false };
@@ -35,7 +35,7 @@ export async function obtePrevisio(p: Punt, forca = false): Promise<{ previsio: 
 
 export function llegeixResposta(clau: string, j: any, ara = new Date()): Previsio {
   const h = j.hourly, d = j.daily;
-  if (!h?.time?.length || !d?.time?.length) throw new Error(tr`Resposta inesperada`);
+  if (!h?.time?.length || !d?.time?.length) throw new Error('resposta inesperada');
   return {
     clau, obtinguda: ara.toISOString(),
     hores: h.time.map((hora: string, i: number) => ({ hora, temp: h.temperature_2m[i], probPluja: h.precipitation_probability[i] ?? null, pluja: h.precipitation[i] ?? 0, vent: h.wind_speed_10m[i], ratxa: h.wind_gusts_10m[i], direccio: h.wind_direction_10m[i], codi: h.weather_code[i] })).filter((x: HoraMeteo) => x.temp !== null && x.vent !== null),

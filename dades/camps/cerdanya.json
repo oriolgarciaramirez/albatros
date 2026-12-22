@@ -213,6 +213,7 @@
   "https://rcgcerdanya.com/es/tarifas",
   "https://rfegolf.es/club/real-club-de-golf-de-cerdana",
   "https://www.catgolf.com/ca/camps/real-club-de-golf-de-cerdanya",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/real-club-de-golf-de-cerda%C3%B1a",
   "https://www.openstreetmap.org/relation/13936370"
  ],
  "recorreguts": [
@@ -2896,5 +2897,15 @@
   "horaris": false,
   "posicions": true
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.7,
+   "sobre": 10,
+   "opinions": 28,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/real-club-de-golf-de-cerda%C3%B1a",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

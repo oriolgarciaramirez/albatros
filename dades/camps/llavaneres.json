@@ -11,9 +11,98 @@
  "telefon": "937 926 227",
  "correu": "club@golfllavaneras.com",
  "web": "https://golfllavaneras.com",
- "enllacReserva": null,
- "horaris": null,
- "preus": [],
+ "enllacReserva": "https://open.teeone.golf/es/llavaneras",
+ "horaris": {
+  "text": "Dilluns tancat, excepte alguns festius i del 27 de juliol al 31 d'agost. Tancat l'1 de gener i el 25 de desembre.",
+  "font": "https://golfllavaneras.com/golf-barcelona/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 140,
+   "nota": null,
+   "font": "https://golfllavaneras.com/golf-barcelona/",
+   "verificat": "2026-12-22",
+   "id": "llavaneres-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 250,
+   "nota": null,
+   "font": "https://golfllavaneras.com/golf-barcelona/",
+   "verificat": "2026-12-22",
+   "id": "llavaneres-1"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 56,
+   "nota": null,
+   "font": "https://golfllavaneras.com/golf-barcelona/",
+   "verificat": "2026-12-22",
+   "id": "llavaneres-2"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 36,
+   "nota": null,
+   "font": "https://golfllavaneras.com/golf-barcelona/",
+   "verificat": "2026-12-22",
+   "id": "llavaneres-3"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 21,
+   "nota": null,
+   "font": "https://golfllavaneras.com/golf-barcelona/",
+   "verificat": "2026-12-22",
+   "id": "llavaneres-4"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret manual",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 10,
+   "nota": null,
+   "font": "https://golfllavaneras.com/golf-barcelona/",
+   "verificat": "2026-12-22",
+   "id": "llavaneres-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pals",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 42,
+   "nota": null,
+   "font": "https://golfllavaneras.com/golf-barcelona/",
+   "verificat": "2026-12-22",
+   "id": "llavaneres-6"
+  }
+ ],
  "serveis": [],
  "fotos": [],
  "reglesLocals": null,
@@ -45,9 +134,11 @@
  },
  "verificat": "2026-12-22",
  "fonts": [
+  "https://golfllavaneras.com/golf-barcelona/",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/club-de-golf-de-llavaneras",
   "https://www.catgolf.com/ca/camps/llavaneras-club-de-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-llavaneras",
   "https://www.openstreetmap.org/way/172545406"
  ],
  "recorreguts": [
@@ -1449,9 +1540,26 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
-  "horaris": false,
+  "preus": true,
+  "horaris": true,
   "posicions": true
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "requisits": [
+  {
+   "text": "Llicència federativa en vigor o targeta de hàndicap",
+   "font": "https://golfllavaneras.com/golf-barcelona/",
+   "verificat": "2026-12-22"
+  }
+ ],
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.0,
+   "sobre": 10,
+   "opinions": 160,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-llavaneras",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

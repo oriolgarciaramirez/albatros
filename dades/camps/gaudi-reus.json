@@ -11,9 +11,40 @@
  "telefon": "977 752 725",
  "correu": "reservas@gaudigolfclub.com",
  "web": "https://gaudigolfclub.com/",
- "enllacReserva": null,
- "horaris": null,
- "preus": [],
+ "enllacReserva": "https://eu.golfmanager.com/gaudi",
+ "horaris": {
+  "text": "Estiu: cada dia de 8:00 a 20:30. Hivern: cada dia de 8:00 a 18:00.",
+  "font": "https://www.gaudigolfclub.com/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 50,
+   "nota": "Preu d'una guia de golf, no del club. Confirma'l abans d'anar-hi",
+   "font": "https://www.1golf.eu/en/club/gaudi-reus-golf-club/",
+   "verificat": "2026-12-22",
+   "id": "gaudi-reus-0",
+   "orientatiu": true
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 60,
+   "nota": "Preu d'una guia de golf, no del club. Confirma'l abans d'anar-hi",
+   "font": "https://www.1golf.eu/en/club/gaudi-reus-golf-club/",
+   "verificat": "2026-12-22",
+   "id": "gaudi-reus-1",
+   "orientatiu": true
+  }
+ ],
  "serveis": [],
  "fotos": [],
  "reglesLocals": null,
@@ -47,7 +78,10 @@
  "fonts": [
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/gaudi-golf-club",
-  "https://www.catgolf.com/ca/camps/gaudi-reus-golf-club"
+  "https://www.1golf.eu/en/club/gaudi-reus-golf-club/",
+  "https://www.catgolf.com/ca/camps/gaudi-reus-golf-club",
+  "https://www.gaudigolfclub.com/",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/gaud%C3%AD-golf-club"
  ],
  "recorreguts": [
   {
@@ -436,9 +470,19 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
-  "horaris": false,
+  "preus": true,
+  "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.4,
+   "sobre": 10,
+   "opinions": 94,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/gaud%C3%AD-golf-club",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

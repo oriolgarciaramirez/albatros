@@ -191,6 +191,7 @@
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/golf-montanya",
   "https://www.catgolf.com/ca/camps/montanya-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-montany%C3%A0",
   "https://www.openstreetmap.org/relation/6370687"
  ],
  "recorreguts": [
@@ -696,5 +697,15 @@
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "centre"
+ "puntCoordenades": "centre",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.5,
+   "sobre": 10,
+   "opinions": 123,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-montany%C3%A0",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

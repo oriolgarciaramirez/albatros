@@ -234,6 +234,7 @@
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/la-roca-golf",
   "https://www.catgolf.com/ca/camps/la-roca-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/la-roca-golf",
   "https://www.openstreetmap.org/relation/10365099"
  ],
  "recorreguts": [
@@ -1600,5 +1601,15 @@
   "horaris": false,
   "posicions": true
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.6,
+   "sobre": 10,
+   "opinions": 45,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/la-roca-golf",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

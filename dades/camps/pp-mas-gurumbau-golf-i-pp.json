@@ -12,8 +12,169 @@
  "correu": "info@masgurumbau.com",
  "web": "https://www.masgurumbau.com",
  "enllacReserva": null,
- "horaris": null,
- "preus": [],
+ "horaris": {
+  "text": "Dilluns a dissabte de 9:00 a 20:00. Diumenge de 9:00 a 19:00.",
+  "font": "https://www.masgurumbau.com/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "No federat P&P",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 16,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "No federat P&P",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "No federat P&P",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 13,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "No federat P&P",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 17,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat P&P",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat P&P",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 21,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat P&P",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 12,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-6"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat P&P",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 16,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-7"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "A partir del migdia",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 18,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-8"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "A partir del migdia",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-9"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior amb llicència de P&P, dimecres",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 13,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-10"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 5,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-11"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 2,
+   "nota": null,
+   "font": "https://www.masgurumbau.com/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-gurumbau-golf-i-pp-12"
+  }
+ ],
  "serveis": [],
  "fotos": [],
  "reglesLocals": null,
@@ -45,6 +206,8 @@
  "verificat": "2026-12-22",
  "fonts": [
   "https://nominatim.openstreetmap.org/",
+  "https://www.masgurumbau.com/",
+  "https://www.masgurumbau.com/tarifes/",
   "https://www.openstreetmap.org/relation/7935389",
   "https://www.pitch.cat/camps/index.php#178"
  ],
@@ -52,9 +215,21 @@
  "completesa": {
   "contacte": true,
   "tecnica": false,
-  "preus": false,
-  "horaris": false,
+  "preus": true,
+  "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "centre"
+ "puntCoordenades": "centre",
+ "requisits": [
+  {
+   "text": "No cal llicència ni ser soci",
+   "font": "https://www.masgurumbau.com/",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Roba còmoda i calçat esportiu que no rellisqui",
+   "font": "https://www.masgurumbau.com/",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

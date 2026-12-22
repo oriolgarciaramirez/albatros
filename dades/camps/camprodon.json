@@ -261,7 +261,8 @@
   "https://golfcamprodon.com/tarifes/",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/club-de-golf-camprodon",
-  "https://www.catgolf.com/ca/camps/camprodon-club-de-golf"
+  "https://www.catgolf.com/ca/camps/camprodon-club-de-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-golf-camprod%C3%B3n"
  ],
  "recorreguts": [
   {
@@ -542,5 +543,15 @@
   "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.9,
+   "sobre": 10,
+   "opinions": 7,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-golf-camprod%C3%B3n",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

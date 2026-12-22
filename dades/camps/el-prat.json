@@ -13,7 +13,21 @@
  "web": "https://realclubdegolfelprat.com",
  "enllacReserva": "https://open.teeone.golf/es/prat/disponibilidad",
  "horaris": null,
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Gener, febrer, juliol, agost i desembre",
+   "importEur": 95,
+   "nota": "Preu d'una guia de golf, no del club. Confirma'l abans d'anar-hi",
+   "font": "https://www.1golf.eu/en/club/real-club-de-golf-el-prat/",
+   "verificat": "2026-12-22",
+   "id": "el-prat-0",
+   "orientatiu": true
+  }
+ ],
  "serveis": [
   "Pitching green",
   "Putting green",
@@ -68,7 +82,10 @@
  "fonts": [
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/real-club-de-golf-el-prat",
-  "https://www.catgolf.com/ca/camps/el-prat-real-club-de-golf"
+  "https://www.1golf.eu/en/club/real-club-de-golf-el-prat/",
+  "https://www.catgolf.com/ca/camps/el-prat-real-club-de-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/real-club-de-golf-el-prat",
+  "https://www.realclubdegolfelprat.com/reglas-de-etiqueta/"
  ],
  "recorreguts": [
   {
@@ -2265,9 +2282,36 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
+  "preus": true,
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "requisits": [
+  {
+   "text": "Llicència federativa en vigor",
+   "font": "https://www.realclubdegolfelprat.com/reglas-de-etiqueta/",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Hàndicap màxim de 36",
+   "font": "https://www.realclubdegolfelprat.com/reglas-de-etiqueta/",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Sabates de golf sense claus metàl·lics",
+   "font": "https://www.realclubdegolfelprat.com/reglas-de-etiqueta/",
+   "verificat": "2026-12-22"
+  }
+ ],
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.5,
+   "sobre": 10,
+   "opinions": 194,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/real-club-de-golf-el-prat",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

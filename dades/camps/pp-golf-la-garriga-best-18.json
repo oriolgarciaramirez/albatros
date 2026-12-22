@@ -163,6 +163,7 @@
   "https://golflagarriga.com/ca/tarifes",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/c-g-la-garriga-rosanes",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/la-garriga-rosanes",
   "https://www.pitch.cat/camps/index.php#190"
  ],
  "recorreguts": [
@@ -388,5 +389,15 @@
   "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.0,
+   "sobre": 10,
+   "opinions": 5,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/la-garriga-rosanes",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

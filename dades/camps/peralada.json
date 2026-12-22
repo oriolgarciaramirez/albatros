@@ -13,7 +13,21 @@
  "web": "https://golfperalada.com",
  "enllacReserva": "https://open.teeone.golf/en/peralada",
  "horaris": null,
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 92,
+   "nota": "Preu d'una guia de golf, no del club. Confirma'l abans d'anar-hi",
+   "font": "https://www.1golf.eu/en/club/golf-club-peralada/",
+   "verificat": "2026-12-22",
+   "id": "peralada-0",
+   "orientatiu": true
+  }
+ ],
  "serveis": [],
  "fotos": [],
  "reglesLocals": null,
@@ -47,7 +61,9 @@
  "fonts": [
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/golf-club-perelada",
+  "https://www.1golf.eu/en/club/golf-club-peralada/",
   "https://www.catgolf.com/ca/camps/peralada-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-peralada",
   "https://www.openstreetmap.org/way/369066655"
  ],
  "recorreguts": [
@@ -945,9 +961,19 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
+  "preus": true,
   "horaris": false,
   "posicions": true
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.2,
+   "sobre": 10,
+   "opinions": 273,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/club-de-golf-peralada",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

@@ -48,6 +48,7 @@
  "fonts": [
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/mas-pages-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/mas-pag%C3%A9s-golf",
   "https://www.pitch.cat/camps/index.php#65"
  ],
  "recorreguts": [
@@ -273,5 +274,15 @@
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 9.3,
+   "sobre": 10,
+   "opinions": 5,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/mas-pag%C3%A9s-golf",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

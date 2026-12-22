@@ -160,6 +160,7 @@
   "https://golfcastello.com/horario/",
   "https://golfcastello.com/tarifas/",
   "https://nominatim.openstreetmap.org/",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/pitch-putt-castello-empuriabrava",
   "https://www.openstreetmap.org/way/938080729",
   "https://www.pitch.cat/camps/index.php#171"
  ],
@@ -171,5 +172,15 @@
   "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.3,
+   "sobre": 10,
+   "opinions": 4,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/pitch-putt-castello-empuriabrava",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

@@ -13,7 +13,152 @@
  "web": "https://camiral.com/ca/",
  "enllacReserva": "https://golf.camiral.com/camiral/consumer/book?area=1&lang=ca",
  "horaris": null,
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Stadium Course, amb buggy",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada baixa: de novembre a febrer",
+   "importEur": 143,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Stadium Course, amb buggy",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Temporada baixa: de novembre a febrer",
+   "importEur": 98,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Tour Course",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada baixa: de novembre a febrer",
+   "importEur": 93,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Tour Course",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Temporada baixa: de novembre a febrer",
+   "importEur": 64,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Stadium Course, amb buggy",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada mitjana: març i de l'1 de juny al 8 de setembre",
+   "importEur": 161,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Stadium Course, amb buggy",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Temporada mitjana: març i de l'1 de juny al 8 de setembre",
+   "importEur": 111,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Tour Course",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada mitjana: març i de l'1 de juny al 8 de setembre",
+   "importEur": 98,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-6"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Tour Course",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Temporada mitjana: març i de l'1 de juny al 8 de setembre",
+   "importEur": 68,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-7"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Stadium Course, amb buggy",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada alta: abril, maig i del 9 de setembre al 31 d'octubre",
+   "importEur": 192,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-8"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Stadium Course, amb buggy",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Temporada alta: abril, maig i del 9 de setembre al 31 d'octubre",
+   "importEur": 129,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-9"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Tour Course",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada alta: abril, maig i del 9 de setembre al 31 d'octubre",
+   "importEur": 117,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-10"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Tour Course",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Temporada alta: abril, maig i del 9 de setembre al 31 d'octubre",
+   "importEur": 81,
+   "nota": null,
+   "font": "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
+   "verificat": "2026-12-22",
+   "id": "camiral-11"
+  }
+ ],
  "serveis": [
   "Pitching green",
   "Putting green",
@@ -64,7 +209,10 @@
  "fonts": [
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/camiral",
+  "https://www.camiral.com/ca/golf/stadium-course",
+  "https://www.camiral.com/media/zg2lpmc0/31-green-fees_2026.pdf",
   "https://www.catgolf.com/ca/camps/camiral",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/camiral",
   "https://www.openstreetmap.org/way/1165605014"
  ],
  "recorreguts": [
@@ -2239,9 +2387,31 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
+  "preus": true,
   "horaris": false,
   "posicions": true
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "requisits": [
+  {
+   "text": "Certificat de hàndicap oficial: màxim 28 els homes i 36 les dones",
+   "font": "https://www.camiral.com/ca/golf/stadium-course",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "No s'hi pot jugar amb samarreta sense mànigues, sandàlies o roba texana",
+   "font": "https://www.camiral.com/ca/golf/stadium-course",
+   "verificat": "2026-12-22"
+  }
+ ],
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.7,
+   "sobre": 10,
+   "opinions": 580,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/camiral",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

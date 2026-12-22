@@ -148,6 +148,7 @@
   "https://nominatim.openstreetmap.org/",
   "https://portaldelrocpitchandputt.com/el-camp/",
   "https://portaldelrocpitchandputt.com/tarifes-2/",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/pitch-putt-portal-del-roc",
   "https://www.pitch.cat/camps/index.php#142"
  ],
  "recorreguts": [
@@ -393,5 +394,15 @@
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 7.6,
+   "sobre": 10,
+   "opinions": 10,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/pitch-putt-portal-del-roc",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

@@ -249,7 +249,8 @@
   "https://golfdepals.com/ca/tarifes/lloguer-material-golf.html",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/golf-playa-de-pals",
-  "https://www.catgolf.com/ca/camps/pals-golf-de"
+  "https://www.catgolf.com/ca/camps/pals-golf-de",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-de-pals"
  ],
  "recorreguts": [
   {
@@ -1024,5 +1025,37 @@
   "horaris": false,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "requisits": [
+  {
+   "text": "Hàndicap oficial del país d'origen",
+   "font": "https://golfdepals.com/ca/tarifes.html",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Sabates de golf sense claus metàl·lics",
+   "font": "https://golfdepals.com/ca/tarifes.html",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Roba de golf. Els homes, polo amb coll o mànigues",
+   "font": "https://golfdepals.com/ca/tarifes.html",
+   "verificat": "2026-12-22"
+  },
+  {
+   "text": "Els menors de 12 anys, acompanyats d'un adult",
+   "font": "https://golfdepals.com/ca/tarifes.html",
+   "verificat": "2026-12-22"
+  }
+ ],
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.1,
+   "sobre": 10,
+   "opinions": 400,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/golf-de-pals",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

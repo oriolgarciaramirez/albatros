@@ -162,7 +162,8 @@
   "http://vallesgolf.com/preus/",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/valles-golf",
-  "https://www.catgolf.com/ca/camps/el-valles-golf"
+  "https://www.catgolf.com/ca/camps/el-valles-golf",
+  "https://www.leadingcourses.com/clubs/europe+spain+catalonia/el-vall%C3%A8s-golf"
  ],
  "recorreguts": [
   {
@@ -1049,5 +1050,15 @@
   "horaris": true,
   "posicions": false
  },
- "puntCoordenades": "club"
+ "puntCoordenades": "club",
+ "valoracions": [
+  {
+   "plataforma": "Leading Courses",
+   "nota": 8.1,
+   "sobre": 10,
+   "opinions": 11,
+   "font": "https://www.leadingcourses.com/clubs/europe+spain+catalonia/el-vall%C3%A8s-golf",
+   "verificat": "2026-12-22"
+  }
+ ]
 }

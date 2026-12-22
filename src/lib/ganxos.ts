@@ -48,8 +48,8 @@ let ultima: Punt | null = llegeixUltima();
 export const ultimaUbicacio = () => ultima;
 export function ubicacioPuntual(): Promise<Punt> {
   return new Promise((ok, no) => {
-    if (!('geolocation' in navigator)) { no(new Error(tr`no_disponible`)); return; }
-    navigator.geolocation.getCurrentPosition((p) => { ultima = { lat: p.coords.latitude, lng: p.coords.longitude }; try { localStorage.setItem(clauUsuari('ultima-ubicacio'), JSON.stringify(ultima)); } catch { /* mode privat */ } ok(ultima); }, (e) => no(new Error(e.code === 1 ? tr`denegat` : tr`no_disponible`)), { enableHighAccuracy: false, maximumAge: 300000, timeout: 15000 });
+    if (!('geolocation' in navigator)) { no(new Error('no_disponible')); return; }
+    navigator.geolocation.getCurrentPosition((p) => { ultima = { lat: p.coords.latitude, lng: p.coords.longitude }; try { localStorage.setItem(clauUsuari('ultima-ubicacio'), JSON.stringify(ultima)); } catch { /* mode privat */ } ok(ultima); }, (e) => no(new Error(e.code === 1 ? 'denegat' : 'no_disponible')), { enableHighAccuracy: false, maximumAge: 300000, timeout: 15000 });
   });
 }
 export const textErrorUbicacio = (e: string) => e === 'denegat'
