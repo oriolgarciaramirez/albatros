@@ -5,6 +5,7 @@ import { bd, desaVideo, canviaPerfil, nomPalDe } from '../../lib/bd';
 import { ves } from '../../lib/encaminador';
 import { dataHora, llegeixNombre, nouId } from '../../lib/format';
 import { tr } from '../../lib/i18n';
+import { vibraSiPot } from '../../lib/resposta';
 import { analitza, textConfianca, type VistaSwing } from '../../lib/swing';
 import { Avis, Carregant, Estat, Fila, FilaInterruptor, FilaText, FilaTria, Grup, Pantalla, Segment, useAvisos } from '../../ui/components';
 import { Icona } from '../../ui/Icona';
@@ -55,7 +56,7 @@ export function SwingNou({ perfil }: { perfil: Perfil }) {
     scrollTo({ top: 0 }); let n = 5; setCompte(n);
     const id = setInterval(() => {
       if (!viu.current) { clearInterval(id); return; }
-      if (--n > 0) { setCompte(n); navigator.vibrate?.(20); return; }
+      if (--n > 0) { setCompte(n); vibraSiPot(20); return; }
       clearInterval(id); setCompte(null); if (!flux.current) return;
       const tipus = ['video/mp4', 'video/webm;codecs=vp9', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t)), r = new MediaRecorder(flux.current, { ...(tipus ? { mimeType: tipus } : {}), videoBitsPerSecond: 10_000_000 }), tros: Blob[] = [];
       r.ondataavailable = (e) => { if (e.data.size) tros.push(e.data); }; r.onstop = () => { setGravant(false); if (viu.current && tros.length) void desa(new Blob(tros, { type: r.mimeType })); };

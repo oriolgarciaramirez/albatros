@@ -6,6 +6,7 @@ import { ves } from '../../lib/encaminador';
 import { data, nombre, nouId } from '../../lib/format';
 import { usePantallaEncesa } from '../../lib/ganxos';
 import { tr } from '../../lib/i18n';
+import { vibraSiPot } from '../../lib/resposta';
 import { historial, jocs, puntua } from '../../lib/jocs';
 import { MIN_FORATS_ANALISI, onPerdoCops, textArea } from '../../lib/partida';
 import { escalfament, plaSetmanal, rutinaInicial, setmana, type BlocPla } from '../../lib/pla';
@@ -41,7 +42,7 @@ const mmss = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, 
 export function Escalfament() {
   const [m, setM] = useState<10 | 20 | 30>(10), [i, setI] = useState(-1), [falten, setFalten] = useState(0), [pausa, setPausa] = useState(false), l = escalfament(m);
   usePantallaEncesa(i >= 0);
-  useEffect(() => { if (i < 0 || pausa || i >= l.length) return; const id = setInterval(() => setFalten((f) => { if (f > 1) return f - 1; void desperta().then((c) => { to(c, c.currentTime, 880, 0.15); to(c, c.currentTime + 0.2, 1175, 0.2); }).catch(() => {}); navigator.vibrate?.([60, 60, 60]); setI((k) => k + 1); return l[i + 1]?.seg ?? 0; }), 1000); return () => clearInterval(id); }, [i, pausa, m]);
+  useEffect(() => { if (i < 0 || pausa || i >= l.length) return; const id = setInterval(() => setFalten((f) => { if (f > 1) return f - 1; void desperta().then((c) => { to(c, c.currentTime, 880, 0.15); to(c, c.currentTime + 0.2, 1175, 0.2); }).catch(() => {}); vibraSiPot([60, 60, 60]); setI((k) => k + 1); return l[i + 1]?.seg ?? 0; }), 1000); return () => clearInterval(id); }, [i, pausa, m]);
   const a = l[i];
   return (
     <Pantalla titol={tr`Escalfament`} enrereA="/coach">
@@ -109,7 +110,7 @@ export function JocPractica({ id, perfil }: { id: string; perfil: Perfil }) {
   const { torrada } = useAvisos();
   if (!j) return <Pantalla titol={tr`Jocs de pràctica`} enrereA="/coach"><Estat icona="avis" titol={tr`Aquest joc no existeix`} /></Pantalla>;
   const h = historial(j, l), punts = puntua(j, v), i = v.length;
-  const apunta = (x: number) => { const n = [...v, x]; setV(n); navigator.vibrate?.(8); if (n.length === j.tirades.length && !desat.current) { desat.current = true; const p = puntua(j, n); setAcabat(p); void bd.practiques.put({ id: nouId(), joc: j.id, quan: new Date().toISOString(), punts: p, detall: n }).catch(() => torrada(tr`No s'ha pogut desar. Torna-ho a provar.`)); } };
+  const apunta = (x: number) => { const n = [...v, x]; setV(n); vibraSiPot(8); if (n.length === j.tirades.length && !desat.current) { desat.current = true; const p = puntua(j, n); setAcabat(p); void bd.practiques.put({ id: nouId(), joc: j.id, quan: new Date().toISOString(), punts: p, detall: n }).catch(() => torrada(tr`No s'ha pogut desar. Torna-ho a provar.`)); } };
   const rec = acabat !== null && h.partides.length > 1 && h.partides.slice(0, -1).every((p) => (j.millor === 'alt' ? p.punts! < acabat : p.punts! > acabat));
   return (
     <Pantalla titol={j.nom} enrereA="/coach" subtitol={j.text}>

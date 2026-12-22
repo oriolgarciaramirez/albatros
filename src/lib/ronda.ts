@@ -84,7 +84,7 @@ export type CalculDiferencial = { valor: number; ajustat: number } | { motiu: Mo
 export const textMotiu = (m: Motiu): string => ({
   no_acabada: tr`La ronda encara no s'ha acabat.`,
   pitch_and_putt: tr`Les rondes de pitch and putt no compten per a l'estimació.`,
-  nou_forats: tr`Les rondes de 9 forats no compten per a l'estimació en aquesta versió.`,
+  nou_forats: tr`Per comptar 9 forats cal la fórmula del resultat esperat del WHS, i no és pública. L'hàndicap de la federació sí que les compta.`,
   sense_valoracio: tr`Aquest tee no té course rating o slope publicats, i sense aquestes dades no es pot calcular.`,
   incompleta: tr`Falten resultats en algun forat.`,
   sense_index: tr`Falta l'hàndicap d'algun forat per aplicar el doble bogey net.`,

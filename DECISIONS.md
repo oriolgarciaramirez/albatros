@@ -66,6 +66,15 @@ La referència és la versió de 2024 de les Regles del Sistema d'Hàndicap publ
 - Un hàndicap plus torna cops començant pel forat d'hàndicap 18.
 - Una bola aixecada dona 0 punts i compta com a doble bogey net en el resultat ajustat. No suma al total de cops, i la pantalla ho indica.
 
+### Rondes de 9 forats: aturat fins a tenir les dades
+
+La regla 5.1b del WHS 2024 (RFEG, pàg. 52-53) fa el diferencial de 18 sumant el diferencial dels 9 forats jugats i el resultat esperat dels altres 9. Falten dues coses, i no s'ha posat cap aproximació:
+
+1. **La fórmula del resultat esperat.** El document la defineix (pàg. 17), però només diu que el càlcul «està automatitzat» (procediment 3.2b/1, pàg. 42). La USGA tampoc no la publica. Hi ha fórmules que en circulen, deduïdes per tercers. Es pot demanar al comitè d'hàndicaps de la RFEG o de la Federació Catalana.
+2. **El course rating i l'slope de cada volta de 9 forats, per tee.** La regla 2.2b els exigeix, i partir per la meitat els de 18 no és vàlid. Les fitxes només tenen els de 18. Els té el club, a la targeta o a la taula de valoració de la federació.
+
+Mentrestant, la ronda de 9 forats es desa, surt a les estadístiques i explica per què no compta.
+
 ### Distàncies i relleu
 
 - Les distàncies fan servir els radis de l'el·lipsoide GRS80. Comparades amb la geodèsica exacta, l'error és de menys d'1 cm a l'escala d'un camp.
@@ -122,6 +131,9 @@ La referència és la versió de 2024 de les Regles del Sistema d'Hàndicap publ
 - **Actualitzacions**: l'usuari les accepta. L'avís no surt mentre es juga ni si hi ha una ronda començada en les últimes 12 hores. Si tanca l'app del tot i la torna a obrir, iOS pot carregar la versió nova igualment; la ronda no canvia, perquè porta la seva còpia del camp.
 - **Barra d'estat d'iOS** amb l'estil `default`: l'alternativa translúcida posa text blanc sobre el fons clar.
 - **Doble escriptura de la ronda**: IndexedDB és asíncrona, i una prova va perdre l'últim toc quan l'app es tancava just després. Cada canvi s'escriu abans a localStorage i es recupera en tornar a obrir.
+- **Marcar un cop demana una posició nova**, amb `maximumAge: 0`. També es descarta la que Safari dona d'entrada si la seva hora és d'abans del toc. S'espera fins a 8 segons una lectura de ±15 m o millor. Si no arriba, l'app ho pregunta i no desa res pel seu compte.
+- **Desfer** torna alhora la ronda i el punt de sortida. No toca les notes, el mode competició ni les posicions corregides, que no formen part del que es desfà.
+- **Vibració**: Safari no té `navigator.vibrate`, i des d'iOS 26.5 un programa tampoc no pot fer servir el truc de l'interruptor amagat. Els interruptors de l'app són els natius, que sí que responen al dit. La resta de controls fan un pols visible, i a Android, a més, una vibració curta.
 - **Posició del GPS caducada**: en tornar a l'app, una lectura de fa més de 10 segons es descarta. Amb més de 20 segons sense lectures, surt un avís.
 - **Pantalla que falla**: en lloc de quedar en blanc, l'app ho diu i deixa exportar les dades.
 - **Política de seguretat (CSP)**: l'app només pot connectar amb l'ICGC, Open-Meteo i els tres servidors de Firebase que fan falta per als comptes.

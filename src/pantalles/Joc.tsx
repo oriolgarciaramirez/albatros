@@ -7,9 +7,11 @@ import { aplicaCorreccions, BUIDES } from '../lib/camps';
 import { recomanaPal } from '../lib/estadistiques';
 import { distancia, rumb, textVent, ventRelatiu } from '../lib/geo';
 import { aMetres, dist, converteix, handicapEnter, llegeixNombre, nombre, nouId, plural, respectePar } from '../lib/format';
-import { textErrorUbicacio, useGps, usePantallaEncesa, type EstatUbicacio } from '../lib/ganxos';
+import { posicioNova, textErrorUbicacio, useGps, usePantallaEncesa, type EstatUbicacio } from '../lib/ganxos';
 import { copsRebuts, puntsStableford } from '../lib/handicap';
+import { desaMesura, llegeixMesura, mesuraSenseCops, type Mesura } from '../lib/mesura';
 import { obtePrevisio, type HoraMeteo } from '../lib/meteo';
+import { vibraSiPot } from '../lib/resposta';
 import { ambResultat, foratsDeRonda, gir, indexForat, jugat, NOM_RESULTAT, totals, troba, type ForatJugat } from '../lib/ronda';
 import { enrere, ves } from '../lib/encaminador';
 import { historialForat, textPartida } from '../lib/partida';
@@ -29,12 +31,10 @@ export const PRECISIO_MAX = PRECISIO_BONA;
 const CAP_PAL: Pal[] = [];
 /** Més enllà d'això, el telèfon no és en aquest forat */
 const LLUNY = 1500;
-/** Origen del cop en curs. Quan es desa un cop, la bola passa a ser l'origen del següent */
-type Mesura = { rondaId: string; forat: number; punt: Punt; precisio: number; objectiu?: Punt | null };
 /** Distància a la bandera escrita des d'un làser. Val mentre no et moguis */
 type Laser = { forat: number; metres: number; des: Punt | null };
-const llegeixMesura = (id: string): Mesura | null => { try { const m = JSON.parse(localStorage.getItem('mesura') ?? 'null'); return m?.rondaId === id ? m : null; } catch { return null; } };
-const desaMesura = (m: Mesura | null) => { try { if (m) localStorage.setItem('mesura', JSON.stringify(m)); else localStorage.removeItem('mesura'); } catch { /* sense espai */ } };
+/** Un pas enrere: la ronda i el punt de sortida, que sempre van junts */
+type Pas = { r: Ronda; mesura: Mesura | null };
 
 export function Joc({ id, perfil }: { id: string; perfil: Perfil }) {
   const [r, setR] = useState<Ronda | null | undefined>(undefined);
@@ -47,12 +47,15 @@ export function Joc({ id, perfil }: { id: string; perfil: Perfil }) {
 function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
   const [r, setR] = useState(inicial);
   const actual = useRef(inicial);
-  const historia = useRef<Ronda[]>([]);
+  const historia = useRef<Pas[]>([]);
   const [nHist, setNHist] = useState(0);
   const [errDesa, setErrDesa] = useState(false);
   const [full, setFull] = useState<null | 'forats' | 'opcions' | 'mapa' | 'pal' | 'final' | 'historial' | 'cops' | 'laser'>(null);
   const [gpsActiu, setGpsActiu] = useState(() => localStorage.getItem('gps') === '1');
   const [mesura, setMesura_] = useState<Mesura | null>(() => llegeixMesura(inicial.id));
+  const mesuraAra = useRef(mesura);
+  const foratAra = useRef(0);
+  const [marcant, setMarcant] = useState<'sortida' | 'bola' | null>(null);
   const [laser, setLaser] = useState<Laser | null>(null);
   const objectiu = useRef<{ forat: number; punt: Punt | null }>({ forat: 0, punt: null });
   const [copPendent, setCopPendent] = useState<{ inici: Mesura; final: Punt; precisio: number } | null>(null);
@@ -60,7 +63,7 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
   const { pregunta, torrada } = useAvisos();
   const gps = useGps(gpsActiu);
   const llum = usePantallaEncesa(perfil.pantallaEncesa);
-  const setMesura = (m: Mesura | null) => { desaMesura(m); setMesura_(m); };
+  const setMesura = (m: Mesura | null) => { mesuraAra.current = m; desaMesura(m); setMesura_(m); };
   const acabades = useLiveQuery(() => bd.rondes.where('estat').equals('acabada').toArray());
   const [vistos, setVistos] = useState<string[]>([]);
   const avisos = useAvisosPartida(r, perfil.avisos && inicial.estat !== 'acabada').filter((a) => !vistos.includes(a.id));
@@ -75,9 +78,10 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
     return () => removeEventListener('ronda-remota', f);
   }, [inicial.id]);
 
+  const recorda = useCallback(() => { historia.current = [...historia.current.slice(-39), { r: actual.current, mesura: mesuraAra.current }]; setNHist(historia.current.length); }, []);
   // Cada canvi s'escriu a l'instant. L'estat en memòria mana, perquè la targeta respongui sempre.
   const desa = useCallback((nova: Ronda, amaga = false) => {
-    if (!amaga) { historia.current = [...historia.current.slice(-39), actual.current]; setNHist(historia.current.length); }
+    if (!amaga) recorda();
     actual.current = nova;
     setR(nova);
     desaRonda(nova).then(() => setErrDesa(false), () => setErrDesa(true));
@@ -86,20 +90,25 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
     const h = historia.current.pop();
     if (!h) return;
     setNHist(historia.current.length);
-    desa(h, true);
+    // El que no passa per l'historial (notes, mode competició, posicions corregides) es queda com és ara
+    const { notes, competicio, copia } = actual.current;
+    desa({ ...h.r, notes, competicio, copia }, true);
+    setMesura(h.mesura);
+    setCopPendent(null);
     torrada(tr`S'ha desfet l'últim canvi`);
   };
 
   const fs = foratsDeRonda(r);
   const i = Math.max(0, fs.findIndex((f) => f.numero === r.foratActual));
   const f = fs[i]!;
+  foratAra.current = f.numero;
   const jo = r.jugadors.find((j) => j.jo)!;
   const res = troba(r, jo.id, f.numero);
   const t = totals(r, jo);
   const rebuts = copsRebuts(jo.handicapJoc, f.index, fs.length);
   const pos: Posicions = f.forat.posicions ?? BUIDES;
   const vesForat = (k: number) => { const g = fs[k]; if (g) { desa({ ...actual.current, foratActual: g.numero }, true); scrollTo(0, 0); } };
-  const apunta = (jid: string, c: Partial<ResultatForat>) => { desa(ambResultat(actual.current, jid, f.numero, c)); navigator.vibrate?.(8); };
+  const apunta = (jid: string, c: Partial<ResultatForat>) => { desa(ambResultat(actual.current, jid, f.numero, c)); vibraSiPot(); };
 
   // Lliscar per canviar de forat
   const toc = useRef<{ x: number; y: number } | null>(null);
@@ -128,6 +137,34 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
     const nova = { clau, recorregutId: r.recorregutId, numero: f.numero, posicions: p, quan: '' };
     desa({ ...a, copia: { ...a.copia, recorregut: aplicaCorreccions(a.copia.recorregut, [nova]) } }, true);
     torrada(tr`Posició desada`);
+  };
+  /** Posició d'ara per marcar un punt. Si falla o és poc precisa, ho diu i no desa res sense permís. */
+  const marcaPunt = async (que: 'sortida' | 'bola') => {
+    if (marcant) return null;
+    const forat = foratAra.current;
+    for (;;) {
+      setMarcant(que);
+      const x = await posicioNova().catch((e: Error) => e.message).finally(() => setMarcant(null));
+      if (typeof x === 'string') { if (await pregunta({ titol: tr`No s'ha pogut marcar`, text: textErrorUbicacio(x), accepta: tr`Torna-ho a provar`, cancella: tr`Ara no` })) continue; return null; }
+      if (x.precisio > PRECISIO_BONA && !(await pregunta({ titol: tr`Posició poc precisa`, text: tr`El GPS pot anar errat fins a ±${nombre(Math.round(x.precisio))} m. Si esperes uns segons a cel obert, millorarà. Un cop mesurat així no comptarà per a la distància del pal.`, accepta: tr`Fes-la servir igualment`, cancella: tr`No la desis` }))) return null;
+      // Mentre s'esperava el GPS s'ha canviat de forat
+      return forat === foratAra.current ? x : null;
+    }
+  };
+  const pica = async () => {
+    const p = await marcaPunt('sortida');
+    if (!p) return;
+    const o = objectiu.current, forat = foratAra.current;
+    recorda();
+    setMesura({ rondaId: r.id, forat, punt: { lat: p.lat, lng: p.lng }, precisio: p.precisio, objectiu: o.forat === forat ? o.punt : null });
+    vibraSiPot();
+    torrada(tr`Punt de sortida marcat, ±${nombre(Math.round(p.precisio))} m. Camina fins a la bola`);
+  };
+  const bola = async () => {
+    const p = await marcaPunt('bola'), o = mesuraAra.current;
+    if (!p || !o || o.forat !== foratAra.current) return;
+    if (distancia(o.punt, p) < 3) { torrada(tr`Encara ets al punt de sortida. Prem-ho quan arribis a la bola`); return; }
+    setCopPendent({ inici: o, final: { lat: p.lat, lng: p.lng }, precisio: p.precisio }); setFull('pal');
   };
   const acabaCop = (palId: string | null, metresLaser: number | null) => {
     if (!copPendent) return;
@@ -173,16 +210,8 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
 
       <Gps r={r} pos={pos} gps={gps} actiu={gpsActiu} activa={activaGps} perfil={perfil} mesura={aqui} laser={laser?.forat === f.numero ? laser : null}
         obreMapa={() => setFull('mapa')} obreLaser={() => setFull('laser')} obreCops={() => setFull('cops')} cops={r.cops.filter((c) => c.numeroForat === f.numero).length}
-        pica={() => {
-          const p = gps.punt;
-          if (!p) return;
-          const o = objectiu.current;
-          setMesura({ rondaId: r.id, forat: f.numero, punt: { lat: p.lat, lng: p.lng }, precisio: p.precisio, objectiu: o.forat === f.numero ? o.punt : null });
-          navigator.vibrate?.(8);
-          torrada(tr`Punt de sortida marcat, ±${nombre(Math.round(p.precisio))} m. Camina fins a la bola`);
-        }}
-        bola={() => { const p = gps.punt; if (p && aqui) { setCopPendent({ inici: aqui, final: { lat: p.lat, lng: p.lng }, precisio: p.precisio }); setFull('pal'); } }}
-        cancella={() => { setMesura(null); torrada(tr`Punt de sortida esborrat`); }} />
+        marcant={marcant} pica={() => void pica()} bola={() => void bola()}
+        cancella={() => { recorda(); setMesura(null); torrada(tr`Punt de sortida esborrat`); }} />
 
       <section aria-label={tr`Els teus cops al forat ${f.numero}`}>
         <div className="resultats">
@@ -251,7 +280,7 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
       {full === 'historial' && <Full titol={tr`Forat ${f.numero}`} tanca={() => setFull(null)}><HistorialForat campId={r.campId} r={r.copia.recorregut} numero={f.numero} rondes={acabades ?? []} tret={r.id} /></Full>}
       {full === 'mapa' && <FullMapa campId={r.campId} clau={`${r.recorregutId}:${foratReal(r.copia.recorregut, f.numero)}`} f={f} pos={pos} gps={gps} centreCamp={r.copia} perfil={perfil} competicio={r.competicio} desa={desaPosicions} tanca={() => setFull(null)}
         objectiu={(punt) => { objectiu.current = { forat: f.numero, punt }; if (aqui) setMesura({ ...aqui, objectiu: punt }); }} />}
-      {full === 'cops' && <Traca r={r} perfil={perfil} inicial={f.numero} canvia={(cops) => desa({ ...actual.current, cops })} tanca={() => setFull(null)} />}
+      {full === 'cops' && <Traca r={r} perfil={perfil} inicial={f.numero} canvia={(cops) => { const abans = actual.current.cops; desa({ ...actual.current, cops }); setMesura(mesuraSenseCops(mesuraAra.current, abans, cops)); }} tanca={() => setFull(null)} />}
       {full === 'laser' && <FullLaser perfil={perfil} ara={laser?.forat === f.numero ? laser.metres : null} posa={(metres) => { setLaser(metres === null ? null : { forat: f.numero, metres, des: gps.punt }); setFull(null); }} tanca={() => setFull(null)} />}
       {full === 'pal' && copPendent && <TriaPal metres={distancia(copPendent.inici.punt, copPendent.final)} precisio={Math.max(copPendent.inici.precisio, copPendent.precisio)} perfil={perfil} tria={acabaCop} tanca={() => { setCopPendent(null); setFull(null); }} />}
       {full === 'final' && <Final r={r} tanca={() => setFull(null)} />}
@@ -266,7 +295,7 @@ function Passat({ r, numero, rondes, obre }: { r: Ronda; numero: number; rondes:
   return <Grup><Fila icona="nota" titol={h.mitjana !== null ? tr`Aquí fas ${nombre(h.mitjana, 1)} de mitjana, el millor ${h.millor}` : tr`Primer cop en aquest forat`} detall={nota?.text || tr`Historial i nota d'aquest forat`} onClick={obre} cap /></Grup>;
 }
 
-function Gps({ r, pos, gps, actiu, activa, perfil, mesura, laser, cops, obreMapa, obreLaser, obreCops, pica, bola, cancella }: { r: Ronda; pos: Posicions; gps: EstatUbicacio; actiu: boolean; activa: () => void; perfil: Perfil; mesura: Mesura | null; laser: Laser | null; cops: number; obreMapa: () => void; obreLaser: () => void; obreCops: () => void; pica: () => void; bola: () => void; cancella: () => void }) {
+function Gps({ r, pos, gps, actiu, activa, perfil, mesura, marcant, laser, cops, obreMapa, obreLaser, obreCops, pica, bola, cancella }: { r: Ronda; pos: Posicions; gps: EstatUbicacio; actiu: boolean; activa: () => void; perfil: Perfil; mesura: Mesura | null; marcant: 'sortida' | 'bola' | null; laser: Laser | null; cops: number; obreMapa: () => void; obreLaser: () => void; obreCops: () => void; pica: () => void; bola: () => void; cancella: () => void }) {
   const pals = useLiveQuery(() => bd.pals.toArray()) ?? CAP_PAL;
   // Només les acabades: així apuntar un cop no obliga a rellegir tot l'historial
   const acabades = useLiveQuery(() => bd.rondes.where('estat').equals('acabada').toArray());
@@ -320,8 +349,8 @@ function Gps({ r, pos, gps, actiu, activa, perfil, mesura, laser, cops, obreMapa
       {r.competicio && <p className="nota" style={{ marginTop: 8 }}>{tr`Mode competició. Consulta les regles locals: poden prohibir els mesuradors de distància.`}</p>}
       {!actiu ? <div className="gps-botons"><button className="boto petit suau" onClick={activa}><Icona nom="mira" mida={20} />{tr`Activa GPS`}</button><button className="boto petit suau" onClick={obreMapa}><Icona nom="mapa" mida={20} />{tr`Mapa`}</button></div> : <>
         <div className="marca-cop">
-          {mesura ? <><button className="boto" disabled={!p || fins < 3} onClick={bola}><Icona nom="bola" mida={20} />{tr`La bola és aquí: ${p ? dist(fins, perfil.unitat) : '…'}`}</button><button className="rodo" onClick={cancella} aria-label={tr`Esborra el punt de sortida`}><Icona nom="x" /></button></>
-            : <button className="boto suau" disabled={!p} onClick={pica}><Icona nom="diana" mida={20} />{tr`Pico aquí`}</button>}
+          {mesura ? <><button className="boto" disabled={!!marcant} aria-busy={!!marcant} onClick={bola}><Icona nom="bola" mida={20} />{marcant ? tr`Buscant la posició…` : tr`La bola és aquí: ${p ? dist(fins, perfil.unitat) : '…'}`}</button><button className="rodo" onClick={cancella} aria-label={tr`Esborra el punt de sortida`}><Icona nom="x" /></button></>
+            : <button className="boto suau" disabled={!!marcant} aria-busy={!!marcant} onClick={pica}><Icona nom="diana" mida={20} />{marcant ? tr`Buscant la posició…` : tr`Pico aquí`}</button>}
         </div>
         {mesura && fins < 3 && <p className="nota" style={{ marginTop: 6 }}>{tr`Punt de sortida marcat. Quan arribis a la bola, prem el botó.`}</p>}
         <div className="gps-botons tres"><button className="boto petit suau" onClick={obreMapa}><Icona nom="mapa" mida={20} />{tr`Mapa`}</button><button className="boto petit suau" onClick={obreLaser}><Icona nom="laser" mida={20} />{tr`Làser`}</button><button className="boto petit suau" disabled={!cops} onClick={obreCops}><Icona nom="diana" mida={20} />{tr`Cops`}{cops > 0 && ` ${cops}`}</button></div>

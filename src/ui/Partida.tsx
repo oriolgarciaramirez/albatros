@@ -7,6 +7,7 @@ import { ves } from '../lib/encaminador';
 import { respectePar } from '../lib/format';
 import { tr } from '../lib/i18n';
 import { obtePrevisio, type Previsio } from '../lib/meteo';
+import { oblidaMesura } from '../lib/mesura';
 import { textPartida } from '../lib/partida';
 import { foratsDeRonda, jugat, totals, troba } from '../lib/ronda';
 import { Targeta } from '../pantalles/Ronda';
@@ -21,6 +22,7 @@ export async function acabaRonda(r: Ronda) {
     if (era?.estat !== 'acabada') await bd.perfil.update('jo', { rondesDesDeCopia: (p?.rondesDesDeCopia ?? 0) + 1 });
   });
   oblidaPendent();
+  oblidaMesura(r.id);
 }
 
 export function useAvisosPartida(r: Ronda | undefined, actiu: boolean): AvisPartida[] {
@@ -63,7 +65,7 @@ export function AccionsPartida({ r, acaba, tanca, dins }: { r: Ronda; acaba: () 
       {dins && <Fila icona="casa" titol={tr`Desa i surt`} detall={tr`La trobaràs a la barra de baix`} onClick={() => { tanca(); ves('/'); }} />}
       <Fila icona="paperera" perill titol={tr`Surt sense desar`} detall={tr`Esborra aquesta partida`} onClick={async () => {
         if (!(await pregunta({ titol: tr`Sortir sense desar?`, text: tr`S'esborrarà tot el que has apuntat en aquesta partida i no es podrà recuperar.`, accepta: tr`Esborra la partida`, perill: true }))) return;
-        oblidaPendent(); await bd.rondes.delete(r.id); tanca(); torrada(tr`Partida esborrada`); ves('/', true);
+        oblidaPendent(); oblidaMesura(r.id); await bd.rondes.delete(r.id); tanca(); torrada(tr`Partida esborrada`); ves('/', true);
       }} />
     </Grup>
   );

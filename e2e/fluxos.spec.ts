@@ -153,16 +153,20 @@ test('GPS: distàncies al green i mesura d’un cop', async ({ page, context }) 
   await page.getByRole('button', { name: 'Activa', exact: true }).tap();
   await expect(page.locator('.gps-peu')).toContainText('±6 m');
   await expect(page.locator('.gps-tres .mig b')).toHaveText('186');
-  await page.getByRole('button', { name: 'Pico aquí' }).tap();
+  // El GPS simulat repeteix l'hora de l'última lectura. Després de cada toc n'arriba una de nova, com en un telèfon
+  const marca = async (nom: string | RegExp, g: { latitude: number; longitude: number; accuracy: number }) => { await page.getByRole('button', { name: nom }).tap(); await context.setGeolocation(g); };
+  await marca('Pico aquí', { latitude: 41.2272, longitude: 1.7832, accuracy: 6 });
+  await expect(page.getByText(/Punt de sortida marcat, ±6 m/)).toBeVisible();
   await context.setGeolocation({ latitude: 41.2284, longitude: 1.78335, accuracy: 22 });
   await expect(page.getByText(/poc precís/)).toBeVisible();
-  await page.getByRole('button', { name: /^La bola és aquí:/ }).tap();
+  await marca(/^La bola és aquí:/, { latitude: 41.2284, longitude: 1.78335, accuracy: 22 });
+  await page.getByRole('button', { name: 'Fes-la servir igualment' }).tap({ timeout: 15_000 });
   await expect(page.getByText(/no comptarà per a la distància del pal/)).toBeVisible();
   await page.getByRole('button', { name: 'Ferro 7' }).tap();
   await expect(page.getByText(/Cop desat: 134/)).toBeVisible();
   // El cop següent surt d'on era la bola, sense tornar a marcar
   await context.setGeolocation({ latitude: 41.2287, longitude: 1.78335, accuracy: 5 });
-  await page.getByRole('button', { name: /^La bola és aquí: 33/ }).tap();
+  await marca(/^La bola és aquí: 33/, { latitude: 41.2287, longitude: 1.78335, accuracy: 5 });
   await page.getByLabel('Distància del làser (m)').fill('36');
   await page.getByRole('button', { name: 'Sand wedge' }).tap();
   await expect(page.getByText(/Cop desat: 36/)).toBeVisible();

@@ -999,7 +999,6 @@ const UI: Record<string, string> = {
   "Els hàndicaps dels forats han d'anar de l'1 al {0} sense repetir-se. També els pots deixar tots buits.": "Stroke indexes must run from 1 to {0} with no repeats. You can also leave them all blank.",
   "La ronda encara no s'ha acabat.": "The round isn't finished yet.",
   "Les rondes de pitch and putt no compten per a l'estimació.": "Pitch and putt rounds don't count towards the estimate.",
-  "Les rondes de 9 forats no compten per a l'estimació en aquesta versió.": "9-hole rounds don't count towards the estimate in this version.",
   "Aquest tee no té course rating o slope publicats, i sense aquestes dades no es pot calcular.": "This tee has no published course rating or slope, so it can't be calculated.",
   "Falten resultats en algun forat.": "Some holes have no score.",
   "Falta l'hàndicap d'algun forat per aplicar el doble bogey net.": "A stroke index is missing, so net double bogey can't be applied.",
@@ -1651,6 +1650,15 @@ const UI: Record<string, string> = {
   "Ronda desada.": "Round saved.",
   "Figura del golfista": "Golfer figure",
   "Cos, cara i cabell de partida, CC0. La roba, la bossa i els pals són propis": "Base body, face and hair, CC0. Clothes, bag and clubs are our own",
+  "No s'ha pogut marcar": "Couldn't mark the spot",
+  "Posició poc precisa": "Low accuracy position",
+  "El GPS pot anar errat fins a ±{0} m. Si esperes uns segons a cel obert, millorarà. Un cop mesurat així no comptarà per a la distància del pal.": "The GPS could be off by up to ±{0} m. Wait a few seconds in the open and it will improve. A shot measured this way won't count towards the club's distance.",
+  "Fes-la servir igualment": "Use it anyway",
+  "No la desis": "Don't save it",
+  "Encara ets al punt de sortida. Prem-ho quan arribis a la bola": "You're still at the starting spot. Tap it when you reach the ball",
+  "Buscant la posició…": "Finding your position…",
+  "El GPS ha trigat massa a respondre. Queda't quiet a cel obert i torna-ho a provar.": "The GPS took too long to respond. Stand still in the open and try again.",
+  "Per comptar 9 forats cal la fórmula del resultat esperat del WHS, i no és pública. L'hàndicap de la federació sí que les compta.": "Counting 9 holes needs the WHS expected score formula, which isn't public. Your federation handicap does count them.",
 };
 /** Textos de les fitxes dels camps */
 export const DADES: Record<string, string> = {

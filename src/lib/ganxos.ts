@@ -5,7 +5,7 @@ import { bd, completaPerfil } from './bd';
 import { tr } from './i18n';
 import { clauUsuari } from './sessio';
 import { carregaCamps } from './camps';
-import { filtraGps, type PosicioGps } from './cops';
+import { filtraGps, PRECISIO_BONA, type Lectura, type PosicioGps } from './cops';
 
 export const usePerfil = (): Perfil | undefined => useLiveQuery(async () => { const p = await bd.perfil.get('jo'); return p && completaPerfil(p); });
 
@@ -43,6 +43,33 @@ export function useGps(actiu: boolean): EstatUbicacio {
   return e;
 }
 
+export type ErrorGps = 'denegat' | 'temps' | 'no_disponible';
+/**
+ * Una posició d'ara mateix, mai de la memòria. Acaba quan n'arriba una de prou precisa; si s'esgota el temps, dona la millor
+ * de les noves, i qui la demana decideix què en fa. Si no n'ha arribat cap, falla amb el motiu.
+ */
+export function posicioNova(bona = PRECISIO_BONA, espera = 8000): Promise<Lectura> {
+  return new Promise((ok, no) => {
+    if (!('geolocation' in navigator)) { no(new Error('no_disponible' satisfies ErrorGps)); return; }
+    const comenca = Date.now();
+    let millor: Lectura | null = null, motiu: ErrorGps = 'temps', fet = false, id = -1;
+    const acaba = (error?: ErrorGps) => {
+      if (fet) return;
+      fet = true; clearTimeout(limit); navigator.geolocation.clearWatch(id);
+      if (millor && error !== 'denegat') ok(millor); else no(new Error(error ?? motiu));
+    };
+    const limit = setTimeout(() => acaba(), espera);
+    id = navigator.geolocation.watchPosition((p) => {
+      const { latitude: lat, longitude: lng, accuracy: precisio } = p.coords;
+      // Safari de vegades dona primer l'última que tenia, encara que se li demani una de nova
+      if (![lat, lng, precisio].every(Number.isFinite) || (p.timestamp > comenca - 864e5 && p.timestamp < comenca - 2000)) return;
+      if (!millor || precisio <= millor.precisio) millor = { lat, lng, precisio, quan: Date.now() };
+      if (precisio <= bona) acaba();
+    }, (e) => { if (e.code === 1) acaba('denegat'); else motiu = e.code === 3 ? 'temps' : 'no_disponible'; }, { enableHighAccuracy: true, maximumAge: 0, timeout: espera });
+    if (fet) navigator.geolocation.clearWatch(id);
+  });
+}
+
 // Es desa al telèfon perquè Inici sàpiga quin camp preferit és més a prop sense demanar res
 const llegeixUltima = (): Punt | null => { try { const p = JSON.parse(localStorage.getItem(clauUsuari('ultima-ubicacio')) ?? 'null'); return typeof p?.lat === 'number' && typeof p?.lng === 'number' ? p : null; } catch { return null; } };
 let ultima: Punt | null = llegeixUltima();
@@ -55,6 +82,7 @@ export function ubicacioPuntual(): Promise<Punt> {
 }
 export const textErrorUbicacio = (e: string) => e === 'denegat'
   ? tr`No tens activat el permís d'ubicació. Obre Configuració, Privacitat i seguretat, Localització, i permet-la per a Riu's Golf o per als llocs web de Safari.`
+  : e === 'temps' ? tr`El GPS ha trigat massa a respondre. Queda't quiet a cel obert i torna-ho a provar.`
   : tr`No s'ha pogut obtenir la ubicació. Surt a cel obert i torna-ho a provar.`;
 
 /** Pantalla encesa durant el joc. El sistema allibera el bloqueig en amagar l'app, i es torna a demanar en tornar. */

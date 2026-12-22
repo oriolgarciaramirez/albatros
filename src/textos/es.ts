@@ -999,7 +999,6 @@ const UI: Record<string, string> = {
   "Els hàndicaps dels forats han d'anar de l'1 al {0} sense repetir-se. També els pots deixar tots buits.": "Los hándicaps de los hoyos tienen que ir del 1 al {0} sin repetirse. También los puedes dejar todos vacíos.",
   "La ronda encara no s'ha acabat.": "La ronda aún no se ha acabado.",
   "Les rondes de pitch and putt no compten per a l'estimació.": "Las rondas de pitch and putt no cuentan para la estimación.",
-  "Les rondes de 9 forats no compten per a l'estimació en aquesta versió.": "Las rondas de 9 hoyos no cuentan para la estimación en esta versión.",
   "Aquest tee no té course rating o slope publicats, i sense aquestes dades no es pot calcular.": "Este tee no tiene course rating o slope publicados, y sin estos datos no se puede calcular.",
   "Falten resultats en algun forat.": "Faltan resultados en algún hoyo.",
   "Falta l'hàndicap d'algun forat per aplicar el doble bogey net.": "Falta el hándicap de algún hoyo para aplicar el doble bogey neto.",
@@ -1651,6 +1650,15 @@ const UI: Record<string, string> = {
   "Ronda desada.": "Ronda guardada.",
   "Figura del golfista": "Figura del golfista",
   "Cos, cara i cabell de partida, CC0. La roba, la bossa i els pals són propis": "Cuerpo, cara y pelo de partida, CC0. La ropa, la bolsa y los palos son propios",
+  "No s'ha pogut marcar": "No se ha podido marcar",
+  "Posició poc precisa": "Posición poco precisa",
+  "El GPS pot anar errat fins a ±{0} m. Si esperes uns segons a cel obert, millorarà. Un cop mesurat així no comptarà per a la distància del pal.": "El GPS puede fallar hasta ±{0} m. Si esperas unos segundos a cielo abierto, mejorará. Un golpe medido así no contará para la distancia del palo.",
+  "Fes-la servir igualment": "Usarla igualmente",
+  "No la desis": "No guardarla",
+  "Encara ets al punt de sortida. Prem-ho quan arribis a la bola": "Sigues en el punto de salida. Púlsalo cuando llegues a la bola",
+  "Buscant la posició…": "Buscando la posición…",
+  "El GPS ha trigat massa a respondre. Queda't quiet a cel obert i torna-ho a provar.": "El GPS ha tardado demasiado en responder. Quédate quieto a cielo abierto y vuelve a probar.",
+  "Per comptar 9 forats cal la fórmula del resultat esperat del WHS, i no és pública. L'hàndicap de la federació sí que les compta.": "Para contar 9 hoyos hace falta la fórmula del resultado esperado del WHS, y no es pública. El hándicap de la federación sí las cuenta.",
 };
 /** Textos de les fitxes dels camps */
 export const DADES: Record<string, string> = {
