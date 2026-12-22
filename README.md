@@ -120,6 +120,8 @@ public/models/    model que troba el cos al vídeo (MediaPipe)
 firestore.rules   qui pot llegir i escriure al núvol
 src/lib/          càlculs purs, base de dades, sincronització, còpies, GPS, temps
 src/avatar/       figura, bossa i pals en 3D
+src/paisatge/     forats en 3D: terreny, cel, arbres, aigua i gespa
+public/limits.json    límit de cada camp, d'OpenStreetMap
 src/pantalles/    una pantalla per fitxer
 src/textos/       traduccions
 src/ui/           components, partida en curs, icones i mapes

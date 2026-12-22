@@ -66,6 +66,19 @@ La referència és la versió de 2024 de les Regles del Sistema d'Hàndicap publ
 - Un hàndicap plus torna cops començant pel forat d'hàndicap 18.
 - Una bola aixecada dona 0 punts i compta com a doble bogey net en el resultat ajustat. No suma al total de cops, i la pantalla ho indica.
 
+### Mapes
+
+- **Per què s'ha canviat la solució**: abans eren imatges ja pintades per l'ICGC. No es podien girar amb el text dret, ni aixecar el terreny, ni pintar-hi golf, ni fer-ne un mode fosc. Ara són tessel·les vectorials del mateix ICGC amb un estil propi, l'ortofoto i el model d'elevacions de 5 m. Tot és CC BY 4.0, sense clau ni cost.
+- S'ha mirat Apple MapKit JS (demana compte de desenvolupador de pagament) i MapTiler o Mapbox (clau i quota). Queden fora pel requisit de cost zero.
+- El límit de 73 dels 78 camps surt d'OpenStreetMap (`eines/limits.py`). Només s'accepta si conté la posició del camp o és a menys de 250 m.
+
+### Forats en 3D
+
+- El terreny, els arbres i l'aigua són reals (LiDAR de l'ICGC i OpenStreetMap). L'espècie dels arbres, la gespa i la sorra són una recreació, i la pantalla ho diu.
+- Els búnquers s'enfonsen fins a 75 cm i l'aigua es posa a l'alçada de la vora: el LiDAR no en dona la fondària.
+- Només tenen vista 3D els forats amb tee i green situats.
+- La portada es dibuixa un cop per forat i franja del dia, i es desa. Si l'aparell no té acceleració gràfica, queda el fons senzill.
+
 ### Rondes de 9 forats: aturat fins a tenir les dades
 
 La regla 5.1b del WHS 2024 (RFEG, pàg. 52-53) fa el diferencial de 18 sumant el diferencial dels 9 forats jugats i el resultat esperat dels altres 9. Falten dues coses, i no s'ha posat cap aproximació:

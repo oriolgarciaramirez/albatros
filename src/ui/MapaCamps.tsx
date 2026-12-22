@@ -47,6 +47,9 @@ export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; j
         const g = z < 13 && f.camp.id !== triat ? grups.find((q) => Math.hypot(q.x - p.x, q.y - p.y) < RADI && q.fs[0]!.camp.id !== triat) : undefined;
         if (g) g.fs.push(f); else grups.push({ x: p.x, y: p.y, fs: [f] });
       }
+      // Els grups es mouen al seu centre: si dos queden a tocar, es fan un de sol i tots es poden prémer
+      const cen = (g: { fs: FilaCamp[] }) => { const q = g.fs.map((f) => m.project([f.camp.lng, f.camp.lat])); return { x: q.reduce((s, p) => s + p.x, 0) / q.length, y: q.reduce((s, p) => s + p.y, 0) / q.length - (q.length === 1 ? 22 : 0) }; };
+      for (let canvi = z < 13; canvi;) { canvi = false; for (let i = 0; i < grups.length && !canvi; i++) for (let j = i + 1; j < grups.length; j++) { const p = cen(grups[i]!), q = cen(grups[j]!); if (Math.hypot(p.x - q.x, p.y - q.y) < RADI && ![...grups[i]!.fs, ...grups[j]!.fs].some((f) => f.camp.id === triat)) { grups[i]!.fs.push(...grups[j]!.fs); grups.splice(j, 1); canvi = true; break; } } }
       for (const g of grups) {
         const un = g.fs.length === 1 ? g.fs[0]! : null, el = document.createElement('button'), s = document.createElement('span');
         el.type = 'button';

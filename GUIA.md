@@ -50,6 +50,8 @@ Obre-la un cop amb connexió abans d'anar al camp. A partir d'aquí funciona sen
 
 Si el camp no té targeta, copia els pars de la del club. Només ho has de fer la primera vegada. Si hi poses també l'hàndicap de cada forat, l'app reparteix bé els cops.
 
+Amb **Què s'apunta** en mode **Ràpid**, l'app passa sola al forat següent quan tothom té resultat. Es pot activar o treure a les opcions de la ronda. Si vols quedar-te al forat, toca la pantalla.
+
 ### Sortir a mitja partida
 
 Cada cop es desa a l'instant. Pots mirar qualsevol altra pantalla: la partida es queda en una barra a sobre de les pestanyes. Prem-la per tornar-hi. Amb els tres punts pots:
@@ -83,7 +85,16 @@ Molts camps encara no tenen els greens situats. Pots marcar-los tu al mapa del f
 
 ## Relleu, vista 3D i vol
 
-Al mapa del forat hi ha quatre vistes: **Mapa**, **Perfil**, **3D** i **Green**. **Sobrevola el forat** t'hi porta volant del tee al green. El perfil diu el desnivell i la distància ajustada, amb el càlcul explicat. Les fletxes del green només surten on les dades són prou bones. En mode competició tot això s'amaga.
+Al mapa del forat hi ha quatre vistes: **Mapa**, **Perfil**, **3D** i **Green**.
+
+- A **3D**, tria el punt de vista (**Zenital**, **Aèria**, **Tee** o **Green**), gira amb el dit i amplia amb dos. **Sobrevola'l** t'hi porta volant.
+- El perfil diu el desnivell i la distància ajustada, amb el càlcul explicat.
+- Les fletxes del green només surten on les dades són prou bones.
+- En mode competició tot això s'amaga.
+
+## Mapes
+
+El botó de les capes canvia entre **Mapa**, **Satèl·lit** i **Relleu**. **3D** aixeca el terreny: gira'l i inclina'l amb dos dits. Al mapa de camps, toca una bandera i prem **Vola-hi**.
 
 ## Camps
 

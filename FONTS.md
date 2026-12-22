@@ -20,6 +20,10 @@ La base de dades de posicions és una obra derivada d'OpenStreetMap i es distrib
 
 Institut Cartogràfic i Geològic de Catalunya, servei WMTS Mapa Base (`https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts`), capes `topografic` i `orto`, llicència CC BY 4.0. Les capes i els nivells de zoom surten del document de capacitats del mateix servei. El mapa mostra l'atribució, i no es fan descàrregues massives.
 
+Mapa base vectorial (`mapa-base2`), tipografies i terreny de 5 m en RGB (`contextmaps-terreny-5m-rgb`) del mateix ICGC, CC BY 4.0, amb l'esquema OpenMapTiles. Adreces comprovades el 22/12/2026 als estils que publica l'ICGC a `geoserveis.icgc.cat/contextmaps/`.
+
+Límits dels camps (`public/limits.json`): OpenStreetMap, ODbL 1.0, baixats el 22/12/2026 amb `eines/limits.py`.
+
 Models d'elevacions del mateix servei (LiDAR 2021-2023, CC BY 4.0), alçada de la vegetació i contorns d'OpenStreetMap (ODbL 1.0), preprocessats amb `eines/relleu.py`, `eines/arbres.py` i `eines/contorns.py`. Les alçades es calibren amb els valors exactes del servei. La validació és a [DECISIONS.md](DECISIONS.md).
 
 ## Material

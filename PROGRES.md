@@ -1,6 +1,6 @@
 # Estat dels requisits
 
-Versió 2.6.1, actualitzat el 22/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
+Versió 2.7.0, actualitzat el 22/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
 
 | Requisit | Estat | Notes |
 | --- | --- | --- |
@@ -30,12 +30,16 @@ Versió 2.6.1, actualitzat el 22/12/2026. **Fet** vol dir construït i executat 
 | Golfista: figura, personalització, swing i celebració | Fet | Estil 2. Falta veure com va de fluid a l'iPhone |
 | Golfista a l'inici, perfil, resum, targeta i vídeo, amb la bossa | Fet | Mai a la pantalla de forat, comprovat amb un test |
 | Fotos amb llicència | Pendent | Cap foto comprovada. Es mostra l'ortofoto |
+| Forats en 3D: terreny, arbres, aigua, búnquers, quatre vistes i vol | Fet | 18 recorreguts amb forats situats. Falta mesurar la fluïdesa a l'iPhone |
+| Portada amb un forat real a la llum de cada hora | Fet | Necessita connexió la primera vegada |
+| Mapa vectorial propi: clar, fosc, satèl·lit, relleu i 3D | Fet | 73 de 78 límits de camp |
+| Començar, compartir i canviar de forat amb menys passos | Fet | |
 | Posició nova en marcar, desfer amb punt de sortida, punt per usuari, resposta als tocs | Fet | Cada prova fallava abans del canvi |
 | Rondes de 9 forats a l'hàndicap estimat | **Aturat** | Falten la fórmula del resultat esperat i les valoracions de 9 forats. Vegeu DECISIONS |
 | GPS i mesura de cops | Parcial | Provat amb ubicació simulada. Falta el camp |
 | Pantalla encesa | Parcial | Falta provar-ho a l'iPhone (iOS 18.4 o posterior) |
 
-Proves: 167 unitàries, 5 de regles i 108 fluxos entre els dos motors, comptes inclosos.
+Proves: 171 unitàries, 5 de regles i 114 fluxos entre els dos motors, comptes inclosos.
 
 ## Dades
 
