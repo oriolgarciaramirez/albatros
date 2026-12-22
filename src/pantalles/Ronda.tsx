@@ -2,6 +2,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import type { Perfil, Ronda as TipusRonda } from '../tipus';
 import { bd, nomPalDe } from '../lib/bd';
+import { metresCop, triaCops } from '../lib/cops';
+import { Traca } from '../ui/Cops';
 import { codiTemps, puntCardinal } from '../lib/meteo';
 import { comparaRonda, nomModalitat, onPerdoCops, textArea, textPartida } from '../lib/partida';
 import { dataHora, dist, handicap, handicapEnter, nombre, plural, respectePar } from '../lib/format';
@@ -53,6 +55,7 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
   const totes = useLiveQuery(rondesAcabades) ?? [];
   const { pregunta, torrada } = useAvisos();
   const [fent, setFent] = useState(false);
+  const [traca, setTraca] = useState(false);
   if (r === undefined) return <Pantalla titol={tr`Ronda`} enrereA="/"><Carregant /></Pantalla>;
   if (!r) return <Pantalla titol={tr`Ronda`} enrereA="/"><Estat icona="avis" titol={tr`Aquesta ronda ja no hi és`} /></Pantalla>;
   const jo = r.jugadors.find((j) => j.jo)!;
@@ -60,6 +63,7 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
   const d = diferencialRonda(r);
   const c = comparaRonda(r, totes), an = onPerdoCops([r]), txt = textPartida(r);
   const pitjor = an.perdues[0];
+  const llarg = triaCops(r.cops).filter((x) => !x.descart).sort((a, b) => b.metres - a.metres)[0]?.cop;
   const nomFitxer = `targeta-${r.data.slice(0, 10)}`;
   const envia = async (f: () => Promise<File>) => {
     setFent(true);
@@ -89,7 +93,8 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
         <button className="boto suau" disabled={fent} onClick={() => envia(async () => new File([csvRonda(r)], `${nomFitxer}.csv`, { type: 'text/csv' }))}><Icona nom="baixa" mida={20} />{tr`CSV`}</button>
       </div>
       {r.notes && <Grup titol={tr`Notes`} farcit>{r.notes}</Grup>}
-      {r.cops.length > 0 && <Grup titol={tr`Cops mesurats`}>{r.cops.map((c) => <Fila key={c.id} titol={dist(c.metres, perfil.unitat)} detall={`${tr`Forat ${c.numeroForat}`} · ${nomPalDe(pals, c.palId)} · ±${nombre(Math.round(c.precisio))} m`} />)}</Grup>}
+      {r.cops.length > 0 && <Grup titol={tr`Cops mesurats`}><Fila icona="diana" titol={tr`Traça de cada forat`} detall={llarg && tr`El més llarg: ${dist(metresCop(llarg), perfil.unitat)}${llarg.palId ? `, ${nomPalDe(pals, llarg.palId)}` : ''}, al forat ${llarg.numeroForat}`} valor={<span className="xifra">{r.cops.length}</span>} onClick={() => setTraca(true)} cap /></Grup>}
+      {traca && <Traca r={r} perfil={perfil} canvia={(cops) => void bd.rondes.update(r.id, { cops })} tanca={() => setTraca(false)} />}
       <Grup>
         <Fila icona="llapis" titol={tr`Corregeix la targeta`} onClick={() => ves(`/ronda/${r.id}/joc`)} cap />
         <Fila icona="paperera" perill titol={tr`Esborra la ronda`} onClick={async () => { if (await pregunta({ titol: tr`Esborrar aquesta ronda?`, text: tr`Desapareixerà de les estadístiques i no es podrà recuperar.`, accepta: tr`Esborra`, perill: true })) { await bd.rondes.delete(r.id); torrada(tr`Ronda esborrada`); ves('/', true); } }} />

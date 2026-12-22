@@ -24,7 +24,7 @@ export function Ajuda() {
         <Fila titol={tr`Funciona sense cobertura?`} detall={tr`Sí. Obre-la un cop amb connexió abans d'anar al camp. Els mapes només es veuen a les zones que ja has mirat.`} />
         <Fila titol={tr`Com apunto un cop?`} detall={tr`Prem el número gran si has fet el par, o el teu resultat. Per a xifres més altes, Altres cops.`} />
         <Fila titol={tr`Puc sortir a mitja partida?`} detall={tr`Sí. Es desa sola. Amb la barra de baix hi tornes, l'acabes o la descartes.`} />
-        <Fila titol={tr`Com mesuro un cop?`} detall={tr`Activa el GPS, prem Mesura cop on tens la bola, camina fins on ha anat i prem Final. Tria el pal i ja està.`} />
+        <Fila titol={tr`Com mesuro un cop?`} detall={tr`Activa el GPS i prem Pico aquí on tens la bola. Camina fins on ha anat, prem La bola és aquí i tria el pal. El cop següent ja surt d'aquell punt.`} />
         <Fila titol={tr`L'hàndicap que surt és l'oficial?`} detall={tr`No. És una estimació. L'oficial és el de la federació.`} />
         <Fila titol={tr`Què vol dir «No disponible»?`} detall={tr`Que no hem trobat la dada publicada. No posem mai un valor aproximat.`} />
       </Grup>

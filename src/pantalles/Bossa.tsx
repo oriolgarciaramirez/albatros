@@ -2,7 +2,9 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import type { Material, Pal, Perfil, TipusPal } from '../tipus';
 import { bd, nomPal, nomTipusPal, TIPUS_PAL } from '../lib/bd';
-import { estadisticaPal, MIN_COPS_MITJANA } from '../lib/estadistiques';
+import { dadesPal, type DadesPal } from '../lib/cops';
+import { MIN_COPS_MITJANA } from '../lib/estadistiques';
+import { Descartats, Escala, Nuvol } from '../ui/Distancies';
 import { aMetres, converteix, dist, llegeixNombre, nombre, nouId, plural } from '../lib/format';
 import { Avis, Carregant, Estat, Fila, FilaInterruptor, FilaText, FilaTria, Full, Grup, Pantalla, Pas, useAvisos } from '../ui/components';
 import { Icona } from '../ui/Icona';
@@ -20,28 +22,29 @@ export function Bossa({ perfil }: { perfil: Perfil }) {
   if (!pals || !material || !rondes) return <Pantalla titol={tr`Bossa`}><Carregant /></Pantalla>;
   const actius = pals.filter((p) => p.actiu), fora = pals.filter((p) => !p.actiu);
   const fila = (p: Pal) => {
-    const e = estadisticaPal(rondes, p.id);
+    const e = dadesPal(rondes, p);
     return <Fila key={p.id} titol={nomPal(p)} detall={[p.marca, p.model, p.loft !== null && `${nombre(p.loft, Number.isInteger(p.loft) ? 0 : 1)}°`].filter(Boolean).join(' · ') || (p.nom.toLowerCase().includes(nomTipusPal(p.tipus).toLowerCase()) ? undefined : nomTipusPal(p.tipus))}
-      valor={p.tipus === 'putter' ? undefined : e.mitjana !== null ? <span className="xifra"><b style={{ color: 'var(--text)' }}>{dist(e.mitjana, perfil.unitat)}</b><br /><small>±{dist(e.dispersio!, perfil.unitat)}</small></span> : p.distanciaDeclarada !== null ? <span className="xifra">{dist(p.distanciaDeclarada, perfil.unitat)}<br /><small>{tr`declarada`}</small></span> : e.cops ? <small>{tr`${e.cops} de ${MIN_COPS_MITJANA} cops`}</small> : undefined} onClick={() => setObert(p)} cap />;
+      valor={p.tipus === 'putter' ? undefined : e.tipica !== null ? <span className="xifra"><b style={{ color: 'var(--text)' }}>{dist(e.tipica, perfil.unitat)}</b><br /><small>±{dist(e.dispersio!, perfil.unitat)}</small></span> : p.distanciaDeclarada !== null ? <span className="xifra">{dist(p.distanciaDeclarada, perfil.unitat)}<br /><small>{tr`declarada`}</small></span> : e.bons ? <small>{tr`${e.bons} de ${MIN_COPS_MITJANA} cops`}</small> : undefined} onClick={() => setObert(p)} cap />;
   };
   return (
     <Pantalla titol={tr`Bossa`} accions={<button className="rodo" onClick={() => setObert('nou')} aria-label={tr`Afegeix un pal`}><Icona nom="mes" /></button>}>
       {actius.length > MAX && <Avis>{tr`Tens ${actius.length} pals actius. Les Regles de Golf en permeten ${MAX} com a màxim: treu-ne ${actius.length - MAX}.`}</Avis>}
-      <Grup titol={tr`Pals actius: ${actius.length} de ${MAX}`} peu={tr`La distància és la mitjana dels teus cops mesurats amb GPS, a partir de ${MIN_COPS_MITJANA} cops.`}>
+      <Grup titol={tr`Pals actius: ${actius.length} de ${MAX}`} peu={tr`La distància és la típica (la mediana) dels teus cops mesurats, a partir de ${MIN_COPS_MITJANA} cops bons.`}>
         {actius.length ? actius.map(fila) : <Estat icona="bossa" titol={tr`La bossa és buida`}><button className="boto petit" onClick={() => setObert('nou')}>{tr`Afegeix un pal`}</button></Estat>}
       </Grup>
       {fora.length > 0 && <Grup titol={tr`Fora de la bossa`}>{fora.map(fila)}</Grup>}
+      {actius.length > 1 && <Escala pals={pals} rondes={rondes} perfil={perfil} />}
       <Grup titol={tr`Boles, guants i accessoris`}>
         {material.sort((a, b) => a.categoria.localeCompare(b.categoria) || a.nom.localeCompare(b.nom)).map((m) => <Fila key={m.id} titol={m.nom} detall={cat(m.categoria)} valor={<span className="xifra">{m.quantitat}</span>} onClick={() => setMat(m)} cap />)}
         <Fila icona="mes" titol={tr`Afegeix material`} onClick={() => setMat('nou')} />
       </Grup>
-      {obert && <EditaPal pal={obert === 'nou' ? null : obert} perfil={perfil} ordre={pals.length ? Math.max(...pals.map((p) => p.ordre)) + 1 : 0} e={obert === 'nou' ? null : estadisticaPal(rondes, obert.id)} actius={actius.length} tanca={() => setObert(null)} />}
+      {obert && <EditaPal pal={obert === 'nou' ? null : obert} perfil={perfil} ordre={pals.length ? Math.max(...pals.map((p) => p.ordre)) + 1 : 0} e={obert === 'nou' ? null : dadesPal(rondes, obert)} actius={actius.length} tanca={() => setObert(null)} />}
       {mat && <EditaMaterial m={mat === 'nou' ? null : mat} tanca={() => setMat(null)} />}
     </Pantalla>
   );
 }
 
-function EditaPal({ pal, perfil, ordre, e, actius, tanca }: { pal: Pal | null; perfil: Perfil; ordre: number; e: ReturnType<typeof estadisticaPal> | null; actius: number; tanca: () => void }) {
+function EditaPal({ pal, perfil, ordre, e, actius, tanca }: { pal: Pal | null; perfil: Perfil; ordre: number; e: DadesPal | null; actius: number; tanca: () => void }) {
   const n = (x: number | null, d = 1) => (x === null ? '' : String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ','));
   const [v, setV] = useState({ tipus: pal?.tipus ?? ('ferro' as TipusPal), nom: pal?.nom ?? '', marca: pal?.marca ?? '', model: pal?.model ?? '', loft: n(pal?.loft ?? null), vara: pal?.vara ?? '', flexibilitat: pal?.flexibilitat ?? '', any: n(pal?.any ?? null, 0), dist: pal?.distanciaDeclarada == null ? '' : n(converteix(pal.distanciaDeclarada, perfil.unitat), 0), actiu: pal?.actiu ?? actius < MAX, notes: pal?.notes ?? '' });
   const c = (k: keyof typeof v) => (x: string) => setV({ ...v, [k]: x });
@@ -57,13 +60,14 @@ function EditaPal({ pal, perfil, ordre, e, actius, tanca }: { pal: Pal | null; p
   return (
     <Full titol={pal ? nomPal(pal) : tr`Pal nou`} tanca={tanca} alt accio={<button className="rodo" style={{ background: 'var(--accent-fons)', color: 'var(--sobre-accent)' }} disabled={eLoft || eAny || eD} onClick={desa}>{tr`Desa`}</button>}>
       {e && pal && pal.tipus !== 'putter' && (
-        <div className="parell" style={{ gridTemplateColumns: '1fr 1fr 1fr', marginBottom: 20 }}>
-          <div className="dada"><span>{tr`Mitjana`}</span><b className={e.mitjana === null ? 'buit' : ''}>{e.mitjana === null ? '–' : dist(e.mitjana, perfil.unitat)}</b></div>
+        <div className="parell tres" style={{ marginBottom: 20 }}>
+          <div className="dada"><span>{tr`Típica`}</span><b className={e.tipica === null ? 'buit' : ''}>{e.tipica === null ? '–' : dist(e.tipica, perfil.unitat)}</b><small>{plural(e.bons, tr`cop`, tr`cops`)}</small></div>
+          <div className="dada"><span>{tr`Màxima`}</span><b className={e.max === null ? 'buit' : ''}>{e.max === null ? '–' : dist(e.max, perfil.unitat)}</b></div>
           <div className="dada"><span>{tr`Dispersió`}</span><b className={e.dispersio === null ? 'buit' : ''}>{e.dispersio === null ? '–' : `±${dist(e.dispersio, perfil.unitat)}`}</b></div>
-          <div className="dada"><span>{tr`Cops`}</span><b>{e.cops}</b></div>
         </div>
       )}
-      {e && e.cops > 0 && e.mitjana === null && <p className="nota" style={{ margin: '-10px 4px 16px' }}>{tr`Falten ${plural(MIN_COPS_MITJANA - e.cops, tr`cop`, tr`cops`)} per mostrar la mitjana.`}</p>}
+      {e && e.bons > 0 && e.tipica === null && <p className="nota" style={{ margin: '-10px 4px 16px' }}>{tr`Falten ${plural(MIN_COPS_MITJANA - e.bons, tr`cop`, tr`cops`)} per mostrar la distància típica.`}</p>}
+      {e && pal && pal.tipus !== 'putter' && <><Nuvol d={e} perfil={perfil} /><Descartats d={e} perfil={perfil} /></>}
       <Grup>
         <FilaTria titol={tr`Tipus`} valor={v.tipus} onCanvi={c('tipus')} opcions={TIPUS_PAL.map((v) => ({ v, t: nomTipusPal(v) }))} />
         <FilaText titol={tr`Nom`} valor={v.nom} onCanvi={c('nom')} lloc={nomTipusPal(v.tipus)} />

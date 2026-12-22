@@ -123,7 +123,7 @@ test('llibre de forats: mapa, distàncies, nota i historial', async ({ page }) =
   await page.goto('./#/camps/terramar');
   await page.getByRole('radio', { name: 'Forats' }).click();
   await expect(page.locator('.maplibregl-canvas')).toBeVisible();
-  await expect(page.locator('.fila', { hasText: 'Centre del green' })).toContainText('374');
+  await expect(page.locator('.fila', { hasText: 'Centre del green' })).toContainText('373');
   await page.getByRole('button', { name: 'Forat 3', exact: true }).click();
   await expect(page.locator('.forat-num')).toHaveText('3');
   await page.getByLabel('Nota del forat 3').fill('Curt i a la dreta');
@@ -153,12 +153,53 @@ test('GPS: distàncies al green i mesura d’un cop', async ({ page, context }) 
   await page.getByRole('button', { name: 'Activa', exact: true }).tap();
   await expect(page.locator('.gps-peu')).toContainText('±6 m');
   await expect(page.locator('.gps-tres .mig b')).toHaveText('186');
-  await page.getByRole('button', { name: 'Mesura cop' }).tap();
+  await page.getByRole('button', { name: 'Pico aquí' }).tap();
   await context.setGeolocation({ latitude: 41.2284, longitude: 1.78335, accuracy: 22 });
   await expect(page.getByText(/poc precís/)).toBeVisible();
-  await page.getByRole('button', { name: /^Final:/ }).tap();
+  await page.getByRole('button', { name: /^La bola és aquí:/ }).tap();
+  await expect(page.getByText(/no comptarà per a la distància del pal/)).toBeVisible();
   await page.getByRole('button', { name: 'Ferro 7' }).tap();
   await expect(page.getByText(/Cop desat: 134/)).toBeVisible();
+  // El cop següent surt d'on era la bola, sense tornar a marcar
+  await context.setGeolocation({ latitude: 41.2287, longitude: 1.78335, accuracy: 5 });
+  await page.getByRole('button', { name: /^La bola és aquí: 33/ }).tap();
+  await page.getByLabel('Distància del làser (m)').fill('36');
+  await page.getByRole('button', { name: 'Sand wedge' }).tap();
+  await expect(page.getByText(/Cop desat: 36/)).toBeVisible();
+  // Làser fins a la bandera
+  await page.getByRole('button', { name: 'Làser', exact: true }).tap();
+  await page.getByLabel('Fins a la bandera (m)').fill('17');
+  await page.getByRole('button', { name: 'Fes-la servir' }).tap();
+  await expect(page.locator('.gps-tres .mig')).toContainText('Bandera, amb làser');
+  await expect(page.locator('.gps-tres .mig b')).toHaveText('17');
+  // Traça, amb edició
+  await page.getByRole('button', { name: 'Cops 2' }).tap();
+  await expect(page.locator('.mapa[data-traca="fet"]')).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator('.etiqueta-mapa')).toHaveCount(2);
+  await page.getByRole('button', { name: /1\. Ferro 7/ }).tap();
+  await page.getByRole('button', { name: 'Ferro 6' }).tap();
+  await page.getByRole('button', { name: 'Desa', exact: true }).tap();
+  await expect(page.getByRole('button', { name: /1\. Ferro 6/ })).toContainText('no compta: GPS poc precís');
+});
+
+test('mesura lliure: dos punts, layups i obstacles', async ({ page }) => {
+  await configura(page);
+  await comencaRonda(page, 'terramar');
+  await page.getByRole('button', { name: 'Mapa' }).tap();
+  const m = page.locator('.maplibregl-canvas');
+  await expect(m).toBeVisible();
+  await page.waitForTimeout(800);
+  const b = (await m.boundingBox())!;
+  await m.click({ position: { x: b.width * 0.5, y: b.height * 0.6 } });
+  await m.click({ position: { x: b.width * 0.55, y: b.height * 0.35 } });
+  await expect(page.locator('.punt-mesura')).toHaveCount(2);
+  await expect(page.locator('.etiqueta-mapa')).toHaveCount(3);
+  const n = async (t: string) => Number((await page.locator('.dada', { hasText: t }).locator('b').textContent())!.replace(/\D/g, ''));
+  const total = (await n('Del tee al punt')) + (await n('Entre els dos punts')) + (await n('Del punt al green'));
+  expect(total).toBeGreaterThan(250);
+  await page.getByRole('button', { name: 'Mostra els layups' }).tap();
+  await expect(page.getByRole('heading', { name: 'Layups' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Obstacles' })).toBeVisible();
 });
 
 test('els mapes es veuen: tessel·les, marques i forat', async ({ page }) => {
@@ -188,7 +229,7 @@ test('mode competició amaga recomanacions i vent', async ({ page }) => {
   await page.getByRole('button', { name: 'Tanca' }).tap();
   await expect(page.getByText(/Vent .* 14 km\/h, segons/)).toHaveCount(0);
   await expect(page.getByText(/Mode competició\. Consulta les regles locals/)).toBeVisible();
-  await expect(page.locator('.gps-tres .mig b')).toHaveText('374');
+  await expect(page.locator('.gps-tres .mig b')).toHaveText('373');
 });
 
 test('targeta pròpia: es recorda, reparteix els cops i es pot jugar a dues voltes', async ({ page }) => {
@@ -269,7 +310,7 @@ test('GPS: en tornar a l\'app no ensenya una posició antiga', async ({ page, co
   await page.waitForTimeout(100);
   await page.evaluate(() => (window as any).posa(false));
   await expect(page.getByText('Buscant senyal GPS…')).toBeVisible();
-  await expect(page.locator('.gps-tres .mig b')).toHaveText('374');
+  await expect(page.locator('.gps-tres .mig b')).toHaveText('373');
 });
 
 test('una pantalla que falla no deixa l\'app en blanc', async ({ page }) => {

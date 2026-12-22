@@ -3,6 +3,7 @@ import { copsRebuts, puntsStableford } from './handicap';
 import { nombre } from './format';
 import { foratsDeRonda, gir, jugat, troba } from './ronda';
 import { tr } from './i18n';
+import { dadesPal } from './cops';
 
 export const MIN_COPS_MITJANA = 5;
 export const MIN_RONDES_CONSELLS = 5;
@@ -106,13 +107,10 @@ export function evolucio(rs: Ronda[], maxim = 20): PuntEvolucio[] {
 }
 
 export type EstadisticaPal = { cops: number; mitjana: number | null; dispersio: number | null; min: number | null; max: number | null };
-/** Distàncies mesurades amb GPS. La mitjana només surt a partir de 5 cops. */
-export function estadisticaPal(rs: Ronda[], palId: string): EstadisticaPal {
-  const m = rs.flatMap((r) => r.cops).filter((c) => c.palId === palId).map((c) => c.metres);
-  if (m.length < MIN_COPS_MITJANA) return { cops: m.length, mitjana: null, dispersio: null, min: null, max: null };
-  const mitjana = m.reduce((a, b) => a + b, 0) / m.length;
-  const dispersio = Math.sqrt(m.reduce((a, b) => a + (b - mitjana) ** 2, 0) / (m.length - 1));
-  return { cops: m.length, mitjana, dispersio, min: Math.min(...m), max: Math.max(...m) };
+/** Distàncies mesurades, sense les lectures dolentes. La mitjana només surt a partir de 5 cops bons. */
+export function estadisticaPal(rs: Ronda[], pal: string | Pick<Pal, 'id' | 'tipus'>): EstadisticaPal {
+  const d = dadesPal(rs, typeof pal === 'string' ? { id: pal, tipus: 'ferro' } : pal, MIN_COPS_MITJANA);
+  return { cops: d.bons, mitjana: d.mitjana, dispersio: d.dispersio, min: d.min, max: d.mitjana === null ? null : d.max };
 }
 
 export type Recomanacio = { pal: Pal; mitjana: number; dispersio: number; cops: number; diferencia: number; alternativa: { pal: Pal; mitjana: number } | null };
@@ -120,7 +118,7 @@ export type Recomanacio = { pal: Pal; mitjana: number; dispersio: number; cops: 
 export function recomanaPal(distancia: number, pals: Pal[], rs: Ronda[]): Recomanacio | null {
   const c = pals
     .filter((p) => p.actiu && p.tipus !== 'putter')
-    .map((pal) => ({ pal, e: estadisticaPal(rs, pal.id) }))
+    .map((pal) => ({ pal, e: estadisticaPal(rs, pal) }))
     .filter((x) => x.e.mitjana !== null)
     .map((x) => ({ pal: x.pal, mitjana: x.e.mitjana!, dispersio: x.e.dispersio!, cops: x.e.cops, diferencia: x.e.mitjana! - distancia }))
     .sort((a, b) => Math.abs(a.diferencia) - Math.abs(b.diferencia));

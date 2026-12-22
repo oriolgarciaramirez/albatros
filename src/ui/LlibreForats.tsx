@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { lazy, Suspense, useState } from 'react';
+import { useState } from 'react';
 import type { Perfil, Posicions, Punt, Recorregut, Ronda, Tee } from '../tipus';
 import { distancia } from '../lib/geo';
 import { data, dist, nombre, respectePar } from '../lib/format';
@@ -7,11 +7,11 @@ import { td, tr } from '../lib/i18n';
 import { historialForat } from '../lib/partida';
 import { indexForat, parForat } from '../lib/ronda';
 import { rondesAcabades } from '../pantalles/Inici';
-import { Carregant, Fila, Grup } from './components';
+import { Fila, Grup } from './components';
+import { Mesurador } from './Mesurador';
 import { Icona } from './Icona';
 import { EditaNota } from './Nota';
 
-const MapaForat = lazy(() => import('./MapaForat'));
 /** Camp de 9 forats: el 12 és el 3 */
 export const foratReal = (r: Pick<Recorregut, 'dobleVolta'>, n: number) => (r.dobleVolta && n > 9 ? n - 9 : n);
 
@@ -37,15 +37,13 @@ export function HistorialForat({ campId, r, numero, rondes, tret }: { campId: st
 /** Distàncies en línia recta des del tee cartografiat. */
 export function DistanciesTee({ pos, perfil }: { pos: Posicions; perfil: Perfil }) {
   if (!pos.tee || !pos.centre) return null;
-  const des = pos.tee, dc = distancia(des, pos.centre);
-  const obs = pos.obstacles.map((o) => ({ ...o, d: distancia(des, o) })).filter((o) => o.d > 8 && o.d < dc + 40).sort((a, b) => a.d - b.d);
+  const des = pos.tee;
   const u = (p: Punt | null) => (p ? dist(distancia(des, p), perfil.unitat) : '–');
   return (
     <Grup titol={tr`Des del tee`} peu={tr`En línia recta des del tee marcat al mapa. La longitud oficial pot ser una altra.`}>
       <Fila titol={tr`Entrada del green`} valor={<span className="xifra">{u(pos.entrada)}</span>} />
       <Fila titol={tr`Centre del green`} valor={<b className="xifra" style={{ color: 'var(--text)' }}>{u(pos.centre)}</b>} />
       <Fila titol={tr`Fons del green`} valor={<span className="xifra">{u(pos.fons)}</span>} />
-      {obs.map((o, i) => <Fila key={i} icona={o.tipus === 'aigua' ? 'gota' : 'bola'} titol={o.tipus === 'aigua' ? tr`Aigua` : tr`Búnquer`} detall={tr`Al green li queden ${dist(distancia(o, pos.centre!), perfil.unitat)}`} valor={<span className="xifra">{dist(o.d, perfil.unitat)}</span>} />)}
     </Grup>
   );
 }
@@ -53,9 +51,8 @@ export function DistanciesTee({ pos, perfil }: { pos: Posicions; perfil: Perfil 
 export function LlibreForats({ campId, centreCamp, r, tee, perfil }: { campId: string; centreCamp: Punt; r: Recorregut; tee: Tee; perfil: Perfil }) {
   const rondes = useLiveQuery(rondesAcabades) ?? [];
   const [n, setN] = useState(1);
-  const [toc, setToc] = useState<Punt | null>(null);
   const f = r.forats.find((x) => x.numero === n) ?? r.forats[0]!;
-  const vesA = (k: number) => { setN(k); setToc(null); };
+  const vesA = (k: number) => setN(k);
   const pos = f.posicions, m = f.metresPerTee[tee.id];
   return (
     <>
@@ -72,12 +69,7 @@ export function LlibreForats({ campId, centreCamp, r, tee, perfil }: { campId: s
       </section>
       {pos?.centre ? (
         <>
-          <Suspense fallback={<Carregant text={tr`Carregant l'ortofoto…`} />}><MapaForat key={`${r.id}-${f.numero}`} posicions={pos} centreCamp={centreCamp} jo={null} editable={false} onCentre={() => {}} toc={toc} onToc={setToc} /></Suspense>
-          <div className="parell" aria-live="polite" style={{ margin: '12px 0' }}>
-            <div className="dada"><span>{tr`Del tee al punt`}</span><b className={toc && pos.tee ? '' : 'buit'}>{toc && pos.tee ? dist(distancia(pos.tee, toc), perfil.unitat) : '–'}</b></div>
-            <div className="dada"><span>{tr`Del punt al green`}</span><b className={toc ? '' : 'buit'}>{toc ? dist(distancia(toc, pos.centre), perfil.unitat) : '–'}</b></div>
-          </div>
-          {!toc && <p className="nota" style={{ margin: '0 4px 16px' }}>{tr`Toca el mapa per mesurar fins a qualsevol punt.`}</p>}
+          <Mesurador key={`${r.id}-${f.numero}`} pos={pos} centreCamp={centreCamp} jo={null} perfil={perfil} />
           <DistanciesTee pos={pos} perfil={perfil} />
         </>
       ) : <div className="carta farcit grup"><p><b>{tr`Mapa del forat: no disponible`}</b></p><p className="nota">{tr`Aquest green encara no està situat. El pots marcar tu durant una ronda, amb el botó Mapa.`}</p></div>}

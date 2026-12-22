@@ -34,7 +34,7 @@ export function Estadistiques({ perfil }: { perfil: Perfil }) {
   const s = resum(rs);
   const cs = consells(rs), an = onPerdoCops(rs), ten = tendencia(rs), maxArea = Math.max(0.1, ...an.perdues.map((x) => x.cops));
   const max = Math.max(1, ...s.distribucio.map((d) => d.n)), tot = s.distribucio.reduce((a, d) => a + d.n, 0);
-  const distPals = pals.map((p) => ({ p, e: estadisticaPal(totes, p.id) })).filter((x) => x.e.cops > 0);
+  const distPals = pals.map((p) => ({ p, e: estadisticaPal(totes, p) })).filter((x) => x.e.cops > 0);
   const maxPal = Math.max(1, ...distPals.map((x) => x.e.mitjana ?? 0));
   return (
     <Pantalla titol={tr`Estadístiques`} accions={<button className="rodo" onClick={() => ves('/ajustos/personalitza')} aria-label={tr`Tria quines estadístiques vols veure`}><Icona nom="ajustos" /></button>}>
@@ -93,7 +93,7 @@ export function Estadistiques({ perfil }: { perfil: Perfil }) {
       )}
       {veu('pals') && <Grup titol={tr`Distància per pal`} peu={tr`Cops mesurats amb GPS en totes les rondes. La mitjana surt a partir de ${MIN_COPS_MITJANA} cops.`} farcit={distPals.length > 0}>
         {distPals.length ? <div className="barres">{distPals.map(({ p, e }) => <div className="barra" key={p.id}><span>{nomPal(p)}</span>{e.mitjana !== null ? <i style={{ width: `${(e.mitjana / maxPal) * 100}%` }} /> : <small style={{ color: 'var(--text2)' }}>{tr`${e.cops} de ${MIN_COPS_MITJANA} cops`}</small>}<span>{e.mitjana !== null ? dist(e.mitjana, perfil.unitat) : ''}</span></div>)}</div>
-          : <Fila icona="regle" titol={tr`Cap cop mesurat`} detall={tr`Durant la ronda, activa el GPS i prem Mesura cop.`} />}
+          : <Fila icona="regle" titol={tr`Cap cop mesurat`} detall={tr`Durant la ronda, activa el GPS i prem Pico aquí.`} />}
       </Grup>}
     </Pantalla>
   );

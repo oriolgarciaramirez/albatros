@@ -379,3 +379,39 @@ input[type='date'], input[type='time'] { min-height: 44px; border: 0; background
 .forats-tira { display: grid; grid-template-columns: repeat(9, 1fr); gap: 4px; }
 .forats-tira button { min-height: 44px; border-radius: 12px; background: var(--carta2); font-weight: 600; font-variant-numeric: tabular-nums; }
 .forats-tira button[aria-pressed='true'] { background: var(--accent-fons); color: var(--sobre-accent); }
+
+/* Cops i mesures sobre el mapa */
+.graella-pals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 20px; }
+.graella-pals button { min-height: 58px; border-radius: 16px; background: var(--carta); padding: 6px 4px; display: grid; place-content: center; text-align: center; min-width: 0; }
+.graella-pals b { font-weight: 600; font-size: 0.95rem; line-height: 1.15; overflow-wrap: anywhere; }
+.graella-pals small { font-size: 0.68rem; color: var(--accent); line-height: 1.15; }
+.graella-pals button.millor { box-shadow: inset 0 0 0 2.5px var(--accent); }
+.graella-pals button[aria-pressed='true'] { background: var(--accent-fons); color: var(--sobre-accent); }
+.graella-pals button[aria-pressed='true'] small { color: inherit; }
+.sr-titol { font-size: 1.05rem; font-weight: 650; margin: 0 4px 8px; }
+.punt-mesura { width: 44px; height: 44px; display: grid; place-items: center; font: 700 13px var(--rodo); color: #111; cursor: grab; background: radial-gradient(circle, #fff 0 12px, #111 12.5px 14px, transparent 14.5px); }
+.etiqueta-mapa { background: #fff; color: #111713; font: 650 13px/1.2 var(--rodo); padding: 3px 8px; border-radius: 9px; box-shadow: 0 1px 5px #0007; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+.etiqueta-mapa.fosca { background: #0b3d25; color: #f3fbf5; font-weight: 500; }
+.etiqueta-mapa.fosca b { color: #d7f56c; }
+.bola-mapa { width: 14px; height: 14px; }
+.bola-mapa::before { content: ''; display: block; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 1.5px solid #111; box-shadow: 0 2px 6px #000a; transform: scale(var(--alt, 1)); }
+.marca-cop { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 12px; align-items: center; }
+.marca-cop > .boto:only-child { grid-column: 1 / -1; }
+.gps-botons.tres { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+.gps-botons.tres .boto { padding: 8px 6px; }
+.escala { display: grid; gap: 4px; }
+.escala-pal { display: grid; grid-template-columns: 104px 1fr 64px; gap: 8px; align-items: center; font-size: 0.86rem; min-height: 28px; }
+.escala-pal i { height: 16px; border-radius: 3px 8px 8px 3px; background: var(--accent-fons); }
+.escala-pal i.declarada { background: none; box-shadow: inset 0 0 0 1.5px var(--accent); }
+.escala-pal b { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.salt { font-size: 0.76rem; font-weight: 600; margin: 0 0 2px 112px; color: var(--accent); }
+.salt.buit { color: var(--avis); }
+.escala + .avis-caixa { margin-top: 14px; }
+.nuvol { width: 100%; height: auto; display: block; margin-bottom: 8px; }
+.nuvol .reixa { stroke: var(--linia); stroke-width: 0.8; } .nuvol .eix { stroke: var(--text3); stroke-dasharray: 4 4; }
+.nuvol text { font-size: 10px; fill: var(--text2); }
+.nuvol ellipse { fill: var(--accent-suau); stroke: var(--accent); stroke-width: 1.5; }
+.nuvol circle { fill: var(--accent); stroke: var(--carta); stroke-width: 1.2; }
+.parell.tres { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.parell.tres .dada { padding: 12px 10px; }
+.parell.tres .dada > b { font-size: 1.45rem; white-space: nowrap; }

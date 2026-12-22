@@ -118,6 +118,13 @@ export type Cop = {
   metres: number;
   precisio: number;
   quan: string;
+  /** Punt del mapa cap on s'apuntava */
+  objectiu?: Punt | null;
+  /** Distància escrita a mà des d'un làser. Mana sobre la del GPS */
+  metresLaser?: number | null;
+  /** L'usuari no el vol a les estadístiques */
+  noCompta?: boolean;
+  origen?: 'gps' | 'mapa';
 };
 export type Jugador = { id: string; nom: string; hi: number | null; handicapJoc: number; jo: boolean };
 export type Modalitat = 'stroke' | 'stableford' | 'match' | 'skins';

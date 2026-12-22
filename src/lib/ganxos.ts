@@ -5,6 +5,7 @@ import { bd, completaPerfil } from './bd';
 import { tr } from './i18n';
 import { clauUsuari } from './sessio';
 import { carregaCamps } from './camps';
+import { filtraGps, type PosicioGps } from './cops';
 
 export const usePerfil = (): Perfil | undefined => useLiveQuery(async () => { const p = await bd.perfil.get('jo'); return p && completaPerfil(p); });
 
@@ -18,7 +19,7 @@ export function useCamps(): { camps: Camp[] | null; error: boolean; reintenta: (
   return { camps: fixos && propis ? [...propis, ...fixos] : null, error, reintenta: () => setN(n + 1) };
 }
 
-export type EstatUbicacio = { punt: (Punt & { precisio: number; quan: number }) | null; error: 'denegat' | 'no_disponible' | null; buscant: boolean };
+export type EstatUbicacio = { punt: PosicioGps | null; error: 'denegat' | 'no_disponible' | null; buscant: boolean };
 const BUIT: EstatUbicacio = { punt: null, error: null, buscant: false };
 export const CADUCA_GPS = 10_000;
 /** GPS en viu. S'atura quan `actiu` és fals i quan l'app deixa de ser visible. */
@@ -33,7 +34,7 @@ export function useGps(actiu: boolean): EstatUbicacio {
     // En tornar a l'app, la posició d'abans ja no val: millor cap distància que una d'equivocada
     setE((x) => ({ punt: x.punt && Date.now() - x.punt.quan < CADUCA_GPS ? x.punt : null, buscant: true, error: null }));
     const id = navigator.geolocation.watchPosition(
-      (p) => setE({ punt: { lat: p.coords.latitude, lng: p.coords.longitude, precisio: p.coords.accuracy, quan: Date.now() }, error: null, buscant: false }),
+      (p) => setE((x) => ({ punt: filtraGps(x.punt, { lat: p.coords.latitude, lng: p.coords.longitude, precisio: p.coords.accuracy, quan: Date.now() }), error: null, buscant: false })),
       (err) => setE((x) => ({ punt: err.code === 1 ? null : x.punt, error: err.code === 1 ? 'denegat' : 'no_disponible', buscant: err.code !== 1 })),
       { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 },
     );
