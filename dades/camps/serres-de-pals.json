@@ -1,0 +1,732 @@
+{
+ "id": "serres-de-pals",
+ "nom": "Golf Serres de Pals",
+ "tipus": "golf",
+ "nombreForats": 9,
+ "municipi": "Pals",
+ "provincia": "Girona",
+ "adreca": "Mas Gelabert. 17256 Pals",
+ "lat": 42.00331194327,
+ "lng": 3.1667133880777,
+ "telefon": "972 117 106",
+ "correu": "info@serresdepals.com",
+ "web": "https://serresdepals.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Pitching green",
+  "Putting green",
+  "Camp de pràctiques",
+  "Restaurant",
+  "Hotel",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Lloguer de motos",
+  "Casa club",
+  "Lloguer de pals",
+  "Taquilles",
+  "Botiga",
+  "Classes particulars",
+  "Classes col·lectives"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/serres-de-pals",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/serres-de-pals",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/serres-de-pals",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/golf-playa-de-pals",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/golf-playa-de-pals",
+  "https://www.catgolf.com/ca/camps/serres-de-pals"
+ ],
+ "recorreguts": [
+  {
+   "id": "serres-de-pals-serres-de-pals",
+   "campId": "serres-de-pals",
+   "nom": "Serres de Pals",
+   "tipus": "golf",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 380,
+      "serres-de-pals-serres-de-pals-blanc-h": 380,
+      "serres-de-pals-serres-de-pals-groc-d": 359,
+      "serres-de-pals-serres-de-pals-groc-h": 359,
+      "serres-de-pals-serres-de-pals-blau-d": 335,
+      "serres-de-pals-serres-de-pals-blau-h": 335,
+      "serres-de-pals-serres-de-pals-vermell-d": 318,
+      "serres-de-pals-serres-de-pals-vermell-h": 318,
+      "serres-de-pals-serres-de-pals-rosa-d": 306,
+      "serres-de-pals-serres-de-pals-rosa-h": 306
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 492,
+      "serres-de-pals-serres-de-pals-blanc-h": 492,
+      "serres-de-pals-serres-de-pals-groc-d": 468,
+      "serres-de-pals-serres-de-pals-groc-h": 468,
+      "serres-de-pals-serres-de-pals-blau-d": 444,
+      "serres-de-pals-serres-de-pals-blau-h": 444,
+      "serres-de-pals-serres-de-pals-vermell-d": 408,
+      "serres-de-pals-serres-de-pals-vermell-h": 408,
+      "serres-de-pals-serres-de-pals-rosa-d": 378,
+      "serres-de-pals-serres-de-pals-rosa-h": 378
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 390,
+      "serres-de-pals-serres-de-pals-blanc-h": 390,
+      "serres-de-pals-serres-de-pals-groc-d": 364,
+      "serres-de-pals-serres-de-pals-groc-h": 364,
+      "serres-de-pals-serres-de-pals-blau-d": 348,
+      "serres-de-pals-serres-de-pals-blau-h": 348,
+      "serres-de-pals-serres-de-pals-vermell-d": 321,
+      "serres-de-pals-serres-de-pals-vermell-h": 321,
+      "serres-de-pals-serres-de-pals-rosa-d": 301,
+      "serres-de-pals-serres-de-pals-rosa-h": 301
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 185,
+      "serres-de-pals-serres-de-pals-blanc-h": 185,
+      "serres-de-pals-serres-de-pals-groc-d": 179,
+      "serres-de-pals-serres-de-pals-groc-h": 179,
+      "serres-de-pals-serres-de-pals-blau-d": 155,
+      "serres-de-pals-serres-de-pals-blau-h": 155,
+      "serres-de-pals-serres-de-pals-vermell-d": 148,
+      "serres-de-pals-serres-de-pals-vermell-h": 148,
+      "serres-de-pals-serres-de-pals-rosa-d": 148,
+      "serres-de-pals-serres-de-pals-rosa-h": 148
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 512,
+      "serres-de-pals-serres-de-pals-blanc-h": 512,
+      "serres-de-pals-serres-de-pals-groc-d": 493,
+      "serres-de-pals-serres-de-pals-groc-h": 493,
+      "serres-de-pals-serres-de-pals-blau-d": 459,
+      "serres-de-pals-serres-de-pals-blau-h": 459,
+      "serres-de-pals-serres-de-pals-vermell-d": 435,
+      "serres-de-pals-serres-de-pals-vermell-h": 435,
+      "serres-de-pals-serres-de-pals-rosa-d": 423,
+      "serres-de-pals-serres-de-pals-rosa-h": 423
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 339,
+      "serres-de-pals-serres-de-pals-blanc-h": 339,
+      "serres-de-pals-serres-de-pals-groc-d": 314,
+      "serres-de-pals-serres-de-pals-groc-h": 314,
+      "serres-de-pals-serres-de-pals-blau-d": 287,
+      "serres-de-pals-serres-de-pals-blau-h": 287,
+      "serres-de-pals-serres-de-pals-vermell-d": 256,
+      "serres-de-pals-serres-de-pals-vermell-h": 256,
+      "serres-de-pals-serres-de-pals-rosa-d": 228,
+      "serres-de-pals-serres-de-pals-rosa-h": 228
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 345,
+      "serres-de-pals-serres-de-pals-blanc-h": 345,
+      "serres-de-pals-serres-de-pals-groc-d": 318,
+      "serres-de-pals-serres-de-pals-groc-h": 318,
+      "serres-de-pals-serres-de-pals-blau-d": 292,
+      "serres-de-pals-serres-de-pals-blau-h": 292,
+      "serres-de-pals-serres-de-pals-vermell-d": 257,
+      "serres-de-pals-serres-de-pals-vermell-h": 257,
+      "serres-de-pals-serres-de-pals-rosa-d": 227,
+      "serres-de-pals-serres-de-pals-rosa-h": 227
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 171,
+      "serres-de-pals-serres-de-pals-blanc-h": 171,
+      "serres-de-pals-serres-de-pals-groc-d": 151,
+      "serres-de-pals-serres-de-pals-groc-h": 151,
+      "serres-de-pals-serres-de-pals-blau-d": 128,
+      "serres-de-pals-serres-de-pals-blau-h": 128,
+      "serres-de-pals-serres-de-pals-vermell-d": 124,
+      "serres-de-pals-serres-de-pals-vermell-h": 124,
+      "serres-de-pals-serres-de-pals-rosa-d": 124,
+      "serres-de-pals-serres-de-pals-rosa-h": 124
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 384,
+      "serres-de-pals-serres-de-pals-blanc-h": 384,
+      "serres-de-pals-serres-de-pals-groc-d": 361,
+      "serres-de-pals-serres-de-pals-groc-h": 361,
+      "serres-de-pals-serres-de-pals-blau-d": 335,
+      "serres-de-pals-serres-de-pals-blau-h": 335,
+      "serres-de-pals-serres-de-pals-vermell-d": 310,
+      "serres-de-pals-serres-de-pals-vermell-h": 310,
+      "serres-de-pals-serres-de-pals-rosa-d": 285,
+      "serres-de-pals-serres-de-pals-rosa-h": 285
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 380,
+      "serres-de-pals-serres-de-pals-blanc-h": 380,
+      "serres-de-pals-serres-de-pals-groc-d": 359,
+      "serres-de-pals-serres-de-pals-groc-h": 359,
+      "serres-de-pals-serres-de-pals-blau-d": 335,
+      "serres-de-pals-serres-de-pals-blau-h": 335,
+      "serres-de-pals-serres-de-pals-vermell-d": 318,
+      "serres-de-pals-serres-de-pals-vermell-h": 318,
+      "serres-de-pals-serres-de-pals-rosa-d": 306,
+      "serres-de-pals-serres-de-pals-rosa-h": 306
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 492,
+      "serres-de-pals-serres-de-pals-blanc-h": 492,
+      "serres-de-pals-serres-de-pals-groc-d": 468,
+      "serres-de-pals-serres-de-pals-groc-h": 468,
+      "serres-de-pals-serres-de-pals-blau-d": 444,
+      "serres-de-pals-serres-de-pals-blau-h": 444,
+      "serres-de-pals-serres-de-pals-vermell-d": 408,
+      "serres-de-pals-serres-de-pals-vermell-h": 408,
+      "serres-de-pals-serres-de-pals-rosa-d": 378,
+      "serres-de-pals-serres-de-pals-rosa-h": 378
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 390,
+      "serres-de-pals-serres-de-pals-blanc-h": 390,
+      "serres-de-pals-serres-de-pals-groc-d": 364,
+      "serres-de-pals-serres-de-pals-groc-h": 364,
+      "serres-de-pals-serres-de-pals-blau-d": 348,
+      "serres-de-pals-serres-de-pals-blau-h": 348,
+      "serres-de-pals-serres-de-pals-vermell-d": 321,
+      "serres-de-pals-serres-de-pals-vermell-h": 321,
+      "serres-de-pals-serres-de-pals-rosa-d": 301,
+      "serres-de-pals-serres-de-pals-rosa-h": 301
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 185,
+      "serres-de-pals-serres-de-pals-blanc-h": 185,
+      "serres-de-pals-serres-de-pals-groc-d": 179,
+      "serres-de-pals-serres-de-pals-groc-h": 179,
+      "serres-de-pals-serres-de-pals-blau-d": 155,
+      "serres-de-pals-serres-de-pals-blau-h": 155,
+      "serres-de-pals-serres-de-pals-vermell-d": 148,
+      "serres-de-pals-serres-de-pals-vermell-h": 148,
+      "serres-de-pals-serres-de-pals-rosa-d": 148,
+      "serres-de-pals-serres-de-pals-rosa-h": 148
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 5,
+     "handicap": 2,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 512,
+      "serres-de-pals-serres-de-pals-blanc-h": 512,
+      "serres-de-pals-serres-de-pals-groc-d": 493,
+      "serres-de-pals-serres-de-pals-groc-h": 493,
+      "serres-de-pals-serres-de-pals-blau-d": 459,
+      "serres-de-pals-serres-de-pals-blau-h": 459,
+      "serres-de-pals-serres-de-pals-vermell-d": 435,
+      "serres-de-pals-serres-de-pals-vermell-h": 435,
+      "serres-de-pals-serres-de-pals-rosa-d": 423,
+      "serres-de-pals-serres-de-pals-rosa-h": 423
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 339,
+      "serres-de-pals-serres-de-pals-blanc-h": 339,
+      "serres-de-pals-serres-de-pals-groc-d": 314,
+      "serres-de-pals-serres-de-pals-groc-h": 314,
+      "serres-de-pals-serres-de-pals-blau-d": 287,
+      "serres-de-pals-serres-de-pals-blau-h": 287,
+      "serres-de-pals-serres-de-pals-vermell-d": 256,
+      "serres-de-pals-serres-de-pals-vermell-h": 256,
+      "serres-de-pals-serres-de-pals-rosa-d": 228,
+      "serres-de-pals-serres-de-pals-rosa-h": 228
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 345,
+      "serres-de-pals-serres-de-pals-blanc-h": 345,
+      "serres-de-pals-serres-de-pals-groc-d": 318,
+      "serres-de-pals-serres-de-pals-groc-h": 318,
+      "serres-de-pals-serres-de-pals-blau-d": 292,
+      "serres-de-pals-serres-de-pals-blau-h": 292,
+      "serres-de-pals-serres-de-pals-vermell-d": 257,
+      "serres-de-pals-serres-de-pals-vermell-h": 257,
+      "serres-de-pals-serres-de-pals-rosa-d": 227,
+      "serres-de-pals-serres-de-pals-rosa-h": 227
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 171,
+      "serres-de-pals-serres-de-pals-blanc-h": 171,
+      "serres-de-pals-serres-de-pals-groc-d": 151,
+      "serres-de-pals-serres-de-pals-groc-h": 151,
+      "serres-de-pals-serres-de-pals-blau-d": 128,
+      "serres-de-pals-serres-de-pals-blau-h": 128,
+      "serres-de-pals-serres-de-pals-vermell-d": 124,
+      "serres-de-pals-serres-de-pals-vermell-h": 124,
+      "serres-de-pals-serres-de-pals-rosa-d": 124,
+      "serres-de-pals-serres-de-pals-rosa-h": 124
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "serres-de-pals-serres-de-pals-blanc-d": 384,
+      "serres-de-pals-serres-de-pals-blanc-h": 384,
+      "serres-de-pals-serres-de-pals-groc-d": 361,
+      "serres-de-pals-serres-de-pals-groc-h": 361,
+      "serres-de-pals-serres-de-pals-blau-d": 335,
+      "serres-de-pals-serres-de-pals-blau-h": 335,
+      "serres-de-pals-serres-de-pals-vermell-d": 310,
+      "serres-de-pals-serres-de-pals-vermell-h": 310,
+      "serres-de-pals-serres-de-pals-rosa-d": 285,
+      "serres-de-pals-serres-de-pals-rosa-h": 285
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "serres-de-pals-serres-de-pals-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 82.4,
+     "slope": 142,
+     "par": 72,
+     "metres": 6396
+    },
+    {
+     "id": "serres-de-pals-serres-de-pals-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 74.0,
+     "slope": 135,
+     "par": 72,
+     "metres": 6396
+    },
+    {
+     "id": "serres-de-pals-serres-de-pals-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 79.8,
+     "slope": 135,
+     "par": 72,
+     "metres": 6014
+    },
+    {
+     "id": "serres-de-pals-serres-de-pals-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.8,
+     "slope": 131,
+     "par": 72,
+     "metres": 6014
+    },
+    {
+     "id": "serres-de-pals-serres-de-pals-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 75.4,
+     "slope": 126,
+     "par": 72,
+     "metres": 5566
+    },
+    {
+     "id": "serres-de-pals-serres-de-pals-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.8,
+     "slope": 124,
+     "par": 72,
+     "metres": 5566
+    },
+    {
+     "id": "serres-de-pals-serres-de-pals-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.8,
+     "slope": 123,
+     "par": 72,
+     "metres": 5154
+    },
+    {
+     "id": "serres-de-pals-serres-de-pals-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 67.0,
+     "slope": 117,
+     "par": 72,
+     "metres": 5154
+    },
+    {
+     "id": "serres-de-pals-serres-de-pals-rosa-d",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "dona",
+     "courseRating": 70.8,
+     "slope": 121,
+     "par": 72,
+     "metres": 4840
+    },
+    {
+     "id": "serres-de-pals-serres-de-pals-rosa-h",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "home",
+     "courseRating": 65.8,
+     "slope": 108,
+     "par": 72,
+     "metres": 4840
+    }
+   ],
+   "font": "https://rfegolf.es/club/golf-playa-de-pals",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "serres-de-pals-executive",
+   "campId": "serres-de-pals",
+   "nom": "Executive",
+   "tipus": "golf",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 153,
+      "serres-de-pals-executive-taronja-h": 153
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 283,
+      "serres-de-pals-executive-taronja-h": 283
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 230,
+      "serres-de-pals-executive-taronja-h": 230
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 129,
+      "serres-de-pals-executive-taronja-h": 129
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 310,
+      "serres-de-pals-executive-taronja-h": 310
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 184,
+      "serres-de-pals-executive-taronja-h": 184
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 229,
+      "serres-de-pals-executive-taronja-h": 229
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 85,
+      "serres-de-pals-executive-taronja-h": 85
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 288,
+      "serres-de-pals-executive-taronja-h": 288
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 153,
+      "serres-de-pals-executive-taronja-h": 153
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 283,
+      "serres-de-pals-executive-taronja-h": 283
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 230,
+      "serres-de-pals-executive-taronja-h": 230
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 129,
+      "serres-de-pals-executive-taronja-h": 129
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 310,
+      "serres-de-pals-executive-taronja-h": 310
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 184,
+      "serres-de-pals-executive-taronja-h": 184
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 229,
+      "serres-de-pals-executive-taronja-h": 229
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 85,
+      "serres-de-pals-executive-taronja-h": 85
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "serres-de-pals-executive-taronja-d": 288,
+      "serres-de-pals-executive-taronja-h": 288
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "serres-de-pals-executive-taronja-d",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "dona",
+     "courseRating": 62.8,
+     "slope": 101,
+     "par": 64,
+     "metres": 3782
+    },
+    {
+     "id": "serres-de-pals-executive-taronja-h",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "home",
+     "courseRating": 61.8,
+     "slope": 100,
+     "par": 64,
+     "metres": 3782
+    }
+   ],
+   "font": "https://rfegolf.es/club/golf-playa-de-pals",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

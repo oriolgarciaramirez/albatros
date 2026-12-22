@@ -1,0 +1,2899 @@
+{
+ "id": "cerdanya",
+ "nom": "Reial Club de Golf de la Cerdanya",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Bolvir",
+ "provincia": "Girona",
+ "adreca": "Barrio del Golf s/n. 17520 Puigcerdà",
+ "lat": 42.415187,
+ "lng": 1.899647,
+ "telefon": "972 141 408",
+ "correu": "recepcio@rcgcerdanya.com",
+ "web": "https://rcgcerdanya.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Temporada baixa (09/12/2026 a 12/03/2027)",
+   "importEur": 49,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Temporada baixa (09/12/2026 a 12/03/2027)",
+   "importEur": 60,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Temporada baixa (09/12/2026 a 12/03/2027)",
+   "importEur": 37,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Temporada baixa (09/12/2026 a 12/03/2027)",
+   "importEur": 45,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Temporada baixa (09/12/2026 a 12/03/2027)",
+   "importEur": 32,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Temporada baixa (09/12/2026 a 12/03/2027)",
+   "importEur": 39,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": "Temporada baixa (09/12/2026 a 12/03/2027)",
+   "importEur": 44,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-6"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": "Temporada baixa (09/12/2026 a 12/03/2027)",
+   "importEur": 54,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Cotxe",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 50,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-8"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Cotxe",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 30,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-9"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-10"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 10,
+   "nota": null,
+   "font": "https://rcgcerdanya.com/es/tarifas",
+   "verificat": "2026-12-22",
+   "id": "cerdanya-11"
+  }
+ ],
+ "serveis": [
+  "Pitching green",
+  "Putting green",
+  "Camp de pràctiques",
+  "Hotel",
+  "Restaurant",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Casa club",
+  "Lloguer de pals",
+  "Botiga",
+  "Classes particulars",
+  "Classes col·lectives",
+  "Piscina",
+  "Pàdel"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/real-club-de-golf-de-cerdanya",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/real-club-de-golf-de-cerdanya",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/real-club-de-golf-de-cerdanya",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/real-club-de-golf-de-cerdana",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rcgcerdanya.com/es/tarifas",
+  "https://rfegolf.es/club/real-club-de-golf-de-cerdana",
+  "https://www.catgolf.com/ca/camps/real-club-de-golf-de-cerdanya",
+  "https://www.openstreetmap.org/relation/13936370"
+ ],
+ "recorreguts": [
+  {
+   "id": "cerdanya-recorregut-verd",
+   "campId": "cerdanya",
+   "nom": "Recorregut Verd",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 5,
+     "handicap": 10,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 472,
+      "cerdanya-recorregut-verd-blanc-h": 472,
+      "cerdanya-recorregut-verd-groc-d": 468,
+      "cerdanya-recorregut-verd-groc-h": 468,
+      "cerdanya-recorregut-verd-blau-d": 410,
+      "cerdanya-recorregut-verd-blau-h": 410,
+      "cerdanya-recorregut-verd-vermell-d": 404,
+      "cerdanya-recorregut-verd-vermell-h": 404,
+      "cerdanya-recorregut-verd-taronja-d": 383,
+      "cerdanya-recorregut-verd-taronja-h": 383
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.414721,
+       "lng": 1.899585
+      },
+      "entrada": {
+       "lat": 42.410987,
+       "lng": 1.898702
+      },
+      "centre": {
+       "lat": 42.410814,
+       "lng": 1.898712
+      },
+      "fons": {
+       "lat": 42.410642,
+       "lng": 1.898721
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.412899,
+        "lng": 1.898381
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.412607,
+        "lng": 1.898874
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.411094,
+        "lng": 1.89848
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41091,
+        "lng": 1.898871
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.410784,
+        "lng": 1.898569
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 183,
+      "cerdanya-recorregut-verd-blanc-h": 183,
+      "cerdanya-recorregut-verd-groc-d": 177,
+      "cerdanya-recorregut-verd-groc-h": 177,
+      "cerdanya-recorregut-verd-blau-d": 146,
+      "cerdanya-recorregut-verd-blau-h": 146,
+      "cerdanya-recorregut-verd-vermell-d": 142,
+      "cerdanya-recorregut-verd-vermell-h": 142,
+      "cerdanya-recorregut-verd-taronja-d": 123,
+      "cerdanya-recorregut-verd-taronja-h": 123
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.410165,
+       "lng": 1.898935
+      },
+      "entrada": {
+       "lat": 42.411536,
+       "lng": 1.899469
+      },
+      "centre": {
+       "lat": 42.411685,
+       "lng": 1.899527
+      },
+      "fons": {
+       "lat": 42.411822,
+       "lng": 1.899581
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.41091,
+        "lng": 1.898871
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.411315,
+        "lng": 1.89939
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.411594,
+        "lng": 1.899373
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.411659,
+        "lng": 1.899699
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 455,
+      "cerdanya-recorregut-verd-blanc-h": 455,
+      "cerdanya-recorregut-verd-groc-d": 450,
+      "cerdanya-recorregut-verd-groc-h": 450,
+      "cerdanya-recorregut-verd-blau-d": 392,
+      "cerdanya-recorregut-verd-blau-h": 392,
+      "cerdanya-recorregut-verd-vermell-d": 384,
+      "cerdanya-recorregut-verd-vermell-h": 384,
+      "cerdanya-recorregut-verd-taronja-d": 354,
+      "cerdanya-recorregut-verd-taronja-h": 354
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.412325,
+       "lng": 1.899698
+      },
+      "entrada": {
+       "lat": 42.40874,
+       "lng": 1.901547
+      },
+      "centre": {
+       "lat": 42.40862,
+       "lng": 1.901575
+      },
+      "fons": {
+       "lat": 42.408514,
+       "lng": 1.901599
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.412421,
+        "lng": 1.900026
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.412207,
+        "lng": 1.900246
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.411659,
+        "lng": 1.899699
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.40901,
+        "lng": 1.901605
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.408777,
+        "lng": 1.901685
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 194,
+      "cerdanya-recorregut-verd-blanc-h": 194,
+      "cerdanya-recorregut-verd-groc-d": 189,
+      "cerdanya-recorregut-verd-groc-h": 189,
+      "cerdanya-recorregut-verd-blau-d": 159,
+      "cerdanya-recorregut-verd-blau-h": 159,
+      "cerdanya-recorregut-verd-vermell-d": 142,
+      "cerdanya-recorregut-verd-vermell-h": 142,
+      "cerdanya-recorregut-verd-taronja-d": 118,
+      "cerdanya-recorregut-verd-taronja-h": 118
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.408068,
+       "lng": 1.90152
+      },
+      "entrada": {
+       "lat": 42.409452,
+       "lng": 1.902546
+      },
+      "centre": {
+       "lat": 42.409572,
+       "lng": 1.902635
+      },
+      "fons": {
+       "lat": 42.409692,
+       "lng": 1.902724
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.408777,
+        "lng": 1.901685
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.409382,
+        "lng": 1.902698
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 324,
+      "cerdanya-recorregut-verd-blanc-h": 324,
+      "cerdanya-recorregut-verd-groc-d": 315,
+      "cerdanya-recorregut-verd-groc-h": 315,
+      "cerdanya-recorregut-verd-blau-d": 290,
+      "cerdanya-recorregut-verd-blau-h": 290,
+      "cerdanya-recorregut-verd-vermell-d": 282,
+      "cerdanya-recorregut-verd-vermell-h": 282,
+      "cerdanya-recorregut-verd-taronja-d": 256,
+      "cerdanya-recorregut-verd-taronja-h": 256
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.408808,
+       "lng": 1.902912
+      },
+      "entrada": {
+       "lat": 42.406596,
+       "lng": 1.900926
+      },
+      "centre": {
+       "lat": 42.406477,
+       "lng": 1.900877
+      },
+      "fons": {
+       "lat": 42.406372,
+       "lng": 1.900834
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.406755,
+        "lng": 1.900854
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.406572,
+        "lng": 1.901014
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 5,
+     "handicap": 16,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 466,
+      "cerdanya-recorregut-verd-blanc-h": 466,
+      "cerdanya-recorregut-verd-groc-d": 462,
+      "cerdanya-recorregut-verd-groc-h": 462,
+      "cerdanya-recorregut-verd-blau-d": 439,
+      "cerdanya-recorregut-verd-blau-h": 439,
+      "cerdanya-recorregut-verd-vermell-d": 414,
+      "cerdanya-recorregut-verd-vermell-h": 414,
+      "cerdanya-recorregut-verd-taronja-d": 382,
+      "cerdanya-recorregut-verd-taronja-h": 382
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.406293,
+       "lng": 1.901221
+      },
+      "entrada": {
+       "lat": 42.408486,
+       "lng": 1.905616
+      },
+      "centre": {
+       "lat": 42.408566,
+       "lng": 1.905724
+      },
+      "fons": {
+       "lat": 42.408644,
+       "lng": 1.905829
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.406572,
+        "lng": 1.901014
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.406679,
+        "lng": 1.901636
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.406934,
+        "lng": 1.903996
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.408357,
+        "lng": 1.905298
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.408685,
+        "lng": 1.905258
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.408651,
+        "lng": 1.905629
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 332,
+      "cerdanya-recorregut-verd-blanc-h": 332,
+      "cerdanya-recorregut-verd-groc-d": 307,
+      "cerdanya-recorregut-verd-groc-h": 307,
+      "cerdanya-recorregut-verd-blau-d": 290,
+      "cerdanya-recorregut-verd-blau-h": 290,
+      "cerdanya-recorregut-verd-vermell-d": 282,
+      "cerdanya-recorregut-verd-vermell-h": 282,
+      "cerdanya-recorregut-verd-taronja-d": 259,
+      "cerdanya-recorregut-verd-taronja-h": 259
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.408265,
+       "lng": 1.9063
+      },
+      "entrada": {
+       "lat": 42.409979,
+       "lng": 1.90719
+      },
+      "centre": {
+       "lat": 42.410043,
+       "lng": 1.907126
+      },
+      "fons": {
+       "lat": 42.410105,
+       "lng": 1.907065
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.409309,
+        "lng": 1.908193
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.410009,
+        "lng": 1.907295
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 136,
+      "cerdanya-recorregut-verd-blanc-h": 136,
+      "cerdanya-recorregut-verd-groc-d": 130,
+      "cerdanya-recorregut-verd-groc-h": 130,
+      "cerdanya-recorregut-verd-blau-d": 125,
+      "cerdanya-recorregut-verd-blau-h": 125,
+      "cerdanya-recorregut-verd-vermell-d": 123,
+      "cerdanya-recorregut-verd-vermell-h": 123,
+      "cerdanya-recorregut-verd-taronja-d": 98,
+      "cerdanya-recorregut-verd-taronja-h": 98
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.409291,
+       "lng": 1.906473
+      },
+      "entrada": {
+       "lat": 42.408784,
+       "lng": 1.905219
+      },
+      "centre": {
+       "lat": 42.408735,
+       "lng": 1.905096
+      },
+      "fons": {
+       "lat": 42.408688,
+       "lng": 1.90498
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.408651,
+        "lng": 1.905629
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.408809,
+        "lng": 1.905447
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.408897,
+        "lng": 1.905339
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.408848,
+        "lng": 1.905061
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 375,
+      "cerdanya-recorregut-verd-blanc-h": 375,
+      "cerdanya-recorregut-verd-groc-d": 365,
+      "cerdanya-recorregut-verd-groc-h": 365,
+      "cerdanya-recorregut-verd-blau-d": 320,
+      "cerdanya-recorregut-verd-blau-h": 320,
+      "cerdanya-recorregut-verd-vermell-d": 314,
+      "cerdanya-recorregut-verd-vermell-h": 314,
+      "cerdanya-recorregut-verd-taronja-d": 284,
+      "cerdanya-recorregut-verd-taronja-h": 284
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.409165,
+       "lng": 1.904351
+      },
+      "entrada": {
+       "lat": 42.406744,
+       "lng": 1.901544
+      },
+      "centre": {
+       "lat": 42.406656,
+       "lng": 1.901441
+      },
+      "fons": {
+       "lat": 42.406576,
+       "lng": 1.901347
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.406679,
+        "lng": 1.901636
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.406572,
+        "lng": 1.901014
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 358,
+      "cerdanya-recorregut-verd-blanc-h": 358,
+      "cerdanya-recorregut-verd-groc-d": 352,
+      "cerdanya-recorregut-verd-groc-h": 352,
+      "cerdanya-recorregut-verd-blau-d": 305,
+      "cerdanya-recorregut-verd-blau-h": 305,
+      "cerdanya-recorregut-verd-vermell-d": 288,
+      "cerdanya-recorregut-verd-vermell-h": 288,
+      "cerdanya-recorregut-verd-taronja-d": 266,
+      "cerdanya-recorregut-verd-taronja-h": 266
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.406566,
+       "lng": 1.901808
+      },
+      "entrada": {
+       "lat": 42.40881,
+       "lng": 1.904602
+      },
+      "centre": {
+       "lat": 42.408905,
+       "lng": 1.904661
+      },
+      "fons": {
+       "lat": 42.409002,
+       "lng": 1.904719
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.406679,
+        "lng": 1.901636
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.408518,
+        "lng": 1.904453
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.40862,
+        "lng": 1.904458
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.408848,
+        "lng": 1.905061
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 305,
+      "cerdanya-recorregut-verd-blanc-h": 305,
+      "cerdanya-recorregut-verd-groc-d": 297,
+      "cerdanya-recorregut-verd-groc-h": 297,
+      "cerdanya-recorregut-verd-blau-d": 264,
+      "cerdanya-recorregut-verd-blau-h": 264,
+      "cerdanya-recorregut-verd-vermell-d": 260,
+      "cerdanya-recorregut-verd-vermell-h": 260,
+      "cerdanya-recorregut-verd-taronja-d": 210,
+      "cerdanya-recorregut-verd-taronja-h": 210
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.409065,
+       "lng": 1.905291
+      },
+      "entrada": {
+       "lat": 42.410646,
+       "lng": 1.902559
+      },
+      "centre": {
+       "lat": 42.41071,
+       "lng": 1.902483
+      },
+      "fons": {
+       "lat": 42.410774,
+       "lng": 1.902407
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.408897,
+        "lng": 1.905339
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.408809,
+        "lng": 1.905396
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.408848,
+        "lng": 1.905061
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.410555,
+        "lng": 1.90256
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 392,
+      "cerdanya-recorregut-verd-blanc-h": 392,
+      "cerdanya-recorregut-verd-groc-d": 384,
+      "cerdanya-recorregut-verd-groc-h": 384,
+      "cerdanya-recorregut-verd-blau-d": 325,
+      "cerdanya-recorregut-verd-blau-h": 325,
+      "cerdanya-recorregut-verd-vermell-d": 314,
+      "cerdanya-recorregut-verd-vermell-h": 314,
+      "cerdanya-recorregut-verd-taronja-d": 300,
+      "cerdanya-recorregut-verd-taronja-h": 300
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.409417,
+       "lng": 1.902057
+      },
+      "entrada": {
+       "lat": 42.412458,
+       "lng": 1.900189
+      },
+      "centre": {
+       "lat": 42.412535,
+       "lng": 1.900094
+      },
+      "fons": {
+       "lat": 42.412607,
+       "lng": 1.900004
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.412207,
+        "lng": 1.900246
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.412421,
+        "lng": 1.900026
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.412532,
+        "lng": 1.900259
+       }
+      ]
+     }
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 332,
+      "cerdanya-recorregut-verd-blanc-h": 332,
+      "cerdanya-recorregut-verd-groc-d": 325,
+      "cerdanya-recorregut-verd-groc-h": 325,
+      "cerdanya-recorregut-verd-blau-d": 298,
+      "cerdanya-recorregut-verd-blau-h": 298,
+      "cerdanya-recorregut-verd-vermell-d": 295,
+      "cerdanya-recorregut-verd-vermell-h": 295,
+      "cerdanya-recorregut-verd-taronja-d": 273,
+      "cerdanya-recorregut-verd-taronja-h": 273
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.411536,
+       "lng": 1.899971
+      },
+      "entrada": {
+       "lat": 42.408873,
+       "lng": 1.898758
+      },
+      "centre": {
+       "lat": 42.408753,
+       "lng": 1.898695
+      },
+      "fons": {
+       "lat": 42.408642,
+       "lng": 1.898636
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.411659,
+        "lng": 1.899699
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.4089,
+        "lng": 1.898667
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.408749,
+        "lng": 1.898846
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 150,
+      "cerdanya-recorregut-verd-blanc-h": 150,
+      "cerdanya-recorregut-verd-groc-d": 145,
+      "cerdanya-recorregut-verd-groc-h": 145,
+      "cerdanya-recorregut-verd-blau-d": 136,
+      "cerdanya-recorregut-verd-blau-h": 136,
+      "cerdanya-recorregut-verd-vermell-d": 128,
+      "cerdanya-recorregut-verd-vermell-h": 128,
+      "cerdanya-recorregut-verd-taronja-d": 106,
+      "cerdanya-recorregut-verd-taronja-h": 106
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.408794,
+       "lng": 1.898292
+      },
+      "entrada": {
+       "lat": 42.409961,
+       "lng": 1.898554
+      },
+      "centre": {
+       "lat": 42.410076,
+       "lng": 1.89858
+      },
+      "fons": {
+       "lat": 42.41018,
+       "lng": 1.898603
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.4089,
+        "lng": 1.898667
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.409997,
+        "lng": 1.89846
+       }
+      ]
+     }
+    },
+    {
+     "numero": 15,
+     "par": 5,
+     "handicap": 5,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 470,
+      "cerdanya-recorregut-verd-blanc-h": 470,
+      "cerdanya-recorregut-verd-groc-d": 462,
+      "cerdanya-recorregut-verd-groc-h": 462,
+      "cerdanya-recorregut-verd-blau-d": 396,
+      "cerdanya-recorregut-verd-blau-h": 396,
+      "cerdanya-recorregut-verd-vermell-d": 384,
+      "cerdanya-recorregut-verd-vermell-h": 384,
+      "cerdanya-recorregut-verd-taronja-d": 360,
+      "cerdanya-recorregut-verd-taronja-h": 360
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.410296,
+       "lng": 1.898291
+      },
+      "entrada": {
+       "lat": 42.413546,
+       "lng": 1.89545
+      },
+      "centre": {
+       "lat": 42.413597,
+       "lng": 1.895317
+      },
+      "fons": {
+       "lat": 42.413651,
+       "lng": 1.895178
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.409997,
+        "lng": 1.89846
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.413595,
+        "lng": 1.895563
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 338,
+      "cerdanya-recorregut-verd-blanc-h": 338,
+      "cerdanya-recorregut-verd-groc-d": 331,
+      "cerdanya-recorregut-verd-groc-h": 331,
+      "cerdanya-recorregut-verd-blau-d": 318,
+      "cerdanya-recorregut-verd-blau-h": 318,
+      "cerdanya-recorregut-verd-vermell-d": 304,
+      "cerdanya-recorregut-verd-vermell-h": 304,
+      "cerdanya-recorregut-verd-taronja-d": 228,
+      "cerdanya-recorregut-verd-taronja-h": 228
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.413807,
+       "lng": 1.895064
+      },
+      "entrada": {
+       "lat": 42.414386,
+       "lng": 1.898672
+      },
+      "centre": {
+       "lat": 42.414456,
+       "lng": 1.8988
+      },
+      "fons": {
+       "lat": 42.414518,
+       "lng": 1.898914
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.413595,
+        "lng": 1.895563
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.414374,
+        "lng": 1.898434
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.414355,
+        "lng": 1.898808
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 185,
+      "cerdanya-recorregut-verd-blanc-h": 185,
+      "cerdanya-recorregut-verd-groc-d": 176,
+      "cerdanya-recorregut-verd-groc-h": 176,
+      "cerdanya-recorregut-verd-blau-d": 147,
+      "cerdanya-recorregut-verd-blau-h": 147,
+      "cerdanya-recorregut-verd-vermell-d": 140,
+      "cerdanya-recorregut-verd-vermell-h": 140,
+      "cerdanya-recorregut-verd-taronja-d": 157,
+      "cerdanya-recorregut-verd-taronja-h": 157
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.414722,
+       "lng": 1.899914
+      },
+      "entrada": {
+       "lat": 42.413258,
+       "lng": 1.899338
+      },
+      "centre": {
+       "lat": 42.413157,
+       "lng": 1.899299
+      },
+      "fons": {
+       "lat": 42.413055,
+       "lng": 1.899258
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.413451,
+        "lng": 1.89949
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.413335,
+        "lng": 1.899263
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "cerdanya-recorregut-verd-blanc-d": 407,
+      "cerdanya-recorregut-verd-blanc-h": 407,
+      "cerdanya-recorregut-verd-groc-d": 391,
+      "cerdanya-recorregut-verd-groc-h": 391,
+      "cerdanya-recorregut-verd-blau-d": 339,
+      "cerdanya-recorregut-verd-blau-h": 339,
+      "cerdanya-recorregut-verd-vermell-d": 331,
+      "cerdanya-recorregut-verd-vermell-h": 331,
+      "cerdanya-recorregut-verd-taronja-d": 309,
+      "cerdanya-recorregut-verd-taronja-h": 309
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.411904,
+       "lng": 1.899158
+      },
+      "entrada": {
+       "lat": 42.415121,
+       "lng": 1.90097
+      },
+      "centre": {
+       "lat": 42.415227,
+       "lng": 1.901033
+      },
+      "fons": {
+       "lat": 42.415332,
+       "lng": 1.901095
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.411594,
+        "lng": 1.899373
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.413879,
+        "lng": 1.900487
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.414952,
+        "lng": 1.90069
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.415153,
+        "lng": 1.901148
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.415239,
+        "lng": 1.900879
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "cerdanya-recorregut-verd-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 77.2,
+     "slope": 147,
+     "par": 71,
+     "metres": 5874
+    },
+    {
+     "id": "cerdanya-recorregut-verd-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 71.2,
+     "slope": 131,
+     "par": 71,
+     "metres": 5874
+    },
+    {
+     "id": "cerdanya-recorregut-verd-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 76.6,
+     "slope": 144,
+     "par": 71,
+     "metres": 5726
+    },
+    {
+     "id": "cerdanya-recorregut-verd-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.5,
+     "slope": 130,
+     "par": 71,
+     "metres": 5726
+    },
+    {
+     "id": "cerdanya-recorregut-verd-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 72.3,
+     "slope": 137,
+     "par": 71,
+     "metres": 5099
+    },
+    {
+     "id": "cerdanya-recorregut-verd-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 66.9,
+     "slope": 123,
+     "par": 71,
+     "metres": 5099
+    },
+    {
+     "id": "cerdanya-recorregut-verd-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 71.3,
+     "slope": 133,
+     "par": 71,
+     "metres": 4931
+    },
+    {
+     "id": "cerdanya-recorregut-verd-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.0,
+     "slope": 120,
+     "par": 71,
+     "metres": 4931
+    },
+    {
+     "id": "cerdanya-recorregut-verd-taronja-d",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "dona",
+     "courseRating": 68.0,
+     "slope": 124,
+     "par": 71,
+     "metres": 4466
+    },
+    {
+     "id": "cerdanya-recorregut-verd-taronja-h",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "home",
+     "courseRating": 63.4,
+     "slope": 110,
+     "par": 71,
+     "metres": 4466
+    }
+   ],
+   "font": "https://rfegolf.es/club/real-club-de-golf-de-cerdana",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/relation/13936370"
+  },
+  {
+   "id": "cerdanya-recorregut-rosa",
+   "campId": "cerdanya",
+   "nom": "Recorregut Rosa",
+   "tipus": "golf",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 421,
+      "cerdanya-recorregut-rosa-blanc-h": 421,
+      "cerdanya-recorregut-rosa-groc-d": 397,
+      "cerdanya-recorregut-rosa-groc-h": 397,
+      "cerdanya-recorregut-rosa-blau-d": 350,
+      "cerdanya-recorregut-rosa-blau-h": 350,
+      "cerdanya-recorregut-rosa-vermell-d": 336,
+      "cerdanya-recorregut-rosa-vermell-h": 336,
+      "cerdanya-recorregut-rosa-taronja-d": 292,
+      "cerdanya-recorregut-rosa-taronja-h": 292
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.416763,
+       "lng": 1.902857
+      },
+      "entrada": {
+       "lat": 42.419605,
+       "lng": 1.901715
+      },
+      "centre": {
+       "lat": 42.419741,
+       "lng": 1.90163
+      },
+      "fons": {
+       "lat": 42.419859,
+       "lng": 1.901557
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.418053,
+        "lng": 1.902334
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.418284,
+        "lng": 1.902276
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.419487,
+        "lng": 1.901968
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.419483,
+        "lng": 1.901568
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.419769,
+        "lng": 1.901878
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 334,
+      "cerdanya-recorregut-rosa-blanc-h": 334,
+      "cerdanya-recorregut-rosa-groc-d": 317,
+      "cerdanya-recorregut-rosa-groc-h": 317,
+      "cerdanya-recorregut-rosa-blau-d": 298,
+      "cerdanya-recorregut-rosa-blau-h": 298,
+      "cerdanya-recorregut-rosa-vermell-d": 289,
+      "cerdanya-recorregut-rosa-vermell-h": 289,
+      "cerdanya-recorregut-rosa-taronja-d": 269,
+      "cerdanya-recorregut-rosa-taronja-h": 269
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.419643,
+       "lng": 1.901107
+      },
+      "entrada": {
+       "lat": 42.417059,
+       "lng": 1.902074
+      },
+      "centre": {
+       "lat": 42.416932,
+       "lng": 1.902107
+      },
+      "fons": {
+       "lat": 42.416802,
+       "lng": 1.90214
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.419483,
+        "lng": 1.901568
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.417983,
+        "lng": 1.901592
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.417866,
+        "lng": 1.902061
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41714,
+        "lng": 1.902208
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.417043,
+        "lng": 1.901898
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.416819,
+        "lng": 1.902299
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 5,
+     "handicap": 7,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 537,
+      "cerdanya-recorregut-rosa-blanc-h": 537,
+      "cerdanya-recorregut-rosa-groc-d": 520,
+      "cerdanya-recorregut-rosa-groc-h": 520,
+      "cerdanya-recorregut-rosa-blau-d": 484,
+      "cerdanya-recorregut-rosa-blau-h": 484,
+      "cerdanya-recorregut-rosa-vermell-d": 458,
+      "cerdanya-recorregut-rosa-vermell-h": 458,
+      "cerdanya-recorregut-rosa-taronja-d": 422,
+      "cerdanya-recorregut-rosa-taronja-h": 422
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.415034,
+       "lng": 1.90331
+      },
+      "entrada": {
+       "lat": 42.41109,
+       "lng": 1.906354
+      },
+      "centre": {
+       "lat": 42.411007,
+       "lng": 1.906446
+      },
+      "fons": {
+       "lat": 42.410905,
+       "lng": 1.90656
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.414734,
+        "lng": 1.903263
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.413284,
+        "lng": 1.904206
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41181,
+        "lng": 1.905169
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.411239,
+        "lng": 1.906528
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.411032,
+        "lng": 1.906178
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.410949,
+        "lng": 1.906709
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41074,
+        "lng": 1.906631
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 393,
+      "cerdanya-recorregut-rosa-blanc-h": 393,
+      "cerdanya-recorregut-rosa-groc-d": 375,
+      "cerdanya-recorregut-rosa-groc-h": 375,
+      "cerdanya-recorregut-rosa-blau-d": 348,
+      "cerdanya-recorregut-rosa-blau-h": 348,
+      "cerdanya-recorregut-rosa-vermell-d": 338,
+      "cerdanya-recorregut-rosa-vermell-h": 338,
+      "cerdanya-recorregut-rosa-taronja-d": 300,
+      "cerdanya-recorregut-rosa-taronja-h": 300
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.410535,
+       "lng": 1.907325
+      },
+      "entrada": {
+       "lat": 42.412987,
+       "lng": 1.910198
+      },
+      "centre": {
+       "lat": 42.413098,
+       "lng": 1.910253
+      },
+      "fons": {
+       "lat": 42.413195,
+       "lng": 1.910303
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.411805,
+        "lng": 1.909288
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.412809,
+        "lng": 1.910291
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.413058,
+        "lng": 1.91008
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 180,
+      "cerdanya-recorregut-rosa-blanc-h": 180,
+      "cerdanya-recorregut-rosa-groc-d": 168,
+      "cerdanya-recorregut-rosa-groc-h": 168,
+      "cerdanya-recorregut-rosa-blau-d": 144,
+      "cerdanya-recorregut-rosa-blau-h": 144,
+      "cerdanya-recorregut-rosa-vermell-d": 138,
+      "cerdanya-recorregut-rosa-vermell-h": 138,
+      "cerdanya-recorregut-rosa-taronja-d": 111,
+      "cerdanya-recorregut-rosa-taronja-h": 111
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.412147,
+       "lng": 1.910324
+      },
+      "entrada": {
+       "lat": 42.413227,
+       "lng": 1.911626
+      },
+      "centre": {
+       "lat": 42.413338,
+       "lng": 1.91176
+      },
+      "fons": {
+       "lat": 42.413441,
+       "lng": 1.911884
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.412122,
+        "lng": 1.91046
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41331,
+        "lng": 1.911497
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.413174,
+        "lng": 1.911804
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 484,
+      "cerdanya-recorregut-rosa-blanc-h": 484,
+      "cerdanya-recorregut-rosa-groc-d": 464,
+      "cerdanya-recorregut-rosa-groc-h": 464,
+      "cerdanya-recorregut-rosa-blau-d": 438,
+      "cerdanya-recorregut-rosa-blau-h": 438,
+      "cerdanya-recorregut-rosa-vermell-d": 420,
+      "cerdanya-recorregut-rosa-vermell-h": 420,
+      "cerdanya-recorregut-rosa-taronja-d": 385,
+      "cerdanya-recorregut-rosa-taronja-h": 385
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.413193,
+       "lng": 1.912389
+      },
+      "entrada": {
+       "lat": 42.410102,
+       "lng": 1.908868
+      },
+      "centre": {
+       "lat": 42.410013,
+       "lng": 1.908713
+      },
+      "fons": {
+       "lat": 42.409928,
+       "lng": 1.908565
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.411805,
+        "lng": 1.910942
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.411564,
+        "lng": 1.910858
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.411686,
+        "lng": 1.910399
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41059,
+        "lng": 1.909333
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.410231,
+        "lng": 1.908822
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.409972,
+        "lng": 1.908936
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 151,
+      "cerdanya-recorregut-rosa-blanc-h": 151,
+      "cerdanya-recorregut-rosa-groc-d": 142,
+      "cerdanya-recorregut-rosa-groc-h": 142,
+      "cerdanya-recorregut-rosa-blau-d": 126,
+      "cerdanya-recorregut-rosa-blau-h": 126,
+      "cerdanya-recorregut-rosa-vermell-d": 119,
+      "cerdanya-recorregut-rosa-vermell-h": 119,
+      "cerdanya-recorregut-rosa-taronja-d": 95,
+      "cerdanya-recorregut-rosa-taronja-h": 95
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.411246,
+       "lng": 1.909673
+      },
+      "entrada": {
+       "lat": 42.410515,
+       "lng": 1.908436
+      },
+      "centre": {
+       "lat": 42.410439,
+       "lng": 1.908309
+      },
+      "fons": {
+       "lat": 42.41036,
+       "lng": 1.908175
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.411147,
+        "lng": 1.909666
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41059,
+        "lng": 1.909333
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.410609,
+        "lng": 1.908312
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 353,
+      "cerdanya-recorregut-rosa-blanc-h": 353,
+      "cerdanya-recorregut-rosa-groc-d": 339,
+      "cerdanya-recorregut-rosa-groc-h": 339,
+      "cerdanya-recorregut-rosa-blau-d": 312,
+      "cerdanya-recorregut-rosa-blau-h": 312,
+      "cerdanya-recorregut-rosa-vermell-d": 311,
+      "cerdanya-recorregut-rosa-vermell-h": 311,
+      "cerdanya-recorregut-rosa-taronja-d": 300,
+      "cerdanya-recorregut-rosa-taronja-h": 300
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.410347,
+       "lng": 1.90654
+      },
+      "entrada": {
+       "lat": 42.412588,
+       "lng": 1.903892
+      },
+      "centre": {
+       "lat": 42.412706,
+       "lng": 1.903789
+      },
+      "fons": {
+       "lat": 42.412834,
+       "lng": 1.903677
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.411032,
+        "lng": 1.906178
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.412509,
+        "lng": 1.904054
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.412686,
+        "lng": 1.904273
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.412607,
+        "lng": 1.903639
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 387,
+      "cerdanya-recorregut-rosa-blanc-h": 387,
+      "cerdanya-recorregut-rosa-groc-d": 357,
+      "cerdanya-recorregut-rosa-groc-h": 357,
+      "cerdanya-recorregut-rosa-blau-d": 339,
+      "cerdanya-recorregut-rosa-blau-h": 339,
+      "cerdanya-recorregut-rosa-vermell-d": 319,
+      "cerdanya-recorregut-rosa-vermell-h": 319,
+      "cerdanya-recorregut-rosa-taronja-d": 283,
+      "cerdanya-recorregut-rosa-taronja-h": 283
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.411814,
+       "lng": 1.903885
+      },
+      "entrada": {
+       "lat": 42.414682,
+       "lng": 1.90278
+      },
+      "centre": {
+       "lat": 42.41485,
+       "lng": 1.902813
+      },
+      "fons": {
+       "lat": 42.415022,
+       "lng": 1.902847
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.412607,
+        "lng": 1.903639
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.412669,
+        "lng": 1.904135
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.413191,
+        "lng": 1.903425
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.413388,
+        "lng": 1.902865
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41458,
+        "lng": 1.902847
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.414888,
+        "lng": 1.90263
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 421,
+      "cerdanya-recorregut-rosa-blanc-h": 421,
+      "cerdanya-recorregut-rosa-groc-d": 397,
+      "cerdanya-recorregut-rosa-groc-h": 397,
+      "cerdanya-recorregut-rosa-blau-d": 350,
+      "cerdanya-recorregut-rosa-blau-h": 350,
+      "cerdanya-recorregut-rosa-vermell-d": 336,
+      "cerdanya-recorregut-rosa-vermell-h": 336,
+      "cerdanya-recorregut-rosa-taronja-d": 292,
+      "cerdanya-recorregut-rosa-taronja-h": 292
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.416763,
+       "lng": 1.902857
+      },
+      "entrada": {
+       "lat": 42.419605,
+       "lng": 1.901715
+      },
+      "centre": {
+       "lat": 42.419741,
+       "lng": 1.90163
+      },
+      "fons": {
+       "lat": 42.419859,
+       "lng": 1.901557
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.418053,
+        "lng": 1.902334
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.418284,
+        "lng": 1.902276
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.419487,
+        "lng": 1.901968
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.419483,
+        "lng": 1.901568
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.419769,
+        "lng": 1.901878
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 334,
+      "cerdanya-recorregut-rosa-blanc-h": 334,
+      "cerdanya-recorregut-rosa-groc-d": 317,
+      "cerdanya-recorregut-rosa-groc-h": 317,
+      "cerdanya-recorregut-rosa-blau-d": 298,
+      "cerdanya-recorregut-rosa-blau-h": 298,
+      "cerdanya-recorregut-rosa-vermell-d": 289,
+      "cerdanya-recorregut-rosa-vermell-h": 289,
+      "cerdanya-recorregut-rosa-taronja-d": 269,
+      "cerdanya-recorregut-rosa-taronja-h": 269
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.419643,
+       "lng": 1.901107
+      },
+      "entrada": {
+       "lat": 42.417059,
+       "lng": 1.902074
+      },
+      "centre": {
+       "lat": 42.416932,
+       "lng": 1.902107
+      },
+      "fons": {
+       "lat": 42.416802,
+       "lng": 1.90214
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.419483,
+        "lng": 1.901568
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.417983,
+        "lng": 1.901592
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.417866,
+        "lng": 1.902061
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41714,
+        "lng": 1.902208
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.417043,
+        "lng": 1.901898
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.416819,
+        "lng": 1.902299
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 537,
+      "cerdanya-recorregut-rosa-blanc-h": 537,
+      "cerdanya-recorregut-rosa-groc-d": 520,
+      "cerdanya-recorregut-rosa-groc-h": 520,
+      "cerdanya-recorregut-rosa-blau-d": 484,
+      "cerdanya-recorregut-rosa-blau-h": 484,
+      "cerdanya-recorregut-rosa-vermell-d": 458,
+      "cerdanya-recorregut-rosa-vermell-h": 458,
+      "cerdanya-recorregut-rosa-taronja-d": 422,
+      "cerdanya-recorregut-rosa-taronja-h": 422
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.415034,
+       "lng": 1.90331
+      },
+      "entrada": {
+       "lat": 42.41109,
+       "lng": 1.906354
+      },
+      "centre": {
+       "lat": 42.411007,
+       "lng": 1.906446
+      },
+      "fons": {
+       "lat": 42.410905,
+       "lng": 1.90656
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.414734,
+        "lng": 1.903263
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.413284,
+        "lng": 1.904206
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41181,
+        "lng": 1.905169
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.411239,
+        "lng": 1.906528
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.411032,
+        "lng": 1.906178
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.410949,
+        "lng": 1.906709
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41074,
+        "lng": 1.906631
+       }
+      ]
+     }
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 393,
+      "cerdanya-recorregut-rosa-blanc-h": 393,
+      "cerdanya-recorregut-rosa-groc-d": 375,
+      "cerdanya-recorregut-rosa-groc-h": 375,
+      "cerdanya-recorregut-rosa-blau-d": 348,
+      "cerdanya-recorregut-rosa-blau-h": 348,
+      "cerdanya-recorregut-rosa-vermell-d": 338,
+      "cerdanya-recorregut-rosa-vermell-h": 338,
+      "cerdanya-recorregut-rosa-taronja-d": 300,
+      "cerdanya-recorregut-rosa-taronja-h": 300
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.410535,
+       "lng": 1.907325
+      },
+      "entrada": {
+       "lat": 42.412987,
+       "lng": 1.910198
+      },
+      "centre": {
+       "lat": 42.413098,
+       "lng": 1.910253
+      },
+      "fons": {
+       "lat": 42.413195,
+       "lng": 1.910303
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.411805,
+        "lng": 1.909288
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.412809,
+        "lng": 1.910291
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.413058,
+        "lng": 1.91008
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 180,
+      "cerdanya-recorregut-rosa-blanc-h": 180,
+      "cerdanya-recorregut-rosa-groc-d": 168,
+      "cerdanya-recorregut-rosa-groc-h": 168,
+      "cerdanya-recorregut-rosa-blau-d": 144,
+      "cerdanya-recorregut-rosa-blau-h": 144,
+      "cerdanya-recorregut-rosa-vermell-d": 138,
+      "cerdanya-recorregut-rosa-vermell-h": 138,
+      "cerdanya-recorregut-rosa-taronja-d": 111,
+      "cerdanya-recorregut-rosa-taronja-h": 111
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.412147,
+       "lng": 1.910324
+      },
+      "entrada": {
+       "lat": 42.413227,
+       "lng": 1.911626
+      },
+      "centre": {
+       "lat": 42.413338,
+       "lng": 1.91176
+      },
+      "fons": {
+       "lat": 42.413441,
+       "lng": 1.911884
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.412122,
+        "lng": 1.91046
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41331,
+        "lng": 1.911497
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.413174,
+        "lng": 1.911804
+       }
+      ]
+     }
+    },
+    {
+     "numero": 15,
+     "par": 5,
+     "handicap": 12,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 484,
+      "cerdanya-recorregut-rosa-blanc-h": 484,
+      "cerdanya-recorregut-rosa-groc-d": 464,
+      "cerdanya-recorregut-rosa-groc-h": 464,
+      "cerdanya-recorregut-rosa-blau-d": 438,
+      "cerdanya-recorregut-rosa-blau-h": 438,
+      "cerdanya-recorregut-rosa-vermell-d": 420,
+      "cerdanya-recorregut-rosa-vermell-h": 420,
+      "cerdanya-recorregut-rosa-taronja-d": 385,
+      "cerdanya-recorregut-rosa-taronja-h": 385
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.413193,
+       "lng": 1.912389
+      },
+      "entrada": {
+       "lat": 42.410102,
+       "lng": 1.908868
+      },
+      "centre": {
+       "lat": 42.410013,
+       "lng": 1.908713
+      },
+      "fons": {
+       "lat": 42.409928,
+       "lng": 1.908565
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.411805,
+        "lng": 1.910942
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.411564,
+        "lng": 1.910858
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.411686,
+        "lng": 1.910399
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41059,
+        "lng": 1.909333
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.410231,
+        "lng": 1.908822
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.409972,
+        "lng": 1.908936
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 151,
+      "cerdanya-recorregut-rosa-blanc-h": 151,
+      "cerdanya-recorregut-rosa-groc-d": 142,
+      "cerdanya-recorregut-rosa-groc-h": 142,
+      "cerdanya-recorregut-rosa-blau-d": 126,
+      "cerdanya-recorregut-rosa-blau-h": 126,
+      "cerdanya-recorregut-rosa-vermell-d": 119,
+      "cerdanya-recorregut-rosa-vermell-h": 119,
+      "cerdanya-recorregut-rosa-taronja-d": 95,
+      "cerdanya-recorregut-rosa-taronja-h": 95
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.411246,
+       "lng": 1.909673
+      },
+      "entrada": {
+       "lat": 42.410515,
+       "lng": 1.908436
+      },
+      "centre": {
+       "lat": 42.410439,
+       "lng": 1.908309
+      },
+      "fons": {
+       "lat": 42.41036,
+       "lng": 1.908175
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.411147,
+        "lng": 1.909666
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41059,
+        "lng": 1.909333
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.410609,
+        "lng": 1.908312
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 353,
+      "cerdanya-recorregut-rosa-blanc-h": 353,
+      "cerdanya-recorregut-rosa-groc-d": 339,
+      "cerdanya-recorregut-rosa-groc-h": 339,
+      "cerdanya-recorregut-rosa-blau-d": 312,
+      "cerdanya-recorregut-rosa-blau-h": 312,
+      "cerdanya-recorregut-rosa-vermell-d": 311,
+      "cerdanya-recorregut-rosa-vermell-h": 311,
+      "cerdanya-recorregut-rosa-taronja-d": 300,
+      "cerdanya-recorregut-rosa-taronja-h": 300
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.410347,
+       "lng": 1.90654
+      },
+      "entrada": {
+       "lat": 42.412588,
+       "lng": 1.903892
+      },
+      "centre": {
+       "lat": 42.412706,
+       "lng": 1.903789
+      },
+      "fons": {
+       "lat": 42.412834,
+       "lng": 1.903677
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.411032,
+        "lng": 1.906178
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.412509,
+        "lng": 1.904054
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.412686,
+        "lng": 1.904273
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.412607,
+        "lng": 1.903639
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "cerdanya-recorregut-rosa-blanc-d": 387,
+      "cerdanya-recorregut-rosa-blanc-h": 387,
+      "cerdanya-recorregut-rosa-groc-d": 357,
+      "cerdanya-recorregut-rosa-groc-h": 357,
+      "cerdanya-recorregut-rosa-blau-d": 339,
+      "cerdanya-recorregut-rosa-blau-h": 339,
+      "cerdanya-recorregut-rosa-vermell-d": 319,
+      "cerdanya-recorregut-rosa-vermell-h": 319,
+      "cerdanya-recorregut-rosa-taronja-d": 283,
+      "cerdanya-recorregut-rosa-taronja-h": 283
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.411814,
+       "lng": 1.903885
+      },
+      "entrada": {
+       "lat": 42.414682,
+       "lng": 1.90278
+      },
+      "centre": {
+       "lat": 42.41485,
+       "lng": 1.902813
+      },
+      "fons": {
+       "lat": 42.415022,
+       "lng": 1.902847
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.412607,
+        "lng": 1.903639
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.412669,
+        "lng": 1.904135
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.413191,
+        "lng": 1.903425
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.413388,
+        "lng": 1.902865
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.41458,
+        "lng": 1.902847
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.414888,
+        "lng": 1.90263
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "cerdanya-recorregut-rosa-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 81.6,
+     "slope": 148,
+     "par": 72,
+     "metres": 6480
+    },
+    {
+     "id": "cerdanya-recorregut-rosa-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 73.2,
+     "slope": 137,
+     "par": 72,
+     "metres": 6480
+    },
+    {
+     "id": "cerdanya-recorregut-rosa-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 79.0,
+     "slope": 140,
+     "par": 72,
+     "metres": 6158
+    },
+    {
+     "id": "cerdanya-recorregut-rosa-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.6,
+     "slope": 135,
+     "par": 72,
+     "metres": 6158
+    },
+    {
+     "id": "cerdanya-recorregut-rosa-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 75.0,
+     "slope": 140,
+     "par": 72,
+     "metres": 5678
+    },
+    {
+     "id": "cerdanya-recorregut-rosa-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 69.0,
+     "slope": 131,
+     "par": 72,
+     "metres": 5678
+    },
+    {
+     "id": "cerdanya-recorregut-rosa-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 73.6,
+     "slope": 136,
+     "par": 72,
+     "metres": 5456
+    },
+    {
+     "id": "cerdanya-recorregut-rosa-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 68.0,
+     "slope": 126,
+     "par": 72,
+     "metres": 5456
+    },
+    {
+     "id": "cerdanya-recorregut-rosa-taronja-d",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "dona",
+     "courseRating": 69.9,
+     "slope": 124,
+     "par": 72,
+     "metres": 4914
+    },
+    {
+     "id": "cerdanya-recorregut-rosa-taronja-h",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "home",
+     "courseRating": 65.7,
+     "slope": 107,
+     "par": 72,
+     "metres": 4914
+    }
+   ],
+   "font": "https://rfegolf.es/club/real-club-de-golf-de-cerdana",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/relation/13936370"
+  },
+  {
+   "id": "cerdanya-recorregut-vermell",
+   "campId": "cerdanya",
+   "nom": "Recorregut Vermell",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 421,
+      "cerdanya-recorregut-vermell-blanc-h": 421,
+      "cerdanya-recorregut-vermell-groc-d": 397,
+      "cerdanya-recorregut-vermell-groc-h": 397,
+      "cerdanya-recorregut-vermell-blau-d": 350,
+      "cerdanya-recorregut-vermell-blau-h": 350,
+      "cerdanya-recorregut-vermell-vermell-d": 336,
+      "cerdanya-recorregut-vermell-vermell-h": 336
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 334,
+      "cerdanya-recorregut-vermell-blanc-h": 334,
+      "cerdanya-recorregut-vermell-groc-d": 317,
+      "cerdanya-recorregut-vermell-groc-h": 317,
+      "cerdanya-recorregut-vermell-blau-d": 298,
+      "cerdanya-recorregut-vermell-blau-h": 298,
+      "cerdanya-recorregut-vermell-vermell-d": 289,
+      "cerdanya-recorregut-vermell-vermell-h": 289
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 537,
+      "cerdanya-recorregut-vermell-blanc-h": 537,
+      "cerdanya-recorregut-vermell-groc-d": 520,
+      "cerdanya-recorregut-vermell-groc-h": 520,
+      "cerdanya-recorregut-vermell-blau-d": 484,
+      "cerdanya-recorregut-vermell-blau-h": 484,
+      "cerdanya-recorregut-vermell-vermell-d": 458,
+      "cerdanya-recorregut-vermell-vermell-h": 458
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 393,
+      "cerdanya-recorregut-vermell-blanc-h": 393,
+      "cerdanya-recorregut-vermell-groc-d": 375,
+      "cerdanya-recorregut-vermell-groc-h": 375,
+      "cerdanya-recorregut-vermell-blau-d": 348,
+      "cerdanya-recorregut-vermell-blau-h": 348,
+      "cerdanya-recorregut-vermell-vermell-d": 338,
+      "cerdanya-recorregut-vermell-vermell-h": 338
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 180,
+      "cerdanya-recorregut-vermell-blanc-h": 180,
+      "cerdanya-recorregut-vermell-groc-d": 168,
+      "cerdanya-recorregut-vermell-groc-h": 168,
+      "cerdanya-recorregut-vermell-blau-d": 144,
+      "cerdanya-recorregut-vermell-blau-h": 144,
+      "cerdanya-recorregut-vermell-vermell-d": 116,
+      "cerdanya-recorregut-vermell-vermell-h": 116
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 5,
+     "handicap": 10,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 484,
+      "cerdanya-recorregut-vermell-blanc-h": 484,
+      "cerdanya-recorregut-vermell-groc-d": 464,
+      "cerdanya-recorregut-vermell-groc-h": 464,
+      "cerdanya-recorregut-vermell-blau-d": 438,
+      "cerdanya-recorregut-vermell-blau-h": 438,
+      "cerdanya-recorregut-vermell-vermell-d": 420,
+      "cerdanya-recorregut-vermell-vermell-h": 420
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 151,
+      "cerdanya-recorregut-vermell-blanc-h": 151,
+      "cerdanya-recorregut-vermell-groc-d": 142,
+      "cerdanya-recorregut-vermell-groc-h": 142,
+      "cerdanya-recorregut-vermell-blau-d": 126,
+      "cerdanya-recorregut-vermell-blau-h": 126,
+      "cerdanya-recorregut-vermell-vermell-d": 119,
+      "cerdanya-recorregut-vermell-vermell-h": 119
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 136,
+      "cerdanya-recorregut-vermell-blanc-h": 136,
+      "cerdanya-recorregut-vermell-groc-d": 130,
+      "cerdanya-recorregut-vermell-groc-h": 130,
+      "cerdanya-recorregut-vermell-blau-d": 125,
+      "cerdanya-recorregut-vermell-blau-h": 125,
+      "cerdanya-recorregut-vermell-vermell-d": 123,
+      "cerdanya-recorregut-vermell-vermell-h": 123
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 375,
+      "cerdanya-recorregut-vermell-blanc-h": 375,
+      "cerdanya-recorregut-vermell-groc-d": 365,
+      "cerdanya-recorregut-vermell-groc-h": 365,
+      "cerdanya-recorregut-vermell-blau-d": 320,
+      "cerdanya-recorregut-vermell-blau-h": 320,
+      "cerdanya-recorregut-vermell-vermell-d": 314,
+      "cerdanya-recorregut-vermell-vermell-h": 314
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 358,
+      "cerdanya-recorregut-vermell-blanc-h": 358,
+      "cerdanya-recorregut-vermell-groc-d": 352,
+      "cerdanya-recorregut-vermell-groc-h": 352,
+      "cerdanya-recorregut-vermell-blau-d": 305,
+      "cerdanya-recorregut-vermell-blau-h": 305,
+      "cerdanya-recorregut-vermell-vermell-d": 288,
+      "cerdanya-recorregut-vermell-vermell-h": 288
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 305,
+      "cerdanya-recorregut-vermell-blanc-h": 305,
+      "cerdanya-recorregut-vermell-groc-d": 297,
+      "cerdanya-recorregut-vermell-groc-h": 297,
+      "cerdanya-recorregut-vermell-blau-d": 264,
+      "cerdanya-recorregut-vermell-blau-h": 264,
+      "cerdanya-recorregut-vermell-vermell-d": 260,
+      "cerdanya-recorregut-vermell-vermell-h": 260
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 392,
+      "cerdanya-recorregut-vermell-blanc-h": 392,
+      "cerdanya-recorregut-vermell-groc-d": 384,
+      "cerdanya-recorregut-vermell-groc-h": 384,
+      "cerdanya-recorregut-vermell-blau-d": 325,
+      "cerdanya-recorregut-vermell-blau-h": 325,
+      "cerdanya-recorregut-vermell-vermell-d": 314,
+      "cerdanya-recorregut-vermell-vermell-h": 314
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 332,
+      "cerdanya-recorregut-vermell-blanc-h": 332,
+      "cerdanya-recorregut-vermell-groc-d": 325,
+      "cerdanya-recorregut-vermell-groc-h": 325,
+      "cerdanya-recorregut-vermell-blau-d": 298,
+      "cerdanya-recorregut-vermell-blau-h": 298,
+      "cerdanya-recorregut-vermell-vermell-d": 295,
+      "cerdanya-recorregut-vermell-vermell-h": 295
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 150,
+      "cerdanya-recorregut-vermell-blanc-h": 150,
+      "cerdanya-recorregut-vermell-groc-d": 145,
+      "cerdanya-recorregut-vermell-groc-h": 145,
+      "cerdanya-recorregut-vermell-blau-d": 136,
+      "cerdanya-recorregut-vermell-blau-h": 136,
+      "cerdanya-recorregut-vermell-vermell-d": 128,
+      "cerdanya-recorregut-vermell-vermell-h": 128
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 5,
+     "handicap": 5,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 470,
+      "cerdanya-recorregut-vermell-blanc-h": 470,
+      "cerdanya-recorregut-vermell-groc-d": 462,
+      "cerdanya-recorregut-vermell-groc-h": 462,
+      "cerdanya-recorregut-vermell-blau-d": 396,
+      "cerdanya-recorregut-vermell-blau-h": 396,
+      "cerdanya-recorregut-vermell-vermell-d": 384,
+      "cerdanya-recorregut-vermell-vermell-h": 384
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 338,
+      "cerdanya-recorregut-vermell-blanc-h": 338,
+      "cerdanya-recorregut-vermell-groc-d": 331,
+      "cerdanya-recorregut-vermell-groc-h": 331,
+      "cerdanya-recorregut-vermell-blau-d": 318,
+      "cerdanya-recorregut-vermell-blau-h": 318,
+      "cerdanya-recorregut-vermell-vermell-d": 304,
+      "cerdanya-recorregut-vermell-vermell-h": 304
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 185,
+      "cerdanya-recorregut-vermell-blanc-h": 185,
+      "cerdanya-recorregut-vermell-groc-d": 176,
+      "cerdanya-recorregut-vermell-groc-h": 176,
+      "cerdanya-recorregut-vermell-blau-d": 147,
+      "cerdanya-recorregut-vermell-blau-h": 147,
+      "cerdanya-recorregut-vermell-vermell-d": 140,
+      "cerdanya-recorregut-vermell-vermell-h": 140
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "cerdanya-recorregut-vermell-blanc-d": 407,
+      "cerdanya-recorregut-vermell-blanc-h": 407,
+      "cerdanya-recorregut-vermell-groc-d": 391,
+      "cerdanya-recorregut-vermell-groc-h": 391,
+      "cerdanya-recorregut-vermell-blau-d": 339,
+      "cerdanya-recorregut-vermell-blau-h": 339,
+      "cerdanya-recorregut-vermell-vermell-d": 331,
+      "cerdanya-recorregut-vermell-vermell-h": 331
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "cerdanya-recorregut-vermell-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 78.0,
+     "slope": 144,
+     "par": 70,
+     "metres": 5948
+    },
+    {
+     "id": "cerdanya-recorregut-vermell-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 71.0,
+     "slope": 133,
+     "par": 70,
+     "metres": 5948
+    },
+    {
+     "id": "cerdanya-recorregut-vermell-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 76.9,
+     "slope": 141,
+     "par": 70,
+     "metres": 5741
+    },
+    {
+     "id": "cerdanya-recorregut-vermell-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.0,
+     "slope": 131,
+     "par": 70,
+     "metres": 5741
+    },
+    {
+     "id": "cerdanya-recorregut-vermell-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 72.2,
+     "slope": 138,
+     "par": 70,
+     "metres": 5161
+    },
+    {
+     "id": "cerdanya-recorregut-vermell-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 66.8,
+     "slope": 124,
+     "par": 70,
+     "metres": 5161
+    },
+    {
+     "id": "cerdanya-recorregut-vermell-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 71.0,
+     "slope": 133,
+     "par": 70,
+     "metres": 4957
+    },
+    {
+     "id": "cerdanya-recorregut-vermell-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 65.7,
+     "slope": 120,
+     "par": 70,
+     "metres": 4957
+    }
+   ],
+   "font": "https://rfegolf.es/club/real-club-de-golf-de-cerdana",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": false,
+  "posicions": true
+ }
+}

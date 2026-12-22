@@ -1,0 +1,1750 @@
+{
+ "id": "infinitum",
+ "nom": "Infinitum Golf",
+ "tipus": "golf",
+ "nombreForats": 45,
+ "municipi": "Vila-seca",
+ "provincia": "Tarragona",
+ "adreca": "Camí del Raco s/n",
+ "lat": 41.083537,
+ "lng": 1.172556,
+ "telefon": "977 129 070",
+ "correu": "golf@infinitumliving.com",
+ "web": "https://infinitumliving.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Chipping green",
+  "Putting green"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/infinitum-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/infinitum-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/infinitum-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/infinitum",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/infinitum",
+  "https://www.catgolf.com/ca/camps/infinitum-golf",
+  "https://www.openstreetmap.org/relation/3319640"
+ ],
+ "recorreguts": [
+  {
+   "id": "infinitum-hills",
+   "campId": "infinitum",
+   "nom": "Hills",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 367,
+      "infinitum-hills-negre-h": 367,
+      "infinitum-hills-blanc-d": 359,
+      "infinitum-hills-blanc-h": 359,
+      "infinitum-hills-groc-d": 344,
+      "infinitum-hills-groc-h": 344,
+      "infinitum-hills-blau-d": 319,
+      "infinitum-hills-blau-h": 319,
+      "infinitum-hills-vermell-d": 275,
+      "infinitum-hills-vermell-h": 275
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.077245,
+       "lng": 1.161488
+      },
+      "entrada": {
+       "lat": 41.074974,
+       "lng": 1.16428
+      },
+      "centre": {
+       "lat": 41.074874,
+       "lng": 1.164338
+      },
+      "fons": {
+       "lat": 41.074769,
+       "lng": 1.164399
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.076043,
+        "lng": 1.163964
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.075934,
+        "lng": 1.16402
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.075823,
+        "lng": 1.164006
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.074993,
+        "lng": 1.164156
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 5,
+     "handicap": 15,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 545,
+      "infinitum-hills-negre-h": 545,
+      "infinitum-hills-blanc-d": 534,
+      "infinitum-hills-blanc-h": 534,
+      "infinitum-hills-groc-d": 503,
+      "infinitum-hills-groc-h": 503,
+      "infinitum-hills-blau-d": 462,
+      "infinitum-hills-blau-h": 462,
+      "infinitum-hills-vermell-d": 416,
+      "infinitum-hills-vermell-h": 416
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.074657,
+       "lng": 1.16572
+      },
+      "entrada": {
+       "lat": 41.071671,
+       "lng": 1.170217
+      },
+      "centre": {
+       "lat": 41.071627,
+       "lng": 1.170461
+      },
+      "fons": {
+       "lat": 41.071589,
+       "lng": 1.170677
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.07173,
+        "lng": 1.170313
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 186,
+      "infinitum-hills-negre-h": 186,
+      "infinitum-hills-blanc-d": 173,
+      "infinitum-hills-blanc-h": 173,
+      "infinitum-hills-groc-d": 164,
+      "infinitum-hills-groc-h": 164,
+      "infinitum-hills-blau-d": 154,
+      "infinitum-hills-blau-h": 154,
+      "infinitum-hills-vermell-d": 140,
+      "infinitum-hills-vermell-h": 140
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.071459,
+       "lng": 1.171124
+      },
+      "entrada": {
+       "lat": 41.072137,
+       "lng": 1.172974
+      },
+      "centre": {
+       "lat": 41.0722,
+       "lng": 1.173118
+      },
+      "fons": {
+       "lat": 41.072264,
+       "lng": 1.173265
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.072381,
+        "lng": 1.173032
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.072238,
+        "lng": 1.173374
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 350,
+      "infinitum-hills-negre-h": 350,
+      "infinitum-hills-blanc-d": 340,
+      "infinitum-hills-blanc-h": 340,
+      "infinitum-hills-groc-d": 316,
+      "infinitum-hills-groc-h": 316,
+      "infinitum-hills-blau-d": 306,
+      "infinitum-hills-blau-h": 306,
+      "infinitum-hills-vermell-d": 283,
+      "infinitum-hills-vermell-h": 283
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.07143,
+       "lng": 1.173505
+      },
+      "entrada": {
+       "lat": 41.068457,
+       "lng": 1.173592
+      },
+      "centre": {
+       "lat": 41.068312,
+       "lng": 1.173611
+      },
+      "fons": {
+       "lat": 41.068183,
+       "lng": 1.173628
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 372,
+      "infinitum-hills-negre-h": 372,
+      "infinitum-hills-blanc-d": 354,
+      "infinitum-hills-blanc-h": 354,
+      "infinitum-hills-groc-d": 330,
+      "infinitum-hills-groc-h": 330,
+      "infinitum-hills-blau-d": 317,
+      "infinitum-hills-blau-h": 317,
+      "infinitum-hills-vermell-d": 250,
+      "infinitum-hills-vermell-h": 250
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.067806,
+       "lng": 1.173296
+      },
+      "entrada": {
+       "lat": 41.06798,
+       "lng": 1.169323
+      },
+      "centre": {
+       "lat": 41.068011,
+       "lng": 1.169087
+      },
+      "fons": {
+       "lat": 41.068035,
+       "lng": 1.168908
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 425,
+      "infinitum-hills-negre-h": 425,
+      "infinitum-hills-blanc-d": 409,
+      "infinitum-hills-blanc-h": 409,
+      "infinitum-hills-groc-d": 386,
+      "infinitum-hills-groc-h": 386,
+      "infinitum-hills-blau-d": 358,
+      "infinitum-hills-blau-h": 358,
+      "infinitum-hills-vermell-d": 325,
+      "infinitum-hills-vermell-h": 325
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.06773,
+       "lng": 1.167999
+      },
+      "entrada": {
+       "lat": 41.069115,
+       "lng": 1.163679
+      },
+      "centre": {
+       "lat": 41.06917,
+       "lng": 1.163522
+      },
+      "fons": {
+       "lat": 41.069204,
+       "lng": 1.163425
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 13,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 485,
+      "infinitum-hills-negre-h": 485,
+      "infinitum-hills-blanc-d": 472,
+      "infinitum-hills-blanc-h": 472,
+      "infinitum-hills-groc-d": 448,
+      "infinitum-hills-groc-h": 448,
+      "infinitum-hills-blau-d": 397,
+      "infinitum-hills-blau-h": 397,
+      "infinitum-hills-vermell-d": 366,
+      "infinitum-hills-vermell-h": 366
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.069624,
+       "lng": 1.163425
+      },
+      "entrada": {
+       "lat": 41.073241,
+       "lng": 1.164682
+      },
+      "centre": {
+       "lat": 41.073328,
+       "lng": 1.164622
+      },
+      "fons": {
+       "lat": 41.073443,
+       "lng": 1.164544
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 192,
+      "infinitum-hills-negre-h": 192,
+      "infinitum-hills-blanc-d": 182,
+      "infinitum-hills-blanc-h": 182,
+      "infinitum-hills-groc-d": 159,
+      "infinitum-hills-groc-h": 159,
+      "infinitum-hills-blau-d": 151,
+      "infinitum-hills-blau-h": 151,
+      "infinitum-hills-vermell-d": 125,
+      "infinitum-hills-vermell-h": 125
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.072703,
+       "lng": 1.166649
+      },
+      "entrada": {
+       "lat": 41.073982,
+       "lng": 1.165294
+      },
+      "centre": {
+       "lat": 41.074027,
+       "lng": 1.165248
+      },
+      "fons": {
+       "lat": 41.074102,
+       "lng": 1.165171
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.073428,
+        "lng": 1.165996
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 423,
+      "infinitum-hills-negre-h": 423,
+      "infinitum-hills-blanc-d": 409,
+      "infinitum-hills-blanc-h": 409,
+      "infinitum-hills-groc-d": 378,
+      "infinitum-hills-groc-h": 378,
+      "infinitum-hills-blau-d": 322,
+      "infinitum-hills-blau-h": 322,
+      "infinitum-hills-vermell-d": 312,
+      "infinitum-hills-vermell-h": 312
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.07444,
+       "lng": 1.164321
+      },
+      "entrada": {
+       "lat": 41.075816,
+       "lng": 1.160013
+      },
+      "centre": {
+       "lat": 41.075881,
+       "lng": 1.159855
+      },
+      "fons": {
+       "lat": 41.07595,
+       "lng": 1.159686
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.075309,
+        "lng": 1.161418
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.075506,
+        "lng": 1.160042
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.075866,
+        "lng": 1.160227
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.075841,
+        "lng": 1.160083
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.076015,
+        "lng": 1.160171
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.075962,
+        "lng": 1.160014
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.076103,
+        "lng": 1.159953
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.076078,
+        "lng": 1.159612
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 133,
+      "infinitum-hills-negre-h": 133,
+      "infinitum-hills-blanc-d": 125,
+      "infinitum-hills-blanc-h": 125,
+      "infinitum-hills-groc-d": 112,
+      "infinitum-hills-groc-h": 112,
+      "infinitum-hills-blau-d": 98,
+      "infinitum-hills-blau-h": 98,
+      "infinitum-hills-vermell-d": 98,
+      "infinitum-hills-vermell-h": 98
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.076473,
+       "lng": 1.159707
+      },
+      "entrada": {
+       "lat": 41.075605,
+       "lng": 1.158592
+      },
+      "centre": {
+       "lat": 41.075482,
+       "lng": 1.15847
+      },
+      "fons": {
+       "lat": 41.075352,
+       "lng": 1.158342
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.076438,
+        "lng": 1.160116
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.076078,
+        "lng": 1.159612
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.075658,
+        "lng": 1.158643
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.075486,
+        "lng": 1.158693
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.07564,
+        "lng": 1.158349
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.075505,
+        "lng": 1.15825
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.075254,
+        "lng": 1.158477
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 5,
+     "handicap": 12,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 509,
+      "infinitum-hills-negre-h": 509,
+      "infinitum-hills-blanc-d": 489,
+      "infinitum-hills-blanc-h": 489,
+      "infinitum-hills-groc-d": 439,
+      "infinitum-hills-groc-h": 439,
+      "infinitum-hills-blau-d": 425,
+      "infinitum-hills-blau-h": 425,
+      "infinitum-hills-vermell-d": 374,
+      "infinitum-hills-vermell-h": 374
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.075067,
+       "lng": 1.157221
+      },
+      "entrada": {
+       "lat": 41.079185,
+       "lng": 1.157898
+      },
+      "centre": {
+       "lat": 41.079352,
+       "lng": 1.158003
+      },
+      "fons": {
+       "lat": 41.079488,
+       "lng": 1.158089
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 278,
+      "infinitum-hills-negre-h": 278,
+      "infinitum-hills-blanc-d": 266,
+      "infinitum-hills-blanc-h": 266,
+      "infinitum-hills-groc-d": 247,
+      "infinitum-hills-groc-h": 247,
+      "infinitum-hills-blau-d": 239,
+      "infinitum-hills-blau-h": 239,
+      "infinitum-hills-vermell-d": 223,
+      "infinitum-hills-vermell-h": 223
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.079379,
+       "lng": 1.157481
+      },
+      "entrada": {
+       "lat": 41.077366,
+       "lng": 1.15607
+      },
+      "centre": {
+       "lat": 41.077259,
+       "lng": 1.156044
+      },
+      "fons": {
+       "lat": 41.077133,
+       "lng": 1.156014
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 403,
+      "infinitum-hills-negre-h": 403,
+      "infinitum-hills-blanc-d": 397,
+      "infinitum-hills-blanc-h": 397,
+      "infinitum-hills-groc-d": 357,
+      "infinitum-hills-groc-h": 357,
+      "infinitum-hills-blau-d": 323,
+      "infinitum-hills-blau-h": 323,
+      "infinitum-hills-vermell-d": 285,
+      "infinitum-hills-vermell-h": 285
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.077114,
+       "lng": 1.156599
+      },
+      "entrada": {
+       "lat": 41.073665,
+       "lng": 1.157072
+      },
+      "centre": {
+       "lat": 41.073522,
+       "lng": 1.157116
+      },
+      "fons": {
+       "lat": 41.073385,
+       "lng": 1.157159
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.074108,
+        "lng": 1.157151
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 205,
+      "infinitum-hills-negre-h": 205,
+      "infinitum-hills-blanc-d": 184,
+      "infinitum-hills-blanc-h": 184,
+      "infinitum-hills-groc-d": 164,
+      "infinitum-hills-groc-h": 164,
+      "infinitum-hills-blau-d": 151,
+      "infinitum-hills-blau-h": 151,
+      "infinitum-hills-vermell-d": 127,
+      "infinitum-hills-vermell-h": 127
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.073499,
+       "lng": 1.157848
+      },
+      "entrada": {
+       "lat": 41.071826,
+       "lng": 1.157187
+      },
+      "centre": {
+       "lat": 41.07167,
+       "lng": 1.157165
+      },
+      "fons": {
+       "lat": 41.071525,
+       "lng": 1.157144
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 15,
+     "par": 5,
+     "handicap": 2,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 498,
+      "infinitum-hills-negre-h": 498,
+      "infinitum-hills-blanc-d": 475,
+      "infinitum-hills-blanc-h": 475,
+      "infinitum-hills-groc-d": 468,
+      "infinitum-hills-groc-h": 468,
+      "infinitum-hills-blau-d": 431,
+      "infinitum-hills-blau-h": 431,
+      "infinitum-hills-vermell-d": 387,
+      "infinitum-hills-vermell-h": 387
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.070707,
+       "lng": 1.158052
+      },
+      "entrada": {
+       "lat": 41.071148,
+       "lng": 1.162577
+      },
+      "centre": {
+       "lat": 41.071222,
+       "lng": 1.162752
+      },
+      "fons": {
+       "lat": 41.07129,
+       "lng": 1.162913
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.071137,
+        "lng": 1.161514
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 443,
+      "infinitum-hills-negre-h": 443,
+      "infinitum-hills-blanc-d": 424,
+      "infinitum-hills-blanc-h": 424,
+      "infinitum-hills-groc-d": 410,
+      "infinitum-hills-groc-h": 410,
+      "infinitum-hills-blau-d": 377,
+      "infinitum-hills-blau-h": 377,
+      "infinitum-hills-vermell-d": 300,
+      "infinitum-hills-vermell-h": 300
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.072055,
+       "lng": 1.163872
+      },
+      "entrada": {
+       "lat": 41.071256,
+       "lng": 1.158298
+      },
+      "centre": {
+       "lat": 41.071269,
+       "lng": 1.158181
+      },
+      "fons": {
+       "lat": 41.071281,
+       "lng": 1.158063
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.07177,
+        "lng": 1.163322
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.071273,
+        "lng": 1.158363
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 325,
+      "infinitum-hills-negre-h": 325,
+      "infinitum-hills-blanc-d": 308,
+      "infinitum-hills-blanc-h": 308,
+      "infinitum-hills-groc-d": 292,
+      "infinitum-hills-groc-h": 292,
+      "infinitum-hills-blau-d": 283,
+      "infinitum-hills-blau-h": 283,
+      "infinitum-hills-vermell-d": 248,
+      "infinitum-hills-vermell-h": 248
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.071981,
+       "lng": 1.15821
+      },
+      "entrada": {
+       "lat": 41.074435,
+       "lng": 1.15778
+      },
+      "centre": {
+       "lat": 41.074532,
+       "lng": 1.157651
+      },
+      "fons": {
+       "lat": 41.074632,
+       "lng": 1.157518
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "infinitum-hills-negre-d": 314,
+      "infinitum-hills-negre-h": 314,
+      "infinitum-hills-blanc-d": 300,
+      "infinitum-hills-blanc-h": 300,
+      "infinitum-hills-groc-d": 287,
+      "infinitum-hills-groc-h": 287,
+      "infinitum-hills-blau-d": 261,
+      "infinitum-hills-blau-h": 261,
+      "infinitum-hills-vermell-d": 235,
+      "infinitum-hills-vermell-h": 235
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.075793,
+       "lng": 1.158112
+      },
+      "entrada": {
+       "lat": 41.077584,
+       "lng": 1.159872
+      },
+      "centre": {
+       "lat": 41.077589,
+       "lng": 1.160012
+      },
+      "fons": {
+       "lat": 41.077594,
+       "lng": 1.160158
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.07564,
+        "lng": 1.158349
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.077734,
+        "lng": 1.159308
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "infinitum-hills-negre-d",
+     "nom": "Negres",
+     "color": "negre",
+     "genere": "dona",
+     "courseRating": 80.4,
+     "slope": 142,
+     "par": 72,
+     "metres": 6453
+    },
+    {
+     "id": "infinitum-hills-negre-h",
+     "nom": "Negres",
+     "color": "negre",
+     "genere": "home",
+     "courseRating": 73.9,
+     "slope": 140,
+     "par": 72,
+     "metres": 6453
+    },
+    {
+     "id": "infinitum-hills-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 78.9,
+     "slope": 139,
+     "par": 72,
+     "metres": 6200
+    },
+    {
+     "id": "infinitum-hills-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 72.7,
+     "slope": 134,
+     "par": 72,
+     "metres": 6200
+    },
+    {
+     "id": "infinitum-hills-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 76.5,
+     "slope": 134,
+     "par": 72,
+     "metres": 5804
+    },
+    {
+     "id": "infinitum-hills-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.8,
+     "slope": 129,
+     "par": 72,
+     "metres": 5804
+    },
+    {
+     "id": "infinitum-hills-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 74.0,
+     "slope": 129,
+     "par": 72,
+     "metres": 5374
+    },
+    {
+     "id": "infinitum-hills-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.5,
+     "slope": 123,
+     "par": 72,
+     "metres": 5374
+    },
+    {
+     "id": "infinitum-hills-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 70.5,
+     "slope": 123,
+     "par": 72,
+     "metres": 4769
+    },
+    {
+     "id": "infinitum-hills-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 65.2,
+     "slope": 116,
+     "par": 72,
+     "metres": 4769
+    }
+   ],
+   "font": "https://rfegolf.es/club/infinitum",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/relation/3319640"
+  },
+  {
+   "id": "infinitum-lakes",
+   "campId": "infinitum",
+   "nom": "Lakes",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 375,
+      "infinitum-lakes-blanc-h": 375,
+      "infinitum-lakes-groc-d": 362,
+      "infinitum-lakes-groc-h": 362,
+      "infinitum-lakes-blau-d": 320,
+      "infinitum-lakes-blau-h": 320,
+      "infinitum-lakes-vermell-d": 312,
+      "infinitum-lakes-vermell-h": 312
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 5,
+     "handicap": 16,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 508,
+      "infinitum-lakes-blanc-h": 508,
+      "infinitum-lakes-groc-d": 474,
+      "infinitum-lakes-groc-h": 474,
+      "infinitum-lakes-blau-d": 436,
+      "infinitum-lakes-blau-h": 436,
+      "infinitum-lakes-vermell-d": 407,
+      "infinitum-lakes-vermell-h": 407
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 337,
+      "infinitum-lakes-blanc-h": 337,
+      "infinitum-lakes-groc-d": 298,
+      "infinitum-lakes-groc-h": 298,
+      "infinitum-lakes-blau-d": 277,
+      "infinitum-lakes-blau-h": 277,
+      "infinitum-lakes-vermell-d": 268,
+      "infinitum-lakes-vermell-h": 268
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 183,
+      "infinitum-lakes-blanc-h": 183,
+      "infinitum-lakes-groc-d": 162,
+      "infinitum-lakes-groc-h": 162,
+      "infinitum-lakes-blau-d": 133,
+      "infinitum-lakes-blau-h": 133,
+      "infinitum-lakes-vermell-d": 118,
+      "infinitum-lakes-vermell-h": 118
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 335,
+      "infinitum-lakes-blanc-h": 335,
+      "infinitum-lakes-groc-d": 320,
+      "infinitum-lakes-groc-h": 320,
+      "infinitum-lakes-blau-d": 267,
+      "infinitum-lakes-blau-h": 267,
+      "infinitum-lakes-vermell-d": 257,
+      "infinitum-lakes-vermell-h": 257
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 363,
+      "infinitum-lakes-blanc-h": 363,
+      "infinitum-lakes-groc-d": 352,
+      "infinitum-lakes-groc-h": 352,
+      "infinitum-lakes-blau-d": 312,
+      "infinitum-lakes-blau-h": 312,
+      "infinitum-lakes-vermell-d": 293,
+      "infinitum-lakes-vermell-h": 293
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 155,
+      "infinitum-lakes-blanc-h": 155,
+      "infinitum-lakes-groc-d": 147,
+      "infinitum-lakes-groc-h": 147,
+      "infinitum-lakes-blau-d": 122,
+      "infinitum-lakes-blau-h": 122,
+      "infinitum-lakes-vermell-d": 113,
+      "infinitum-lakes-vermell-h": 113
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 383,
+      "infinitum-lakes-blanc-h": 383,
+      "infinitum-lakes-groc-d": 368,
+      "infinitum-lakes-groc-h": 368,
+      "infinitum-lakes-blau-d": 338,
+      "infinitum-lakes-blau-h": 338,
+      "infinitum-lakes-vermell-d": 314,
+      "infinitum-lakes-vermell-h": 314
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 387,
+      "infinitum-lakes-blanc-h": 387,
+      "infinitum-lakes-groc-d": 352,
+      "infinitum-lakes-groc-h": 352,
+      "infinitum-lakes-blau-d": 310,
+      "infinitum-lakes-blau-h": 310,
+      "infinitum-lakes-vermell-d": 287,
+      "infinitum-lakes-vermell-h": 287
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 349,
+      "infinitum-lakes-blanc-h": 349,
+      "infinitum-lakes-groc-d": 330,
+      "infinitum-lakes-groc-h": 330,
+      "infinitum-lakes-blau-d": 302,
+      "infinitum-lakes-blau-h": 302,
+      "infinitum-lakes-vermell-d": 295,
+      "infinitum-lakes-vermell-h": 295
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 366,
+      "infinitum-lakes-blanc-h": 366,
+      "infinitum-lakes-groc-d": 336,
+      "infinitum-lakes-groc-h": 336,
+      "infinitum-lakes-blau-d": 282,
+      "infinitum-lakes-blau-h": 282,
+      "infinitum-lakes-vermell-d": 275,
+      "infinitum-lakes-vermell-h": 275
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 430,
+      "infinitum-lakes-blanc-h": 430,
+      "infinitum-lakes-groc-d": 407,
+      "infinitum-lakes-groc-h": 407,
+      "infinitum-lakes-blau-d": 377,
+      "infinitum-lakes-blau-h": 377,
+      "infinitum-lakes-vermell-d": 370,
+      "infinitum-lakes-vermell-h": 370
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 310,
+      "infinitum-lakes-blanc-h": 310,
+      "infinitum-lakes-groc-d": 295,
+      "infinitum-lakes-groc-h": 295,
+      "infinitum-lakes-blau-d": 253,
+      "infinitum-lakes-blau-h": 253,
+      "infinitum-lakes-vermell-d": 233,
+      "infinitum-lakes-vermell-h": 233
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 188,
+      "infinitum-lakes-blanc-h": 188,
+      "infinitum-lakes-groc-d": 169,
+      "infinitum-lakes-groc-h": 169,
+      "infinitum-lakes-blau-d": 151,
+      "infinitum-lakes-blau-h": 151,
+      "infinitum-lakes-vermell-d": 142,
+      "infinitum-lakes-vermell-h": 142
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 428,
+      "infinitum-lakes-blanc-h": 428,
+      "infinitum-lakes-groc-d": 406,
+      "infinitum-lakes-groc-h": 406,
+      "infinitum-lakes-blau-d": 354,
+      "infinitum-lakes-blau-h": 354,
+      "infinitum-lakes-vermell-d": 318,
+      "infinitum-lakes-vermell-h": 318
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 5,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 544,
+      "infinitum-lakes-blanc-h": 544,
+      "infinitum-lakes-groc-d": 517,
+      "infinitum-lakes-groc-h": 517,
+      "infinitum-lakes-blau-d": 477,
+      "infinitum-lakes-blau-h": 477,
+      "infinitum-lakes-vermell-d": 461,
+      "infinitum-lakes-vermell-h": 461
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 183,
+      "infinitum-lakes-blanc-h": 183,
+      "infinitum-lakes-groc-d": 164,
+      "infinitum-lakes-groc-h": 164,
+      "infinitum-lakes-blau-d": 133,
+      "infinitum-lakes-blau-h": 133,
+      "infinitum-lakes-vermell-d": 119,
+      "infinitum-lakes-vermell-h": 119
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 15,
+     "metresPerTee": {
+      "infinitum-lakes-blanc-d": 493,
+      "infinitum-lakes-blanc-h": 493,
+      "infinitum-lakes-groc-d": 475,
+      "infinitum-lakes-groc-h": 475,
+      "infinitum-lakes-blau-d": 449,
+      "infinitum-lakes-blau-h": 449,
+      "infinitum-lakes-vermell-d": 406,
+      "infinitum-lakes-vermell-h": 406
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "infinitum-lakes-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 79.9,
+     "slope": 146,
+     "par": 71,
+     "metres": 6317
+    },
+    {
+     "id": "infinitum-lakes-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 73.3,
+     "slope": 135,
+     "par": 71,
+     "metres": 6317
+    },
+    {
+     "id": "infinitum-lakes-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 77.3,
+     "slope": 140,
+     "par": 71,
+     "metres": 5934
+    },
+    {
+     "id": "infinitum-lakes-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.2,
+     "slope": 131,
+     "par": 71,
+     "metres": 5934
+    },
+    {
+     "id": "infinitum-lakes-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.7,
+     "slope": 133,
+     "par": 71,
+     "metres": 5293
+    },
+    {
+     "id": "infinitum-lakes-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 67.7,
+     "slope": 121,
+     "par": 71,
+     "metres": 5293
+    },
+    {
+     "id": "infinitum-lakes-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 71.8,
+     "slope": 128,
+     "par": 71,
+     "metres": 4988
+    },
+    {
+     "id": "infinitum-lakes-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.2,
+     "slope": 118,
+     "par": 71,
+     "metres": 4988
+    }
+   ],
+   "font": "https://rfegolf.es/club/infinitum",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "infinitum-ruins",
+   "campId": "infinitum",
+   "nom": "Ruins",
+   "tipus": "golf",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 365,
+      "infinitum-ruins-blanc-h": 365,
+      "infinitum-ruins-groc-d": 350,
+      "infinitum-ruins-groc-h": 350,
+      "infinitum-ruins-blau-d": 303,
+      "infinitum-ruins-blau-h": 303,
+      "infinitum-ruins-vermell-d": 281,
+      "infinitum-ruins-vermell-h": 281
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 147,
+      "infinitum-ruins-blanc-h": 147,
+      "infinitum-ruins-groc-d": 141,
+      "infinitum-ruins-groc-h": 141,
+      "infinitum-ruins-blau-d": 124,
+      "infinitum-ruins-blau-h": 124,
+      "infinitum-ruins-vermell-d": 119,
+      "infinitum-ruins-vermell-h": 119
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 314,
+      "infinitum-ruins-blanc-h": 314,
+      "infinitum-ruins-groc-d": 301,
+      "infinitum-ruins-groc-h": 301,
+      "infinitum-ruins-blau-d": 255,
+      "infinitum-ruins-blau-h": 255,
+      "infinitum-ruins-vermell-d": 241,
+      "infinitum-ruins-vermell-h": 241
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 355,
+      "infinitum-ruins-blanc-h": 355,
+      "infinitum-ruins-groc-d": 339,
+      "infinitum-ruins-groc-h": 339,
+      "infinitum-ruins-blau-d": 294,
+      "infinitum-ruins-blau-h": 294,
+      "infinitum-ruins-vermell-d": 276,
+      "infinitum-ruins-vermell-h": 276
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 295,
+      "infinitum-ruins-blanc-h": 295,
+      "infinitum-ruins-groc-d": 291,
+      "infinitum-ruins-groc-h": 291,
+      "infinitum-ruins-blau-d": 262,
+      "infinitum-ruins-blau-h": 262,
+      "infinitum-ruins-vermell-d": 252,
+      "infinitum-ruins-vermell-h": 252
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 108,
+      "infinitum-ruins-blanc-h": 108,
+      "infinitum-ruins-groc-d": 100,
+      "infinitum-ruins-groc-h": 100,
+      "infinitum-ruins-blau-d": 82,
+      "infinitum-ruins-blau-h": 82,
+      "infinitum-ruins-vermell-d": 76,
+      "infinitum-ruins-vermell-h": 76
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 366,
+      "infinitum-ruins-blanc-h": 366,
+      "infinitum-ruins-groc-d": 336,
+      "infinitum-ruins-groc-h": 336,
+      "infinitum-ruins-blau-d": 306,
+      "infinitum-ruins-blau-h": 306,
+      "infinitum-ruins-vermell-d": 290,
+      "infinitum-ruins-vermell-h": 290
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 134,
+      "infinitum-ruins-blanc-h": 134,
+      "infinitum-ruins-groc-d": 127,
+      "infinitum-ruins-groc-h": 127,
+      "infinitum-ruins-blau-d": 108,
+      "infinitum-ruins-blau-h": 108,
+      "infinitum-ruins-vermell-d": 99,
+      "infinitum-ruins-vermell-h": 99
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 376,
+      "infinitum-ruins-blanc-h": 376,
+      "infinitum-ruins-groc-d": 338,
+      "infinitum-ruins-groc-h": 338,
+      "infinitum-ruins-blau-d": 309,
+      "infinitum-ruins-blau-h": 309,
+      "infinitum-ruins-vermell-d": 309,
+      "infinitum-ruins-vermell-h": 309
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 365,
+      "infinitum-ruins-blanc-h": 365,
+      "infinitum-ruins-groc-d": 350,
+      "infinitum-ruins-groc-h": 350,
+      "infinitum-ruins-blau-d": 303,
+      "infinitum-ruins-blau-h": 303,
+      "infinitum-ruins-vermell-d": 281,
+      "infinitum-ruins-vermell-h": 281
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 147,
+      "infinitum-ruins-blanc-h": 147,
+      "infinitum-ruins-groc-d": 141,
+      "infinitum-ruins-groc-h": 141,
+      "infinitum-ruins-blau-d": 124,
+      "infinitum-ruins-blau-h": 124,
+      "infinitum-ruins-vermell-d": 119,
+      "infinitum-ruins-vermell-h": 119
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 314,
+      "infinitum-ruins-blanc-h": 314,
+      "infinitum-ruins-groc-d": 301,
+      "infinitum-ruins-groc-h": 301,
+      "infinitum-ruins-blau-d": 255,
+      "infinitum-ruins-blau-h": 255,
+      "infinitum-ruins-vermell-d": 241,
+      "infinitum-ruins-vermell-h": 241
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 355,
+      "infinitum-ruins-blanc-h": 355,
+      "infinitum-ruins-groc-d": 339,
+      "infinitum-ruins-groc-h": 339,
+      "infinitum-ruins-blau-d": 294,
+      "infinitum-ruins-blau-h": 294,
+      "infinitum-ruins-vermell-d": 276,
+      "infinitum-ruins-vermell-h": 276
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 295,
+      "infinitum-ruins-blanc-h": 295,
+      "infinitum-ruins-groc-d": 291,
+      "infinitum-ruins-groc-h": 291,
+      "infinitum-ruins-blau-d": 262,
+      "infinitum-ruins-blau-h": 262,
+      "infinitum-ruins-vermell-d": 252,
+      "infinitum-ruins-vermell-h": 252
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 108,
+      "infinitum-ruins-blanc-h": 108,
+      "infinitum-ruins-groc-d": 100,
+      "infinitum-ruins-groc-h": 100,
+      "infinitum-ruins-blau-d": 82,
+      "infinitum-ruins-blau-h": 82,
+      "infinitum-ruins-vermell-d": 76,
+      "infinitum-ruins-vermell-h": 76
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 366,
+      "infinitum-ruins-blanc-h": 366,
+      "infinitum-ruins-groc-d": 336,
+      "infinitum-ruins-groc-h": 336,
+      "infinitum-ruins-blau-d": 306,
+      "infinitum-ruins-blau-h": 306,
+      "infinitum-ruins-vermell-d": 290,
+      "infinitum-ruins-vermell-h": 290
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 134,
+      "infinitum-ruins-blanc-h": 134,
+      "infinitum-ruins-groc-d": 127,
+      "infinitum-ruins-groc-h": 127,
+      "infinitum-ruins-blau-d": 108,
+      "infinitum-ruins-blau-h": 108,
+      "infinitum-ruins-vermell-d": 99,
+      "infinitum-ruins-vermell-h": 99
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "infinitum-ruins-blanc-d": 376,
+      "infinitum-ruins-blanc-h": 376,
+      "infinitum-ruins-groc-d": 338,
+      "infinitum-ruins-groc-h": 338,
+      "infinitum-ruins-blau-d": 309,
+      "infinitum-ruins-blau-h": 309,
+      "infinitum-ruins-vermell-d": 309,
+      "infinitum-ruins-vermell-h": 309
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "infinitum-ruins-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 71.4,
+     "slope": 130,
+     "par": 66,
+     "metres": 4920
+    },
+    {
+     "id": "infinitum-ruins-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 66.2,
+     "slope": 117,
+     "par": 66,
+     "metres": 4920
+    },
+    {
+     "id": "infinitum-ruins-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 70.0,
+     "slope": 123,
+     "par": 66,
+     "metres": 4646
+    },
+    {
+     "id": "infinitum-ruins-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 64.8,
+     "slope": 117,
+     "par": 66,
+     "metres": 4646
+    },
+    {
+     "id": "infinitum-ruins-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 66.2,
+     "slope": 113,
+     "par": 66,
+     "metres": 4086
+    },
+    {
+     "id": "infinitum-ruins-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 61.2,
+     "slope": 107,
+     "par": 66,
+     "metres": 4086
+    },
+    {
+     "id": "infinitum-ruins-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 65.0,
+     "slope": 110,
+     "par": 66,
+     "metres": 3886
+    },
+    {
+     "id": "infinitum-ruins-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 60.2,
+     "slope": 105,
+     "par": 66,
+     "metres": 3886
+    }
+   ],
+   "font": "https://rfegolf.es/club/infinitum",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": true
+ }
+}

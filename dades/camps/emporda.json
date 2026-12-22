@@ -1,0 +1,2542 @@
+{
+ "id": "emporda",
+ "nom": "Empordà Golf Resort",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Gualta",
+ "provincia": "Girona",
+ "adreca": "Ctra. de Torroella a Palafrugell s/n. 17257 Gualta",
+ "lat": 42.013852,
+ "lng": 3.138824,
+ "telefon": "972 760 450",
+ "correu": "golf@empordagolf.com",
+ "web": "https://empordagolf.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Camp de pràctiques",
+  "Pitching green",
+  "Putting green",
+  "Restaurant",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Casa club",
+  "Lloguer de pals",
+  "Classes particulars",
+  "Classes col·lectives",
+  "Piscina",
+  "Guarderia",
+  "Botiga",
+  "Aparcament",
+  "Aparcament cobert",
+  "Wifi"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/emporda-golf-resort",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/emporda-golf-resort",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/emporda-golf-resort",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/emporda-golf-club",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/emporda-golf-club",
+  "https://www.catgolf.com/ca/camps/emporda-golf-resort"
+ ],
+ "recorreguts": [
+  {
+   "id": "emporda-dunes-links",
+   "campId": "emporda",
+   "nom": "Dunes (Links)",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 381,
+      "emporda-dunes-links-groc-d": 351,
+      "emporda-dunes-links-groc-h": 351,
+      "emporda-dunes-links-blau-d": 324,
+      "emporda-dunes-links-blau-h": 324,
+      "emporda-dunes-links-vermell-d": 280,
+      "emporda-dunes-links-vermell-h": 280,
+      "emporda-dunes-links-taronja-d": 337,
+      "emporda-dunes-links-taronja-h": 337
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 372,
+      "emporda-dunes-links-groc-d": 345,
+      "emporda-dunes-links-groc-h": 345,
+      "emporda-dunes-links-blau-d": 295,
+      "emporda-dunes-links-blau-h": 295,
+      "emporda-dunes-links-vermell-d": 278,
+      "emporda-dunes-links-vermell-h": 278,
+      "emporda-dunes-links-taronja-d": 317,
+      "emporda-dunes-links-taronja-h": 317
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 158,
+      "emporda-dunes-links-groc-d": 143,
+      "emporda-dunes-links-groc-h": 143,
+      "emporda-dunes-links-blau-d": 122,
+      "emporda-dunes-links-blau-h": 122,
+      "emporda-dunes-links-vermell-d": 117,
+      "emporda-dunes-links-vermell-h": 117,
+      "emporda-dunes-links-taronja-d": 136,
+      "emporda-dunes-links-taronja-h": 136
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 328,
+      "emporda-dunes-links-groc-d": 323,
+      "emporda-dunes-links-groc-h": 323,
+      "emporda-dunes-links-blau-d": 281,
+      "emporda-dunes-links-blau-h": 281,
+      "emporda-dunes-links-vermell-d": 275,
+      "emporda-dunes-links-vermell-h": 275,
+      "emporda-dunes-links-taronja-d": 305,
+      "emporda-dunes-links-taronja-h": 305
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 359,
+      "emporda-dunes-links-groc-d": 354,
+      "emporda-dunes-links-groc-h": 354,
+      "emporda-dunes-links-blau-d": 321,
+      "emporda-dunes-links-blau-h": 321,
+      "emporda-dunes-links-vermell-d": 305,
+      "emporda-dunes-links-vermell-h": 305,
+      "emporda-dunes-links-taronja-d": 327,
+      "emporda-dunes-links-taronja-h": 327
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 168,
+      "emporda-dunes-links-groc-d": 159,
+      "emporda-dunes-links-groc-h": 159,
+      "emporda-dunes-links-blau-d": 125,
+      "emporda-dunes-links-blau-h": 125,
+      "emporda-dunes-links-vermell-d": 122,
+      "emporda-dunes-links-vermell-h": 122,
+      "emporda-dunes-links-taronja-d": 143,
+      "emporda-dunes-links-taronja-h": 143
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 407,
+      "emporda-dunes-links-groc-d": 361,
+      "emporda-dunes-links-groc-h": 361,
+      "emporda-dunes-links-blau-d": 328,
+      "emporda-dunes-links-blau-h": 328,
+      "emporda-dunes-links-vermell-d": 313,
+      "emporda-dunes-links-vermell-h": 313,
+      "emporda-dunes-links-taronja-d": 334,
+      "emporda-dunes-links-taronja-h": 334
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 546,
+      "emporda-dunes-links-groc-d": 531,
+      "emporda-dunes-links-groc-h": 531,
+      "emporda-dunes-links-blau-d": 480,
+      "emporda-dunes-links-blau-h": 480,
+      "emporda-dunes-links-vermell-d": 463,
+      "emporda-dunes-links-vermell-h": 463,
+      "emporda-dunes-links-taronja-d": 503,
+      "emporda-dunes-links-taronja-h": 503
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 380,
+      "emporda-dunes-links-groc-d": 348,
+      "emporda-dunes-links-groc-h": 348,
+      "emporda-dunes-links-blau-d": 305,
+      "emporda-dunes-links-blau-h": 305,
+      "emporda-dunes-links-vermell-d": 285,
+      "emporda-dunes-links-vermell-h": 285,
+      "emporda-dunes-links-taronja-d": 316,
+      "emporda-dunes-links-taronja-h": 316
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 330,
+      "emporda-dunes-links-groc-d": 319,
+      "emporda-dunes-links-groc-h": 319,
+      "emporda-dunes-links-blau-d": 281,
+      "emporda-dunes-links-blau-h": 281,
+      "emporda-dunes-links-vermell-d": 275,
+      "emporda-dunes-links-vermell-h": 275,
+      "emporda-dunes-links-taronja-d": 298,
+      "emporda-dunes-links-taronja-h": 298
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 164,
+      "emporda-dunes-links-groc-d": 146,
+      "emporda-dunes-links-groc-h": 146,
+      "emporda-dunes-links-blau-d": 114,
+      "emporda-dunes-links-blau-h": 114,
+      "emporda-dunes-links-vermell-d": 105,
+      "emporda-dunes-links-vermell-h": 105,
+      "emporda-dunes-links-taronja-d": 138,
+      "emporda-dunes-links-taronja-h": 138
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 535,
+      "emporda-dunes-links-groc-d": 483,
+      "emporda-dunes-links-groc-h": 483,
+      "emporda-dunes-links-blau-d": 446,
+      "emporda-dunes-links-blau-h": 446,
+      "emporda-dunes-links-vermell-d": 425,
+      "emporda-dunes-links-vermell-h": 425,
+      "emporda-dunes-links-taronja-d": 455,
+      "emporda-dunes-links-taronja-h": 455
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 364,
+      "emporda-dunes-links-groc-d": 358,
+      "emporda-dunes-links-groc-h": 358,
+      "emporda-dunes-links-blau-d": 323,
+      "emporda-dunes-links-blau-h": 323,
+      "emporda-dunes-links-vermell-d": 296,
+      "emporda-dunes-links-vermell-h": 296,
+      "emporda-dunes-links-taronja-d": 332,
+      "emporda-dunes-links-taronja-h": 332
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 391,
+      "emporda-dunes-links-groc-d": 367,
+      "emporda-dunes-links-groc-h": 367,
+      "emporda-dunes-links-blau-d": 340,
+      "emporda-dunes-links-blau-h": 340,
+      "emporda-dunes-links-vermell-d": 315,
+      "emporda-dunes-links-vermell-h": 315,
+      "emporda-dunes-links-taronja-d": 358,
+      "emporda-dunes-links-taronja-h": 358
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 148,
+      "emporda-dunes-links-groc-d": 141,
+      "emporda-dunes-links-groc-h": 141,
+      "emporda-dunes-links-blau-d": 126,
+      "emporda-dunes-links-blau-h": 126,
+      "emporda-dunes-links-vermell-d": 110,
+      "emporda-dunes-links-vermell-h": 110,
+      "emporda-dunes-links-taronja-d": 131,
+      "emporda-dunes-links-taronja-h": 131
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 394,
+      "emporda-dunes-links-groc-d": 364,
+      "emporda-dunes-links-groc-h": 364,
+      "emporda-dunes-links-blau-d": 300,
+      "emporda-dunes-links-blau-h": 300,
+      "emporda-dunes-links-vermell-d": 280,
+      "emporda-dunes-links-vermell-h": 280,
+      "emporda-dunes-links-taronja-d": 333,
+      "emporda-dunes-links-taronja-h": 333
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 398,
+      "emporda-dunes-links-groc-d": 390,
+      "emporda-dunes-links-groc-h": 390,
+      "emporda-dunes-links-blau-d": 371,
+      "emporda-dunes-links-blau-h": 371,
+      "emporda-dunes-links-vermell-d": 354,
+      "emporda-dunes-links-vermell-h": 354,
+      "emporda-dunes-links-taronja-d": 379,
+      "emporda-dunes-links-taronja-h": 379
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 12,
+     "metresPerTee": {
+      "emporda-dunes-links-blanc-h": 505,
+      "emporda-dunes-links-groc-d": 484,
+      "emporda-dunes-links-groc-h": 484,
+      "emporda-dunes-links-blau-d": 445,
+      "emporda-dunes-links-blau-h": 445,
+      "emporda-dunes-links-vermell-d": 423,
+      "emporda-dunes-links-vermell-h": 423,
+      "emporda-dunes-links-taronja-d": 453,
+      "emporda-dunes-links-taronja-h": 453
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "emporda-dunes-links-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 74.2,
+     "slope": 139,
+     "par": 71,
+     "metres": 6328
+    },
+    {
+     "id": "emporda-dunes-links-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 78.6,
+     "slope": 142,
+     "par": 71,
+     "metres": 5967
+    },
+    {
+     "id": "emporda-dunes-links-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 72.1,
+     "slope": 135,
+     "par": 71,
+     "metres": 5967
+    },
+    {
+     "id": "emporda-dunes-links-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.5,
+     "slope": 132,
+     "par": 71,
+     "metres": 5327
+    },
+    {
+     "id": "emporda-dunes-links-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 67.8,
+     "slope": 129,
+     "par": 71,
+     "metres": 5327
+    },
+    {
+     "id": "emporda-dunes-links-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 71.5,
+     "slope": 126,
+     "par": 71,
+     "metres": 5021
+    },
+    {
+     "id": "emporda-dunes-links-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.5,
+     "slope": 117,
+     "par": 71,
+     "metres": 5021
+    },
+    {
+     "id": "emporda-dunes-links-taronja-d",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "dona",
+     "courseRating": 75.8,
+     "slope": 137,
+     "par": 71,
+     "metres": 5595
+    },
+    {
+     "id": "emporda-dunes-links-taronja-h",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "home",
+     "courseRating": 69.9,
+     "slope": 132,
+     "par": 71,
+     "metres": 5595
+    }
+   ],
+   "font": "https://rfegolf.es/club/emporda-golf-club",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "emporda-forest",
+   "campId": "emporda",
+   "nom": "Forest",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 375,
+      "emporda-forest-groc-d": 342,
+      "emporda-forest-groc-h": 342,
+      "emporda-forest-blau-d": 329,
+      "emporda-forest-blau-h": 329,
+      "emporda-forest-vermell-d": 326,
+      "emporda-forest-vermell-h": 326,
+      "emporda-forest-taronja-d": 332,
+      "emporda-forest-taronja-h": 332
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 165,
+      "emporda-forest-groc-d": 159,
+      "emporda-forest-groc-h": 159,
+      "emporda-forest-blau-d": 121,
+      "emporda-forest-blau-h": 121,
+      "emporda-forest-vermell-d": 118,
+      "emporda-forest-vermell-h": 118,
+      "emporda-forest-taronja-d": 142,
+      "emporda-forest-taronja-h": 142
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 379,
+      "emporda-forest-groc-d": 363,
+      "emporda-forest-groc-h": 363,
+      "emporda-forest-blau-d": 324,
+      "emporda-forest-blau-h": 324,
+      "emporda-forest-vermell-d": 315,
+      "emporda-forest-vermell-h": 315,
+      "emporda-forest-taronja-d": 339,
+      "emporda-forest-taronja-h": 339
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 498,
+      "emporda-forest-groc-d": 481,
+      "emporda-forest-groc-h": 481,
+      "emporda-forest-blau-d": 433,
+      "emporda-forest-blau-h": 433,
+      "emporda-forest-vermell-d": 414,
+      "emporda-forest-vermell-h": 414,
+      "emporda-forest-taronja-d": 456,
+      "emporda-forest-taronja-h": 456
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 152,
+      "emporda-forest-groc-d": 146,
+      "emporda-forest-groc-h": 146,
+      "emporda-forest-blau-d": 124,
+      "emporda-forest-blau-h": 124,
+      "emporda-forest-vermell-d": 105,
+      "emporda-forest-vermell-h": 105,
+      "emporda-forest-taronja-d": 128,
+      "emporda-forest-taronja-h": 128
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 292,
+      "emporda-forest-groc-d": 281,
+      "emporda-forest-groc-h": 281,
+      "emporda-forest-blau-d": 243,
+      "emporda-forest-blau-h": 243,
+      "emporda-forest-vermell-d": 214,
+      "emporda-forest-vermell-h": 214,
+      "emporda-forest-taronja-d": 267,
+      "emporda-forest-taronja-h": 267
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 566,
+      "emporda-forest-groc-d": 518,
+      "emporda-forest-groc-h": 518,
+      "emporda-forest-blau-d": 473,
+      "emporda-forest-blau-h": 473,
+      "emporda-forest-vermell-d": 459,
+      "emporda-forest-vermell-h": 459,
+      "emporda-forest-taronja-d": 485,
+      "emporda-forest-taronja-h": 485
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 171,
+      "emporda-forest-groc-d": 164,
+      "emporda-forest-groc-h": 164,
+      "emporda-forest-blau-d": 131,
+      "emporda-forest-blau-h": 131,
+      "emporda-forest-vermell-d": 120,
+      "emporda-forest-vermell-h": 120,
+      "emporda-forest-taronja-d": 134,
+      "emporda-forest-taronja-h": 134
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 491,
+      "emporda-forest-groc-d": 465,
+      "emporda-forest-groc-h": 465,
+      "emporda-forest-blau-d": 443,
+      "emporda-forest-blau-h": 443,
+      "emporda-forest-vermell-d": 417,
+      "emporda-forest-vermell-h": 417,
+      "emporda-forest-taronja-d": 462,
+      "emporda-forest-taronja-h": 462
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 479,
+      "emporda-forest-groc-d": 469,
+      "emporda-forest-groc-h": 469,
+      "emporda-forest-blau-d": 396,
+      "emporda-forest-blau-h": 396,
+      "emporda-forest-vermell-d": 374,
+      "emporda-forest-vermell-h": 374,
+      "emporda-forest-taronja-d": 435,
+      "emporda-forest-taronja-h": 435
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 309,
+      "emporda-forest-groc-d": 295,
+      "emporda-forest-groc-h": 295,
+      "emporda-forest-blau-d": 269,
+      "emporda-forest-blau-h": 269,
+      "emporda-forest-vermell-d": 257,
+      "emporda-forest-vermell-h": 257,
+      "emporda-forest-taronja-d": 276,
+      "emporda-forest-taronja-h": 276
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 171,
+      "emporda-forest-groc-d": 151,
+      "emporda-forest-groc-h": 151,
+      "emporda-forest-blau-d": 123,
+      "emporda-forest-blau-h": 123,
+      "emporda-forest-vermell-d": 107,
+      "emporda-forest-vermell-h": 107,
+      "emporda-forest-taronja-d": 144,
+      "emporda-forest-taronja-h": 144
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 485,
+      "emporda-forest-groc-d": 465,
+      "emporda-forest-groc-h": 465,
+      "emporda-forest-blau-d": 436,
+      "emporda-forest-blau-h": 436,
+      "emporda-forest-vermell-d": 416,
+      "emporda-forest-vermell-h": 416,
+      "emporda-forest-taronja-d": 455,
+      "emporda-forest-taronja-h": 455
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 158,
+      "emporda-forest-groc-d": 143,
+      "emporda-forest-groc-h": 143,
+      "emporda-forest-blau-d": 119,
+      "emporda-forest-blau-h": 119,
+      "emporda-forest-vermell-d": 108,
+      "emporda-forest-vermell-h": 108,
+      "emporda-forest-taronja-d": 134,
+      "emporda-forest-taronja-h": 134
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 335,
+      "emporda-forest-groc-d": 319,
+      "emporda-forest-groc-h": 319,
+      "emporda-forest-blau-d": 291,
+      "emporda-forest-blau-h": 291,
+      "emporda-forest-vermell-d": 275,
+      "emporda-forest-vermell-h": 275,
+      "emporda-forest-taronja-d": 297,
+      "emporda-forest-taronja-h": 297
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 377,
+      "emporda-forest-groc-d": 351,
+      "emporda-forest-groc-h": 351,
+      "emporda-forest-blau-d": 331,
+      "emporda-forest-blau-h": 331,
+      "emporda-forest-vermell-d": 299,
+      "emporda-forest-vermell-h": 299,
+      "emporda-forest-taronja-d": 334,
+      "emporda-forest-taronja-h": 334
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 363,
+      "emporda-forest-groc-d": 353,
+      "emporda-forest-groc-h": 353,
+      "emporda-forest-blau-d": 305,
+      "emporda-forest-blau-h": 305,
+      "emporda-forest-vermell-d": 298,
+      "emporda-forest-vermell-h": 298,
+      "emporda-forest-taronja-d": 334,
+      "emporda-forest-taronja-h": 334
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "emporda-forest-blanc-h": 410,
+      "emporda-forest-groc-d": 384,
+      "emporda-forest-groc-h": 384,
+      "emporda-forest-blau-d": 353,
+      "emporda-forest-blau-h": 353,
+      "emporda-forest-vermell-d": 337,
+      "emporda-forest-vermell-h": 337,
+      "emporda-forest-taronja-d": 358,
+      "emporda-forest-taronja-h": 358
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "emporda-forest-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 73.6,
+     "slope": 140,
+     "par": 72,
+     "metres": 6176
+    },
+    {
+     "id": "emporda-forest-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 77.3,
+     "slope": 142,
+     "par": 72,
+     "metres": 5849
+    },
+    {
+     "id": "emporda-forest-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.4,
+     "slope": 138,
+     "par": 72,
+     "metres": 5849
+    },
+    {
+     "id": "emporda-forest-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.6,
+     "slope": 135,
+     "par": 72,
+     "metres": 5244
+    },
+    {
+     "id": "emporda-forest-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.1,
+     "slope": 130,
+     "par": 72,
+     "metres": 5244
+    },
+    {
+     "id": "emporda-forest-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.1,
+     "slope": 131,
+     "par": 72,
+     "metres": 4959
+    },
+    {
+     "id": "emporda-forest-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.5,
+     "slope": 123,
+     "par": 72,
+     "metres": 4959
+    },
+    {
+     "id": "emporda-forest-taronja-d",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "dona",
+     "courseRating": 75.4,
+     "slope": 136,
+     "par": 72,
+     "metres": 5512
+    },
+    {
+     "id": "emporda-forest-taronja-h",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "home",
+     "courseRating": 69.6,
+     "slope": 134,
+     "par": 72,
+     "metres": 5512
+    }
+   ],
+   "font": "https://rfegolf.es/club/emporda-golf-club",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "emporda-old-course",
+   "campId": "emporda",
+   "nom": "Old Course",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 381,
+      "emporda-old-course-groc-d": 351,
+      "emporda-old-course-groc-h": 351,
+      "emporda-old-course-blau-d": 324,
+      "emporda-old-course-blau-h": 324,
+      "emporda-old-course-vermell-d": 280,
+      "emporda-old-course-vermell-h": 280,
+      "emporda-old-course-taronja-d": 337,
+      "emporda-old-course-taronja-h": 337
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 372,
+      "emporda-old-course-groc-d": 345,
+      "emporda-old-course-groc-h": 345,
+      "emporda-old-course-blau-d": 295,
+      "emporda-old-course-blau-h": 295,
+      "emporda-old-course-vermell-d": 278,
+      "emporda-old-course-vermell-h": 278,
+      "emporda-old-course-taronja-d": 317,
+      "emporda-old-course-taronja-h": 317
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 158,
+      "emporda-old-course-groc-d": 143,
+      "emporda-old-course-groc-h": 143,
+      "emporda-old-course-blau-d": 122,
+      "emporda-old-course-blau-h": 122,
+      "emporda-old-course-vermell-d": 117,
+      "emporda-old-course-vermell-h": 117,
+      "emporda-old-course-taronja-d": 136,
+      "emporda-old-course-taronja-h": 136
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 328,
+      "emporda-old-course-groc-d": 323,
+      "emporda-old-course-groc-h": 323,
+      "emporda-old-course-blau-d": 281,
+      "emporda-old-course-blau-h": 281,
+      "emporda-old-course-vermell-d": 275,
+      "emporda-old-course-vermell-h": 275,
+      "emporda-old-course-taronja-d": 305,
+      "emporda-old-course-taronja-h": 305
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 359,
+      "emporda-old-course-groc-d": 354,
+      "emporda-old-course-groc-h": 354,
+      "emporda-old-course-blau-d": 321,
+      "emporda-old-course-blau-h": 321,
+      "emporda-old-course-vermell-d": 305,
+      "emporda-old-course-vermell-h": 305,
+      "emporda-old-course-taronja-d": 327,
+      "emporda-old-course-taronja-h": 327
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 168,
+      "emporda-old-course-groc-d": 159,
+      "emporda-old-course-groc-h": 159,
+      "emporda-old-course-blau-d": 125,
+      "emporda-old-course-blau-h": 125,
+      "emporda-old-course-vermell-d": 122,
+      "emporda-old-course-vermell-h": 122,
+      "emporda-old-course-taronja-d": 143,
+      "emporda-old-course-taronja-h": 143
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 407,
+      "emporda-old-course-groc-d": 361,
+      "emporda-old-course-groc-h": 361,
+      "emporda-old-course-blau-d": 328,
+      "emporda-old-course-blau-h": 328,
+      "emporda-old-course-vermell-d": 313,
+      "emporda-old-course-vermell-h": 313,
+      "emporda-old-course-taronja-d": 334,
+      "emporda-old-course-taronja-h": 334
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 546,
+      "emporda-old-course-groc-d": 531,
+      "emporda-old-course-groc-h": 531,
+      "emporda-old-course-blau-d": 480,
+      "emporda-old-course-blau-h": 480,
+      "emporda-old-course-vermell-d": 463,
+      "emporda-old-course-vermell-h": 463,
+      "emporda-old-course-taronja-d": 503,
+      "emporda-old-course-taronja-h": 503
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 380,
+      "emporda-old-course-groc-d": 348,
+      "emporda-old-course-groc-h": 348,
+      "emporda-old-course-blau-d": 305,
+      "emporda-old-course-blau-h": 305,
+      "emporda-old-course-vermell-d": 285,
+      "emporda-old-course-vermell-h": 285,
+      "emporda-old-course-taronja-d": 316,
+      "emporda-old-course-taronja-h": 316
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 375,
+      "emporda-old-course-groc-d": 342,
+      "emporda-old-course-groc-h": 342,
+      "emporda-old-course-blau-d": 329,
+      "emporda-old-course-blau-h": 329,
+      "emporda-old-course-vermell-d": 326,
+      "emporda-old-course-vermell-h": 326,
+      "emporda-old-course-taronja-d": 332,
+      "emporda-old-course-taronja-h": 332
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 165,
+      "emporda-old-course-groc-d": 159,
+      "emporda-old-course-groc-h": 159,
+      "emporda-old-course-blau-d": 121,
+      "emporda-old-course-blau-h": 121,
+      "emporda-old-course-vermell-d": 118,
+      "emporda-old-course-vermell-h": 118,
+      "emporda-old-course-taronja-d": 142,
+      "emporda-old-course-taronja-h": 142
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 379,
+      "emporda-old-course-groc-d": 363,
+      "emporda-old-course-groc-h": 363,
+      "emporda-old-course-blau-d": 324,
+      "emporda-old-course-blau-h": 324,
+      "emporda-old-course-vermell-d": 315,
+      "emporda-old-course-vermell-h": 315,
+      "emporda-old-course-taronja-d": 339,
+      "emporda-old-course-taronja-h": 339
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 10,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 498,
+      "emporda-old-course-groc-d": 481,
+      "emporda-old-course-groc-h": 481,
+      "emporda-old-course-blau-d": 433,
+      "emporda-old-course-blau-h": 433,
+      "emporda-old-course-vermell-d": 414,
+      "emporda-old-course-vermell-h": 414,
+      "emporda-old-course-taronja-d": 456,
+      "emporda-old-course-taronja-h": 456
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 152,
+      "emporda-old-course-groc-d": 146,
+      "emporda-old-course-groc-h": 146,
+      "emporda-old-course-blau-d": 124,
+      "emporda-old-course-blau-h": 124,
+      "emporda-old-course-vermell-d": 105,
+      "emporda-old-course-vermell-h": 105,
+      "emporda-old-course-taronja-d": 128,
+      "emporda-old-course-taronja-h": 128
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 292,
+      "emporda-old-course-groc-d": 281,
+      "emporda-old-course-groc-h": 281,
+      "emporda-old-course-blau-d": 243,
+      "emporda-old-course-blau-h": 243,
+      "emporda-old-course-vermell-d": 214,
+      "emporda-old-course-vermell-h": 214,
+      "emporda-old-course-taronja-d": 267,
+      "emporda-old-course-taronja-h": 267
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 2,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 566,
+      "emporda-old-course-groc-d": 518,
+      "emporda-old-course-groc-h": 518,
+      "emporda-old-course-blau-d": 473,
+      "emporda-old-course-blau-h": 473,
+      "emporda-old-course-vermell-d": 459,
+      "emporda-old-course-vermell-h": 459,
+      "emporda-old-course-taronja-d": 485,
+      "emporda-old-course-taronja-h": 485
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 171,
+      "emporda-old-course-groc-d": 164,
+      "emporda-old-course-groc-h": 164,
+      "emporda-old-course-blau-d": 131,
+      "emporda-old-course-blau-h": 131,
+      "emporda-old-course-vermell-d": 120,
+      "emporda-old-course-vermell-h": 120,
+      "emporda-old-course-taronja-d": 134,
+      "emporda-old-course-taronja-h": 134
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "emporda-old-course-blanc-h": 491,
+      "emporda-old-course-groc-d": 465,
+      "emporda-old-course-groc-h": 465,
+      "emporda-old-course-blau-d": 443,
+      "emporda-old-course-blau-h": 443,
+      "emporda-old-course-vermell-d": 417,
+      "emporda-old-course-vermell-h": 417,
+      "emporda-old-course-taronja-d": 462,
+      "emporda-old-course-taronja-h": 462
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "emporda-old-course-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 73.6,
+     "slope": 136,
+     "par": 71,
+     "metres": 6188
+    },
+    {
+     "id": "emporda-old-course-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 77.6,
+     "slope": 139,
+     "par": 71,
+     "metres": 5834
+    },
+    {
+     "id": "emporda-old-course-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.4,
+     "slope": 133,
+     "par": 71,
+     "metres": 5834
+    },
+    {
+     "id": "emporda-old-course-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 72.7,
+     "slope": 131,
+     "par": 71,
+     "metres": 5202
+    },
+    {
+     "id": "emporda-old-course-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 67.2,
+     "slope": 126,
+     "par": 71,
+     "metres": 5202
+    },
+    {
+     "id": "emporda-old-course-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 71.2,
+     "slope": 126,
+     "par": 71,
+     "metres": 4926
+    },
+    {
+     "id": "emporda-old-course-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 65.9,
+     "slope": 119,
+     "par": 71,
+     "metres": 4926
+    },
+    {
+     "id": "emporda-old-course-taronja-d",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "dona",
+     "courseRating": 74.7,
+     "slope": 136,
+     "par": 71,
+     "metres": 5463
+    },
+    {
+     "id": "emporda-old-course-taronja-h",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "home",
+     "courseRating": 69.0,
+     "slope": 131,
+     "par": 71,
+     "metres": 5463
+    }
+   ],
+   "font": "https://rfegolf.es/club/emporda-golf-club",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "emporda-groc-verd",
+   "campId": "emporda",
+   "nom": "Groc + Verd",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 479,
+      "emporda-groc-verd-groc-d": 469,
+      "emporda-groc-verd-groc-h": 469,
+      "emporda-groc-verd-blau-d": 396,
+      "emporda-groc-verd-blau-h": 396,
+      "emporda-groc-verd-vermell-d": 374,
+      "emporda-groc-verd-vermell-h": 374,
+      "emporda-groc-verd-taronja-d": 435,
+      "emporda-groc-verd-taronja-h": 435
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 309,
+      "emporda-groc-verd-groc-d": 295,
+      "emporda-groc-verd-groc-h": 295,
+      "emporda-groc-verd-blau-d": 269,
+      "emporda-groc-verd-blau-h": 269,
+      "emporda-groc-verd-vermell-d": 257,
+      "emporda-groc-verd-vermell-h": 257,
+      "emporda-groc-verd-taronja-d": 276,
+      "emporda-groc-verd-taronja-h": 276
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 171,
+      "emporda-groc-verd-groc-d": 151,
+      "emporda-groc-verd-groc-h": 151,
+      "emporda-groc-verd-blau-d": 123,
+      "emporda-groc-verd-blau-h": 123,
+      "emporda-groc-verd-vermell-d": 107,
+      "emporda-groc-verd-vermell-h": 107,
+      "emporda-groc-verd-taronja-d": 144,
+      "emporda-groc-verd-taronja-h": 144
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 485,
+      "emporda-groc-verd-groc-d": 465,
+      "emporda-groc-verd-groc-h": 465,
+      "emporda-groc-verd-blau-d": 436,
+      "emporda-groc-verd-blau-h": 436,
+      "emporda-groc-verd-vermell-d": 416,
+      "emporda-groc-verd-vermell-h": 416,
+      "emporda-groc-verd-taronja-d": 455,
+      "emporda-groc-verd-taronja-h": 455
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 158,
+      "emporda-groc-verd-groc-d": 143,
+      "emporda-groc-verd-groc-h": 143,
+      "emporda-groc-verd-blau-d": 119,
+      "emporda-groc-verd-blau-h": 119,
+      "emporda-groc-verd-vermell-d": 108,
+      "emporda-groc-verd-vermell-h": 108,
+      "emporda-groc-verd-taronja-d": 134,
+      "emporda-groc-verd-taronja-h": 134
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 335,
+      "emporda-groc-verd-groc-d": 319,
+      "emporda-groc-verd-groc-h": 319,
+      "emporda-groc-verd-blau-d": 291,
+      "emporda-groc-verd-blau-h": 291,
+      "emporda-groc-verd-vermell-d": 275,
+      "emporda-groc-verd-vermell-h": 275,
+      "emporda-groc-verd-taronja-d": 297,
+      "emporda-groc-verd-taronja-h": 297
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 377,
+      "emporda-groc-verd-groc-d": 351,
+      "emporda-groc-verd-groc-h": 351,
+      "emporda-groc-verd-blau-d": 331,
+      "emporda-groc-verd-blau-h": 331,
+      "emporda-groc-verd-vermell-d": 299,
+      "emporda-groc-verd-vermell-h": 299,
+      "emporda-groc-verd-taronja-d": 334,
+      "emporda-groc-verd-taronja-h": 334
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 363,
+      "emporda-groc-verd-groc-d": 353,
+      "emporda-groc-verd-groc-h": 353,
+      "emporda-groc-verd-blau-d": 305,
+      "emporda-groc-verd-blau-h": 305,
+      "emporda-groc-verd-vermell-d": 298,
+      "emporda-groc-verd-vermell-h": 298,
+      "emporda-groc-verd-taronja-d": 334,
+      "emporda-groc-verd-taronja-h": 334
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 410,
+      "emporda-groc-verd-groc-d": 384,
+      "emporda-groc-verd-groc-h": 384,
+      "emporda-groc-verd-blau-d": 353,
+      "emporda-groc-verd-blau-h": 353,
+      "emporda-groc-verd-vermell-d": 337,
+      "emporda-groc-verd-vermell-h": 337,
+      "emporda-groc-verd-taronja-d": 358,
+      "emporda-groc-verd-taronja-h": 358
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 381,
+      "emporda-groc-verd-groc-d": 351,
+      "emporda-groc-verd-groc-h": 351,
+      "emporda-groc-verd-blau-d": 324,
+      "emporda-groc-verd-blau-h": 324,
+      "emporda-groc-verd-vermell-d": 280,
+      "emporda-groc-verd-vermell-h": 280,
+      "emporda-groc-verd-taronja-d": 337,
+      "emporda-groc-verd-taronja-h": 337
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 372,
+      "emporda-groc-verd-groc-d": 345,
+      "emporda-groc-verd-groc-h": 345,
+      "emporda-groc-verd-blau-d": 295,
+      "emporda-groc-verd-blau-h": 295,
+      "emporda-groc-verd-vermell-d": 278,
+      "emporda-groc-verd-vermell-h": 278,
+      "emporda-groc-verd-taronja-d": 317,
+      "emporda-groc-verd-taronja-h": 317
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 158,
+      "emporda-groc-verd-groc-d": 143,
+      "emporda-groc-verd-groc-h": 143,
+      "emporda-groc-verd-blau-d": 122,
+      "emporda-groc-verd-blau-h": 122,
+      "emporda-groc-verd-vermell-d": 117,
+      "emporda-groc-verd-vermell-h": 117,
+      "emporda-groc-verd-taronja-d": 136,
+      "emporda-groc-verd-taronja-h": 136
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 328,
+      "emporda-groc-verd-groc-d": 323,
+      "emporda-groc-verd-groc-h": 323,
+      "emporda-groc-verd-blau-d": 281,
+      "emporda-groc-verd-blau-h": 281,
+      "emporda-groc-verd-vermell-d": 275,
+      "emporda-groc-verd-vermell-h": 275,
+      "emporda-groc-verd-taronja-d": 305,
+      "emporda-groc-verd-taronja-h": 305
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 359,
+      "emporda-groc-verd-groc-d": 354,
+      "emporda-groc-verd-groc-h": 354,
+      "emporda-groc-verd-blau-d": 321,
+      "emporda-groc-verd-blau-h": 321,
+      "emporda-groc-verd-vermell-d": 305,
+      "emporda-groc-verd-vermell-h": 305,
+      "emporda-groc-verd-taronja-d": 327,
+      "emporda-groc-verd-taronja-h": 327
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 168,
+      "emporda-groc-verd-groc-d": 159,
+      "emporda-groc-verd-groc-h": 159,
+      "emporda-groc-verd-blau-d": 125,
+      "emporda-groc-verd-blau-h": 125,
+      "emporda-groc-verd-vermell-d": 122,
+      "emporda-groc-verd-vermell-h": 122,
+      "emporda-groc-verd-taronja-d": 143,
+      "emporda-groc-verd-taronja-h": 143
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 407,
+      "emporda-groc-verd-groc-d": 361,
+      "emporda-groc-verd-groc-h": 361,
+      "emporda-groc-verd-blau-d": 328,
+      "emporda-groc-verd-blau-h": 328,
+      "emporda-groc-verd-vermell-d": 313,
+      "emporda-groc-verd-vermell-h": 313,
+      "emporda-groc-verd-taronja-d": 334,
+      "emporda-groc-verd-taronja-h": 334
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 546,
+      "emporda-groc-verd-groc-d": 531,
+      "emporda-groc-verd-groc-h": 531,
+      "emporda-groc-verd-blau-d": 480,
+      "emporda-groc-verd-blau-h": 480,
+      "emporda-groc-verd-vermell-d": 463,
+      "emporda-groc-verd-vermell-h": 463,
+      "emporda-groc-verd-taronja-d": 503,
+      "emporda-groc-verd-taronja-h": 503
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "emporda-groc-verd-blanc-h": 380,
+      "emporda-groc-verd-groc-d": 348,
+      "emporda-groc-verd-groc-h": 348,
+      "emporda-groc-verd-blau-d": 305,
+      "emporda-groc-verd-blau-h": 305,
+      "emporda-groc-verd-vermell-d": 285,
+      "emporda-groc-verd-vermell-h": 285,
+      "emporda-groc-verd-taronja-d": 316,
+      "emporda-groc-verd-taronja-h": 316
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "emporda-groc-verd-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 73.6,
+     "slope": 141,
+     "par": 71,
+     "metres": 6186
+    },
+    {
+     "id": "emporda-groc-verd-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 77.7,
+     "slope": 139,
+     "par": 71,
+     "metres": 5845
+    },
+    {
+     "id": "emporda-groc-verd-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.5,
+     "slope": 138,
+     "par": 71,
+     "metres": 5845
+    },
+    {
+     "id": "emporda-groc-verd-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.1,
+     "slope": 132,
+     "par": 71,
+     "metres": 5204
+    },
+    {
+     "id": "emporda-groc-verd-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 67.9,
+     "slope": 127,
+     "par": 71,
+     "metres": 5204
+    },
+    {
+     "id": "emporda-groc-verd-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 71.3,
+     "slope": 130,
+     "par": 71,
+     "metres": 4909
+    },
+    {
+     "id": "emporda-groc-verd-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 65.9,
+     "slope": 120,
+     "par": 71,
+     "metres": 4909
+    },
+    {
+     "id": "emporda-groc-verd-taronja-d",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "dona",
+     "courseRating": 75.3,
+     "slope": 133,
+     "par": 71,
+     "metres": 5485
+    },
+    {
+     "id": "emporda-groc-verd-taronja-h",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "home",
+     "courseRating": 69.8,
+     "slope": 133,
+     "par": 71,
+     "metres": 5485
+    }
+   ],
+   "font": "https://rfegolf.es/club/emporda-golf-club",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "emporda-vermell-blau",
+   "campId": "emporda",
+   "nom": "Vermell + Blau",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 330,
+      "emporda-vermell-blau-groc-d": 319,
+      "emporda-vermell-blau-groc-h": 319,
+      "emporda-vermell-blau-blau-d": 281,
+      "emporda-vermell-blau-blau-h": 281,
+      "emporda-vermell-blau-vermell-d": 275,
+      "emporda-vermell-blau-vermell-h": 275,
+      "emporda-vermell-blau-taronja-d": 298,
+      "emporda-vermell-blau-taronja-h": 298
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 164,
+      "emporda-vermell-blau-groc-d": 146,
+      "emporda-vermell-blau-groc-h": 146,
+      "emporda-vermell-blau-blau-d": 114,
+      "emporda-vermell-blau-blau-h": 114,
+      "emporda-vermell-blau-vermell-d": 105,
+      "emporda-vermell-blau-vermell-h": 105,
+      "emporda-vermell-blau-taronja-d": 138,
+      "emporda-vermell-blau-taronja-h": 138
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 535,
+      "emporda-vermell-blau-groc-d": 483,
+      "emporda-vermell-blau-groc-h": 483,
+      "emporda-vermell-blau-blau-d": 446,
+      "emporda-vermell-blau-blau-h": 446,
+      "emporda-vermell-blau-vermell-d": 425,
+      "emporda-vermell-blau-vermell-h": 425,
+      "emporda-vermell-blau-taronja-d": 455,
+      "emporda-vermell-blau-taronja-h": 455
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 364,
+      "emporda-vermell-blau-groc-d": 358,
+      "emporda-vermell-blau-groc-h": 358,
+      "emporda-vermell-blau-blau-d": 323,
+      "emporda-vermell-blau-blau-h": 323,
+      "emporda-vermell-blau-vermell-d": 296,
+      "emporda-vermell-blau-vermell-h": 296,
+      "emporda-vermell-blau-taronja-d": 332,
+      "emporda-vermell-blau-taronja-h": 332
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 391,
+      "emporda-vermell-blau-groc-d": 367,
+      "emporda-vermell-blau-groc-h": 367,
+      "emporda-vermell-blau-blau-d": 340,
+      "emporda-vermell-blau-blau-h": 340,
+      "emporda-vermell-blau-vermell-d": 315,
+      "emporda-vermell-blau-vermell-h": 315,
+      "emporda-vermell-blau-taronja-d": 358,
+      "emporda-vermell-blau-taronja-h": 358
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 148,
+      "emporda-vermell-blau-groc-d": 141,
+      "emporda-vermell-blau-groc-h": 141,
+      "emporda-vermell-blau-blau-d": 126,
+      "emporda-vermell-blau-blau-h": 126,
+      "emporda-vermell-blau-vermell-d": 110,
+      "emporda-vermell-blau-vermell-h": 110,
+      "emporda-vermell-blau-taronja-d": 131,
+      "emporda-vermell-blau-taronja-h": 131
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 394,
+      "emporda-vermell-blau-groc-d": 364,
+      "emporda-vermell-blau-groc-h": 364,
+      "emporda-vermell-blau-blau-d": 300,
+      "emporda-vermell-blau-blau-h": 300,
+      "emporda-vermell-blau-vermell-d": 280,
+      "emporda-vermell-blau-vermell-h": 280,
+      "emporda-vermell-blau-taronja-d": 333,
+      "emporda-vermell-blau-taronja-h": 333
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 398,
+      "emporda-vermell-blau-groc-d": 390,
+      "emporda-vermell-blau-groc-h": 390,
+      "emporda-vermell-blau-blau-d": 371,
+      "emporda-vermell-blau-blau-h": 371,
+      "emporda-vermell-blau-vermell-d": 354,
+      "emporda-vermell-blau-vermell-h": 354,
+      "emporda-vermell-blau-taronja-d": 379,
+      "emporda-vermell-blau-taronja-h": 379
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 5,
+     "handicap": 12,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 505,
+      "emporda-vermell-blau-groc-d": 484,
+      "emporda-vermell-blau-groc-h": 484,
+      "emporda-vermell-blau-blau-d": 445,
+      "emporda-vermell-blau-blau-h": 445,
+      "emporda-vermell-blau-vermell-d": 423,
+      "emporda-vermell-blau-vermell-h": 423,
+      "emporda-vermell-blau-taronja-d": 453,
+      "emporda-vermell-blau-taronja-h": 453
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 375,
+      "emporda-vermell-blau-groc-d": 342,
+      "emporda-vermell-blau-groc-h": 342,
+      "emporda-vermell-blau-blau-d": 329,
+      "emporda-vermell-blau-blau-h": 329,
+      "emporda-vermell-blau-vermell-d": 326,
+      "emporda-vermell-blau-vermell-h": 326,
+      "emporda-vermell-blau-taronja-d": 332,
+      "emporda-vermell-blau-taronja-h": 332
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 165,
+      "emporda-vermell-blau-groc-d": 159,
+      "emporda-vermell-blau-groc-h": 159,
+      "emporda-vermell-blau-blau-d": 121,
+      "emporda-vermell-blau-blau-h": 121,
+      "emporda-vermell-blau-vermell-d": 118,
+      "emporda-vermell-blau-vermell-h": 118,
+      "emporda-vermell-blau-taronja-d": 142,
+      "emporda-vermell-blau-taronja-h": 142
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 379,
+      "emporda-vermell-blau-groc-d": 363,
+      "emporda-vermell-blau-groc-h": 363,
+      "emporda-vermell-blau-blau-d": 324,
+      "emporda-vermell-blau-blau-h": 324,
+      "emporda-vermell-blau-vermell-d": 315,
+      "emporda-vermell-blau-vermell-h": 315,
+      "emporda-vermell-blau-taronja-d": 339,
+      "emporda-vermell-blau-taronja-h": 339
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 498,
+      "emporda-vermell-blau-groc-d": 481,
+      "emporda-vermell-blau-groc-h": 481,
+      "emporda-vermell-blau-blau-d": 433,
+      "emporda-vermell-blau-blau-h": 433,
+      "emporda-vermell-blau-vermell-d": 414,
+      "emporda-vermell-blau-vermell-h": 414,
+      "emporda-vermell-blau-taronja-d": 456,
+      "emporda-vermell-blau-taronja-h": 456
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 152,
+      "emporda-vermell-blau-groc-d": 146,
+      "emporda-vermell-blau-groc-h": 146,
+      "emporda-vermell-blau-blau-d": 124,
+      "emporda-vermell-blau-blau-h": 124,
+      "emporda-vermell-blau-vermell-d": 105,
+      "emporda-vermell-blau-vermell-h": 105,
+      "emporda-vermell-blau-taronja-d": 128,
+      "emporda-vermell-blau-taronja-h": 128
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 292,
+      "emporda-vermell-blau-groc-d": 281,
+      "emporda-vermell-blau-groc-h": 281,
+      "emporda-vermell-blau-blau-d": 243,
+      "emporda-vermell-blau-blau-h": 243,
+      "emporda-vermell-blau-vermell-d": 214,
+      "emporda-vermell-blau-vermell-h": 214,
+      "emporda-vermell-blau-taronja-d": 267,
+      "emporda-vermell-blau-taronja-h": 267
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 566,
+      "emporda-vermell-blau-groc-d": 518,
+      "emporda-vermell-blau-groc-h": 518,
+      "emporda-vermell-blau-blau-d": 473,
+      "emporda-vermell-blau-blau-h": 473,
+      "emporda-vermell-blau-vermell-d": 459,
+      "emporda-vermell-blau-vermell-h": 459,
+      "emporda-vermell-blau-taronja-d": 485,
+      "emporda-vermell-blau-taronja-h": 485
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 171,
+      "emporda-vermell-blau-groc-d": 164,
+      "emporda-vermell-blau-groc-h": 164,
+      "emporda-vermell-blau-blau-d": 131,
+      "emporda-vermell-blau-blau-h": 131,
+      "emporda-vermell-blau-vermell-d": 120,
+      "emporda-vermell-blau-vermell-h": 120,
+      "emporda-vermell-blau-taronja-d": 134,
+      "emporda-vermell-blau-taronja-h": 134
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "emporda-vermell-blau-blanc-h": 491,
+      "emporda-vermell-blau-groc-d": 465,
+      "emporda-vermell-blau-groc-h": 465,
+      "emporda-vermell-blau-blau-d": 443,
+      "emporda-vermell-blau-blau-h": 443,
+      "emporda-vermell-blau-vermell-d": 417,
+      "emporda-vermell-blau-vermell-h": 417,
+      "emporda-vermell-blau-taronja-d": 462,
+      "emporda-vermell-blau-taronja-h": 462
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "emporda-vermell-blau-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 74.2,
+     "slope": 139,
+     "par": 72,
+     "metres": 6318
+    },
+    {
+     "id": "emporda-vermell-blau-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 78.2,
+     "slope": 145,
+     "par": 72,
+     "metres": 5971
+    },
+    {
+     "id": "emporda-vermell-blau-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 72.0,
+     "slope": 136,
+     "par": 72,
+     "metres": 5971
+    },
+    {
+     "id": "emporda-vermell-blau-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 74.0,
+     "slope": 135,
+     "par": 72,
+     "metres": 5367
+    },
+    {
+     "id": "emporda-vermell-blau-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.0,
+     "slope": 132,
+     "par": 72,
+     "metres": 5367
+    },
+    {
+     "id": "emporda-vermell-blau-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.3,
+     "slope": 127,
+     "par": 72,
+     "metres": 5071
+    },
+    {
+     "id": "emporda-vermell-blau-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.6,
+     "slope": 120,
+     "par": 72,
+     "metres": 5071
+    },
+    {
+     "id": "emporda-vermell-blau-taronja-d",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "dona",
+     "courseRating": 75.9,
+     "slope": 140,
+     "par": 72,
+     "metres": 5622
+    },
+    {
+     "id": "emporda-vermell-blau-taronja-h",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "home",
+     "courseRating": 69.7,
+     "slope": 133,
+     "par": 72,
+     "metres": 5622
+    }
+   ],
+   "font": "https://rfegolf.es/club/emporda-golf-club",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "emporda-groc-vermell",
+   "campId": "emporda",
+   "nom": "Groc + Vermell",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 479,
+      "emporda-groc-vermell-groc-d": 469,
+      "emporda-groc-vermell-groc-h": 469,
+      "emporda-groc-vermell-blau-d": 396,
+      "emporda-groc-vermell-blau-h": 396,
+      "emporda-groc-vermell-vermell-d": 374,
+      "emporda-groc-vermell-vermell-h": 374,
+      "emporda-groc-vermell-taronja-d": 435,
+      "emporda-groc-vermell-taronja-h": 435
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 309,
+      "emporda-groc-vermell-groc-d": 295,
+      "emporda-groc-vermell-groc-h": 295,
+      "emporda-groc-vermell-blau-d": 269,
+      "emporda-groc-vermell-blau-h": 269,
+      "emporda-groc-vermell-vermell-d": 257,
+      "emporda-groc-vermell-vermell-h": 257,
+      "emporda-groc-vermell-taronja-d": 276,
+      "emporda-groc-vermell-taronja-h": 276
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 171,
+      "emporda-groc-vermell-groc-d": 151,
+      "emporda-groc-vermell-groc-h": 151,
+      "emporda-groc-vermell-blau-d": 123,
+      "emporda-groc-vermell-blau-h": 123,
+      "emporda-groc-vermell-vermell-d": 107,
+      "emporda-groc-vermell-vermell-h": 107,
+      "emporda-groc-vermell-taronja-d": 144,
+      "emporda-groc-vermell-taronja-h": 144
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 485,
+      "emporda-groc-vermell-groc-d": 465,
+      "emporda-groc-vermell-groc-h": 465,
+      "emporda-groc-vermell-blau-d": 436,
+      "emporda-groc-vermell-blau-h": 436,
+      "emporda-groc-vermell-vermell-d": 416,
+      "emporda-groc-vermell-vermell-h": 416,
+      "emporda-groc-vermell-taronja-d": 455,
+      "emporda-groc-vermell-taronja-h": 455
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 158,
+      "emporda-groc-vermell-groc-d": 143,
+      "emporda-groc-vermell-groc-h": 143,
+      "emporda-groc-vermell-blau-d": 119,
+      "emporda-groc-vermell-blau-h": 119,
+      "emporda-groc-vermell-vermell-d": 108,
+      "emporda-groc-vermell-vermell-h": 108,
+      "emporda-groc-vermell-taronja-d": 134,
+      "emporda-groc-vermell-taronja-h": 134
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 335,
+      "emporda-groc-vermell-groc-d": 319,
+      "emporda-groc-vermell-groc-h": 319,
+      "emporda-groc-vermell-blau-d": 291,
+      "emporda-groc-vermell-blau-h": 291,
+      "emporda-groc-vermell-vermell-d": 275,
+      "emporda-groc-vermell-vermell-h": 275,
+      "emporda-groc-vermell-taronja-d": 297,
+      "emporda-groc-vermell-taronja-h": 297
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 377,
+      "emporda-groc-vermell-groc-d": 351,
+      "emporda-groc-vermell-groc-h": 351,
+      "emporda-groc-vermell-blau-d": 331,
+      "emporda-groc-vermell-blau-h": 331,
+      "emporda-groc-vermell-vermell-d": 299,
+      "emporda-groc-vermell-vermell-h": 299,
+      "emporda-groc-vermell-taronja-d": 334,
+      "emporda-groc-vermell-taronja-h": 334
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 363,
+      "emporda-groc-vermell-groc-d": 353,
+      "emporda-groc-vermell-groc-h": 353,
+      "emporda-groc-vermell-blau-d": 305,
+      "emporda-groc-vermell-blau-h": 305,
+      "emporda-groc-vermell-vermell-d": 298,
+      "emporda-groc-vermell-vermell-h": 298,
+      "emporda-groc-vermell-taronja-d": 334,
+      "emporda-groc-vermell-taronja-h": 334
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 410,
+      "emporda-groc-vermell-groc-d": 384,
+      "emporda-groc-vermell-groc-h": 384,
+      "emporda-groc-vermell-blau-d": 353,
+      "emporda-groc-vermell-blau-h": 353,
+      "emporda-groc-vermell-vermell-d": 337,
+      "emporda-groc-vermell-vermell-h": 337,
+      "emporda-groc-vermell-taronja-d": 358,
+      "emporda-groc-vermell-taronja-h": 358
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 330,
+      "emporda-groc-vermell-groc-d": 319,
+      "emporda-groc-vermell-groc-h": 319,
+      "emporda-groc-vermell-blau-d": 281,
+      "emporda-groc-vermell-blau-h": 281,
+      "emporda-groc-vermell-vermell-d": 275,
+      "emporda-groc-vermell-vermell-h": 275,
+      "emporda-groc-vermell-taronja-d": 298,
+      "emporda-groc-vermell-taronja-h": 298
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 164,
+      "emporda-groc-vermell-groc-d": 146,
+      "emporda-groc-vermell-groc-h": 146,
+      "emporda-groc-vermell-blau-d": 114,
+      "emporda-groc-vermell-blau-h": 114,
+      "emporda-groc-vermell-vermell-d": 105,
+      "emporda-groc-vermell-vermell-h": 105,
+      "emporda-groc-vermell-taronja-d": 138,
+      "emporda-groc-vermell-taronja-h": 138
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 5,
+     "handicap": 7,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 535,
+      "emporda-groc-vermell-groc-d": 483,
+      "emporda-groc-vermell-groc-h": 483,
+      "emporda-groc-vermell-blau-d": 446,
+      "emporda-groc-vermell-blau-h": 446,
+      "emporda-groc-vermell-vermell-d": 425,
+      "emporda-groc-vermell-vermell-h": 425,
+      "emporda-groc-vermell-taronja-d": 455,
+      "emporda-groc-vermell-taronja-h": 455
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 364,
+      "emporda-groc-vermell-groc-d": 358,
+      "emporda-groc-vermell-groc-h": 358,
+      "emporda-groc-vermell-blau-d": 323,
+      "emporda-groc-vermell-blau-h": 323,
+      "emporda-groc-vermell-vermell-d": 296,
+      "emporda-groc-vermell-vermell-h": 296,
+      "emporda-groc-vermell-taronja-d": 332,
+      "emporda-groc-vermell-taronja-h": 332
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 391,
+      "emporda-groc-vermell-groc-d": 367,
+      "emporda-groc-vermell-groc-h": 367,
+      "emporda-groc-vermell-blau-d": 340,
+      "emporda-groc-vermell-blau-h": 340,
+      "emporda-groc-vermell-vermell-d": 315,
+      "emporda-groc-vermell-vermell-h": 315,
+      "emporda-groc-vermell-taronja-d": 358,
+      "emporda-groc-vermell-taronja-h": 358
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 148,
+      "emporda-groc-vermell-groc-d": 141,
+      "emporda-groc-vermell-groc-h": 141,
+      "emporda-groc-vermell-blau-d": 126,
+      "emporda-groc-vermell-blau-h": 126,
+      "emporda-groc-vermell-vermell-d": 110,
+      "emporda-groc-vermell-vermell-h": 110,
+      "emporda-groc-vermell-taronja-d": 131,
+      "emporda-groc-vermell-taronja-h": 131
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 394,
+      "emporda-groc-vermell-groc-d": 364,
+      "emporda-groc-vermell-groc-h": 364,
+      "emporda-groc-vermell-blau-d": 300,
+      "emporda-groc-vermell-blau-h": 300,
+      "emporda-groc-vermell-vermell-d": 280,
+      "emporda-groc-vermell-vermell-h": 280,
+      "emporda-groc-vermell-taronja-d": 333,
+      "emporda-groc-vermell-taronja-h": 333
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 398,
+      "emporda-groc-vermell-groc-d": 390,
+      "emporda-groc-vermell-groc-h": 390,
+      "emporda-groc-vermell-blau-d": 371,
+      "emporda-groc-vermell-blau-h": 371,
+      "emporda-groc-vermell-vermell-d": 354,
+      "emporda-groc-vermell-vermell-h": 354,
+      "emporda-groc-vermell-taronja-d": 379,
+      "emporda-groc-vermell-taronja-h": 379
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "emporda-groc-vermell-blanc-h": 505,
+      "emporda-groc-vermell-groc-d": 484,
+      "emporda-groc-vermell-groc-h": 484,
+      "emporda-groc-vermell-blau-d": 445,
+      "emporda-groc-vermell-blau-h": 445,
+      "emporda-groc-vermell-vermell-d": 423,
+      "emporda-groc-vermell-vermell-h": 423,
+      "emporda-groc-vermell-taronja-d": 453,
+      "emporda-groc-vermell-taronja-h": 453
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "emporda-groc-vermell-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 74.2,
+     "slope": 144,
+     "par": 72,
+     "metres": 6316
+    },
+    {
+     "id": "emporda-groc-vermell-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 78.3,
+     "slope": 145,
+     "par": 72,
+     "metres": 5982
+    },
+    {
+     "id": "emporda-groc-vermell-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 72.2,
+     "slope": 141,
+     "par": 72,
+     "metres": 5982
+    },
+    {
+     "id": "emporda-groc-vermell-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 74.4,
+     "slope": 137,
+     "par": 72,
+     "metres": 5369
+    },
+    {
+     "id": "emporda-groc-vermell-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.7,
+     "slope": 133,
+     "par": 72,
+     "metres": 5369
+    },
+    {
+     "id": "emporda-groc-vermell-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.4,
+     "slope": 131,
+     "par": 72,
+     "metres": 5054
+    },
+    {
+     "id": "emporda-groc-vermell-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.6,
+     "slope": 121,
+     "par": 72,
+     "metres": 5054
+    },
+    {
+     "id": "emporda-groc-vermell-taronja-d",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "dona",
+     "courseRating": 76.5,
+     "slope": 137,
+     "par": 72,
+     "metres": 5644
+    },
+    {
+     "id": "emporda-groc-vermell-taronja-h",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "home",
+     "courseRating": 70.5,
+     "slope": 134,
+     "par": 72,
+     "metres": 5644
+    }
+   ],
+   "font": "https://rfegolf.es/club/emporda-golf-club",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

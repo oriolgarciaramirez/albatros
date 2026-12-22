@@ -1,0 +1,58 @@
+{
+ "id": "pp-barcelona-teia",
+ "nom": "Pitch & Putt Barcelona Teià",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Teià",
+ "provincia": "Barcelona",
+ "adreca": "Ramon Llull, 12, 08329 Teià",
+ "lat": 41.496944,
+ "lng": 2.330278,
+ "telefon": "93 555 37 00",
+ "correu": "info.teia@accura.es",
+ "web": "https://clubsaccura.es/teia",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#170",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#170",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#170",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#170"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

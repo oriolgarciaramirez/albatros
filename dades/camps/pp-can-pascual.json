@@ -1,0 +1,58 @@
+{
+ "id": "pp-can-pascual",
+ "nom": "Pitch & Putt Can Pascual",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 9,
+ "municipi": "Arbúcies",
+ "provincia": "Girona",
+ "adreca": "Ctra. Hostalric-Arbúcies, km 13,3, 17401 Arbúcies",
+ "lat": 41.799722,
+ "lng": 2.544444,
+ "telefon": "664 407 652",
+ "correu": "info@pitchandputtcanpascual.com",
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#222",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#222",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#222",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#222"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

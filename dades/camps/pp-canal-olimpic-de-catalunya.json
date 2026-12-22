@@ -1,0 +1,422 @@
+{
+ "id": "pp-canal-olimpic-de-catalunya",
+ "nom": "Pitch & Putt Canal Olímpic de Catalunya",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 9,
+ "municipi": "Castelldefels",
+ "provincia": "Barcelona",
+ "adreca": "Av. del Canal Olímpic, 2, 08860 Castelldefels",
+ "lat": 41.276167,
+ "lng": 1.994027,
+ "telefon": "93 636 28 96",
+ "correu": "pitchandputt.equacat@gencat.cat",
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/450023800",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#243",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#243",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/way/450023800",
+  "https://www.pitch.cat/camps/index.php#243"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-canal-olimpic-de-catalunya-pp",
+   "campId": "pp-canal-olimpic-de-catalunya",
+   "nom": "Pitch & Putt",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.27488,
+       "lng": 1.993926
+      },
+      "entrada": {
+       "lat": 41.27508,
+       "lng": 1.994315
+      },
+      "centre": {
+       "lat": 41.27511,
+       "lng": 1.994372
+      },
+      "fons": {
+       "lat": 41.275138,
+       "lng": 1.994427
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.274793,
+        "lng": 1.993832
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.274638,
+        "lng": 1.993648
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.27516,
+       "lng": 1.994622
+      },
+      "entrada": {
+       "lat": 41.275541,
+       "lng": 1.994209
+      },
+      "centre": {
+       "lat": 41.275581,
+       "lng": 1.994166
+      },
+      "fons": {
+       "lat": 41.275624,
+       "lng": 1.994118
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.275822,
+       "lng": 1.994353
+      },
+      "entrada": {
+       "lat": 41.276423,
+       "lng": 1.993863
+      },
+      "centre": {
+       "lat": 41.276477,
+       "lng": 1.993819
+      },
+      "fons": {
+       "lat": 41.276534,
+       "lng": 1.993772
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.276334,
+        "lng": 1.99377
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.276737,
+       "lng": 1.993827
+      },
+      "entrada": {
+       "lat": 41.277179,
+       "lng": 1.993549
+      },
+      "centre": {
+       "lat": 41.277229,
+       "lng": 1.993518
+      },
+      "fons": {
+       "lat": 41.277279,
+       "lng": 1.993487
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.276779,
+        "lng": 1.993495
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.277111,
+        "lng": 1.993544
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.277355,
+        "lng": 1.99354
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.27706,
+       "lng": 1.993391
+      },
+      "entrada": {
+       "lat": 41.276718,
+       "lng": 1.993535
+      },
+      "centre": {
+       "lat": 41.276665,
+       "lng": 1.993557
+      },
+      "fons": {
+       "lat": 41.276614,
+       "lng": 1.993579
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.277111,
+        "lng": 1.993544
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.276779,
+        "lng": 1.993495
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.277355,
+        "lng": 1.99354
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.276483,
+       "lng": 1.993411
+      },
+      "entrada": {
+       "lat": 41.275938,
+       "lng": 1.99374
+      },
+      "centre": {
+       "lat": 41.275879,
+       "lng": 1.993776
+      },
+      "fons": {
+       "lat": 41.27582,
+       "lng": 1.993811
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.276779,
+        "lng": 1.993495
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.276334,
+        "lng": 1.99377
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.275683,
+        "lng": 1.993513
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.276033,
+       "lng": 1.993395
+      },
+      "entrada": {
+       "lat": 41.275664,
+       "lng": 1.99359
+      },
+      "centre": {
+       "lat": 41.275619,
+       "lng": 1.993614
+      },
+      "fons": {
+       "lat": 41.275575,
+       "lng": 1.993637
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.275683,
+        "lng": 1.993513
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.275518,
+        "lng": 1.993681
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.275629,
+       "lng": 1.993841
+      },
+      "entrada": {
+       "lat": 41.275156,
+       "lng": 1.993875
+      },
+      "centre": {
+       "lat": 41.275111,
+       "lng": 1.993879
+      },
+      "fons": {
+       "lat": 41.275065,
+       "lng": 1.993882
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.275518,
+        "lng": 1.993681
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.275683,
+        "lng": 1.993513
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.274793,
+        "lng": 1.993832
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.275444,
+       "lng": 1.993431
+      },
+      "entrada": {
+       "lat": 41.274702,
+       "lng": 1.993773
+      },
+      "centre": {
+       "lat": 41.274665,
+       "lng": 1.99379
+      },
+      "fons": {
+       "lat": 41.274626,
+       "lng": 1.993808
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.275518,
+        "lng": 1.993681
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.275683,
+        "lng": 1.993513
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.274793,
+        "lng": 1.993832
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.274638,
+        "lng": 1.993648
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-canal-olimpic-de-catalunya-pp-unic",
+     "nom": "Únic",
+     "color": "gris",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 27,
+     "metres": null
+    }
+   ],
+   "font": "https://www.openstreetmap.org/way/450023800",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/way/450023800"
+  }
+ ],
+ "completesa": {
+  "contacte": false,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": true
+ }
+}

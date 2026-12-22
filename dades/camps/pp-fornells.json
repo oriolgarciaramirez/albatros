@@ -1,0 +1,58 @@
+{
+ "id": "pp-fornells",
+ "nom": "Pitch & Putt Fornells",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Fornells de la Selva",
+ "provincia": "Girona",
+ "adreca": "Ctra. de Fornells a Llambilles, s/n, 17458 Fornells de la Selva",
+ "lat": 41.926944,
+ "lng": 2.820278,
+ "telefon": "972 000 393",
+ "correu": null,
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#152",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#152",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#152",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#152"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

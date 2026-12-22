@@ -1,0 +1,432 @@
+{
+ "id": "pp-vallromanes",
+ "nom": "Pitch & Putt Vallromanes",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 27,
+ "municipi": "Vilanova del Vallès",
+ "provincia": "Barcelona",
+ "adreca": "Camí de Vilassar, s/n, 08410 Vilanova del Vallès",
+ "lat": 41.538056,
+ "lng": 2.311389,
+ "telefon": "93 845 61 63",
+ "correu": "info@pitchandputtvallromanes.com",
+ "web": "http://pitchandputtvallromanes.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#168",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#168",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#168",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "http://pitchandputtvallromanes.com/campo/",
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#168"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-vallromanes-vilanova",
+   "campId": "pp-vallromanes",
+   "nom": "Vilanova",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 51
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 113
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 80
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 59
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 68
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 82
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 74
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 62
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 45
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 81
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 72
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 79
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 65
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 2,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 120
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 74
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 80
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 86
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "pp-vallromanes-vilanova-groc-m": 118
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-vallromanes-vilanova-groc-m",
+     "nom": "Llargues",
+     "color": "groc",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 54,
+     "metres": 1409
+    }
+   ],
+   "font": "http://pitchandputtvallromanes.com/campo/",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "pp-vallromanes-vallromanes",
+   "campId": "pp-vallromanes",
+   "nom": "Vallromanes",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 54
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 88
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 46
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 68
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 77
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 89
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 76
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 77
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 69
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 43
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 65
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 63
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 103
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 2,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 67
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 64
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 100
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 55
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "pp-vallromanes-vallromanes-groc-m": 107
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-vallromanes-vallromanes-groc-m",
+     "nom": "Llargues",
+     "color": "groc",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 54,
+     "metres": 1311
+    }
+   ],
+   "font": "http://pitchandputtvallromanes.com/campo/",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

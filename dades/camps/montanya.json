@@ -1,0 +1,565 @@
+{
+ "id": "montanya",
+ "nom": "Golf Montanyà",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "El Brull",
+ "provincia": "Barcelona",
+ "adreca": "Masia l'Estanyol s/n. 08559 El Brull",
+ "lat": 41.819434,
+ "lng": 2.284259,
+ "telefon": "938 840 170",
+ "correu": "info@golfmontanya.com",
+ "web": "https://golfmontanya.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Putting green",
+  "Camp de pràctiques",
+  "Classes col·lectives",
+  "Taller de pals"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/relation/6370687",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/montanya-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/montanya-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/golf-montanya",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/golf-montanya",
+  "https://www.catgolf.com/ca/camps/montanya-golf",
+  "https://www.openstreetmap.org/relation/6370687"
+ ],
+ "recorreguts": [
+  {
+   "id": "montanya-montanya",
+   "campId": "montanya",
+   "nom": "Montanyà",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 338,
+      "montanya-montanya-negre-h": 338,
+      "montanya-montanya-blanc-d": 309,
+      "montanya-montanya-blanc-h": 309,
+      "montanya-montanya-groc-d": 296,
+      "montanya-montanya-groc-h": 296,
+      "montanya-montanya-blau-d": 245,
+      "montanya-montanya-blau-h": 245,
+      "montanya-montanya-vermell-d": 240,
+      "montanya-montanya-vermell-h": 240,
+      "montanya-montanya-rosa-d": 215,
+      "montanya-montanya-rosa-h": 215
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 132,
+      "montanya-montanya-negre-h": 132,
+      "montanya-montanya-blanc-d": 131,
+      "montanya-montanya-blanc-h": 131,
+      "montanya-montanya-groc-d": 131,
+      "montanya-montanya-groc-h": 131,
+      "montanya-montanya-blau-d": 118,
+      "montanya-montanya-blau-h": 118,
+      "montanya-montanya-vermell-d": 113,
+      "montanya-montanya-vermell-h": 113,
+      "montanya-montanya-rosa-d": 99,
+      "montanya-montanya-rosa-h": 99
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 295,
+      "montanya-montanya-negre-h": 295,
+      "montanya-montanya-blanc-d": 292,
+      "montanya-montanya-blanc-h": 292,
+      "montanya-montanya-groc-d": 284,
+      "montanya-montanya-groc-h": 284,
+      "montanya-montanya-blau-d": 252,
+      "montanya-montanya-blau-h": 252,
+      "montanya-montanya-vermell-d": 250,
+      "montanya-montanya-vermell-h": 250,
+      "montanya-montanya-rosa-d": 226,
+      "montanya-montanya-rosa-h": 226
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 323,
+      "montanya-montanya-negre-h": 323,
+      "montanya-montanya-blanc-d": 321,
+      "montanya-montanya-blanc-h": 321,
+      "montanya-montanya-groc-d": 321,
+      "montanya-montanya-groc-h": 321,
+      "montanya-montanya-blau-d": 299,
+      "montanya-montanya-blau-h": 299,
+      "montanya-montanya-vermell-d": 295,
+      "montanya-montanya-vermell-h": 295,
+      "montanya-montanya-rosa-d": 282,
+      "montanya-montanya-rosa-h": 282
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 475,
+      "montanya-montanya-negre-h": 475,
+      "montanya-montanya-blanc-d": 472,
+      "montanya-montanya-blanc-h": 472,
+      "montanya-montanya-groc-d": 421,
+      "montanya-montanya-groc-h": 421,
+      "montanya-montanya-blau-d": 409,
+      "montanya-montanya-blau-h": 409,
+      "montanya-montanya-vermell-d": 403,
+      "montanya-montanya-vermell-h": 403,
+      "montanya-montanya-rosa-d": 354,
+      "montanya-montanya-rosa-h": 354
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 151,
+      "montanya-montanya-negre-h": 151,
+      "montanya-montanya-blanc-d": 149,
+      "montanya-montanya-blanc-h": 149,
+      "montanya-montanya-groc-d": 143,
+      "montanya-montanya-groc-h": 143,
+      "montanya-montanya-blau-d": 137,
+      "montanya-montanya-blau-h": 137,
+      "montanya-montanya-vermell-d": 126,
+      "montanya-montanya-vermell-h": 126,
+      "montanya-montanya-rosa-d": 106,
+      "montanya-montanya-rosa-h": 106
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 374,
+      "montanya-montanya-negre-h": 374,
+      "montanya-montanya-blanc-d": 370,
+      "montanya-montanya-blanc-h": 370,
+      "montanya-montanya-groc-d": 354,
+      "montanya-montanya-groc-h": 354,
+      "montanya-montanya-blau-d": 346,
+      "montanya-montanya-blau-h": 346,
+      "montanya-montanya-vermell-d": 308,
+      "montanya-montanya-vermell-h": 308,
+      "montanya-montanya-rosa-d": 303,
+      "montanya-montanya-rosa-h": 303
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 388,
+      "montanya-montanya-negre-h": 388,
+      "montanya-montanya-blanc-d": 384,
+      "montanya-montanya-blanc-h": 384,
+      "montanya-montanya-groc-d": 356,
+      "montanya-montanya-groc-h": 356,
+      "montanya-montanya-blau-d": 349,
+      "montanya-montanya-blau-h": 349,
+      "montanya-montanya-vermell-d": 345,
+      "montanya-montanya-vermell-h": 345,
+      "montanya-montanya-rosa-d": 323,
+      "montanya-montanya-rosa-h": 323
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 495,
+      "montanya-montanya-negre-h": 495,
+      "montanya-montanya-blanc-d": 492,
+      "montanya-montanya-blanc-h": 492,
+      "montanya-montanya-groc-d": 451,
+      "montanya-montanya-groc-h": 451,
+      "montanya-montanya-blau-d": 419,
+      "montanya-montanya-blau-h": 419,
+      "montanya-montanya-vermell-d": 416,
+      "montanya-montanya-vermell-h": 416,
+      "montanya-montanya-rosa-d": 391,
+      "montanya-montanya-rosa-h": 391
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 352,
+      "montanya-montanya-negre-h": 352,
+      "montanya-montanya-blanc-d": 311,
+      "montanya-montanya-blanc-h": 311,
+      "montanya-montanya-groc-d": 311,
+      "montanya-montanya-groc-h": 311,
+      "montanya-montanya-blau-d": 272,
+      "montanya-montanya-blau-h": 272,
+      "montanya-montanya-vermell-d": 223,
+      "montanya-montanya-vermell-h": 223,
+      "montanya-montanya-rosa-d": 208,
+      "montanya-montanya-rosa-h": 208
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 404,
+      "montanya-montanya-negre-h": 404,
+      "montanya-montanya-blanc-d": 395,
+      "montanya-montanya-blanc-h": 395,
+      "montanya-montanya-groc-d": 376,
+      "montanya-montanya-groc-h": 376,
+      "montanya-montanya-blau-d": 362,
+      "montanya-montanya-blau-h": 362,
+      "montanya-montanya-vermell-d": 330,
+      "montanya-montanya-vermell-h": 330,
+      "montanya-montanya-rosa-d": 322,
+      "montanya-montanya-rosa-h": 322
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 393,
+      "montanya-montanya-negre-h": 393,
+      "montanya-montanya-blanc-d": 390,
+      "montanya-montanya-blanc-h": 390,
+      "montanya-montanya-groc-d": 365,
+      "montanya-montanya-groc-h": 365,
+      "montanya-montanya-blau-d": 358,
+      "montanya-montanya-blau-h": 358,
+      "montanya-montanya-vermell-d": 327,
+      "montanya-montanya-vermell-h": 327,
+      "montanya-montanya-rosa-d": 325,
+      "montanya-montanya-rosa-h": 325
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 5,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 452,
+      "montanya-montanya-negre-h": 452,
+      "montanya-montanya-blanc-d": 450,
+      "montanya-montanya-blanc-h": 450,
+      "montanya-montanya-groc-d": 415,
+      "montanya-montanya-groc-h": 415,
+      "montanya-montanya-blau-d": 393,
+      "montanya-montanya-blau-h": 393,
+      "montanya-montanya-vermell-d": 375,
+      "montanya-montanya-vermell-h": 375,
+      "montanya-montanya-rosa-d": 353,
+      "montanya-montanya-rosa-h": 353
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 178,
+      "montanya-montanya-negre-h": 178,
+      "montanya-montanya-blanc-d": 166,
+      "montanya-montanya-blanc-h": 166,
+      "montanya-montanya-groc-d": 159,
+      "montanya-montanya-groc-h": 159,
+      "montanya-montanya-blau-d": 145,
+      "montanya-montanya-blau-h": 145,
+      "montanya-montanya-vermell-d": 142,
+      "montanya-montanya-vermell-h": 142,
+      "montanya-montanya-rosa-d": 107,
+      "montanya-montanya-rosa-h": 107
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 5,
+     "handicap": 6,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 451,
+      "montanya-montanya-negre-h": 451,
+      "montanya-montanya-blanc-d": 447,
+      "montanya-montanya-blanc-h": 447,
+      "montanya-montanya-groc-d": 436,
+      "montanya-montanya-groc-h": 436,
+      "montanya-montanya-blau-d": 387,
+      "montanya-montanya-blau-h": 387,
+      "montanya-montanya-vermell-d": 383,
+      "montanya-montanya-vermell-h": 383,
+      "montanya-montanya-rosa-d": 325,
+      "montanya-montanya-rosa-h": 325
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 404,
+      "montanya-montanya-negre-h": 404,
+      "montanya-montanya-blanc-d": 401,
+      "montanya-montanya-blanc-h": 401,
+      "montanya-montanya-groc-d": 372,
+      "montanya-montanya-groc-h": 372,
+      "montanya-montanya-blau-d": 363,
+      "montanya-montanya-blau-h": 363,
+      "montanya-montanya-vermell-d": 338,
+      "montanya-montanya-vermell-h": 338,
+      "montanya-montanya-rosa-d": 334,
+      "montanya-montanya-rosa-h": 334
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 198,
+      "montanya-montanya-negre-h": 198,
+      "montanya-montanya-blanc-d": 196,
+      "montanya-montanya-blanc-h": 196,
+      "montanya-montanya-groc-d": 185,
+      "montanya-montanya-groc-h": 185,
+      "montanya-montanya-blau-d": 162,
+      "montanya-montanya-blau-h": 162,
+      "montanya-montanya-vermell-d": 153,
+      "montanya-montanya-vermell-h": 153,
+      "montanya-montanya-rosa-d": 139,
+      "montanya-montanya-rosa-h": 139
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "montanya-montanya-negre-d": 381,
+      "montanya-montanya-negre-h": 381,
+      "montanya-montanya-blanc-d": 377,
+      "montanya-montanya-blanc-h": 377,
+      "montanya-montanya-groc-d": 354,
+      "montanya-montanya-groc-h": 354,
+      "montanya-montanya-blau-d": 346,
+      "montanya-montanya-blau-h": 346,
+      "montanya-montanya-vermell-d": 328,
+      "montanya-montanya-vermell-h": 328,
+      "montanya-montanya-rosa-d": 321,
+      "montanya-montanya-rosa-h": 321
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "montanya-montanya-negre-d",
+     "nom": "Negres",
+     "color": "negre",
+     "genere": "dona",
+     "courseRating": 79.5,
+     "slope": 146,
+     "par": 72,
+     "metres": 6184
+    },
+    {
+     "id": "montanya-montanya-negre-h",
+     "nom": "Negres",
+     "color": "negre",
+     "genere": "home",
+     "courseRating": 73.4,
+     "slope": 136,
+     "par": 72,
+     "metres": 6184
+    },
+    {
+     "id": "montanya-montanya-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 78.7,
+     "slope": 144,
+     "par": 72,
+     "metres": 6053
+    },
+    {
+     "id": "montanya-montanya-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 72.5,
+     "slope": 136,
+     "par": 72,
+     "metres": 6053
+    },
+    {
+     "id": "montanya-montanya-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 76.7,
+     "slope": 139,
+     "par": 72,
+     "metres": 5730
+    },
+    {
+     "id": "montanya-montanya-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.0,
+     "slope": 134,
+     "par": 72,
+     "metres": 5730
+    },
+    {
+     "id": "montanya-montanya-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 74.3,
+     "slope": 137,
+     "par": 72,
+     "metres": 5362
+    },
+    {
+     "id": "montanya-montanya-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.9,
+     "slope": 126,
+     "par": 72,
+     "metres": 5362
+    },
+    {
+     "id": "montanya-montanya-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.9,
+     "slope": 131,
+     "par": 72,
+     "metres": 5095
+    },
+    {
+     "id": "montanya-montanya-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 67.0,
+     "slope": 124,
+     "par": 72,
+     "metres": 5095
+    },
+    {
+     "id": "montanya-montanya-rosa-d",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "dona",
+     "courseRating": 70.7,
+     "slope": 126,
+     "par": 72,
+     "metres": 4733
+    },
+    {
+     "id": "montanya-montanya-rosa-h",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "home",
+     "courseRating": 64.9,
+     "slope": 119,
+     "par": 72,
+     "metres": 4733
+    }
+   ],
+   "font": "https://rfegolf.es/club/golf-montanya",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

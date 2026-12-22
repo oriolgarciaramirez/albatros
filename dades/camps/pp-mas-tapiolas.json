@@ -1,0 +1,58 @@
+{
+ "id": "pp-mas-tapiolas",
+ "nom": "Pitch & Putt Mas Tapiolas",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Santa Cristina d'Aro",
+ "provincia": "Girona",
+ "adreca": "Ctra. C-65, km 7, veïnat de Solius, 17246 Santa Cristina d'Aro",
+ "lat": 41.819672,
+ "lng": 2.964699,
+ "telefon": "972 83 70 17",
+ "correu": "hotelmt@salleshotels.com",
+ "web": "https://www.hotelmastapiolas.com/es/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#248",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#248",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#248",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#248"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

@@ -1,0 +1,605 @@
+{
+ "id": "caldes",
+ "nom": "Golf de Caldes",
+ "tipus": "golf",
+ "nombreForats": 9,
+ "municipi": "Caldes de Montbui",
+ "provincia": "Barcelona",
+ "adreca": "Camí Antic de Caldes a Sta. Eulàlia, s/n. 08140 Caldes de Montbui",
+ "lat": 41.650754,
+ "lng": 2.180039,
+ "telefon": "938 626 265",
+ "correu": "reservas@golfdecaldes.com",
+ "web": "https://golfdecaldes.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 44,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 54,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee de tarda (13 h)",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 32,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee de tarda (13 h)",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 39,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior, més de 50 anys",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 40,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior, més de 50 anys",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 50,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 32,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-6"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 42,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-7"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee de tarda (13 h)",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 23,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-8"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee de tarda (13 h)",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 30,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-9"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 36,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-10"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-11"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 25,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-12"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-13"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-14"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 9,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-15"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 3,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-16"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://golfdecaldes.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "caldes-17"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/caldes-golf-de",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/caldes-golf-de",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/caldes-golf-de",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://golfdecaldes.com/tarifas/",
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/golf-de-caldes",
+  "https://www.catgolf.com/ca/camps/caldes-golf-de"
+ ],
+ "recorreguts": [
+  {
+   "id": "caldes-golf-de-caldes",
+   "campId": "caldes",
+   "nom": "Golf de Caldes",
+   "tipus": "golf",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 386,
+      "caldes-golf-de-caldes-groc-h": 369,
+      "caldes-golf-de-caldes-blau-d": 337,
+      "caldes-golf-de-caldes-blau-h": 337,
+      "caldes-golf-de-caldes-vermell-d": 318,
+      "caldes-golf-de-caldes-vermell-h": 318
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 485,
+      "caldes-golf-de-caldes-groc-h": 468,
+      "caldes-golf-de-caldes-blau-d": 433,
+      "caldes-golf-de-caldes-blau-h": 433,
+      "caldes-golf-de-caldes-vermell-d": 413,
+      "caldes-golf-de-caldes-vermell-h": 413
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 142,
+      "caldes-golf-de-caldes-groc-h": 129,
+      "caldes-golf-de-caldes-blau-d": 116,
+      "caldes-golf-de-caldes-blau-h": 116,
+      "caldes-golf-de-caldes-vermell-d": 102,
+      "caldes-golf-de-caldes-vermell-h": 102
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 367,
+      "caldes-golf-de-caldes-groc-h": 348,
+      "caldes-golf-de-caldes-blau-d": 321,
+      "caldes-golf-de-caldes-blau-h": 321,
+      "caldes-golf-de-caldes-vermell-d": 313,
+      "caldes-golf-de-caldes-vermell-h": 313
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 159,
+      "caldes-golf-de-caldes-groc-h": 145,
+      "caldes-golf-de-caldes-blau-d": 126,
+      "caldes-golf-de-caldes-blau-h": 126,
+      "caldes-golf-de-caldes-vermell-d": 113,
+      "caldes-golf-de-caldes-vermell-h": 113
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 348,
+      "caldes-golf-de-caldes-groc-h": 329,
+      "caldes-golf-de-caldes-blau-d": 308,
+      "caldes-golf-de-caldes-blau-h": 308,
+      "caldes-golf-de-caldes-vermell-d": 298,
+      "caldes-golf-de-caldes-vermell-h": 298
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 371,
+      "caldes-golf-de-caldes-groc-h": 353,
+      "caldes-golf-de-caldes-blau-d": 320,
+      "caldes-golf-de-caldes-blau-h": 320,
+      "caldes-golf-de-caldes-vermell-d": 311,
+      "caldes-golf-de-caldes-vermell-h": 311
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 5,
+     "handicap": 7,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 510,
+      "caldes-golf-de-caldes-groc-h": 490,
+      "caldes-golf-de-caldes-blau-d": 439,
+      "caldes-golf-de-caldes-blau-h": 439,
+      "caldes-golf-de-caldes-vermell-d": 429,
+      "caldes-golf-de-caldes-vermell-h": 429
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 347,
+      "caldes-golf-de-caldes-groc-h": 325,
+      "caldes-golf-de-caldes-blau-d": 292,
+      "caldes-golf-de-caldes-blau-h": 292,
+      "caldes-golf-de-caldes-vermell-d": 277,
+      "caldes-golf-de-caldes-vermell-h": 277
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 386,
+      "caldes-golf-de-caldes-groc-h": 369,
+      "caldes-golf-de-caldes-blau-d": 337,
+      "caldes-golf-de-caldes-blau-h": 337,
+      "caldes-golf-de-caldes-vermell-d": 318,
+      "caldes-golf-de-caldes-vermell-h": 318
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 5,
+     "handicap": 10,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 485,
+      "caldes-golf-de-caldes-groc-h": 468,
+      "caldes-golf-de-caldes-blau-d": 433,
+      "caldes-golf-de-caldes-blau-h": 433,
+      "caldes-golf-de-caldes-vermell-d": 413,
+      "caldes-golf-de-caldes-vermell-h": 413
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 142,
+      "caldes-golf-de-caldes-groc-h": 129,
+      "caldes-golf-de-caldes-blau-d": 116,
+      "caldes-golf-de-caldes-blau-h": 116,
+      "caldes-golf-de-caldes-vermell-d": 102,
+      "caldes-golf-de-caldes-vermell-h": 102
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 367,
+      "caldes-golf-de-caldes-groc-h": 348,
+      "caldes-golf-de-caldes-blau-d": 321,
+      "caldes-golf-de-caldes-blau-h": 321,
+      "caldes-golf-de-caldes-vermell-d": 313,
+      "caldes-golf-de-caldes-vermell-h": 313
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 159,
+      "caldes-golf-de-caldes-groc-h": 145,
+      "caldes-golf-de-caldes-blau-d": 126,
+      "caldes-golf-de-caldes-blau-h": 126,
+      "caldes-golf-de-caldes-vermell-d": 113,
+      "caldes-golf-de-caldes-vermell-h": 113
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 348,
+      "caldes-golf-de-caldes-groc-h": 329,
+      "caldes-golf-de-caldes-blau-d": 308,
+      "caldes-golf-de-caldes-blau-h": 308,
+      "caldes-golf-de-caldes-vermell-d": 298,
+      "caldes-golf-de-caldes-vermell-h": 298
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 371,
+      "caldes-golf-de-caldes-groc-h": 353,
+      "caldes-golf-de-caldes-blau-d": 320,
+      "caldes-golf-de-caldes-blau-h": 320,
+      "caldes-golf-de-caldes-vermell-d": 311,
+      "caldes-golf-de-caldes-vermell-h": 311
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 510,
+      "caldes-golf-de-caldes-groc-h": 490,
+      "caldes-golf-de-caldes-blau-d": 439,
+      "caldes-golf-de-caldes-blau-h": 439,
+      "caldes-golf-de-caldes-vermell-d": 429,
+      "caldes-golf-de-caldes-vermell-h": 429
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "caldes-golf-de-caldes-blanc-h": 347,
+      "caldes-golf-de-caldes-groc-h": 325,
+      "caldes-golf-de-caldes-blau-d": 292,
+      "caldes-golf-de-caldes-blau-h": 292,
+      "caldes-golf-de-caldes-vermell-d": 277,
+      "caldes-golf-de-caldes-vermell-h": 277
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "caldes-golf-de-caldes-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 73.2,
+     "slope": 140,
+     "par": 72,
+     "metres": 6230
+    },
+    {
+     "id": "caldes-golf-de-caldes-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.6,
+     "slope": 137,
+     "par": 72,
+     "metres": 5912
+    },
+    {
+     "id": "caldes-golf-de-caldes-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 74.2,
+     "slope": 132,
+     "par": 72,
+     "metres": 5384
+    },
+    {
+     "id": "caldes-golf-de-caldes-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 69.2,
+     "slope": 132,
+     "par": 72,
+     "metres": 5384
+    },
+    {
+     "id": "caldes-golf-de-caldes-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.6,
+     "slope": 128,
+     "par": 72,
+     "metres": 5148
+    },
+    {
+     "id": "caldes-golf-de-caldes-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 68.0,
+     "slope": 131,
+     "par": 72,
+     "metres": 5148
+    }
+   ],
+   "font": "https://rfegolf.es/club/golf-de-caldes",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": false,
+  "posicions": false
+ }
+}

@@ -1,0 +1,686 @@
+{
+ "id": "pp-can-cuyas-golf-i-pp",
+ "nom": "Can Cuyàs Golf i Pitch & Putt",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 9,
+ "municipi": "Sant Feliu de Llobregat",
+ "provincia": "Barcelona",
+ "adreca": "Masia Can Cuyàs, s/n, 08980 Sant Feliu de Llobregat",
+ "lat": 41.3951402,
+ "lng": 2.0441447,
+ "telefon": "93 685 55 66",
+ "correu": "recepcion@cancuyasgolf.com",
+ "web": "https://www.cancuyasclub.com/",
+ "enllacReserva": null,
+ "horaris": {
+  "text": "Laborables de 9:00 a 23:00; festius fins a les 20:00.",
+  "font": "https://www.catgolf.com/ca/camps/can-cuyas-golf",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Sortida al camp",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 30,
+   "nota": null,
+   "font": "https://www.cancuyasclub.com/Tarifas.html",
+   "verificat": "2026-12-22",
+   "id": "pp-can-cuyas-golf-i-pp-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sortida al camp",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 34,
+   "nota": null,
+   "font": "https://www.cancuyasclub.com/Tarifas.html",
+   "verificat": "2026-12-22",
+   "id": "pp-can-cuyas-golf-i-pp-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sortida al camp",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 23,
+   "nota": null,
+   "font": "https://www.cancuyasclub.com/Tarifas.html",
+   "verificat": "2026-12-22",
+   "id": "pp-can-cuyas-golf-i-pp-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sortida al camp",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 26,
+   "nota": null,
+   "font": "https://www.cancuyasclub.com/Tarifas.html",
+   "verificat": "2026-12-22",
+   "id": "pp-can-cuyas-golf-i-pp-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior o carnet jove",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 27,
+   "nota": null,
+   "font": "https://www.cancuyasclub.com/Tarifas.html",
+   "verificat": "2026-12-22",
+   "id": "pp-can-cuyas-golf-i-pp-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior o carnet jove",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 32,
+   "nota": null,
+   "font": "https://www.cancuyasclub.com/Tarifas.html",
+   "verificat": "2026-12-22",
+   "id": "pp-can-cuyas-golf-i-pp-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, fins a 21 anys",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 23,
+   "nota": null,
+   "font": "https://www.cancuyasclub.com/Tarifas.html",
+   "verificat": "2026-12-22",
+   "id": "pp-can-cuyas-golf-i-pp-6"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, fins a 21 anys",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 28,
+   "nota": null,
+   "font": "https://www.cancuyasclub.com/Tarifas.html",
+   "verificat": "2026-12-22",
+   "id": "pp-can-cuyas-golf-i-pp-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Bossa de pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 8,
+   "nota": null,
+   "font": "https://www.cancuyasclub.com/Tarifas.html",
+   "verificat": "2026-12-22",
+   "id": "pp-can-cuyas-golf-i-pp-8"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 3,
+   "nota": null,
+   "font": "https://www.cancuyasclub.com/Tarifas.html",
+   "verificat": "2026-12-22",
+   "id": "pp-can-cuyas-golf-i-pp-9"
+  }
+ ],
+ "serveis": [
+  "Classes col·lectives",
+  "Botiga",
+  "Trackman",
+  "Videoanàlisi",
+  "Restaurant",
+  "Sales privades",
+  "Camp de pràctiques il·luminat",
+  "Lloguer de material"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP",
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/can-cuyas-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#153",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#153",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/can-cuyas-golf",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/can-cuyas-golf",
+  "https://www.cancuyasclub.com/Tarifas.html",
+  "https://www.catgolf.com/ca/camps/can-cuyas-golf",
+  "https://www.pitch.cat/camps/index.php#153"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-can-cuyas-golf-i-pp-par-3",
+   "campId": "pp-can-cuyas-golf-i-pp",
+   "nom": "Par 3",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 145,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 145,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 122,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 122
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 135,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 135,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 125,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 125
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 96,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 96,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 91,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 91
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 82,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 82,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 69,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 69
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 131,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 131,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 100,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 100
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 108,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 108,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 99,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 99
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 112,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 112,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 102,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 102
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 136,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 136,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 119,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 119
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 133,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 133,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 114,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 114
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 2,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 145,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 145,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 122,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 122
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 135,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 135,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 125,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 125
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 96,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 96,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 91,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 91
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 82,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 82,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 69,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 69
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 131,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 131,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 100,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 100
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 108,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 108,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 99,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 99
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 112,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 112,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 102,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 102
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 136,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 136,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 119,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 119
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-par-3-groc-d": 133,
+      "pp-can-cuyas-golf-i-pp-par-3-groc-h": 133,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-d": 114,
+      "pp-can-cuyas-golf-i-pp-par-3-vermell-h": 114
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-can-cuyas-golf-i-pp-par-3-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 54.4,
+     "slope": 78,
+     "par": 54,
+     "metres": 2156
+    },
+    {
+     "id": "pp-can-cuyas-golf-i-pp-par-3-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 52.6,
+     "slope": 66,
+     "par": 54,
+     "metres": 2156
+    },
+    {
+     "id": "pp-can-cuyas-golf-i-pp-par-3-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 53.2,
+     "slope": 75,
+     "par": 54,
+     "metres": 1882
+    },
+    {
+     "id": "pp-can-cuyas-golf-i-pp-par-3-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 51.6,
+     "slope": 63,
+     "par": 54,
+     "metres": 1882
+    }
+   ],
+   "font": "https://rfegolf.es/club/can-cuyas-golf",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "pp-can-cuyas-golf-i-pp-pitch-putt",
+   "campId": "pp-can-cuyas-golf-i-pp",
+   "nom": "Pitch & Putt",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 104,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 104
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 109,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 109
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 79,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 79
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 52,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 52
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 83,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 83
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 76,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 76
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 77,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 77
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 104,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 104
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 100,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 100
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 2,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 104,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 104
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 109,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 109
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 79,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 79
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 52,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 52
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 83,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 83
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 76,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 76
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 77,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 77
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 104,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 104
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d": 100,
+      "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h": 100
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-can-cuyas-golf-i-pp-pitch-putt-verd-d",
+     "nom": "Verdes",
+     "color": "verd",
+     "genere": "dona",
+     "courseRating": 51.6,
+     "slope": 67,
+     "par": 54,
+     "metres": 1568
+    },
+    {
+     "id": "pp-can-cuyas-golf-i-pp-pitch-putt-verd-h",
+     "nom": "Verdes",
+     "color": "verd",
+     "genere": "home",
+     "courseRating": 50.0,
+     "slope": 59,
+     "par": 54,
+     "metres": 1568
+    }
+   ],
+   "font": "https://rfegolf.es/club/can-cuyas-golf",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": true,
+  "posicions": false
+ }
+}

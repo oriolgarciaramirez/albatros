@@ -1,0 +1,1284 @@
+{
+ "id": "fontanals",
+ "nom": "Fontanals Golf Club",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Fontanals de Cerdanya",
+ "provincia": "Girona",
+ "adreca": "Soriguerola s/n. 17538 Fontanals de Cerdanya",
+ "lat": 42.396454,
+ "lng": 1.87734,
+ "telefon": "972 144 374",
+ "correu": "hola@fontanalsgolfclub.com",
+ "web": "https://fontanalsgolfclub.com/",
+ "enllacReserva": "https://open.teeone.golf/es/fontanals/disponibilidad",
+ "horaris": {
+  "text": "Camp i recepció: de dilluns a dijous de 9:00 a 18:00; de divendres a diumenge de 8:30 a 18:00. Dimarts tancat.",
+  "font": "https://fontanalsgolfclub.com/como-llegar-datos-de-contacto/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 87,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 160,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Twilight, a partir de les 14 h",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 60,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Twilight, a partir de les 14 h",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 105,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Majors de 60 anys",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 60,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Majors de 60 anys",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 105,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Menors de 18 anys",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 44,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-6"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Menors de 18 anys",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 80,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 46,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-8"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 29,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-9"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-10"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Joc de pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 38,
+   "nota": null,
+   "font": "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "fontanals-11"
+  }
+ ],
+ "serveis": [
+  "Restaurant",
+  "Bar",
+  "Piscina climatitzada",
+  "Sauna",
+  "Massatges",
+  "Gimnàs",
+  "Pàdel",
+  "Tennis",
+  "Botiga",
+  "Classes col·lectives",
+  "Lloguer de pals",
+  "Lloguer de carros",
+  "Lloguer de buggies"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/fontanals-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/fontanals-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/fontanals-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/fontanals-golf",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://fontanalsgolfclub.com/campo-de-golf-ensueno-en-la-cerdana/servicios-y-tarifas/",
+  "https://fontanalsgolfclub.com/como-llegar-datos-de-contacto/",
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/fontanals-golf",
+  "https://www.catgolf.com/ca/camps/fontanals-golf",
+  "https://www.openstreetmap.org/relation/7566056"
+ ],
+ "recorreguts": [
+  {
+   "id": "fontanals-fontanals",
+   "campId": "fontanals",
+   "nom": "Fontanals",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 362,
+      "fontanals-fontanals-groc-h": 362,
+      "fontanals-fontanals-blau-d": 329,
+      "fontanals-fontanals-blau-h": 329,
+      "fontanals-fontanals-vermell-d": 306,
+      "fontanals-fontanals-vermell-h": 306,
+      "fontanals-fontanals-rosa-d": 262,
+      "fontanals-fontanals-rosa-h": 262
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.396651,
+       "lng": 1.878316
+      },
+      "entrada": {
+       "lat": 42.399169,
+       "lng": 1.88136
+      },
+      "centre": {
+       "lat": 42.399249,
+       "lng": 1.881456
+      },
+      "fons": {
+       "lat": 42.399323,
+       "lng": 1.881544
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.397958,
+        "lng": 1.880082
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.39831,
+        "lng": 1.879904
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.398409,
+        "lng": 1.880165
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.398941,
+        "lng": 1.881378
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399303,
+        "lng": 1.881287
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399272,
+        "lng": 1.881637
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 5,
+     "handicap": 10,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 489,
+      "fontanals-fontanals-groc-h": 459,
+      "fontanals-fontanals-blau-d": 438,
+      "fontanals-fontanals-blau-h": 438,
+      "fontanals-fontanals-vermell-d": 416,
+      "fontanals-fontanals-vermell-h": 416,
+      "fontanals-fontanals-rosa-d": 396,
+      "fontanals-fontanals-rosa-h": 396
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.399554,
+       "lng": 1.881607
+      },
+      "entrada": {
+       "lat": 42.401189,
+       "lng": 1.876318
+      },
+      "centre": {
+       "lat": 42.401201,
+       "lng": 1.876212
+      },
+      "fons": {
+       "lat": 42.401215,
+       "lng": 1.876097
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.399272,
+        "lng": 1.881637
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399303,
+        "lng": 1.881287
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399692,
+        "lng": 1.880536
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.400433,
+        "lng": 1.879662
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.400854,
+        "lng": 1.879151
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.401109,
+        "lng": 1.876663
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.401277,
+        "lng": 1.876391
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.401325,
+        "lng": 1.876082
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 407,
+      "fontanals-fontanals-groc-h": 380,
+      "fontanals-fontanals-blau-d": 351,
+      "fontanals-fontanals-blau-h": 351,
+      "fontanals-fontanals-vermell-d": 320,
+      "fontanals-fontanals-vermell-h": 320,
+      "fontanals-fontanals-rosa-d": 212,
+      "fontanals-fontanals-rosa-h": 212
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.401176,
+       "lng": 1.87516
+      },
+      "entrada": {
+       "lat": 42.399915,
+       "lng": 1.879551
+      },
+      "centre": {
+       "lat": 42.39988,
+       "lng": 1.879758
+      },
+      "fons": {
+       "lat": 42.399847,
+       "lng": 1.879954
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.400561,
+        "lng": 1.877141
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.400445,
+        "lng": 1.877528
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.400277,
+        "lng": 1.879
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.400016,
+        "lng": 1.879062
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.400156,
+        "lng": 1.879569
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.400041,
+        "lng": 1.879825
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399803,
+        "lng": 1.880114
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 329,
+      "fontanals-fontanals-groc-h": 317,
+      "fontanals-fontanals-blau-d": 291,
+      "fontanals-fontanals-blau-h": 291,
+      "fontanals-fontanals-vermell-d": 259,
+      "fontanals-fontanals-vermell-h": 259,
+      "fontanals-fontanals-rosa-d": 233,
+      "fontanals-fontanals-rosa-h": 233
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.399444,
+       "lng": 1.879288
+      },
+      "entrada": {
+       "lat": 42.400097,
+       "lng": 1.87557
+      },
+      "centre": {
+       "lat": 42.400134,
+       "lng": 1.875423
+      },
+      "fons": {
+       "lat": 42.400169,
+       "lng": 1.875287
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.399441,
+        "lng": 1.8794
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399833,
+        "lng": 1.877177
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399702,
+        "lng": 1.876732
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399487,
+        "lng": 1.876655
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399759,
+        "lng": 1.876523
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399535,
+        "lng": 1.876358
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.400206,
+        "lng": 1.875626
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 184,
+      "fontanals-fontanals-groc-h": 154,
+      "fontanals-fontanals-blau-d": 134,
+      "fontanals-fontanals-blau-h": 134,
+      "fontanals-fontanals-vermell-d": 110,
+      "fontanals-fontanals-vermell-h": 110,
+      "fontanals-fontanals-rosa-d": 110,
+      "fontanals-fontanals-rosa-h": 110
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.400471,
+       "lng": 1.875555
+      },
+      "entrada": {
+       "lat": 42.400421,
+       "lng": 1.873839
+      },
+      "centre": {
+       "lat": 42.400417,
+       "lng": 1.873674
+      },
+      "fons": {
+       "lat": 42.400413,
+       "lng": 1.873564
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.400206,
+        "lng": 1.875626
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.400587,
+        "lng": 1.874341
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.400357,
+        "lng": 1.873881
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.400569,
+        "lng": 1.873768
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.400495,
+        "lng": 1.873441
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 559,
+      "fontanals-fontanals-groc-h": 523,
+      "fontanals-fontanals-blau-d": 492,
+      "fontanals-fontanals-blau-h": 492,
+      "fontanals-fontanals-vermell-d": 469,
+      "fontanals-fontanals-vermell-h": 469,
+      "fontanals-fontanals-rosa-d": 388,
+      "fontanals-fontanals-rosa-h": 388
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.400159,
+       "lng": 1.874169
+      },
+      "entrada": {
+       "lat": 42.399484,
+       "lng": 1.8804
+      },
+      "centre": {
+       "lat": 42.399526,
+       "lng": 1.880509
+      },
+      "fons": {
+       "lat": 42.399568,
+       "lng": 1.880617
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.400357,
+        "lng": 1.873881
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.399657,
+        "lng": 1.874626
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399535,
+        "lng": 1.876358
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399487,
+        "lng": 1.876655
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399418,
+        "lng": 1.876825
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399268,
+        "lng": 1.877826
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399195,
+        "lng": 1.878028
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399041,
+        "lng": 1.878275
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.399764,
+        "lng": 1.879034
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.398691,
+        "lng": 1.878913
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399692,
+        "lng": 1.880536
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.399589,
+        "lng": 1.880753
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 353,
+      "fontanals-fontanals-groc-h": 324,
+      "fontanals-fontanals-blau-d": 299,
+      "fontanals-fontanals-blau-h": 299,
+      "fontanals-fontanals-vermell-d": 266,
+      "fontanals-fontanals-vermell-h": 266,
+      "fontanals-fontanals-rosa-d": 233,
+      "fontanals-fontanals-rosa-h": 233
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.399222,
+       "lng": 1.880929
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.398386,
+       "lng": 1.877038
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.399303,
+        "lng": 1.881287
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.398114,
+        "lng": 1.879102
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.398044,
+        "lng": 1.878885
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 201,
+      "fontanals-fontanals-groc-h": 186,
+      "fontanals-fontanals-blau-d": 164,
+      "fontanals-fontanals-blau-h": 164,
+      "fontanals-fontanals-vermell-d": 141,
+      "fontanals-fontanals-vermell-h": 141,
+      "fontanals-fontanals-rosa-d": 141,
+      "fontanals-fontanals-rosa-h": 141
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.398707,
+       "lng": 1.877449
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.399335,
+       "lng": 1.875164
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.398687,
+        "lng": 1.875039
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 339,
+      "fontanals-fontanals-groc-h": 315,
+      "fontanals-fontanals-blau-d": 295,
+      "fontanals-fontanals-blau-h": 295,
+      "fontanals-fontanals-vermell-d": 270,
+      "fontanals-fontanals-vermell-h": 270,
+      "fontanals-fontanals-rosa-d": 252,
+      "fontanals-fontanals-rosa-h": 252
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.399076,
+       "lng": 1.874837
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.397434,
+       "lng": 1.878306
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.39903,
+        "lng": 1.874721
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 5,
+     "handicap": 13,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 502,
+      "fontanals-fontanals-groc-h": 483,
+      "fontanals-fontanals-blau-d": 439,
+      "fontanals-fontanals-blau-h": 439,
+      "fontanals-fontanals-vermell-d": 404,
+      "fontanals-fontanals-vermell-h": 404,
+      "fontanals-fontanals-rosa-d": 380,
+      "fontanals-fontanals-rosa-h": 380
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.397162,
+       "lng": 1.876053
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.39746,
+       "lng": 1.87034
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 186,
+      "fontanals-fontanals-groc-h": 165,
+      "fontanals-fontanals-blau-d": 148,
+      "fontanals-fontanals-blau-h": 148,
+      "fontanals-fontanals-vermell-d": 130,
+      "fontanals-fontanals-vermell-h": 130,
+      "fontanals-fontanals-rosa-d": 130,
+      "fontanals-fontanals-rosa-h": 130
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.397076,
+       "lng": 1.869881
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.3986,
+       "lng": 1.868921
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.398209,
+        "lng": 1.869325
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 329,
+      "fontanals-fontanals-groc-h": 308,
+      "fontanals-fontanals-blau-d": 276,
+      "fontanals-fontanals-blau-h": 276,
+      "fontanals-fontanals-vermell-d": 259,
+      "fontanals-fontanals-vermell-h": 259,
+      "fontanals-fontanals-rosa-d": 228,
+      "fontanals-fontanals-rosa-h": 228
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.399287,
+       "lng": 1.86877
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.397284,
+       "lng": 1.86595
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 7,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 566,
+      "fontanals-fontanals-groc-h": 526,
+      "fontanals-fontanals-blau-d": 496,
+      "fontanals-fontanals-blau-h": 496,
+      "fontanals-fontanals-vermell-d": 447,
+      "fontanals-fontanals-vermell-h": 447,
+      "fontanals-fontanals-rosa-d": 409,
+      "fontanals-fontanals-rosa-h": 409
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.397725,
+       "lng": 1.865743
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.400608,
+       "lng": 1.871342
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 374,
+      "fontanals-fontanals-groc-h": 326,
+      "fontanals-fontanals-blau-d": 299,
+      "fontanals-fontanals-blau-h": 299,
+      "fontanals-fontanals-vermell-d": 275,
+      "fontanals-fontanals-vermell-h": 275,
+      "fontanals-fontanals-rosa-d": 242,
+      "fontanals-fontanals-rosa-h": 242
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.400489,
+       "lng": 1.872722
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.399141,
+       "lng": 1.869259
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.399087,
+        "lng": 1.870524
+       }
+      ]
+     }
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 359,
+      "fontanals-fontanals-groc-h": 338,
+      "fontanals-fontanals-blau-d": 315,
+      "fontanals-fontanals-blau-h": 315,
+      "fontanals-fontanals-vermell-d": 289,
+      "fontanals-fontanals-vermell-h": 289,
+      "fontanals-fontanals-rosa-d": 254,
+      "fontanals-fontanals-rosa-h": 254
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.399251,
+       "lng": 1.870139
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.399544,
+       "lng": 1.874252
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.399147,
+        "lng": 1.870014
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.398894,
+        "lng": 1.873588
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 374,
+      "fontanals-fontanals-groc-h": 360,
+      "fontanals-fontanals-blau-d": 335,
+      "fontanals-fontanals-blau-h": 335,
+      "fontanals-fontanals-vermell-d": 313,
+      "fontanals-fontanals-vermell-h": 313,
+      "fontanals-fontanals-rosa-d": 279,
+      "fontanals-fontanals-rosa-h": 279
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.399144,
+       "lng": 1.874052
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.398582,
+       "lng": 1.869674
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.399162,
+        "lng": 1.874168
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.399025,
+        "lng": 1.870559
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 182,
+      "fontanals-fontanals-groc-h": 166,
+      "fontanals-fontanals-blau-d": 153,
+      "fontanals-fontanals-blau-h": 153,
+      "fontanals-fontanals-vermell-d": 137,
+      "fontanals-fontanals-vermell-h": 137,
+      "fontanals-fontanals-rosa-d": 137,
+      "fontanals-fontanals-rosa-h": 137
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.398094,
+       "lng": 1.869915
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.398382,
+       "lng": 1.872132
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "fontanals-fontanals-blanc-h": 391,
+      "fontanals-fontanals-groc-h": 363,
+      "fontanals-fontanals-blau-d": 329,
+      "fontanals-fontanals-blau-h": 329,
+      "fontanals-fontanals-vermell-d": 297,
+      "fontanals-fontanals-vermell-h": 297,
+      "fontanals-fontanals-rosa-d": 265,
+      "fontanals-fontanals-rosa-h": 265
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.398804,
+       "lng": 1.87182
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.397642,
+       "lng": 1.876237
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 42.398838,
+        "lng": 1.873587
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "fontanals-fontanals-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 74.0,
+     "slope": 138,
+     "par": 72,
+     "metres": 6486
+    },
+    {
+     "id": "fontanals-fontanals-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.6,
+     "slope": 137,
+     "par": 72,
+     "metres": 6055
+    },
+    {
+     "id": "fontanals-fontanals-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 74.6,
+     "slope": 137,
+     "par": 72,
+     "metres": 5583,
+     "handicapPerForat": [
+      6,
+      8,
+      4,
+      14,
+      18,
+      2,
+      16,
+      12,
+      10,
+      9,
+      13,
+      11,
+      3,
+      5,
+      15,
+      1,
+      17,
+      7
+     ]
+    },
+    {
+     "id": "fontanals-fontanals-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 69.1,
+     "slope": 132,
+     "par": 72,
+     "metres": 5583,
+     "handicapPerForat": [
+      6,
+      8,
+      4,
+      14,
+      18,
+      2,
+      16,
+      12,
+      10,
+      9,
+      13,
+      11,
+      3,
+      5,
+      15,
+      1,
+      17,
+      7
+     ]
+    },
+    {
+     "id": "fontanals-fontanals-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 71.3,
+     "slope": 135,
+     "par": 72,
+     "metres": 5108,
+     "handicapPerForat": [
+      6,
+      8,
+      4,
+      14,
+      18,
+      2,
+      16,
+      12,
+      10,
+      9,
+      13,
+      11,
+      3,
+      5,
+      15,
+      1,
+      17,
+      7
+     ]
+    },
+    {
+     "id": "fontanals-fontanals-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.5,
+     "slope": 121,
+     "par": 72,
+     "metres": 5108,
+     "handicapPerForat": [
+      6,
+      8,
+      4,
+      14,
+      18,
+      2,
+      16,
+      12,
+      10,
+      9,
+      13,
+      11,
+      3,
+      5,
+      15,
+      1,
+      17,
+      7
+     ]
+    },
+    {
+     "id": "fontanals-fontanals-rosa-d",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "dona",
+     "courseRating": 67.7,
+     "slope": 125,
+     "par": 72,
+     "metres": 4551,
+     "handicapPerForat": [
+      6,
+      8,
+      4,
+      14,
+      18,
+      2,
+      16,
+      12,
+      10,
+      9,
+      13,
+      11,
+      3,
+      5,
+      15,
+      1,
+      17,
+      7
+     ]
+    },
+    {
+     "id": "fontanals-fontanals-rosa-h",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "home",
+     "courseRating": 64.4,
+     "slope": 108,
+     "par": 72,
+     "metres": 4551,
+     "handicapPerForat": [
+      6,
+      8,
+      4,
+      14,
+      18,
+      2,
+      16,
+      12,
+      10,
+      9,
+      13,
+      11,
+      3,
+      5,
+      15,
+      1,
+      17,
+      7
+     ]
+    }
+   ],
+   "font": "https://rfegolf.es/club/fontanals-golf",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/relation/7566056"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": true,
+  "posicions": true
+ }
+}

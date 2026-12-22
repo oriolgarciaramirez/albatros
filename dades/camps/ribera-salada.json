@@ -1,0 +1,339 @@
+{
+ "id": "ribera-salada",
+ "nom": "Club de Golf Ribera Salada",
+ "tipus": "golf",
+ "nombreForats": 9,
+ "municipi": "Lladurs",
+ "provincia": "Lleida",
+ "adreca": null,
+ "lat": 42.034148,
+ "lng": 1.419259,
+ "telefon": "973 299 282",
+ "correu": "golfriberasalada@gmail.com",
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Vestidors",
+  "Bar"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": "El domini golfriberasalada.com ja no mostra el web del club, sinó una pàgina aliena. No l'enllacem.",
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/293290633",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/ribera-salada-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/ribera-salada-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/club-de-golf-ribera-salada",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-ribera-salada",
+  "https://www.catgolf.com/ca/camps/ribera-salada-club-de-golf",
+  "https://www.openstreetmap.org/way/293290633"
+ ],
+ "recorreguts": [
+  {
+   "id": "ribera-salada-ribera-salada",
+   "campId": "ribera-salada",
+   "nom": "Ribera Salada",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 380,
+      "ribera-salada-ribera-salada-groc-h": 380,
+      "ribera-salada-ribera-salada-vermell-d": 347,
+      "ribera-salada-ribera-salada-vermell-h": 347
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 5,
+     "handicap": 18,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 459,
+      "ribera-salada-ribera-salada-groc-h": 459,
+      "ribera-salada-ribera-salada-vermell-d": 432,
+      "ribera-salada-ribera-salada-vermell-h": 432
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 357,
+      "ribera-salada-ribera-salada-groc-h": 357,
+      "ribera-salada-ribera-salada-vermell-d": 327,
+      "ribera-salada-ribera-salada-vermell-h": 327
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 282,
+      "ribera-salada-ribera-salada-groc-h": 282,
+      "ribera-salada-ribera-salada-vermell-d": 223,
+      "ribera-salada-ribera-salada-vermell-h": 223
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 117,
+      "ribera-salada-ribera-salada-groc-h": 117,
+      "ribera-salada-ribera-salada-vermell-d": 92,
+      "ribera-salada-ribera-salada-vermell-h": 92
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 252,
+      "ribera-salada-ribera-salada-groc-h": 252,
+      "ribera-salada-ribera-salada-vermell-d": 211,
+      "ribera-salada-ribera-salada-vermell-h": 211
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 159,
+      "ribera-salada-ribera-salada-groc-h": 159,
+      "ribera-salada-ribera-salada-vermell-d": 144,
+      "ribera-salada-ribera-salada-vermell-h": 144
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 244,
+      "ribera-salada-ribera-salada-groc-h": 244,
+      "ribera-salada-ribera-salada-vermell-d": 224,
+      "ribera-salada-ribera-salada-vermell-h": 224
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 5,
+     "handicap": 15,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 441,
+      "ribera-salada-ribera-salada-groc-h": 441,
+      "ribera-salada-ribera-salada-vermell-d": 407,
+      "ribera-salada-ribera-salada-vermell-h": 407
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 380,
+      "ribera-salada-ribera-salada-groc-h": 380,
+      "ribera-salada-ribera-salada-vermell-d": 347,
+      "ribera-salada-ribera-salada-vermell-h": 347
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 5,
+     "handicap": 17,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 459,
+      "ribera-salada-ribera-salada-groc-h": 459,
+      "ribera-salada-ribera-salada-vermell-d": 432,
+      "ribera-salada-ribera-salada-vermell-h": 432
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 357,
+      "ribera-salada-ribera-salada-groc-h": 357,
+      "ribera-salada-ribera-salada-vermell-d": 327,
+      "ribera-salada-ribera-salada-vermell-h": 327
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 282,
+      "ribera-salada-ribera-salada-groc-h": 282,
+      "ribera-salada-ribera-salada-vermell-d": 223,
+      "ribera-salada-ribera-salada-vermell-h": 223
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 117,
+      "ribera-salada-ribera-salada-groc-h": 117,
+      "ribera-salada-ribera-salada-vermell-d": 92,
+      "ribera-salada-ribera-salada-vermell-h": 92
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 252,
+      "ribera-salada-ribera-salada-groc-h": 252,
+      "ribera-salada-ribera-salada-vermell-d": 211,
+      "ribera-salada-ribera-salada-vermell-h": 211
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 159,
+      "ribera-salada-ribera-salada-groc-h": 159,
+      "ribera-salada-ribera-salada-vermell-d": 144,
+      "ribera-salada-ribera-salada-vermell-h": 144
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 244,
+      "ribera-salada-ribera-salada-groc-h": 244,
+      "ribera-salada-ribera-salada-vermell-d": 224,
+      "ribera-salada-ribera-salada-vermell-h": 224
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 16,
+     "metresPerTee": {
+      "ribera-salada-ribera-salada-groc-d": 427,
+      "ribera-salada-ribera-salada-groc-h": 427,
+      "ribera-salada-ribera-salada-vermell-d": 407,
+      "ribera-salada-ribera-salada-vermell-h": 407
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "ribera-salada-ribera-salada-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 76.0,
+     "slope": 139,
+     "par": 72,
+     "metres": 5368
+    },
+    {
+     "id": "ribera-salada-ribera-salada-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 69.4,
+     "slope": 134,
+     "par": 72,
+     "metres": 5368
+    },
+    {
+     "id": "ribera-salada-ribera-salada-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.0,
+     "slope": 128,
+     "par": 72,
+     "metres": 4814
+    },
+    {
+     "id": "ribera-salada-ribera-salada-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 67.3,
+     "slope": 120,
+     "par": 72,
+     "metres": 4814
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-ribera-salada",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": false,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

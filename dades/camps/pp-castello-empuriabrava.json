@@ -1,0 +1,59 @@
+{
+ "id": "pp-castello-empuriabrava",
+ "nom": "Pitch & Putt Castelló Empuriabrava",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Castelló d'Empúries",
+ "provincia": "Girona",
+ "adreca": "La Closa dels Frares, s/n, 17486 Castelló d'Empúries",
+ "lat": 42.249403,
+ "lng": 3.07155,
+ "telefon": "972 15 62 10",
+ "correu": "golfcastello@gmail.com",
+ "web": "https://golfcastello.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/103119593",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#171",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#171",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/way/103119593",
+  "https://www.pitch.cat/camps/index.php#171"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

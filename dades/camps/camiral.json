@@ -1,0 +1,2246 @@
+{
+ "id": "camiral",
+ "nom": "Camiral",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Caldes de Malavella",
+ "provincia": "Girona",
+ "adreca": "Ctra. nacional II, km 701. 17455 Caldes de Malavella",
+ "lat": 41.857,
+ "lng": 2.763,
+ "telefon": "972 472 577",
+ "correu": "reservations@camiral.com",
+ "web": "https://camiral.com/ca/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Pitching green",
+  "Putting green",
+  "Camp de pràctiques",
+  "Restaurant",
+  "Hotel",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Casa club",
+  "Lloguer de pals",
+  "Botiga",
+  "Classes particulars",
+  "Classes col·lectives"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/camiral",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/camiral",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/camiral",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/camiral",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/camiral",
+  "https://www.catgolf.com/ca/camps/camiral",
+  "https://www.openstreetmap.org/way/1165605014"
+ ],
+ "recorreguts": [
+  {
+   "id": "camiral-stadium-course",
+   "campId": "camiral",
+   "nom": "Stadium Course",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 398,
+      "camiral-stadium-course-groc-h": 361,
+      "camiral-stadium-course-blau-d": 321,
+      "camiral-stadium-course-blau-h": 321,
+      "camiral-stadium-course-vermell-d": 296,
+      "camiral-stadium-course-vermell-h": 296
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.856086,
+       "lng": 2.762196
+      },
+      "entrada": {
+       "lat": 41.853398,
+       "lng": 2.759693
+      },
+      "centre": {
+       "lat": 41.853267,
+       "lng": 2.759649
+      },
+      "fons": {
+       "lat": 41.853138,
+       "lng": 2.759606
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.854041,
+        "lng": 2.760158
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85358,
+        "lng": 2.759588
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.853282,
+        "lng": 2.759459
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.853098,
+        "lng": 2.759716
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 350,
+      "camiral-stadium-course-groc-h": 324,
+      "camiral-stadium-course-blau-d": 311,
+      "camiral-stadium-course-blau-h": 311,
+      "camiral-stadium-course-vermell-d": 260,
+      "camiral-stadium-course-vermell-h": 260
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.852275,
+       "lng": 2.760526
+      },
+      "entrada": {
+       "lat": 41.855045,
+       "lng": 2.761969
+      },
+      "centre": {
+       "lat": 41.855164,
+       "lng": 2.762065
+      },
+      "fons": {
+       "lat": 41.855268,
+       "lng": 2.762149
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.854273,
+        "lng": 2.761108
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854426,
+        "lng": 2.76135
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 5,
+     "handicap": 13,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 489,
+      "camiral-stadium-course-groc-h": 457,
+      "camiral-stadium-course-blau-d": 432,
+      "camiral-stadium-course-blau-h": 432,
+      "camiral-stadium-course-vermell-d": 387,
+      "camiral-stadium-course-vermell-h": 387
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.854841,
+       "lng": 2.762362
+      },
+      "entrada": {
+       "lat": 41.850449,
+       "lng": 2.761829
+      },
+      "centre": {
+       "lat": 41.850289,
+       "lng": 2.761886
+      },
+      "fons": {
+       "lat": 41.850163,
+       "lng": 2.761931
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.851085,
+        "lng": 2.762351
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.850767,
+        "lng": 2.761485
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.850447,
+        "lng": 2.761603
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.850256,
+        "lng": 2.761691
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 376,
+      "camiral-stadium-course-groc-h": 359,
+      "camiral-stadium-course-blau-d": 342,
+      "camiral-stadium-course-blau-h": 342,
+      "camiral-stadium-course-vermell-d": 324,
+      "camiral-stadium-course-vermell-h": 324
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.849451,
+       "lng": 2.761868
+      },
+      "entrada": {
+       "lat": 41.852266,
+       "lng": 2.759763
+      },
+      "centre": {
+       "lat": 41.852332,
+       "lng": 2.759737
+      },
+      "fons": {
+       "lat": 41.852422,
+       "lng": 2.759701
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.849928,
+        "lng": 2.761836
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.850165,
+        "lng": 2.761377
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.851188,
+        "lng": 2.759685
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.851715,
+        "lng": 2.75981
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.852413,
+        "lng": 2.759919
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.852495,
+        "lng": 2.759642
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 190,
+      "camiral-stadium-course-groc-h": 174,
+      "camiral-stadium-course-blau-d": 162,
+      "camiral-stadium-course-blau-h": 162,
+      "camiral-stadium-course-vermell-d": 145,
+      "camiral-stadium-course-vermell-h": 145
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.852895,
+       "lng": 2.758431
+      },
+      "entrada": {
+       "lat": 41.851452,
+       "lng": 2.759147
+      },
+      "centre": {
+       "lat": 41.851312,
+       "lng": 2.759217
+      },
+      "fons": {
+       "lat": 41.851179,
+       "lng": 2.759284
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.851646,
+        "lng": 2.759212
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851393,
+        "lng": 2.758958
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851246,
+        "lng": 2.759067
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851153,
+        "lng": 2.759368
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 370,
+      "camiral-stadium-course-groc-h": 312,
+      "camiral-stadium-course-blau-d": 281,
+      "camiral-stadium-course-blau-h": 281,
+      "camiral-stadium-course-vermell-d": 245,
+      "camiral-stadium-course-vermell-h": 245
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.850513,
+       "lng": 2.759135
+      },
+      "entrada": {
+       "lat": 41.851812,
+       "lng": 2.755376
+      },
+      "centre": {
+       "lat": 41.851836,
+       "lng": 2.755159
+      },
+      "fons": {
+       "lat": 41.851858,
+       "lng": 2.754951
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.850482,
+        "lng": 2.759361
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85178,
+        "lng": 2.75562
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851872,
+        "lng": 2.755491
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851706,
+        "lng": 2.755313
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851971,
+        "lng": 2.755191
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851735,
+        "lng": 2.755035
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 17,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 496,
+      "camiral-stadium-course-groc-h": 476,
+      "camiral-stadium-course-blau-d": 450,
+      "camiral-stadium-course-blau-h": 450,
+      "camiral-stadium-course-vermell-d": 416,
+      "camiral-stadium-course-vermell-h": 416
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.851924,
+       "lng": 2.754462
+      },
+      "entrada": {
+       "lat": 41.855963,
+       "lng": 2.757456
+      },
+      "centre": {
+       "lat": 41.85604,
+       "lng": 2.757561
+      },
+      "fons": {
+       "lat": 41.856113,
+       "lng": 2.75766
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.85392,
+        "lng": 2.756534
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854153,
+        "lng": 2.756615
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85436,
+        "lng": 2.756679
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855194,
+        "lng": 2.757016
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855847,
+        "lng": 2.757243
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855764,
+        "lng": 2.757582
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856,
+        "lng": 2.757363
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855964,
+        "lng": 2.757768
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856126,
+        "lng": 2.757386
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 169,
+      "camiral-stadium-course-groc-h": 136,
+      "camiral-stadium-course-blau-d": 120,
+      "camiral-stadium-course-blau-h": 120,
+      "camiral-stadium-course-vermell-d": 100,
+      "camiral-stadium-course-vermell-h": 100
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.855156,
+       "lng": 2.757873
+      },
+      "entrada": {
+       "lat": 41.85382,
+       "lng": 2.757889
+      },
+      "centre": {
+       "lat": 41.853657,
+       "lng": 2.757891
+      },
+      "fons": {
+       "lat": 41.853537,
+       "lng": 2.757892
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.853866,
+        "lng": 2.757785
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.853814,
+        "lng": 2.75803
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85351,
+        "lng": 2.75795
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 437,
+      "camiral-stadium-course-groc-h": 392,
+      "camiral-stadium-course-blau-d": 374,
+      "camiral-stadium-course-blau-h": 374,
+      "camiral-stadium-course-vermell-d": 337,
+      "camiral-stadium-course-vermell-h": 337
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.85329,
+       "lng": 2.758539
+      },
+      "entrada": {
+       "lat": 41.856383,
+       "lng": 2.761091
+      },
+      "centre": {
+       "lat": 41.856458,
+       "lng": 2.761206
+      },
+      "fons": {
+       "lat": 41.856516,
+       "lng": 2.761295
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.855099,
+        "lng": 2.759631
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855581,
+        "lng": 2.75959
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855663,
+        "lng": 2.75978
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856305,
+        "lng": 2.760907
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85628,
+        "lng": 2.760991
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856412,
+        "lng": 2.760962
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85655,
+        "lng": 2.761366
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 368,
+      "camiral-stadium-course-groc-h": 347,
+      "camiral-stadium-course-blau-d": 317,
+      "camiral-stadium-course-blau-h": 317,
+      "camiral-stadium-course-vermell-d": 263,
+      "camiral-stadium-course-vermell-h": 263
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.856104,
+       "lng": 2.763037
+      },
+      "entrada": {
+       "lat": 41.852685,
+       "lng": 2.763305
+      },
+      "centre": {
+       "lat": 41.852548,
+       "lng": 2.763334
+      },
+      "fons": {
+       "lat": 41.852438,
+       "lng": 2.763357
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.85269,
+        "lng": 2.763447
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.852636,
+        "lng": 2.763087
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.852393,
+        "lng": 2.763294
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 172,
+      "camiral-stadium-course-groc-h": 150,
+      "camiral-stadium-course-blau-d": 130,
+      "camiral-stadium-course-blau-h": 130,
+      "camiral-stadium-course-vermell-d": 109,
+      "camiral-stadium-course-vermell-h": 109
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.852232,
+       "lng": 2.764031
+      },
+      "entrada": {
+       "lat": 41.851113,
+       "lng": 2.762825
+      },
+      "centre": {
+       "lat": 41.851049,
+       "lng": 2.762756
+      },
+      "fons": {
+       "lat": 41.850959,
+       "lng": 2.762659
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.851117,
+        "lng": 2.76318
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851137,
+        "lng": 2.762949
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851243,
+        "lng": 2.762677
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 5,
+     "handicap": 14,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 482,
+      "camiral-stadium-course-groc-h": 472,
+      "camiral-stadium-course-blau-d": 462,
+      "camiral-stadium-course-blau-h": 462,
+      "camiral-stadium-course-vermell-d": 400,
+      "camiral-stadium-course-vermell-h": 400
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.85103,
+       "lng": 2.763452
+      },
+      "entrada": {
+       "lat": 41.851868,
+       "lng": 2.768925
+      },
+      "centre": {
+       "lat": 41.85191,
+       "lng": 2.769123
+      },
+      "fons": {
+       "lat": 41.851959,
+       "lng": 2.769355
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.850979,
+        "lng": 2.763578
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.851003,
+        "lng": 2.763237
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851444,
+        "lng": 2.765089
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.851178,
+        "lng": 2.765322
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851596,
+        "lng": 2.76847
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851921,
+        "lng": 2.768829
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851696,
+        "lng": 2.768894
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851782,
+        "lng": 2.769201
+       }
+      ]
+     }
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 363,
+      "camiral-stadium-course-groc-h": 350,
+      "camiral-stadium-course-blau-d": 328,
+      "camiral-stadium-course-blau-h": 328,
+      "camiral-stadium-course-vermell-d": 315,
+      "camiral-stadium-course-vermell-h": 315
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.851393,
+       "lng": 2.770265
+      },
+      "entrada": {
+       "lat": 41.850944,
+       "lng": 2.765814
+      },
+      "centre": {
+       "lat": 41.85093,
+       "lng": 2.765705
+      },
+      "fons": {
+       "lat": 41.850912,
+       "lng": 2.765569
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.851128,
+        "lng": 2.766399
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 405,
+      "camiral-stadium-course-groc-h": 381,
+      "camiral-stadium-course-blau-d": 353,
+      "camiral-stadium-course-blau-h": 353,
+      "camiral-stadium-course-vermell-d": 304,
+      "camiral-stadium-course-vermell-h": 304
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.850141,
+       "lng": 2.765118
+      },
+      "entrada": {
+       "lat": 41.850639,
+       "lng": 2.76974
+      },
+      "centre": {
+       "lat": 41.850658,
+       "lng": 2.769936
+      },
+      "fons": {
+       "lat": 41.850677,
+       "lng": 2.770148
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.85058,
+        "lng": 2.767809
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.850337,
+        "lng": 2.768131
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.850407,
+        "lng": 2.769566
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.850525,
+        "lng": 2.769827
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.850786,
+        "lng": 2.769785
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.850777,
+        "lng": 2.77001
+       }
+      ]
+     }
+    },
+    {
+     "numero": 15,
+     "par": 5,
+     "handicap": 18,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 450,
+      "camiral-stadium-course-groc-h": 445,
+      "camiral-stadium-course-blau-d": 401,
+      "camiral-stadium-course-blau-h": 401,
+      "camiral-stadium-course-vermell-d": 364,
+      "camiral-stadium-course-vermell-h": 364
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.851244,
+       "lng": 2.770402
+      },
+      "entrada": {
+       "lat": 41.854987,
+       "lng": 2.771546
+      },
+      "centre": {
+       "lat": 41.855106,
+       "lng": 2.771623
+      },
+      "fons": {
+       "lat": 41.855214,
+       "lng": 2.771692
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.853655,
+        "lng": 2.77033
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85388,
+        "lng": 2.770444
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854665,
+        "lng": 2.771242
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854865,
+        "lng": 2.771749
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855004,
+        "lng": 2.771441
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 183,
+      "camiral-stadium-course-groc-h": 160,
+      "camiral-stadium-course-blau-d": 136,
+      "camiral-stadium-course-blau-h": 136,
+      "camiral-stadium-course-vermell-d": 112,
+      "camiral-stadium-course-vermell-h": 112
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.855538,
+       "lng": 2.771116
+      },
+      "entrada": {
+       "lat": 41.854714,
+       "lng": 2.769437
+      },
+      "centre": {
+       "lat": 41.854641,
+       "lng": 2.769288
+      },
+      "fons": {
+       "lat": 41.854574,
+       "lng": 2.769152
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.854824,
+        "lng": 2.769655
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854662,
+        "lng": 2.769546
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854638,
+        "lng": 2.769093
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 421,
+      "camiral-stadium-course-groc-h": 364,
+      "camiral-stadium-course-blau-d": 352,
+      "camiral-stadium-course-blau-h": 352,
+      "camiral-stadium-course-vermell-d": 293,
+      "camiral-stadium-course-vermell-h": 293
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.855663,
+       "lng": 2.7689
+      },
+      "entrada": {
+       "lat": 41.852615,
+       "lng": 2.765978
+      },
+      "centre": {
+       "lat": 41.852472,
+       "lng": 2.765928
+      },
+      "fons": {
+       "lat": 41.85235,
+       "lng": 2.765885
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.853908,
+        "lng": 2.766162
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.853456,
+        "lng": 2.766407
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.853616,
+        "lng": 2.766083
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.853347,
+        "lng": 2.765966
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85257,
+        "lng": 2.766095
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.852643,
+        "lng": 2.765792
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.852365,
+        "lng": 2.765735
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "camiral-stadium-course-blanc-h": 411,
+      "camiral-stadium-course-groc-h": 382,
+      "camiral-stadium-course-blau-d": 360,
+      "camiral-stadium-course-blau-h": 360,
+      "camiral-stadium-course-vermell-d": 329,
+      "camiral-stadium-course-vermell-h": 329
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.852436,
+       "lng": 2.765141
+      },
+      "entrada": {
+       "lat": 41.855954,
+       "lng": 2.764099
+      },
+      "centre": {
+       "lat": 41.856076,
+       "lng": 2.764019
+      },
+      "fons": {
+       "lat": 41.856197,
+       "lng": 2.763941
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.854337,
+        "lng": 2.765143
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854755,
+        "lng": 2.764633
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854948,
+        "lng": 2.764541
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855158,
+        "lng": 2.76484
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855907,
+        "lng": 2.764184
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855956,
+        "lng": 2.763826
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856041,
+        "lng": 2.764277
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856189,
+        "lng": 2.764234
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856131,
+        "lng": 2.763813
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "camiral-stadium-course-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 76.0,
+     "slope": 154,
+     "par": 72,
+     "metres": 6530
+    },
+    {
+     "id": "camiral-stadium-course-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 73.2,
+     "slope": 148,
+     "par": 72,
+     "metres": 6042
+    },
+    {
+     "id": "camiral-stadium-course-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 77.3,
+     "slope": 151,
+     "par": 72,
+     "metres": 5632
+    },
+    {
+     "id": "camiral-stadium-course-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 71.3,
+     "slope": 142,
+     "par": 72,
+     "metres": 5632
+    },
+    {
+     "id": "camiral-stadium-course-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 73.4,
+     "slope": 141,
+     "par": 72,
+     "metres": 4999
+    },
+    {
+     "id": "camiral-stadium-course-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 68.9,
+     "slope": 138,
+     "par": 72,
+     "metres": 4999
+    }
+   ],
+   "font": "https://rfegolf.es/club/camiral",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/way/1165605014"
+  },
+  {
+   "id": "camiral-tour-course",
+   "campId": "camiral",
+   "nom": "Tour Course",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 341,
+      "camiral-tour-course-groc-h": 321,
+      "camiral-tour-course-blau-d": 298,
+      "camiral-tour-course-blau-h": 298,
+      "camiral-tour-course-vermell-d": 260,
+      "camiral-tour-course-vermell-h": 260
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.857991,
+       "lng": 2.763333
+      },
+      "entrada": {
+       "lat": 41.856631,
+       "lng": 2.759992
+      },
+      "centre": {
+       "lat": 41.856508,
+       "lng": 2.759852
+      },
+      "fons": {
+       "lat": 41.856394,
+       "lng": 2.759721
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.856731,
+        "lng": 2.760282
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856945,
+        "lng": 2.760105
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856536,
+        "lng": 2.760064
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856621,
+        "lng": 2.759718
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 150,
+      "camiral-tour-course-groc-h": 136,
+      "camiral-tour-course-blau-d": 114,
+      "camiral-tour-course-blau-h": 114,
+      "camiral-tour-course-vermell-d": 106,
+      "camiral-tour-course-vermell-h": 106
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.857148,
+       "lng": 2.759324
+      },
+      "entrada": {
+       "lat": 41.856041,
+       "lng": 2.758821
+      },
+      "centre": {
+       "lat": 41.855909,
+       "lng": 2.758761
+      },
+      "fons": {
+       "lat": 41.855789,
+       "lng": 2.758707
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.85603,
+        "lng": 2.758917
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85603,
+        "lng": 2.758576
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 317,
+      "camiral-tour-course-groc-h": 295,
+      "camiral-tour-course-blau-d": 277,
+      "camiral-tour-course-blau-h": 277,
+      "camiral-tour-course-vermell-d": 246,
+      "camiral-tour-course-vermell-h": 246
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.854851,
+       "lng": 2.757437
+      },
+      "entrada": {
+       "lat": 41.852357,
+       "lng": 2.756024
+      },
+      "centre": {
+       "lat": 41.852282,
+       "lng": 2.755941
+      },
+      "fons": {
+       "lat": 41.852193,
+       "lng": 2.75584
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.853492,
+        "lng": 2.756822
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.853224,
+        "lng": 2.756656
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.852838,
+        "lng": 2.756745
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.852752,
+        "lng": 2.756228
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 420,
+      "camiral-tour-course-groc-h": 395,
+      "camiral-tour-course-blau-d": 371,
+      "camiral-tour-course-blau-h": 371,
+      "camiral-tour-course-vermell-d": 345,
+      "camiral-tour-course-vermell-h": 345
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.851843,
+       "lng": 2.75381
+      },
+      "entrada": {
+       "lat": 41.855265,
+       "lng": 2.755584
+      },
+      "centre": {
+       "lat": 41.855366,
+       "lng": 2.755632
+      },
+      "fons": {
+       "lat": 41.855446,
+       "lng": 2.755669
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.853744,
+        "lng": 2.754563
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85519,
+        "lng": 2.755812
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 5,
+     "handicap": 16,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 466,
+      "camiral-tour-course-groc-h": 448,
+      "camiral-tour-course-blau-d": 434,
+      "camiral-tour-course-blau-h": 434,
+      "camiral-tour-course-vermell-d": 395,
+      "camiral-tour-course-vermell-h": 395
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.855685,
+       "lng": 2.754839
+      },
+      "entrada": {
+       "lat": 41.851992,
+       "lng": 2.752685
+      },
+      "centre": {
+       "lat": 41.851879,
+       "lng": 2.752618
+      },
+      "fons": {
+       "lat": 41.851741,
+       "lng": 2.752536
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.852652,
+        "lng": 2.753255
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.852572,
+        "lng": 2.75284
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.852258,
+        "lng": 2.752908
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.851911,
+        "lng": 2.752437
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 311,
+      "camiral-tour-course-groc-h": 284,
+      "camiral-tour-course-blau-d": 256,
+      "camiral-tour-course-blau-h": 256,
+      "camiral-tour-course-vermell-d": 236,
+      "camiral-tour-course-vermell-h": 236
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.851837,
+       "lng": 2.751784
+      },
+      "entrada": {
+       "lat": 41.854308,
+       "lng": 2.753107
+      },
+      "centre": {
+       "lat": 41.854423,
+       "lng": 2.753185
+      },
+      "fons": {
+       "lat": 41.854531,
+       "lng": 2.753258
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.853218,
+        "lng": 2.752291
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85316,
+        "lng": 2.752586
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854223,
+        "lng": 2.753212
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854338,
+        "lng": 2.752928
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854465,
+        "lng": 2.753005
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854421,
+        "lng": 2.753376
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 509,
+      "camiral-tour-course-groc-h": 440,
+      "camiral-tour-course-blau-d": 408,
+      "camiral-tour-course-blau-h": 408,
+      "camiral-tour-course-vermell-d": 371,
+      "camiral-tour-course-vermell-h": 371
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.854564,
+       "lng": 2.752773
+      },
+      "entrada": {
+       "lat": 41.857972,
+       "lng": 2.756224
+      },
+      "centre": {
+       "lat": 41.858045,
+       "lng": 2.756338
+      },
+      "fons": {
+       "lat": 41.858122,
+       "lng": 2.756459
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.854465,
+        "lng": 2.753005
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.854338,
+        "lng": 2.752928
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856455,
+        "lng": 2.754041
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856834,
+        "lng": 2.754381
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857771,
+        "lng": 2.755869
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85789,
+        "lng": 2.756092
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857846,
+        "lng": 2.756345
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.858139,
+        "lng": 2.756179
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 168,
+      "camiral-tour-course-groc-h": 160,
+      "camiral-tour-course-blau-d": 142,
+      "camiral-tour-course-blau-h": 142,
+      "camiral-tour-course-vermell-d": 116,
+      "camiral-tour-course-vermell-h": 116
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.857678,
+       "lng": 2.756802
+      },
+      "entrada": {
+       "lat": 41.85817,
+       "lng": 2.758564
+      },
+      "centre": {
+       "lat": 41.858201,
+       "lng": 2.758675
+      },
+      "fons": {
+       "lat": 41.858238,
+       "lng": 2.758809
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.857986,
+        "lng": 2.758293
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.858156,
+        "lng": 2.758362
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.858279,
+        "lng": 2.758508
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 327,
+      "camiral-tour-course-groc-h": 310,
+      "camiral-tour-course-blau-d": 294,
+      "camiral-tour-course-blau-h": 294,
+      "camiral-tour-course-vermell-d": 267,
+      "camiral-tour-course-vermell-h": 267
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.85799,
+       "lng": 2.759222
+      },
+      "entrada": {
+       "lat": 41.858523,
+       "lng": 2.762872
+      },
+      "centre": {
+       "lat": 41.858517,
+       "lng": 2.763004
+      },
+      "fons": {
+       "lat": 41.858512,
+       "lng": 2.763111
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.858338,
+        "lng": 2.761681
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.858627,
+        "lng": 2.762648
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.858434,
+        "lng": 2.762711
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.858414,
+        "lng": 2.762881
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 450,
+      "camiral-tour-course-groc-h": 429,
+      "camiral-tour-course-blau-d": 413,
+      "camiral-tour-course-blau-h": 413,
+      "camiral-tour-course-vermell-d": 394,
+      "camiral-tour-course-vermell-h": 394
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 152,
+      "camiral-tour-course-groc-h": 134,
+      "camiral-tour-course-blau-d": 112,
+      "camiral-tour-course-blau-h": 112,
+      "camiral-tour-course-vermell-d": 99,
+      "camiral-tour-course-vermell-h": 99
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.856198,
+       "lng": 2.770454
+      },
+      "entrada": {
+       "lat": 41.855879,
+       "lng": 2.772281
+      },
+      "centre": {
+       "lat": 41.855846,
+       "lng": 2.77247
+      },
+      "fons": {
+       "lat": 41.855816,
+       "lng": 2.772645
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.855953,
+        "lng": 2.771981
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855769,
+        "lng": 2.771972
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856032,
+        "lng": 2.77217
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855739,
+        "lng": 2.772247
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855973,
+        "lng": 2.772399
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.855755,
+        "lng": 2.772688
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 313,
+      "camiral-tour-course-groc-h": 297,
+      "camiral-tour-course-blau-d": 278,
+      "camiral-tour-course-blau-h": 278,
+      "camiral-tour-course-vermell-d": 272,
+      "camiral-tour-course-vermell-h": 272
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.8565,
+       "lng": 2.772972
+      },
+      "entrada": {
+       "lat": 41.858327,
+       "lng": 2.770333
+      },
+      "centre": {
+       "lat": 41.858451,
+       "lng": 2.770275
+      },
+      "fons": {
+       "lat": 41.85853,
+       "lng": 2.770238
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.856794,
+        "lng": 2.772252
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856996,
+        "lng": 2.770721
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857207,
+        "lng": 2.770572
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857525,
+        "lng": 2.77053
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857385,
+        "lng": 2.77043
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857775,
+        "lng": 2.770689
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857651,
+        "lng": 2.77035
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.858348,
+        "lng": 2.770433
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.858226,
+        "lng": 2.770177
+       }
+      ]
+     }
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 367,
+      "camiral-tour-course-groc-h": 347,
+      "camiral-tour-course-blau-d": 326,
+      "camiral-tour-course-blau-h": 326,
+      "camiral-tour-course-vermell-d": 307,
+      "camiral-tour-course-vermell-h": 307
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.858573,
+       "lng": 2.77069
+      },
+      "entrada": {
+       "lat": 41.860478,
+       "lng": 2.773798
+      },
+      "centre": {
+       "lat": 41.8606,
+       "lng": 2.77389
+      },
+      "fons": {
+       "lat": 41.860709,
+       "lng": 2.773971
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.858348,
+        "lng": 2.770433
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.859179,
+        "lng": 2.773078
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.859324,
+        "lng": 2.773203
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.859254,
+        "lng": 2.773632
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.860658,
+        "lng": 2.773679
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.860779,
+        "lng": 2.773907
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 138,
+      "camiral-tour-course-groc-h": 120,
+      "camiral-tour-course-blau-d": 108,
+      "camiral-tour-course-blau-h": 108,
+      "camiral-tour-course-vermell-d": 96,
+      "camiral-tour-course-vermell-h": 96
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.860296,
+       "lng": 2.774362
+      },
+      "entrada": {
+       "lat": 41.861414,
+       "lng": 2.77427
+      },
+      "centre": {
+       "lat": 41.861514,
+       "lng": 2.774261
+      },
+      "fons": {
+       "lat": 41.861616,
+       "lng": 2.774253
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.860141,
+        "lng": 2.77424
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.860779,
+        "lng": 2.773907
+       }
+      ]
+     }
+    },
+    {
+     "numero": 15,
+     "par": 5,
+     "handicap": 5,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 459,
+      "camiral-tour-course-groc-h": 445,
+      "camiral-tour-course-blau-d": 415,
+      "camiral-tour-course-blau-h": 415,
+      "camiral-tour-course-vermell-d": 395,
+      "camiral-tour-course-vermell-h": 395
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.861222,
+       "lng": 2.773802
+      },
+      "entrada": {
+       "lat": 41.859834,
+       "lng": 2.769297
+      },
+      "centre": {
+       "lat": 41.859844,
+       "lng": 2.769099
+      },
+      "fons": {
+       "lat": 41.859851,
+       "lng": 2.768969
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.86049,
+        "lng": 2.77186
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.859855,
+        "lng": 2.771947
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.859622,
+        "lng": 2.769173
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 129,
+      "camiral-tour-course-groc-h": 109,
+      "camiral-tour-course-blau-d": 101,
+      "camiral-tour-course-blau-h": 101,
+      "camiral-tour-course-vermell-d": 93,
+      "camiral-tour-course-vermell-h": 93
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.860694,
+       "lng": 2.76878
+      },
+      "entrada": {
+       "lat": 41.859969,
+       "lng": 2.7679
+      },
+      "centre": {
+       "lat": 41.85987,
+       "lng": 2.76778
+      },
+      "fons": {
+       "lat": 41.859797,
+       "lng": 2.767692
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.860479,
+        "lng": 2.768679
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.86,
+        "lng": 2.768027
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.859866,
+        "lng": 2.768031
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.860008,
+        "lng": 2.767678
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 371,
+      "camiral-tour-course-groc-h": 355,
+      "camiral-tour-course-blau-d": 326,
+      "camiral-tour-course-blau-h": 326,
+      "camiral-tour-course-vermell-d": 306,
+      "camiral-tour-course-vermell-h": 306
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.859588,
+       "lng": 2.767146
+      },
+      "entrada": {
+       "lat": 41.857175,
+       "lng": 2.769849
+      },
+      "centre": {
+       "lat": 41.857051,
+       "lng": 2.769927
+      },
+      "fons": {
+       "lat": 41.856926,
+       "lng": 2.770006
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.857621,
+        "lng": 2.769774
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857403,
+        "lng": 2.76954
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857296,
+        "lng": 2.769965
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 15,
+     "metresPerTee": {
+      "camiral-tour-course-blanc-h": 475,
+      "camiral-tour-course-groc-h": 451,
+      "camiral-tour-course-blau-d": 407,
+      "camiral-tour-course-blau-h": 407,
+      "camiral-tour-course-vermell-d": 377,
+      "camiral-tour-course-vermell-h": 377
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.856346,
+       "lng": 2.769742
+      },
+      "entrada": {
+       "lat": 41.857839,
+       "lng": 2.76461
+      },
+      "centre": {
+       "lat": 41.85791,
+       "lng": 2.764434
+      },
+      "fons": {
+       "lat": 41.857969,
+       "lng": 2.764286
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.8567,
+        "lng": 2.767438
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856731,
+        "lng": 2.767302
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856755,
+        "lng": 2.767187
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856776,
+        "lng": 2.767082
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.856828,
+        "lng": 2.766957
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857265,
+        "lng": 2.765715
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.85768,
+        "lng": 2.765313
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857714,
+        "lng": 2.764658
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857947,
+        "lng": 2.764713
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.857783,
+        "lng": 2.764476
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "camiral-tour-course-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 72.5,
+     "slope": 141,
+     "par": 72,
+     "metres": 5863
+    },
+    {
+     "id": "camiral-tour-course-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.4,
+     "slope": 136,
+     "par": 72,
+     "metres": 5476
+    },
+    {
+     "id": "camiral-tour-course-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.6,
+     "slope": 133,
+     "par": 72,
+     "metres": 5080
+    },
+    {
+     "id": "camiral-tour-course-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.7,
+     "slope": 130,
+     "par": 72,
+     "metres": 5080
+    },
+    {
+     "id": "camiral-tour-course-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 71.3,
+     "slope": 132,
+     "par": 72,
+     "metres": 4681
+    },
+    {
+     "id": "camiral-tour-course-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.5,
+     "slope": 123,
+     "par": 72,
+     "metres": 4681
+    }
+   ],
+   "font": "https://rfegolf.es/club/camiral",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/way/1165605014"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": true
+ }
+}

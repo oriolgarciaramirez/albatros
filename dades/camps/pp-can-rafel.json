@@ -1,0 +1,309 @@
+{
+ "id": "pp-can-rafel",
+ "nom": "Pitch & Putt Can Rafel",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 9,
+ "municipi": "Cervelló",
+ "provincia": "Barcelona",
+ "adreca": "Hotel Can Rafel, s/n, 08758 Cervelló",
+ "lat": 41.406944,
+ "lng": 1.930278,
+ "telefon": "93 650 19 11",
+ "correu": "pitchandputt@canrafel.net",
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#157",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#157",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#157",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/relation/18628646",
+  "https://www.pitch.cat/camps/index.php#157"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-can-rafel-pp",
+   "campId": "pp-can-rafel",
+   "nom": "Pitch & Putt",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.407767,
+       "lng": 1.933543
+      },
+      "entrada": {
+       "lat": 41.407357,
+       "lng": 1.933292
+      },
+      "centre": {
+       "lat": 41.407293,
+       "lng": 1.933253
+      },
+      "fons": {
+       "lat": 41.40723,
+       "lng": 1.933215
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.406956,
+       "lng": 1.932299
+      },
+      "entrada": {
+       "lat": 41.406603,
+       "lng": 1.931556
+      },
+      "centre": {
+       "lat": 41.406576,
+       "lng": 1.9315
+      },
+      "fons": {
+       "lat": 41.406546,
+       "lng": 1.931437
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.406557,
+       "lng": 1.931135
+      },
+      "entrada": {
+       "lat": 41.406378,
+       "lng": 1.930208
+      },
+      "centre": {
+       "lat": 41.406365,
+       "lng": 1.930143
+      },
+      "fons": {
+       "lat": 41.406353,
+       "lng": 1.930079
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.406196,
+       "lng": 1.930443
+      },
+      "entrada": {
+       "lat": 41.406088,
+       "lng": 1.929741
+      },
+      "centre": {
+       "lat": 41.406075,
+       "lng": 1.929653
+      },
+      "fons": {
+       "lat": 41.406062,
+       "lng": 1.929568
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.40587,
+       "lng": 1.929466
+      },
+      "entrada": {
+       "lat": 41.406074,
+       "lng": 1.930787
+      },
+      "centre": {
+       "lat": 41.406086,
+       "lng": 1.93087
+      },
+      "fons": {
+       "lat": 41.4061,
+       "lng": 1.930956
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.406265,
+       "lng": 1.930533
+      },
+      "entrada": {
+       "lat": 41.406294,
+       "lng": 1.931272
+      },
+      "centre": {
+       "lat": 41.406297,
+       "lng": 1.931361
+      },
+      "fons": {
+       "lat": 41.4063,
+       "lng": 1.931434
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.405774,
+       "lng": 1.930614
+      },
+      "entrada": {
+       "lat": 41.406173,
+       "lng": 1.931637
+      },
+      "centre": {
+       "lat": 41.406207,
+       "lng": 1.931723
+      },
+      "fons": {
+       "lat": 41.40624,
+       "lng": 1.931806
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.4064,
+       "lng": 1.931575
+      },
+      "entrada": {
+       "lat": 41.406578,
+       "lng": 1.932277
+      },
+      "centre": {
+       "lat": 41.4066,
+       "lng": 1.932362
+      },
+      "fons": {
+       "lat": 41.406619,
+       "lng": 1.932437
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.406726,
+       "lng": 1.932628
+      },
+      "entrada": {
+       "lat": 41.406909,
+       "lng": 1.933231
+      },
+      "centre": {
+       "lat": 41.40693,
+       "lng": 1.933302
+      },
+      "fons": {
+       "lat": 41.406952,
+       "lng": 1.933373
+      },
+      "obstacles": []
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-can-rafel-pp-unic",
+     "nom": "Únic",
+     "color": "gris",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 27,
+     "metres": null
+    }
+   ],
+   "font": "https://www.openstreetmap.org/relation/18628646",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/relation/18628646"
+  }
+ ],
+ "completesa": {
+  "contacte": false,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": true
+ }
+}

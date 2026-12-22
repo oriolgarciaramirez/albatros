@@ -1,0 +1,1456 @@
+{
+ "id": "terramar",
+ "nom": "Club de Golf Terramar",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Sitges",
+ "provincia": "Barcelona",
+ "adreca": "Carretera del Golf s/n. 08870 Sitges",
+ "lat": 41.226856,
+ "lng": 1.781298,
+ "telefon": "938 940 580",
+ "correu": "info@golfterramar.com",
+ "web": "https://golfterramar.com",
+ "enllacReserva": "https://open.teeone.golf/es/terramar/",
+ "horaris": {
+  "text": "Primavera i tardor: diumenge a dijous de 8:00 a 21:00; divendres i dissabte de 8:00 a 22:00. Estiu: cada dia de 8:00 a 22:00. Hivern: diumenge a dijous de 8:00 a 20:00; divendres i dissabte de 8:00 a 21:00. Tancat l'1 de gener i el 25 de desembre, i alguns dilluns per manteniment.",
+  "font": "https://golfterramar.com/tarifas/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 140,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 200,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, només tardes",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 85,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, només tardes",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 105,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, menor de 21 anys",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 50,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, menor de 21 anys",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 75,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Cotxe (buggy)",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 58,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Cotxe (buggy), a la tarda",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 35,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 32,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-8"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro elèctric",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 23,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-9"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 7,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-10"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Joc de pals",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 50,
+   "nota": "El web només indica aquest preu en dies laborables",
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-11"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Joc de pals",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 25,
+   "nota": null,
+   "font": "https://golfterramar.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "terramar-12"
+  }
+ ],
+ "serveis": [
+  "Caddie master",
+  "Camp de pràctiques",
+  "Botiga",
+  "Cafeteria",
+  "Restaurant",
+  "Escola",
+  "Vestidors",
+  "Pàdel",
+  "Tennis",
+  "Futbol",
+  "Bàsquet",
+  "Piscina",
+  "Gimnàs",
+  "Zona juvenil",
+  "Zona infantil",
+  "Sala polivalent",
+  "Sales privades"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/terramar-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/terramar-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/terramar-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/club-de-golf-terramar",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://golfterramar.com/tarifas/",
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-terramar",
+  "https://www.catgolf.com/ca/camps/terramar-club-de-golf",
+  "https://www.openstreetmap.org/relation/3344592"
+ ],
+ "recorreguts": [
+  {
+   "id": "terramar-terramar",
+   "campId": "terramar",
+   "nom": "Terramar",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 383,
+      "terramar-terramar-blanc-h": 383,
+      "terramar-terramar-groc-d": 364,
+      "terramar-terramar-groc-h": 364,
+      "terramar-terramar-blau-d": 357,
+      "terramar-terramar-blau-h": 357,
+      "terramar-terramar-vermell-d": 318,
+      "terramar-terramar-vermell-h": 318,
+      "terramar-terramar-taronja-d": 240,
+      "terramar-terramar-taronja-h": 240
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.225533,
+       "lng": 1.782838
+      },
+      "entrada": {
+       "lat": 41.228718,
+       "lng": 1.783492
+      },
+      "centre": {
+       "lat": 41.228861,
+       "lng": 1.783478
+      },
+      "fons": {
+       "lat": 41.229006,
+       "lng": 1.783465
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.227497,
+        "lng": 1.783888
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228737,
+        "lng": 1.783352
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228878,
+        "lng": 1.783639
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 337,
+      "terramar-terramar-blanc-h": 337,
+      "terramar-terramar-groc-d": 331,
+      "terramar-terramar-groc-h": 331,
+      "terramar-terramar-blau-d": 295,
+      "terramar-terramar-blau-h": 295,
+      "terramar-terramar-vermell-d": 279,
+      "terramar-terramar-vermell-h": 279,
+      "terramar-terramar-taronja-d": 235,
+      "terramar-terramar-taronja-h": 235
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.229368,
+       "lng": 1.784031
+      },
+      "entrada": {
+       "lat": 41.226509,
+       "lng": 1.783944
+      },
+      "centre": {
+       "lat": 41.226426,
+       "lng": 1.783921
+      },
+      "fons": {
+       "lat": 41.226329,
+       "lng": 1.783895
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.227497,
+        "lng": 1.783888
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.226555,
+        "lng": 1.783869
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.226551,
+        "lng": 1.784108
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.226341,
+        "lng": 1.784009
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 181,
+      "terramar-terramar-blanc-h": 181,
+      "terramar-terramar-groc-d": 148,
+      "terramar-terramar-groc-h": 148,
+      "terramar-terramar-blau-d": 133,
+      "terramar-terramar-blau-h": 133,
+      "terramar-terramar-vermell-d": 118,
+      "terramar-terramar-vermell-h": 118,
+      "terramar-terramar-taronja-d": 107,
+      "terramar-terramar-taronja-h": 107
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.225516,
+       "lng": 1.782829
+      },
+      "entrada": {
+       "lat": 41.224111,
+       "lng": 1.782282
+      },
+      "centre": {
+       "lat": 41.22396,
+       "lng": 1.782223
+      },
+      "fons": {
+       "lat": 41.22384,
+       "lng": 1.782176
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.224186,
+        "lng": 1.782165
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 10,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 469,
+      "terramar-terramar-blanc-h": 469,
+      "terramar-terramar-groc-d": 460,
+      "terramar-terramar-groc-h": 460,
+      "terramar-terramar-blau-d": 389,
+      "terramar-terramar-blau-h": 389,
+      "terramar-terramar-vermell-d": 382,
+      "terramar-terramar-vermell-h": 382,
+      "terramar-terramar-taronja-d": 339,
+      "terramar-terramar-taronja-h": 339
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.225409,
+       "lng": 1.782331
+      },
+      "entrada": {
+       "lat": 41.224214,
+       "lng": 1.777397
+      },
+      "centre": {
+       "lat": 41.224198,
+       "lng": 1.777237
+      },
+      "fons": {
+       "lat": 41.224183,
+       "lng": 1.777086
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.224003,
+        "lng": 1.780183
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.224,
+        "lng": 1.779453
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.22435,
+        "lng": 1.777686
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.2243,
+        "lng": 1.777558
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.224302,
+        "lng": 1.777398
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 294,
+      "terramar-terramar-blanc-h": 294,
+      "terramar-terramar-groc-d": 285,
+      "terramar-terramar-groc-h": 285,
+      "terramar-terramar-blau-d": 257,
+      "terramar-terramar-blau-h": 257,
+      "terramar-terramar-vermell-d": 252,
+      "terramar-terramar-vermell-h": 252,
+      "terramar-terramar-taronja-d": 178,
+      "terramar-terramar-taronja-h": 178
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.224888,
+       "lng": 1.775858
+      },
+      "entrada": {
+       "lat": 41.225815,
+       "lng": 1.772795
+      },
+      "centre": {
+       "lat": 41.225886,
+       "lng": 1.772645
+      },
+      "fons": {
+       "lat": 41.22595,
+       "lng": 1.772507
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.225189,
+        "lng": 1.775827
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.225805,
+        "lng": 1.773106
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.226015,
+        "lng": 1.772794
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.225751,
+        "lng": 1.77264
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 320,
+      "terramar-terramar-blanc-h": 320,
+      "terramar-terramar-groc-d": 311,
+      "terramar-terramar-groc-h": 311,
+      "terramar-terramar-blau-d": 286,
+      "terramar-terramar-blau-h": 286,
+      "terramar-terramar-vermell-d": 280,
+      "terramar-terramar-vermell-h": 280,
+      "terramar-terramar-taronja-d": 172,
+      "terramar-terramar-taronja-h": 172
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.225248,
+       "lng": 1.772486
+      },
+      "entrada": {
+       "lat": 41.2273,
+       "lng": 1.770654
+      },
+      "centre": {
+       "lat": 41.227356,
+       "lng": 1.770481
+      },
+      "fons": {
+       "lat": 41.227414,
+       "lng": 1.770302
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.225751,
+        "lng": 1.77264
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227163,
+        "lng": 1.771779
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.22726,
+        "lng": 1.771561
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227144,
+        "lng": 1.770859
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227406,
+        "lng": 1.770753
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227502,
+        "lng": 1.770567
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 180,
+      "terramar-terramar-blanc-h": 180,
+      "terramar-terramar-groc-d": 166,
+      "terramar-terramar-groc-h": 166,
+      "terramar-terramar-blau-d": 149,
+      "terramar-terramar-blau-h": 149,
+      "terramar-terramar-vermell-d": 140,
+      "terramar-terramar-vermell-h": 140,
+      "terramar-terramar-taronja-d": 132,
+      "terramar-terramar-taronja-h": 132
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.227675,
+       "lng": 1.770083
+      },
+      "entrada": {
+       "lat": 41.227645,
+       "lng": 1.771962
+      },
+      "centre": {
+       "lat": 41.227641,
+       "lng": 1.772222
+      },
+      "fons": {
+       "lat": 41.227637,
+       "lng": 1.77246
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.227502,
+        "lng": 1.770567
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227406,
+        "lng": 1.770753
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.22777,
+        "lng": 1.771745
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227785,
+        "lng": 1.772141
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227507,
+        "lng": 1.772258
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227452,
+        "lng": 1.772267
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 386,
+      "terramar-terramar-blanc-h": 386,
+      "terramar-terramar-groc-d": 371,
+      "terramar-terramar-groc-h": 371,
+      "terramar-terramar-blau-d": 331,
+      "terramar-terramar-blau-h": 331,
+      "terramar-terramar-vermell-d": 327,
+      "terramar-terramar-vermell-h": 327,
+      "terramar-terramar-taronja-d": 234,
+      "terramar-terramar-taronja-h": 234
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.227194,
+       "lng": 1.7723
+      },
+      "entrada": {
+       "lat": 41.225344,
+       "lng": 1.775769
+      },
+      "centre": {
+       "lat": 41.225265,
+       "lng": 1.775995
+      },
+      "fons": {
+       "lat": 41.225201,
+       "lng": 1.776176
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.227452,
+        "lng": 1.772267
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.225835,
+        "lng": 1.773811
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.225414,
+        "lng": 1.77597
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.225189,
+        "lng": 1.775827
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 5,
+     "handicap": 6,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 476,
+      "terramar-terramar-blanc-h": 476,
+      "terramar-terramar-groc-d": 467,
+      "terramar-terramar-groc-h": 467,
+      "terramar-terramar-blau-d": 415,
+      "terramar-terramar-blau-h": 415,
+      "terramar-terramar-vermell-d": 410,
+      "terramar-terramar-vermell-h": 410,
+      "terramar-terramar-taronja-d": 346,
+      "terramar-terramar-taronja-h": 346
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.225376,
+       "lng": 1.776651
+      },
+      "entrada": {
+       "lat": 41.228053,
+       "lng": 1.780558
+      },
+      "centre": {
+       "lat": 41.228133,
+       "lng": 1.780728
+      },
+      "fons": {
+       "lat": 41.228212,
+       "lng": 1.780895
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.226625,
+        "lng": 1.778436
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227351,
+        "lng": 1.779592
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227636,
+        "lng": 1.779422
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.228074,
+        "lng": 1.778648
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227565,
+        "lng": 1.77998
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227958,
+        "lng": 1.780671
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228173,
+        "lng": 1.780475
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 340,
+      "terramar-terramar-blanc-h": 340,
+      "terramar-terramar-groc-d": 331,
+      "terramar-terramar-groc-h": 331,
+      "terramar-terramar-blau-d": 319,
+      "terramar-terramar-blau-h": 319,
+      "terramar-terramar-vermell-d": 272,
+      "terramar-terramar-vermell-h": 272,
+      "terramar-terramar-taronja-d": 249,
+      "terramar-terramar-taronja-h": 249
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.228372,
+       "lng": 1.781205
+      },
+      "entrada": {
+       "lat": 41.230603,
+       "lng": 1.779322
+      },
+      "centre": {
+       "lat": 41.230658,
+       "lng": 1.779182
+      },
+      "fons": {
+       "lat": 41.230715,
+       "lng": 1.779039
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.229014,
+        "lng": 1.780733
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.230215,
+        "lng": 1.780813
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 151,
+      "terramar-terramar-blanc-h": 151,
+      "terramar-terramar-groc-d": 144,
+      "terramar-terramar-groc-h": 144,
+      "terramar-terramar-blau-d": 123,
+      "terramar-terramar-blau-h": 123,
+      "terramar-terramar-vermell-d": 117,
+      "terramar-terramar-vermell-h": 117,
+      "terramar-terramar-taronja-d": 109,
+      "terramar-terramar-taronja-h": 109
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.23112,
+       "lng": 1.779606
+      },
+      "entrada": {
+       "lat": 41.230729,
+       "lng": 1.778095
+      },
+      "centre": {
+       "lat": 41.230684,
+       "lng": 1.777923
+      },
+      "fons": {
+       "lat": 41.230644,
+       "lng": 1.777768
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.23091,
+        "lng": 1.779648
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.230718,
+        "lng": 1.778258
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.230869,
+        "lng": 1.778017
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.230576,
+        "lng": 1.778051
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 333,
+      "terramar-terramar-blanc-h": 333,
+      "terramar-terramar-groc-d": 310,
+      "terramar-terramar-groc-h": 310,
+      "terramar-terramar-blau-d": 304,
+      "terramar-terramar-blau-h": 304,
+      "terramar-terramar-vermell-d": 257,
+      "terramar-terramar-vermell-h": 257,
+      "terramar-terramar-taronja-d": 200,
+      "terramar-terramar-taronja-h": 200
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.231221,
+       "lng": 1.777997
+      },
+      "entrada": {
+       "lat": 41.228807,
+       "lng": 1.776093
+      },
+      "centre": {
+       "lat": 41.228692,
+       "lng": 1.775987
+      },
+      "fons": {
+       "lat": 41.228585,
+       "lng": 1.775887
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.230869,
+        "lng": 1.778017
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.22954,
+        "lng": 1.776386
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.229044,
+        "lng": 1.776594
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228883,
+        "lng": 1.775987
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228748,
+        "lng": 1.776246
+       }
+      ]
+     }
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 424,
+      "terramar-terramar-blanc-h": 424,
+      "terramar-terramar-groc-d": 388,
+      "terramar-terramar-groc-h": 388,
+      "terramar-terramar-blau-d": 374,
+      "terramar-terramar-blau-h": 374,
+      "terramar-terramar-vermell-d": 329,
+      "terramar-terramar-vermell-h": 329,
+      "terramar-terramar-taronja-d": 259,
+      "terramar-terramar-taronja-h": 259
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.228036,
+       "lng": 1.775682
+      },
+      "entrada": {
+       "lat": 41.229492,
+       "lng": 1.779649
+      },
+      "centre": {
+       "lat": 41.229498,
+       "lng": 1.779843
+      },
+      "fons": {
+       "lat": 41.229503,
+       "lng": 1.780032
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.228279,
+        "lng": 1.776556
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228748,
+        "lng": 1.776246
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.229044,
+        "lng": 1.776594
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.229765,
+        "lng": 1.777997
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.229735,
+        "lng": 1.778781
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.229343,
+        "lng": 1.77968
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 368,
+      "terramar-terramar-blanc-h": 368,
+      "terramar-terramar-groc-d": 340,
+      "terramar-terramar-groc-h": 340,
+      "terramar-terramar-blau-d": 321,
+      "terramar-terramar-blau-h": 321,
+      "terramar-terramar-vermell-d": 312,
+      "terramar-terramar-vermell-h": 312,
+      "terramar-terramar-taronja-d": 213,
+      "terramar-terramar-taronja-h": 213
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.229074,
+       "lng": 1.779478
+      },
+      "entrada": {
+       "lat": 41.22736,
+       "lng": 1.776161
+      },
+      "centre": {
+       "lat": 41.227254,
+       "lng": 1.776086
+      },
+      "fons": {
+       "lat": 41.227157,
+       "lng": 1.776017
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.229343,
+        "lng": 1.77968
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.22876,
+        "lng": 1.779238
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228279,
+        "lng": 1.776556
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227228,
+        "lng": 1.776298
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227327,
+        "lng": 1.775925
+       }
+      ]
+     }
+    },
+    {
+     "numero": 15,
+     "par": 5,
+     "handicap": 7,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 484,
+      "terramar-terramar-blanc-h": 484,
+      "terramar-terramar-groc-d": 465,
+      "terramar-terramar-groc-h": 465,
+      "terramar-terramar-blau-d": 423,
+      "terramar-terramar-blau-h": 423,
+      "terramar-terramar-vermell-d": 370,
+      "terramar-terramar-vermell-h": 370,
+      "terramar-terramar-taronja-d": 326,
+      "terramar-terramar-taronja-h": 326
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.226288,
+       "lng": 1.775587
+      },
+      "entrada": {
+       "lat": 41.228715,
+       "lng": 1.780019
+      },
+      "centre": {
+       "lat": 41.228727,
+       "lng": 1.780206
+      },
+      "fons": {
+       "lat": 41.228737,
+       "lng": 1.780379
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.227228,
+        "lng": 1.776298
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227814,
+        "lng": 1.777779
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228158,
+        "lng": 1.777707
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.228074,
+        "lng": 1.778648
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.22876,
+        "lng": 1.779238
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228587,
+        "lng": 1.780186
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228825,
+        "lng": 1.779973
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 492,
+      "terramar-terramar-blanc-h": 492,
+      "terramar-terramar-groc-d": 436,
+      "terramar-terramar-groc-h": 436,
+      "terramar-terramar-blau-d": 410,
+      "terramar-terramar-blau-h": 410,
+      "terramar-terramar-vermell-d": 390,
+      "terramar-terramar-vermell-h": 390,
+      "terramar-terramar-taronja-d": 318,
+      "terramar-terramar-taronja-h": 318
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.228611,
+       "lng": 1.780685
+      },
+      "entrada": {
+       "lat": 41.225867,
+       "lng": 1.776415
+      },
+      "centre": {
+       "lat": 41.225797,
+       "lng": 1.776388
+      },
+      "fons": {
+       "lat": 41.225707,
+       "lng": 1.776352
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.228468,
+        "lng": 1.780607
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228587,
+        "lng": 1.780186
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.228173,
+        "lng": 1.780475
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227401,
+        "lng": 1.777746
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.227164,
+        "lng": 1.777418
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.226221,
+        "lng": 1.776835
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.226356,
+        "lng": 1.776399
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.225903,
+        "lng": 1.776531
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.226083,
+        "lng": 1.776333
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.22599,
+        "lng": 1.776252
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 158,
+      "terramar-terramar-blanc-h": 158,
+      "terramar-terramar-groc-d": 153,
+      "terramar-terramar-groc-h": 153,
+      "terramar-terramar-blau-d": 134,
+      "terramar-terramar-blau-h": 134,
+      "terramar-terramar-vermell-d": 130,
+      "terramar-terramar-vermell-h": 130,
+      "terramar-terramar-taronja-d": 124,
+      "terramar-terramar-taronja-h": 124
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.224584,
+       "lng": 1.777058
+      },
+      "entrada": {
+       "lat": 41.225027,
+       "lng": 1.778641
+      },
+      "centre": {
+       "lat": 41.225065,
+       "lng": 1.778777
+      },
+      "fons": {
+       "lat": 41.225102,
+       "lng": 1.778908
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.22489,
+        "lng": 1.778269
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.225088,
+        "lng": 1.778473
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.224935,
+        "lng": 1.778662
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "terramar-terramar-blanc-d": 378,
+      "terramar-terramar-blanc-h": 378,
+      "terramar-terramar-groc-d": 371,
+      "terramar-terramar-groc-h": 371,
+      "terramar-terramar-blau-d": 327,
+      "terramar-terramar-blau-h": 327,
+      "terramar-terramar-vermell-d": 304,
+      "terramar-terramar-vermell-h": 304,
+      "terramar-terramar-taronja-d": 283,
+      "terramar-terramar-taronja-h": 283
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.225085,
+       "lng": 1.777074
+      },
+      "entrada": {
+       "lat": 41.225947,
+       "lng": 1.781172
+      },
+      "centre": {
+       "lat": 41.225962,
+       "lng": 1.781362
+      },
+      "fons": {
+       "lat": 41.225977,
+       "lng": 1.781549
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.225995,
+        "lng": 1.779515
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.225989,
+        "lng": 1.779769
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.226021,
+        "lng": 1.781205
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.225839,
+        "lng": 1.781315
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "terramar-terramar-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 78.7,
+     "slope": 136,
+     "par": 72,
+     "metres": 6154
+    },
+    {
+     "id": "terramar-terramar-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 72.6,
+     "slope": 137,
+     "par": 72,
+     "metres": 6154
+    },
+    {
+     "id": "terramar-terramar-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 76.7,
+     "slope": 132,
+     "par": 72,
+     "metres": 5841
+    },
+    {
+     "id": "terramar-terramar-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.7,
+     "slope": 133,
+     "par": 72,
+     "metres": 5841
+    },
+    {
+     "id": "terramar-terramar-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.9,
+     "slope": 128,
+     "par": 72,
+     "metres": 5347
+    },
+    {
+     "id": "terramar-terramar-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.1,
+     "slope": 120,
+     "par": 72,
+     "metres": 5347
+    },
+    {
+     "id": "terramar-terramar-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 71.6,
+     "slope": 120,
+     "par": 72,
+     "metres": 4987
+    },
+    {
+     "id": "terramar-terramar-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.4,
+     "slope": 119,
+     "par": 72,
+     "metres": 4987
+    },
+    {
+     "id": "terramar-terramar-taronja-d",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "dona",
+     "courseRating": 66.3,
+     "slope": 111,
+     "par": 72,
+     "metres": 4064
+    },
+    {
+     "id": "terramar-terramar-taronja-h",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "home",
+     "courseRating": 61.9,
+     "slope": 105,
+     "par": 72,
+     "metres": 4064
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-terramar",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/relation/3344592"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": true,
+  "posicions": true
+ }
+}

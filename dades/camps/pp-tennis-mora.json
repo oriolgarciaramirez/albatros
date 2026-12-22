@@ -1,0 +1,58 @@
+{
+ "id": "pp-tennis-mora",
+ "nom": "Pitch & Putt Tennis Mora",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 9,
+ "municipi": "Sant Andreu de Llavaneres",
+ "provincia": "Barcelona",
+ "adreca": "Can Pi, 5, 08392 Sant Andreu de Llavaneres",
+ "lat": 41.566944,
+ "lng": 2.490278,
+ "telefon": "93 792 89 61",
+ "correu": "tennis@mora.cat",
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#169",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#169",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#169",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#169"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

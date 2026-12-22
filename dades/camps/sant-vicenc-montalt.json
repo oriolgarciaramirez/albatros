@@ -1,0 +1,56 @@
+{
+ "id": "sant-vicenc-montalt",
+ "nom": "Golf Sant Vicenç de Montalt",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Sant Vicenç de Montalt",
+ "provincia": "Barcelona",
+ "adreca": null,
+ "lat": 41.570876,
+ "lng": 2.50502,
+ "telefon": null,
+ "correu": null,
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "no_verificat",
+ "estatNota": "No surt al directori de la FCGolf. El seu antic domini web mostra ara publicitat d'apostes i no l'enllacem.",
+ "afiliacio": [],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/relation/3333332",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.openstreetmap.org/relation/3333332",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.openstreetmap.org/relation/3333332",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/relation/3333332"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

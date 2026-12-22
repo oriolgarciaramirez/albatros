@@ -1,0 +1,58 @@
+{
+ "id": "bonmont",
+ "nom": "Golf Bonmont Terres Noves",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Mont-roig del Camp",
+ "provincia": "Tarragona",
+ "adreca": "Urb. Terres Noves, 43300 Mont-roig del Camp",
+ "lat": 41.038932,
+ "lng": 0.920685,
+ "telefon": "977 818 140",
+ "correu": null,
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "tancat",
+ "estatNota": "Camp abandonat segons la premsa local. S'ha anunciat un projecte de reobertura.",
+ "afiliacio": [],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/relation/3324419",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://rfegolf.es/club/club-de-golf-bonmont-terres-noves",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.diaridetarragona.com/costa/un-grupo-empresarial-aragones-compra-el-club-de-golf-bonmont-DD20764979",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-bonmont-terres-noves",
+  "https://www.diaridetarragona.com/costa/un-grupo-empresarial-aragones-compra-el-club-de-golf-bonmont-DD20764979",
+  "https://www.openstreetmap.org/relation/3324419"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

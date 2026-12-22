@@ -1,0 +1,59 @@
+{
+ "id": "pp-bonarea",
+ "nom": "Pitch & Putt bonÀrea",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Massoteres",
+ "provincia": "Lleida",
+ "adreca": "Ctra. Guissona a Solsona, km 3, 25211 Massoteres",
+ "lat": 41.810251,
+ "lng": 1.318616,
+ "telefon": "973 294 212",
+ "correu": "clubesportiu@bonarea.com",
+ "web": "https://www.bonarea-sport.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/231355342",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#193",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#193",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/way/231355342",
+  "https://www.pitch.cat/camps/index.php#193"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

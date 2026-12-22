@@ -1,0 +1,56 @@
+{
+ "id": "la-figuerola",
+ "nom": "Pitch & Putt La Figuerola",
+ "tipus": "pitch_and_putt",
+ "nombreForats": null,
+ "municipi": "Vandellòs i l'Hospitalet de l'Infant",
+ "provincia": "Tarragona",
+ "adreca": null,
+ "lat": 41.029315,
+ "lng": 0.812402,
+ "telefon": null,
+ "correu": null,
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "no_verificat",
+ "estatNota": "Cartografiat a OpenStreetMap, però fora dels directoris de les federacions.",
+ "afiliacio": [],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/341013222",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.openstreetmap.org/way/341013222",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.openstreetmap.org/way/341013222",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/way/341013222"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

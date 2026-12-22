@@ -1,0 +1,58 @@
+{
+ "id": "pp-par3-pp-gualta",
+ "nom": "Par3 Pitch & Putt Gualta",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Gualta",
+ "provincia": "Girona",
+ "adreca": "Ctra. de Torroella de Montgrí a Parlavà (GI-643), km 0,5, 17257 Gualta",
+ "lat": 42.034722,
+ "lng": 3.118889,
+ "telefon": "972 76 03 38",
+ "correu": "info@gualta.com",
+ "web": "https://gualta.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#148",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#148",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#148",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#148"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

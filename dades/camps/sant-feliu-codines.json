@@ -1,0 +1,57 @@
+{
+ "id": "sant-feliu-codines",
+ "nom": "Club de Golf Sant Feliu",
+ "tipus": "golf",
+ "nombreForats": null,
+ "municipi": "Sant Feliu de Codines",
+ "provincia": "Barcelona",
+ "adreca": "Plaça Font del Lleó, 1, 08140 Caldes de Montbui (adreça postal del club)",
+ "lat": 41.704957,
+ "lng": 2.157657,
+ "telefon": "938 650 100",
+ "correu": null,
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "no_verificat",
+ "estatNota": "Surt al directori de la RFEG sense dades del camp i no surt al de la FCGolf.",
+ "afiliacio": [],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/relation/7470159",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.openstreetmap.org/relation/7470159",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://rfegolf.es/club/club-de-golf-sant-feliu",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-sant-feliu",
+  "https://www.openstreetmap.org/relation/7470159"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

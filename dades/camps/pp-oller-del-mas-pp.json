@@ -1,0 +1,58 @@
+{
+ "id": "pp-oller-del-mas-pp",
+ "nom": "Oller del Mas Pitch & Putt",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Manresa",
+ "provincia": "Barcelona",
+ "adreca": "Ctra. d'Igualada (C-37), km 90,5, 08241 Manresa",
+ "lat": 41.704167,
+ "lng": 1.796944,
+ "telefon": "93 876 83 15",
+ "correu": "golf@ollerdelmas.com",
+ "web": "https://ollerdelmas.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#158",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#158",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#158",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#158"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

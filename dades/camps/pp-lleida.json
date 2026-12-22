@@ -1,0 +1,842 @@
+{
+ "id": "pp-lleida",
+ "nom": "Pitch & Putt Lleida",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Torre-serona",
+ "provincia": "Lleida",
+ "adreca": "Camí dels Fondos, 80-81, 25131 Torre-serona",
+ "lat": 41.670452,
+ "lng": 0.643569,
+ "telefon": "666 002 433",
+ "correu": "recepcio@pitchandputtlleida.com",
+ "web": "http://www.pitchandputtlleida.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/1024910497",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#166",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#166",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/way/1024910497",
+  "https://www.pitch.cat/camps/index.php#166"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-lleida-pp",
+   "campId": "pp-lleida",
+   "nom": "Pitch & Putt",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.671501,
+       "lng": 0.642027
+      },
+      "entrada": {
+       "lat": 41.670995,
+       "lng": 0.642634
+      },
+      "centre": {
+       "lat": 41.670929,
+       "lng": 0.642714
+      },
+      "fons": {
+       "lat": 41.670845,
+       "lng": 0.642815
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.67164,
+        "lng": 0.64231
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671211,
+        "lng": 0.642204
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670807,
+        "lng": 0.642699
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.671117,
+       "lng": 0.64293
+      },
+      "entrada": {
+       "lat": 41.670494,
+       "lng": 0.643553
+      },
+      "centre": {
+       "lat": 41.670452,
+       "lng": 0.643596
+      },
+      "fons": {
+       "lat": 41.670402,
+       "lng": 0.643646
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.670807,
+        "lng": 0.642699
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670492,
+        "lng": 0.643733
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.66989,
+       "lng": 0.643739
+      },
+      "entrada": {
+       "lat": 41.669669,
+       "lng": 0.644503
+      },
+      "centre": {
+       "lat": 41.669643,
+       "lng": 0.644594
+      },
+      "fons": {
+       "lat": 41.669618,
+       "lng": 0.644679
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.669858,
+        "lng": 0.643772
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.669525,
+        "lng": 0.644685
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.669491,
+       "lng": 0.644795
+      },
+      "entrada": {
+       "lat": 41.669913,
+       "lng": 0.645302
+      },
+      "centre": {
+       "lat": 41.669976,
+       "lng": 0.645378
+      },
+      "fons": {
+       "lat": 41.670044,
+       "lng": 0.64546
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.669525,
+        "lng": 0.644685
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.669398,
+        "lng": 0.644672
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670106,
+        "lng": 0.645462
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670226,
+        "lng": 0.645296
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.670207,
+       "lng": 0.645722
+      },
+      "entrada": {
+       "lat": 41.670957,
+       "lng": 0.645793
+      },
+      "centre": {
+       "lat": 41.671035,
+       "lng": 0.645799
+      },
+      "fons": {
+       "lat": 41.671111,
+       "lng": 0.645805
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.670106,
+        "lng": 0.645462
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670833,
+        "lng": 0.645859
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671139,
+        "lng": 0.645639
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.671299,
+       "lng": 0.645251
+      },
+      "entrada": {
+       "lat": 41.670341,
+       "lng": 0.645144
+      },
+      "centre": {
+       "lat": 41.670254,
+       "lng": 0.645135
+      },
+      "fons": {
+       "lat": 41.670178,
+       "lng": 0.645126
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.671139,
+        "lng": 0.645639
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670226,
+        "lng": 0.645296
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670106,
+        "lng": 0.645462
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.66987,
+       "lng": 0.644787
+      },
+      "entrada": {
+       "lat": 41.670134,
+       "lng": 0.643878
+      },
+      "centre": {
+       "lat": 41.670156,
+       "lng": 0.643801
+      },
+      "fons": {
+       "lat": 41.670177,
+       "lng": 0.643728
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.669731,
+        "lng": 0.644342
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670166,
+        "lng": 0.64398
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670492,
+        "lng": 0.643733
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.66993,
+       "lng": 0.64335
+      },
+      "entrada": {
+       "lat": 41.670456,
+       "lng": 0.643077
+      },
+      "centre": {
+       "lat": 41.670546,
+       "lng": 0.64303
+      },
+      "fons": {
+       "lat": 41.670626,
+       "lng": 0.642989
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.669917,
+        "lng": 0.643362
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.669952,
+        "lng": 0.6433
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670286,
+        "lng": 0.642816
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.670559,
+       "lng": 0.642745
+      },
+      "entrada": {
+       "lat": 41.671073,
+       "lng": 0.642029
+      },
+      "centre": {
+       "lat": 41.671137,
+       "lng": 0.641939
+      },
+      "fons": {
+       "lat": 41.671203,
+       "lng": 0.641847
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.670807,
+        "lng": 0.642699
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670286,
+        "lng": 0.642816
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671021,
+        "lng": 0.641969
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671211,
+        "lng": 0.642204
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.671568,
+       "lng": 0.641715
+      },
+      "entrada": {
+       "lat": 41.671064,
+       "lng": 0.641495
+      },
+      "centre": {
+       "lat": 41.671006,
+       "lng": 0.64147
+      },
+      "fons": {
+       "lat": 41.670946,
+       "lng": 0.641443
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.671654,
+        "lng": 0.641518
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671829,
+        "lng": 0.641526
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670881,
+        "lng": 0.641543
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670736,
+        "lng": 0.641581
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.67081,
+       "lng": 0.641865
+      },
+      "entrada": {
+       "lat": 41.670228,
+       "lng": 0.642615
+      },
+      "centre": {
+       "lat": 41.670192,
+       "lng": 0.64265
+      },
+      "fons": {
+       "lat": 41.670147,
+       "lng": 0.642693
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.671021,
+        "lng": 0.641969
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670736,
+        "lng": 0.641581
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670881,
+        "lng": 0.641543
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.670548,
+        "lng": 0.641999
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.670083,
+        "lng": 0.64242
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670286,
+        "lng": 0.642816
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.670057,
+       "lng": 0.642308
+      },
+      "entrada": {
+       "lat": 41.669731,
+       "lng": 0.642958
+      },
+      "centre": {
+       "lat": 41.669691,
+       "lng": 0.643039
+      },
+      "fons": {
+       "lat": 41.669648,
+       "lng": 0.643124
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.670052,
+        "lng": 0.642401
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.670201,
+        "lng": 0.642312
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.669876,
+        "lng": 0.643334
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.66951,
+        "lng": 0.643162
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.669617,
+        "lng": 0.643271
+       }
+      ]
+     }
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.669953,
+       "lng": 0.643439
+      },
+      "entrada": {
+       "lat": 41.669321,
+       "lng": 0.644094
+      },
+      "centre": {
+       "lat": 41.66926,
+       "lng": 0.644157
+      },
+      "fons": {
+       "lat": 41.66921,
+       "lng": 0.644209
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.669924,
+        "lng": 0.643417
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.669973,
+        "lng": 0.643311
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.669617,
+        "lng": 0.643271
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.669037,
+        "lng": 0.644249
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.669402,
+       "lng": 0.644821
+      },
+      "entrada": {
+       "lat": 41.669004,
+       "lng": 0.644361
+      },
+      "centre": {
+       "lat": 41.668943,
+       "lng": 0.644291
+      },
+      "fons": {
+       "lat": 41.668888,
+       "lng": 0.644227
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.669382,
+        "lng": 0.644688
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.669525,
+        "lng": 0.644685
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.669037,
+        "lng": 0.644249
+       }
+      ]
+     }
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.668767,
+       "lng": 0.644132
+      },
+      "entrada": {
+       "lat": 41.669365,
+       "lng": 0.643251
+      },
+      "centre": {
+       "lat": 41.669407,
+       "lng": 0.64319
+      },
+      "fons": {
+       "lat": 41.669445,
+       "lng": 0.643134
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.669037,
+        "lng": 0.644249
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.66951,
+        "lng": 0.643162
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.669617,
+        "lng": 0.643271
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.669496,
+       "lng": 0.642866
+      },
+      "entrada": {
+       "lat": 41.669951,
+       "lng": 0.641896
+      },
+      "centre": {
+       "lat": 41.670005,
+       "lng": 0.641779
+      },
+      "fons": {
+       "lat": 41.67005,
+       "lng": 0.641684
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.66951,
+        "lng": 0.643162
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.670109,
+       "lng": 0.642242
+      },
+      "entrada": {
+       "lat": 41.670499,
+       "lng": 0.641753
+      },
+      "centre": {
+       "lat": 41.670587,
+       "lng": 0.641642
+      },
+      "fons": {
+       "lat": 41.670682,
+       "lng": 0.641523
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.6702,
+        "lng": 0.642237
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.67007,
+        "lng": 0.642402
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670736,
+        "lng": 0.641581
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.671145,
+       "lng": 0.641117
+      },
+      "entrada": {
+       "lat": 41.671714,
+       "lng": 0.641354
+      },
+      "centre": {
+       "lat": 41.67178,
+       "lng": 0.641382
+      },
+      "fons": {
+       "lat": 41.671851,
+       "lng": 0.641411
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.671654,
+        "lng": 0.641518
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671829,
+        "lng": 0.641526
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-lleida-pp-unic",
+     "nom": "Únic",
+     "color": "gris",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 54,
+     "metres": null
+    }
+   ],
+   "font": "https://www.openstreetmap.org/way/1024910497",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/way/1024910497"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": true
+ }
+}

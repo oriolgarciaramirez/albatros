@@ -1,0 +1,57 @@
+{
+ "id": "can-sant-joan",
+ "nom": "Golf Can Sant Joan",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Sant Cugat del Vallès",
+ "provincia": "Barcelona",
+ "adreca": null,
+ "lat": 41.498586,
+ "lng": 2.053965,
+ "telefon": null,
+ "correu": null,
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "tancat",
+ "estatNota": "Antic camp de golf. Ja no està en servei.",
+ "afiliacio": [],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/128190526",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.openstreetmap.org/way/128190526",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://patrimonicultural.diba.cat/print/pdf/node/98712",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://patrimonicultural.diba.cat/print/pdf/node/98712",
+  "https://www.openstreetmap.org/way/128190526"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

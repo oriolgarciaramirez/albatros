@@ -1,0 +1,396 @@
+{
+ "id": "pp-portal-del-roc",
+ "nom": "Pitch & Putt Portal del Roc",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Vilanova i la Geltrú",
+ "provincia": "Barcelona",
+ "adreca": "Camí de la Talaia, s/n, 08800 Vilanova i la Geltrú",
+ "lat": 41.241111,
+ "lng": 1.679167,
+ "telefon": "93 814 73 83",
+ "correu": "info@portaldelrocpitchandputt.com",
+ "web": "https://portaldelrocpitchandputt.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Des del 01/01/2026",
+   "importEur": 23,
+   "nota": "A l'agost s'aplica la tarifa de festiu cada dia",
+   "font": "https://portaldelrocpitchandputt.com/tarifes-2/",
+   "verificat": "2026-12-22",
+   "id": "pp-portal-del-roc-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Des del 01/01/2026",
+   "importEur": 26,
+   "nota": null,
+   "font": "https://portaldelrocpitchandputt.com/tarifes-2/",
+   "verificat": "2026-12-22",
+   "id": "pp-portal-del-roc-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": "Des del 01/01/2026",
+   "importEur": 18,
+   "nota": null,
+   "font": "https://portaldelrocpitchandputt.com/tarifes-2/",
+   "verificat": "2026-12-22",
+   "id": "pp-portal-del-roc-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": "Des del 01/01/2026",
+   "importEur": 20,
+   "nota": null,
+   "font": "https://portaldelrocpitchandputt.com/tarifes-2/",
+   "verificat": "2026-12-22",
+   "id": "pp-portal-del-roc-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Festiu a partir de les 13:30",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Des del 01/01/2026",
+   "importEur": 22,
+   "nota": null,
+   "font": "https://portaldelrocpitchandputt.com/tarifes-2/",
+   "verificat": "2026-12-22",
+   "id": "pp-portal-del-roc-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Des del 01/01/2026",
+   "importEur": 19,
+   "nota": null,
+   "font": "https://portaldelrocpitchandputt.com/tarifes-2/",
+   "verificat": "2026-12-22",
+   "id": "pp-portal-del-roc-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, de 12 a 16 anys",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Des del 01/01/2026",
+   "importEur": 16,
+   "nota": null,
+   "font": "https://portaldelrocpitchandputt.com/tarifes-2/",
+   "verificat": "2026-12-22",
+   "id": "pp-portal-del-roc-6"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, de 12 a 16 anys",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Des del 01/01/2026",
+   "importEur": 20,
+   "nota": null,
+   "font": "https://portaldelrocpitchandputt.com/tarifes-2/",
+   "verificat": "2026-12-22",
+   "id": "pp-portal-del-roc-7"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": {
+  "url": "https://portaldelrocpitchandputt.com/reglament/",
+  "font": "https://portaldelrocpitchandputt.com/reglament/",
+  "verificat": "2026-12-22"
+ },
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#142",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#142",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#142",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://portaldelrocpitchandputt.com/el-camp/",
+  "https://portaldelrocpitchandputt.com/tarifes-2/",
+  "https://www.pitch.cat/camps/index.php#142"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-portal-del-roc-pp",
+   "campId": "pp-portal-del-roc",
+   "nom": "Portal del Roc",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 63,
+      "pp-portal-del-roc-pp-verd-m": 63
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 71,
+      "pp-portal-del-roc-pp-verd-m": 71
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 2,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 120,
+      "pp-portal-del-roc-pp-verd-m": 42
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 81,
+      "pp-portal-del-roc-pp-verd-m": 81
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 90,
+      "pp-portal-del-roc-pp-verd-m": 90
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 66,
+      "pp-portal-del-roc-pp-verd-m": 66
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 85,
+      "pp-portal-del-roc-pp-verd-m": 85
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 97,
+      "pp-portal-del-roc-pp-verd-m": 53
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 79,
+      "pp-portal-del-roc-pp-verd-m": 79
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 68,
+      "pp-portal-del-roc-pp-verd-m": 68
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 66,
+      "pp-portal-del-roc-pp-verd-m": 66
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 73,
+      "pp-portal-del-roc-pp-verd-m": 73
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 62,
+      "pp-portal-del-roc-pp-verd-m": 62
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 120,
+      "pp-portal-del-roc-pp-verd-m": 47
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 85,
+      "pp-portal-del-roc-pp-verd-m": 85
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 102,
+      "pp-portal-del-roc-pp-verd-m": 50
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 79,
+      "pp-portal-del-roc-pp-verd-m": 79
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "pp-portal-del-roc-pp-groc-m": 82,
+      "pp-portal-del-roc-pp-verd-m": 40
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-portal-del-roc-pp-groc-m",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 54,
+     "metres": 1489
+    },
+    {
+     "id": "pp-portal-del-roc-pp-verd-m",
+     "nom": "Verdes",
+     "color": "verd",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 54,
+     "metres": 1200,
+     "handicapPerForat": [
+      15,
+      3,
+      11,
+      7,
+      1,
+      6,
+      2,
+      9,
+      5,
+      14,
+      12,
+      4,
+      18,
+      10,
+      8,
+      17,
+      13,
+      16
+     ]
+    }
+   ],
+   "font": "https://portaldelrocpitchandputt.com/el-camp/",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": false,
+  "posicions": false
+ }
+}

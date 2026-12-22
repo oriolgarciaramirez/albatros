@@ -1,0 +1,391 @@
+{
+ "id": "pp-golf-la-garriga-best-18",
+ "nom": "Golf La Garriga Best 18",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "La Garriga",
+ "provincia": "Barcelona",
+ "adreca": "Camí de Can Rosanes, s/n, 08530 La Garriga",
+ "lat": 41.6625,
+ "lng": 2.281111,
+ "telefon": "93 871 89 59",
+ "correu": "info@golflagarriga.com",
+ "web": "https://golflagarriga.com/ca",
+ "enllacReserva": null,
+ "horaris": {
+  "text": "Dilluns a divendres de 9:00 a 17:30. Dissabtes, diumenges i festius de 8:00 a 17:30.",
+  "font": "https://golflagarriga.com/ca/horaris",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 19,
+   "nota": null,
+   "font": "https://golflagarriga.com/ca/tarifes",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-la-garriga-best-18-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 23,
+   "nota": null,
+   "font": "https://golflagarriga.com/ca/tarifes",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-la-garriga-best-18-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://golflagarriga.com/ca/tarifes",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-la-garriga-best-18-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 18,
+   "nota": null,
+   "font": "https://golflagarriga.com/ca/tarifes",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-la-garriga-best-18-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Dilluns, dia del jugador",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://golflagarriga.com/ca/tarifes",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-la-garriga-best-18-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 16,
+   "nota": null,
+   "font": "https://golflagarriga.com/ca/tarifes",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-la-garriga-best-18-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 12,
+   "nota": null,
+   "font": "https://golflagarriga.com/ca/tarifes",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-la-garriga-best-18-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pals, per bossa",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 6,
+   "nota": null,
+   "font": "https://golflagarriga.com/ca/tarifes",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-la-garriga-best-18-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 2,
+   "nota": null,
+   "font": "https://golflagarriga.com/ca/tarifes",
+   "verificat": "2026-12-22",
+   "id": "pp-golf-la-garriga-best-18-8"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP",
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#190",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#190",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#190",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://golflagarriga.com/ca/horaris",
+  "https://golflagarriga.com/ca/tarifes",
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/c-g-la-garriga-rosanes",
+  "https://www.pitch.cat/camps/index.php#190"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-golf-la-garriga-best-18-la-garriga",
+   "campId": "pp-golf-la-garriga-best-18",
+   "nom": "La Garriga",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 99,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 99
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 110,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 110
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 98,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 98
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 97,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 97
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 89,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 89
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 111,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 111
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 2,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 130,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 130
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 86,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 86
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 114,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 114
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 91,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 91
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 125,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 125
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 92,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 92
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 124,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 124
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 90,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 90
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 120,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 120
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 104,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 104
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 104,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 104
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "pp-golf-la-garriga-best-18-la-garriga-groc-d": 119,
+      "pp-golf-la-garriga-best-18-la-garriga-groc-h": 119
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-golf-la-garriga-best-18-la-garriga-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 53.0,
+     "slope": 72,
+     "par": 54,
+     "metres": 1903
+    },
+    {
+     "id": "pp-golf-la-garriga-best-18-la-garriga-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 51.2,
+     "slope": 62,
+     "par": 54,
+     "metres": 1903
+    }
+   ],
+   "font": "https://rfegolf.es/club/c-g-la-garriga-rosanes",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": true,
+  "posicions": false
+ }
+}

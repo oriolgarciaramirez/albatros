@@ -1,0 +1,525 @@
+{
+ "id": "torremirona",
+ "nom": "Torremirona Golf Club",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Navata",
+ "provincia": "Girona",
+ "adreca": "Ctra. N-260 km 46. 17744 Navata/Figueres",
+ "lat": 42.234,
+ "lng": 2.865,
+ "telefon": "972 553 737",
+ "correu": "info@golftorremirona.com",
+ "web": "https://golftorremirona.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 47,
+   "nota": null,
+   "font": "https://golftorremirona.com/tarifas/alquileres-y-servicios/",
+   "verificat": "2026-12-22",
+   "id": "torremirona-0"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 30,
+   "nota": null,
+   "font": "https://golftorremirona.com/tarifas/alquileres-y-servicios/",
+   "verificat": "2026-12-22",
+   "id": "torremirona-1"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://golftorremirona.com/tarifas/alquileres-y-servicios/",
+   "verificat": "2026-12-22",
+   "id": "torremirona-2"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 12,
+   "nota": null,
+   "font": "https://golftorremirona.com/tarifas/alquileres-y-servicios/",
+   "verificat": "2026-12-22",
+   "id": "torremirona-3"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 8,
+   "nota": null,
+   "font": "https://golftorremirona.com/tarifas/alquileres-y-servicios/",
+   "verificat": "2026-12-22",
+   "id": "torremirona-4"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Joc de pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 30,
+   "nota": null,
+   "font": "https://golftorremirona.com/tarifas/alquileres-y-servicios/",
+   "verificat": "2026-12-22",
+   "id": "torremirona-5"
+  }
+ ],
+ "serveis": [
+  "Hotel",
+  "Spa",
+  "Sala polivalent"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/torremirona-golf-club",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/torremirona-golf-club",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/torremirona-golf-club",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/torremirona-golf-club",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://golftorremirona.com/tarifas/alquileres-y-servicios/",
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/torremirona-golf-club",
+  "https://www.catgolf.com/ca/camps/torremirona-golf-club"
+ ],
+ "recorreguts": [
+  {
+   "id": "torremirona-torremirona",
+   "campId": "torremirona",
+   "nom": "Torremirona",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 288,
+      "torremirona-torremirona-blanc-h": 288,
+      "torremirona-torremirona-groc-d": 280,
+      "torremirona-torremirona-groc-h": 280,
+      "torremirona-torremirona-blau-d": 224,
+      "torremirona-torremirona-blau-h": 224,
+      "torremirona-torremirona-vermell-d": 216,
+      "torremirona-torremirona-vermell-h": 216
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 183,
+      "torremirona-torremirona-blanc-h": 183,
+      "torremirona-torremirona-groc-d": 178,
+      "torremirona-torremirona-groc-h": 178,
+      "torremirona-torremirona-blau-d": 146,
+      "torremirona-torremirona-blau-h": 146,
+      "torremirona-torremirona-vermell-d": 139,
+      "torremirona-torremirona-vermell-h": 139
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 391,
+      "torremirona-torremirona-blanc-h": 391,
+      "torremirona-torremirona-groc-d": 384,
+      "torremirona-torremirona-groc-h": 384,
+      "torremirona-torremirona-blau-d": 355,
+      "torremirona-torremirona-blau-h": 355,
+      "torremirona-torremirona-vermell-d": 347,
+      "torremirona-torremirona-vermell-h": 347
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 12,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 460,
+      "torremirona-torremirona-blanc-h": 460,
+      "torremirona-torremirona-groc-d": 443,
+      "torremirona-torremirona-groc-h": 443,
+      "torremirona-torremirona-blau-d": 407,
+      "torremirona-torremirona-blau-h": 407,
+      "torremirona-torremirona-vermell-d": 380,
+      "torremirona-torremirona-vermell-h": 380
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 189,
+      "torremirona-torremirona-blanc-h": 189,
+      "torremirona-torremirona-groc-d": 170,
+      "torremirona-torremirona-groc-h": 170,
+      "torremirona-torremirona-blau-d": 139,
+      "torremirona-torremirona-blau-h": 139,
+      "torremirona-torremirona-vermell-d": 116,
+      "torremirona-torremirona-vermell-h": 116
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 508,
+      "torremirona-torremirona-blanc-h": 508,
+      "torremirona-torremirona-groc-d": 482,
+      "torremirona-torremirona-groc-h": 482,
+      "torremirona-torremirona-blau-d": 447,
+      "torremirona-torremirona-blau-h": 447,
+      "torremirona-torremirona-vermell-d": 410,
+      "torremirona-torremirona-vermell-h": 410
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 366,
+      "torremirona-torremirona-blanc-h": 366,
+      "torremirona-torremirona-groc-d": 353,
+      "torremirona-torremirona-groc-h": 353,
+      "torremirona-torremirona-blau-d": 331,
+      "torremirona-torremirona-blau-h": 331,
+      "torremirona-torremirona-vermell-d": 322,
+      "torremirona-torremirona-vermell-h": 322
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 356,
+      "torremirona-torremirona-blanc-h": 356,
+      "torremirona-torremirona-groc-d": 350,
+      "torremirona-torremirona-groc-h": 350,
+      "torremirona-torremirona-blau-d": 277,
+      "torremirona-torremirona-blau-h": 277,
+      "torremirona-torremirona-vermell-d": 273,
+      "torremirona-torremirona-vermell-h": 273
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 337,
+      "torremirona-torremirona-blanc-h": 337,
+      "torremirona-torremirona-groc-d": 331,
+      "torremirona-torremirona-groc-h": 331,
+      "torremirona-torremirona-blau-d": 284,
+      "torremirona-torremirona-blau-h": 284,
+      "torremirona-torremirona-vermell-d": 280,
+      "torremirona-torremirona-vermell-h": 280
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 134,
+      "torremirona-torremirona-blanc-h": 134,
+      "torremirona-torremirona-groc-d": 129,
+      "torremirona-torremirona-groc-h": 129,
+      "torremirona-torremirona-blau-d": 113,
+      "torremirona-torremirona-blau-h": 113,
+      "torremirona-torremirona-vermell-d": 102,
+      "torremirona-torremirona-vermell-h": 102
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 358,
+      "torremirona-torremirona-blanc-h": 358,
+      "torremirona-torremirona-groc-d": 347,
+      "torremirona-torremirona-groc-h": 347,
+      "torremirona-torremirona-blau-d": 314,
+      "torremirona-torremirona-blau-h": 314,
+      "torremirona-torremirona-vermell-d": 312,
+      "torremirona-torremirona-vermell-h": 312
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 305,
+      "torremirona-torremirona-blanc-h": 305,
+      "torremirona-torremirona-groc-d": 295,
+      "torremirona-torremirona-groc-h": 295,
+      "torremirona-torremirona-blau-d": 264,
+      "torremirona-torremirona-blau-h": 264,
+      "torremirona-torremirona-vermell-d": 249,
+      "torremirona-torremirona-vermell-h": 249
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 13,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 465,
+      "torremirona-torremirona-blanc-h": 465,
+      "torremirona-torremirona-groc-d": 451,
+      "torremirona-torremirona-groc-h": 451,
+      "torremirona-torremirona-blau-d": 403,
+      "torremirona-torremirona-blau-h": 403,
+      "torremirona-torremirona-vermell-d": 398,
+      "torremirona-torremirona-vermell-h": 398
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 384,
+      "torremirona-torremirona-blanc-h": 384,
+      "torremirona-torremirona-groc-d": 360,
+      "torremirona-torremirona-groc-h": 360,
+      "torremirona-torremirona-blau-d": 334,
+      "torremirona-torremirona-blau-h": 334,
+      "torremirona-torremirona-vermell-d": 320,
+      "torremirona-torremirona-vermell-h": 320
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 185,
+      "torremirona-torremirona-blanc-h": 185,
+      "torremirona-torremirona-groc-d": 172,
+      "torremirona-torremirona-groc-h": 172,
+      "torremirona-torremirona-blau-d": 146,
+      "torremirona-torremirona-blau-h": 146,
+      "torremirona-torremirona-vermell-d": 135,
+      "torremirona-torremirona-vermell-h": 135
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 403,
+      "torremirona-torremirona-blanc-h": 403,
+      "torremirona-torremirona-groc-d": 387,
+      "torremirona-torremirona-groc-h": 387,
+      "torremirona-torremirona-blau-d": 342,
+      "torremirona-torremirona-blau-h": 342,
+      "torremirona-torremirona-vermell-d": 327,
+      "torremirona-torremirona-vermell-h": 327
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 400,
+      "torremirona-torremirona-blanc-h": 400,
+      "torremirona-torremirona-groc-d": 367,
+      "torremirona-torremirona-groc-h": 367,
+      "torremirona-torremirona-blau-d": 347,
+      "torremirona-torremirona-blau-h": 347,
+      "torremirona-torremirona-vermell-d": 327,
+      "torremirona-torremirona-vermell-h": 327
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "torremirona-torremirona-blanc-d": 489,
+      "torremirona-torremirona-blanc-h": 489,
+      "torremirona-torremirona-groc-d": 464,
+      "torremirona-torremirona-groc-h": 464,
+      "torremirona-torremirona-blau-d": 431,
+      "torremirona-torremirona-blau-h": 431,
+      "torremirona-torremirona-vermell-d": 410,
+      "torremirona-torremirona-vermell-h": 410
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "torremirona-torremirona-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 79.8,
+     "slope": 147,
+     "par": 72,
+     "metres": 6201
+    },
+    {
+     "id": "torremirona-torremirona-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 72.9,
+     "slope": 134,
+     "par": 72,
+     "metres": 6201
+    },
+    {
+     "id": "torremirona-torremirona-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 78.2,
+     "slope": 143,
+     "par": 72,
+     "metres": 5943
+    },
+    {
+     "id": "torremirona-torremirona-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.5,
+     "slope": 130,
+     "par": 72,
+     "metres": 5943
+    },
+    {
+     "id": "torremirona-torremirona-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.6,
+     "slope": 127,
+     "par": 72,
+     "metres": 5304
+    },
+    {
+     "id": "torremirona-torremirona-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.4,
+     "slope": 120,
+     "par": 72,
+     "metres": 5304
+    },
+    {
+     "id": "torremirona-torremirona-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.2,
+     "slope": 127,
+     "par": 72,
+     "metres": 5063
+    },
+    {
+     "id": "torremirona-torremirona-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 67.1,
+     "slope": 116,
+     "par": 72,
+     "metres": 5063
+    }
+   ],
+   "font": "https://rfegolf.es/club/torremirona-golf-club",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

@@ -1,0 +1,785 @@
+{
+ "id": "taradell",
+ "nom": "Golf Taradell",
+ "tipus": "golf",
+ "nombreForats": 9,
+ "municipi": "Taradell",
+ "provincia": "Barcelona",
+ "adreca": "Finca l'Espanya. Ctra. de Taradell a Balenyà, km 1. 08552 Taradell",
+ "lat": 41.865,
+ "lng": 2.28,
+ "telefon": "678 406 404",
+ "correu": "golf@golftaradell.com",
+ "web": "https://golftaradell.com/",
+ "enllacReserva": null,
+ "horaris": {
+  "text": "Horari d'hivern, del 25 d'octubre al 31 de gener: de 9:00 a 18:00.",
+  "font": "https://www.golftaradell.com/horari/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Preus 2026",
+   "importEur": 30,
+   "nota": null,
+   "font": "https://www.golftaradell.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "taradell-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Preus 2026",
+   "importEur": 40,
+   "nota": null,
+   "font": "https://www.golftaradell.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "taradell-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": "Preus 2026",
+   "importEur": 18,
+   "nota": null,
+   "font": "https://www.golftaradell.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "taradell-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": "Preus 2026",
+   "importEur": 25,
+   "nota": null,
+   "font": "https://www.golftaradell.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "taradell-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Preus 2026",
+   "importEur": 25,
+   "nota": null,
+   "font": "https://www.golftaradell.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "taradell-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Preus 2026",
+   "importEur": 35,
+   "nota": null,
+   "font": "https://www.golftaradell.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "taradell-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, 9 o 18 forats",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Preus 2026",
+   "importEur": 18,
+   "nota": null,
+   "font": "https://www.golftaradell.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "taradell-6"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, 9 o 18 forats",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Preus 2026",
+   "importEur": 25,
+   "nota": null,
+   "font": "https://www.golftaradell.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "taradell-7"
+  }
+ ],
+ "serveis": [
+  "Pitching green",
+  "Putting green",
+  "Camp de pràctiques",
+  "Hotel",
+  "Restaurant",
+  "Casa club",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Lloguer de pals",
+  "Caddies",
+  "Classes particulars",
+  "Classes col·lectives",
+  "Piscina",
+  "Pàdel",
+  "Tennis",
+  "Botiga"
+ ],
+ "fotos": [],
+ "reglesLocals": {
+  "url": "https://www.golftaradell.com/el-camp/regles-locals/",
+  "font": "https://www.golftaradell.com/el-camp/regles-locals/",
+  "verificat": "2026-12-22"
+ },
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/taradell-golf-public",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/taradell-golf-public",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/taradell-golf-public",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/taradell-golf",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/taradell-golf",
+  "https://www.catgolf.com/ca/camps/taradell-golf-public",
+  "https://www.golftaradell.com/horari/",
+  "https://www.golftaradell.com/preus/"
+ ],
+ "recorreguts": [
+  {
+   "id": "taradell-taradell",
+   "campId": "taradell",
+   "nom": "Taradell",
+   "tipus": "golf",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 273,
+      "taradell-taradell-blanc-h": 273,
+      "taradell-taradell-groc-d": 260,
+      "taradell-taradell-groc-h": 260,
+      "taradell-taradell-blau-d": 245,
+      "taradell-taradell-blau-h": 245,
+      "taradell-taradell-vermell-d": 233,
+      "taradell-taradell-vermell-h": 233
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 355,
+      "taradell-taradell-blanc-h": 355,
+      "taradell-taradell-groc-d": 341,
+      "taradell-taradell-groc-h": 341,
+      "taradell-taradell-blau-d": 314,
+      "taradell-taradell-blau-h": 314,
+      "taradell-taradell-vermell-d": 308,
+      "taradell-taradell-vermell-h": 308
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 350,
+      "taradell-taradell-blanc-h": 350,
+      "taradell-taradell-groc-d": 328,
+      "taradell-taradell-groc-h": 328,
+      "taradell-taradell-blau-d": 310,
+      "taradell-taradell-blau-h": 310,
+      "taradell-taradell-vermell-d": 305,
+      "taradell-taradell-vermell-h": 305
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 250,
+      "taradell-taradell-blanc-h": 250,
+      "taradell-taradell-groc-d": 239,
+      "taradell-taradell-groc-h": 239,
+      "taradell-taradell-blau-d": 234,
+      "taradell-taradell-blau-h": 234,
+      "taradell-taradell-vermell-d": 224,
+      "taradell-taradell-vermell-h": 224
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 133,
+      "taradell-taradell-blanc-h": 133,
+      "taradell-taradell-groc-d": 129,
+      "taradell-taradell-groc-h": 129,
+      "taradell-taradell-blau-d": 121,
+      "taradell-taradell-blau-h": 121,
+      "taradell-taradell-vermell-d": 116,
+      "taradell-taradell-vermell-h": 116
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 241,
+      "taradell-taradell-blanc-h": 241,
+      "taradell-taradell-groc-d": 223,
+      "taradell-taradell-groc-h": 223,
+      "taradell-taradell-blau-d": 194,
+      "taradell-taradell-blau-h": 194,
+      "taradell-taradell-vermell-d": 189,
+      "taradell-taradell-vermell-h": 189
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 352,
+      "taradell-taradell-blanc-h": 352,
+      "taradell-taradell-groc-d": 348,
+      "taradell-taradell-groc-h": 348,
+      "taradell-taradell-blau-d": 301,
+      "taradell-taradell-blau-h": 301,
+      "taradell-taradell-vermell-d": 297,
+      "taradell-taradell-vermell-h": 297
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 5,
+     "handicap": 7,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 431,
+      "taradell-taradell-blanc-h": 431,
+      "taradell-taradell-groc-d": 427,
+      "taradell-taradell-groc-h": 427,
+      "taradell-taradell-blau-d": 371,
+      "taradell-taradell-blau-h": 371,
+      "taradell-taradell-vermell-d": 366,
+      "taradell-taradell-vermell-h": 366
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 459,
+      "taradell-taradell-blanc-h": 459,
+      "taradell-taradell-groc-d": 450,
+      "taradell-taradell-groc-h": 450,
+      "taradell-taradell-blau-d": 400,
+      "taradell-taradell-blau-h": 400,
+      "taradell-taradell-vermell-d": 388,
+      "taradell-taradell-vermell-h": 388
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 273,
+      "taradell-taradell-blanc-h": 273,
+      "taradell-taradell-groc-d": 260,
+      "taradell-taradell-groc-h": 260,
+      "taradell-taradell-blau-d": 245,
+      "taradell-taradell-blau-h": 245,
+      "taradell-taradell-vermell-d": 233,
+      "taradell-taradell-vermell-h": 233
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 355,
+      "taradell-taradell-blanc-h": 355,
+      "taradell-taradell-groc-d": 341,
+      "taradell-taradell-groc-h": 341,
+      "taradell-taradell-blau-d": 314,
+      "taradell-taradell-blau-h": 314,
+      "taradell-taradell-vermell-d": 308,
+      "taradell-taradell-vermell-h": 308
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 350,
+      "taradell-taradell-blanc-h": 350,
+      "taradell-taradell-groc-d": 328,
+      "taradell-taradell-groc-h": 328,
+      "taradell-taradell-blau-d": 310,
+      "taradell-taradell-blau-h": 310,
+      "taradell-taradell-vermell-d": 305,
+      "taradell-taradell-vermell-h": 305
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 250,
+      "taradell-taradell-blanc-h": 250,
+      "taradell-taradell-groc-d": 239,
+      "taradell-taradell-groc-h": 239,
+      "taradell-taradell-blau-d": 234,
+      "taradell-taradell-blau-h": 234,
+      "taradell-taradell-vermell-d": 224,
+      "taradell-taradell-vermell-h": 224
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 133,
+      "taradell-taradell-blanc-h": 133,
+      "taradell-taradell-groc-d": 129,
+      "taradell-taradell-groc-h": 129,
+      "taradell-taradell-blau-d": 121,
+      "taradell-taradell-blau-h": 121,
+      "taradell-taradell-vermell-d": 116,
+      "taradell-taradell-vermell-h": 116
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 241,
+      "taradell-taradell-blanc-h": 241,
+      "taradell-taradell-groc-d": 223,
+      "taradell-taradell-groc-h": 223,
+      "taradell-taradell-blau-d": 194,
+      "taradell-taradell-blau-h": 194,
+      "taradell-taradell-vermell-d": 189,
+      "taradell-taradell-vermell-h": 189
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 352,
+      "taradell-taradell-blanc-h": 352,
+      "taradell-taradell-groc-d": 348,
+      "taradell-taradell-groc-h": 348,
+      "taradell-taradell-blau-d": 301,
+      "taradell-taradell-blau-h": 301,
+      "taradell-taradell-vermell-d": 297,
+      "taradell-taradell-vermell-h": 297
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 431,
+      "taradell-taradell-blanc-h": 431,
+      "taradell-taradell-groc-d": 427,
+      "taradell-taradell-groc-h": 427,
+      "taradell-taradell-blau-d": 371,
+      "taradell-taradell-blau-h": 371,
+      "taradell-taradell-vermell-d": 366,
+      "taradell-taradell-vermell-h": 366
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 12,
+     "metresPerTee": {
+      "taradell-taradell-blanc-d": 459,
+      "taradell-taradell-blanc-h": 459,
+      "taradell-taradell-groc-d": 450,
+      "taradell-taradell-groc-h": 450,
+      "taradell-taradell-blau-d": 400,
+      "taradell-taradell-blau-h": 400,
+      "taradell-taradell-vermell-d": 388,
+      "taradell-taradell-vermell-h": 388
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "taradell-taradell-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 77.2,
+     "slope": 147,
+     "par": 74,
+     "metres": 5688
+    },
+    {
+     "id": "taradell-taradell-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 71.8,
+     "slope": 139,
+     "par": 74,
+     "metres": 5688
+    },
+    {
+     "id": "taradell-taradell-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 76.0,
+     "slope": 144,
+     "par": 74,
+     "metres": 5490
+    },
+    {
+     "id": "taradell-taradell-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.8,
+     "slope": 137,
+     "par": 74,
+     "metres": 5490
+    },
+    {
+     "id": "taradell-taradell-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.0,
+     "slope": 129,
+     "par": 74,
+     "metres": 4980
+    },
+    {
+     "id": "taradell-taradell-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.0,
+     "slope": 122,
+     "par": 74,
+     "metres": 4980
+    },
+    {
+     "id": "taradell-taradell-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.2,
+     "slope": 127,
+     "par": 74,
+     "metres": 4852
+    },
+    {
+     "id": "taradell-taradell-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 67.4,
+     "slope": 121,
+     "par": 74,
+     "metres": 4852
+    }
+   ],
+   "font": "https://rfegolf.es/club/taradell-golf",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "taradell-pitch-putt",
+   "campId": "taradell",
+   "nom": "Pitch & Putt",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 73,
+      "taradell-pitch-putt-verd-h": 73
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 80,
+      "taradell-pitch-putt-verd-h": 80
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 86,
+      "taradell-pitch-putt-verd-h": 86
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 81,
+      "taradell-pitch-putt-verd-h": 81
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 57,
+      "taradell-pitch-putt-verd-h": 57
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 51,
+      "taradell-pitch-putt-verd-h": 51
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 84,
+      "taradell-pitch-putt-verd-h": 84
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 65,
+      "taradell-pitch-putt-verd-h": 65
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 72,
+      "taradell-pitch-putt-verd-h": 72
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 86,
+      "taradell-pitch-putt-verd-h": 86
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 2,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 73,
+      "taradell-pitch-putt-verd-h": 73
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 54,
+      "taradell-pitch-putt-verd-h": 54
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 59,
+      "taradell-pitch-putt-verd-h": 59
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 71,
+      "taradell-pitch-putt-verd-h": 71
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 60,
+      "taradell-pitch-putt-verd-h": 60
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 115,
+      "taradell-pitch-putt-verd-h": 115
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 83,
+      "taradell-pitch-putt-verd-h": 83
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "taradell-pitch-putt-verd-d": 49,
+      "taradell-pitch-putt-verd-h": 49
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "taradell-pitch-putt-verd-d",
+     "nom": "Verdes",
+     "color": "verd",
+     "genere": "dona",
+     "courseRating": 50.6,
+     "slope": 63,
+     "par": 54,
+     "metres": 1299
+    },
+    {
+     "id": "taradell-pitch-putt-verd-h",
+     "nom": "Verdes",
+     "color": "verd",
+     "genere": "home",
+     "courseRating": 49.4,
+     "slope": 58,
+     "par": 54,
+     "metres": 1299
+    }
+   ],
+   "font": "https://rfegolf.es/club/taradell-golf",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": true,
+  "posicions": false
+ }
+}

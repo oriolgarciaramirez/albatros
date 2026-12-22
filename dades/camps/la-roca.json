@@ -1,0 +1,1433 @@
+{
+ "id": "la-roca",
+ "nom": "La Roca Golf",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "La Roca del Vallès",
+ "provincia": "Barcelona",
+ "adreca": "Ctra. de La Roca a Cardedeu km 4,5. 08430 La Roca del Vallès",
+ "lat": 41.631,
+ "lng": 2.349,
+ "telefon": "938 444 886",
+ "correu": "hola@larocagolf.com",
+ "web": "https://larocagolf.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Pitching green",
+  "Putting green",
+  "Camp de pràctiques",
+  "Casa club",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Lloguer de pals",
+  "Classes particulars",
+  "Classes col·lectives",
+  "Botiga",
+  "Taller de pals"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/la-roca-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/la-roca-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/la-roca-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/la-roca-golf",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/la-roca-golf",
+  "https://www.catgolf.com/ca/camps/la-roca-golf",
+  "https://www.openstreetmap.org/relation/10365099"
+ ],
+ "recorreguts": [
+  {
+   "id": "la-roca-la-roca",
+   "campId": "la-roca",
+   "nom": "La Roca",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 385,
+      "la-roca-la-roca-blanc-h": 385,
+      "la-roca-la-roca-groc-d": 365,
+      "la-roca-la-roca-groc-h": 365,
+      "la-roca-la-roca-blau-d": 325,
+      "la-roca-la-roca-blau-h": 325,
+      "la-roca-la-roca-vermell-d": 300,
+      "la-roca-la-roca-vermell-h": 300,
+      "la-roca-la-roca-taronja-d": 339,
+      "la-roca-la-roca-taronja-h": 339
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.625965,
+       "lng": 2.348938
+      },
+      "entrada": {
+       "lat": 41.628797,
+       "lng": 2.351297
+      },
+      "centre": {
+       "lat": 41.628874,
+       "lng": 2.351395
+      },
+      "fons": {
+       "lat": 41.628958,
+       "lng": 2.351501
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.62783,
+        "lng": 2.350009
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628039,
+        "lng": 2.350154
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628264,
+        "lng": 2.350352
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628884,
+        "lng": 2.351136
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628968,
+        "lng": 2.351576
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 510,
+      "la-roca-la-roca-blanc-h": 510,
+      "la-roca-la-roca-groc-d": 468,
+      "la-roca-la-roca-groc-h": 468,
+      "la-roca-la-roca-blau-d": 417,
+      "la-roca-la-roca-blau-h": 417,
+      "la-roca-la-roca-vermell-d": 376,
+      "la-roca-la-roca-vermell-h": 376,
+      "la-roca-la-roca-taronja-d": 436,
+      "la-roca-la-roca-taronja-h": 436
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.630004,
+       "lng": 2.353022
+      },
+      "entrada": {
+       "lat": 41.633537,
+       "lng": 2.354172
+      },
+      "centre": {
+       "lat": 41.633575,
+       "lng": 2.354245
+      },
+      "fons": {
+       "lat": 41.633631,
+       "lng": 2.354353
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.631228,
+        "lng": 2.353604
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.631377,
+        "lng": 2.353659
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.633363,
+        "lng": 2.353294
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.633453,
+        "lng": 2.353496
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.633468,
+        "lng": 2.354169
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.63368,
+        "lng": 2.35436
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 171,
+      "la-roca-la-roca-blanc-h": 171,
+      "la-roca-la-roca-groc-d": 151,
+      "la-roca-la-roca-groc-h": 151,
+      "la-roca-la-roca-blau-d": 131,
+      "la-roca-la-roca-blau-h": 131,
+      "la-roca-la-roca-vermell-d": 121,
+      "la-roca-la-roca-vermell-h": 121,
+      "la-roca-la-roca-taronja-d": 141,
+      "la-roca-la-roca-taronja-h": 141
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.633941,
+       "lng": 2.355342
+      },
+      "entrada": {
+       "lat": 41.63291,
+       "lng": 2.354435
+      },
+      "centre": {
+       "lat": 41.632819,
+       "lng": 2.354356
+      },
+      "fons": {
+       "lat": 41.632715,
+       "lng": 2.354264
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.632984,
+        "lng": 2.354315
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 15,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 449,
+      "la-roca-la-roca-blanc-h": 449,
+      "la-roca-la-roca-groc-d": 434,
+      "la-roca-la-roca-groc-h": 434,
+      "la-roca-la-roca-blau-d": 412,
+      "la-roca-la-roca-blau-h": 412,
+      "la-roca-la-roca-vermell-d": 381,
+      "la-roca-la-roca-vermell-h": 381,
+      "la-roca-la-roca-taronja-d": 422,
+      "la-roca-la-roca-taronja-h": 422
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.632764,
+       "lng": 2.354858
+      },
+      "entrada": {
+       "lat": 41.628514,
+       "lng": 2.354267
+      },
+      "centre": {
+       "lat": 41.62841,
+       "lng": 2.354217
+      },
+      "fons": {
+       "lat": 41.628336,
+       "lng": 2.354181
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.631992,
+        "lng": 2.354489
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.630777,
+        "lng": 2.354758
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.63056,
+        "lng": 2.355218
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.630324,
+        "lng": 2.355055
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.629055,
+        "lng": 2.354312
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628627,
+        "lng": 2.354445
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628592,
+        "lng": 2.354223
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628523,
+        "lng": 2.354121
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628494,
+        "lng": 2.354441
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.62827,
+        "lng": 2.354313
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 405,
+      "la-roca-la-roca-blanc-h": 405,
+      "la-roca-la-roca-groc-d": 382,
+      "la-roca-la-roca-groc-h": 382,
+      "la-roca-la-roca-blau-d": 331,
+      "la-roca-la-roca-blau-h": 331,
+      "la-roca-la-roca-vermell-d": 306,
+      "la-roca-la-roca-vermell-h": 306,
+      "la-roca-la-roca-taronja-d": 355,
+      "la-roca-la-roca-taronja-h": 355
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.628458,
+       "lng": 2.353672
+      },
+      "entrada": {
+       "lat": 41.631852,
+       "lng": 2.354243
+      },
+      "centre": {
+       "lat": 41.631977,
+       "lng": 2.354248
+      },
+      "fons": {
+       "lat": 41.63211,
+       "lng": 2.354255
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.628523,
+        "lng": 2.354121
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.630297,
+        "lng": 2.354283
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.630701,
+        "lng": 2.354039
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.631852,
+        "lng": 2.354135
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.631831,
+        "lng": 2.354491
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.631992,
+        "lng": 2.354489
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.632074,
+        "lng": 2.354401
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 203,
+      "la-roca-la-roca-blanc-h": 203,
+      "la-roca-la-roca-groc-d": 170,
+      "la-roca-la-roca-groc-h": 170,
+      "la-roca-la-roca-blau-d": 130,
+      "la-roca-la-roca-blau-h": 130,
+      "la-roca-la-roca-vermell-d": 110,
+      "la-roca-la-roca-vermell-h": 110,
+      "la-roca-la-roca-taronja-d": 151,
+      "la-roca-la-roca-taronja-h": 151
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.630812,
+       "lng": 2.353707
+      },
+      "entrada": {
+       "lat": 41.629214,
+       "lng": 2.353142
+      },
+      "centre": {
+       "lat": 41.62907,
+       "lng": 2.353092
+      },
+      "fons": {
+       "lat": 41.628933,
+       "lng": 2.353045
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.630701,
+        "lng": 2.354039
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.629278,
+        "lng": 2.353038
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.629065,
+        "lng": 2.353287
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.629112,
+        "lng": 2.352928
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 273,
+      "la-roca-la-roca-blanc-h": 273,
+      "la-roca-la-roca-groc-d": 267,
+      "la-roca-la-roca-groc-h": 267,
+      "la-roca-la-roca-blau-d": 245,
+      "la-roca-la-roca-blau-h": 245,
+      "la-roca-la-roca-vermell-d": 230,
+      "la-roca-la-roca-vermell-h": 230,
+      "la-roca-la-roca-taronja-d": 252,
+      "la-roca-la-roca-taronja-h": 252
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.627857,
+       "lng": 2.353408
+      },
+      "entrada": {
+       "lat": 41.626003,
+       "lng": 2.351872
+      },
+      "centre": {
+       "lat": 41.625884,
+       "lng": 2.351858
+      },
+      "fons": {
+       "lat": 41.625771,
+       "lng": 2.351845
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.62672,
+        "lng": 2.351775
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.626429,
+        "lng": 2.352192
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.626481,
+        "lng": 2.351692
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.626098,
+        "lng": 2.351775
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.625842,
+        "lng": 2.352101
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.626006,
+        "lng": 2.351625
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 367,
+      "la-roca-la-roca-blanc-h": 367,
+      "la-roca-la-roca-groc-d": 347,
+      "la-roca-la-roca-groc-h": 347,
+      "la-roca-la-roca-blau-d": 296,
+      "la-roca-la-roca-blau-h": 296,
+      "la-roca-la-roca-vermell-d": 268,
+      "la-roca-la-roca-vermell-h": 268,
+      "la-roca-la-roca-taronja-d": 313,
+      "la-roca-la-roca-taronja-h": 313
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.625669,
+       "lng": 2.3503
+      },
+      "entrada": {
+       "lat": 41.628292,
+       "lng": 2.352684
+      },
+      "centre": {
+       "lat": 41.628398,
+       "lng": 2.352761
+      },
+      "fons": {
+       "lat": 41.628494,
+       "lng": 2.352831
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.62672,
+        "lng": 2.351775
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.627614,
+        "lng": 2.351902
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628143,
+        "lng": 2.352832
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628302,
+        "lng": 2.353011
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 376,
+      "la-roca-la-roca-blanc-h": 376,
+      "la-roca-la-roca-groc-d": 329,
+      "la-roca-la-roca-groc-h": 329,
+      "la-roca-la-roca-blau-d": 300,
+      "la-roca-la-roca-blau-h": 300,
+      "la-roca-la-roca-vermell-d": 281,
+      "la-roca-la-roca-vermell-h": 281,
+      "la-roca-la-roca-taronja-d": 314,
+      "la-roca-la-roca-taronja-h": 314
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.628579,
+       "lng": 2.351792
+      },
+      "entrada": {
+       "lat": 41.626089,
+       "lng": 2.349754
+      },
+      "centre": {
+       "lat": 41.626013,
+       "lng": 2.34969
+      },
+      "fons": {
+       "lat": 41.625939,
+       "lng": 2.349627
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.627135,
+        "lng": 2.350303
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.626749,
+        "lng": 2.350486
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.626058,
+        "lng": 2.349934
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 297,
+      "la-roca-la-roca-blanc-h": 297,
+      "la-roca-la-roca-groc-d": 283,
+      "la-roca-la-roca-groc-h": 283,
+      "la-roca-la-roca-blau-d": 236,
+      "la-roca-la-roca-blau-h": 236,
+      "la-roca-la-roca-vermell-d": 225,
+      "la-roca-la-roca-vermell-h": 225,
+      "la-roca-la-roca-taronja-d": 247,
+      "la-roca-la-roca-taronja-h": 247
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.626408,
+       "lng": 2.348761
+      },
+      "entrada": {
+       "lat": 41.628723,
+       "lng": 2.350205
+      },
+      "centre": {
+       "lat": 41.628789,
+       "lng": 2.350269
+      },
+      "fons": {
+       "lat": 41.628849,
+       "lng": 2.350326
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.62705,
+        "lng": 2.348904
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628143,
+        "lng": 2.34987
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.62827,
+        "lng": 2.349495
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628299,
+        "lng": 2.350048
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628454,
+        "lng": 2.349723
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628658,
+        "lng": 2.350236
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628888,
+        "lng": 2.350286
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 393,
+      "la-roca-la-roca-blanc-h": 393,
+      "la-roca-la-roca-groc-d": 350,
+      "la-roca-la-roca-groc-h": 350,
+      "la-roca-la-roca-blau-d": 310,
+      "la-roca-la-roca-blau-h": 310,
+      "la-roca-la-roca-vermell-d": 290,
+      "la-roca-la-roca-vermell-h": 290,
+      "la-roca-la-roca-taronja-d": 324,
+      "la-roca-la-roca-taronja-h": 324
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.62979,
+       "lng": 2.349871
+      },
+      "entrada": {
+       "lat": 41.632546,
+       "lng": 2.350747
+      },
+      "centre": {
+       "lat": 41.63263,
+       "lng": 2.350767
+      },
+      "fons": {
+       "lat": 41.632697,
+       "lng": 2.350784
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.631215,
+        "lng": 2.35062
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.631551,
+        "lng": 2.350374
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.632068,
+        "lng": 2.350546
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.632446,
+        "lng": 2.350564
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.632464,
+        "lng": 2.350871
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.63271,
+        "lng": 2.350653
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 186,
+      "la-roca-la-roca-blanc-h": 186,
+      "la-roca-la-roca-groc-d": 163,
+      "la-roca-la-roca-groc-h": 163,
+      "la-roca-la-roca-blau-d": 132,
+      "la-roca-la-roca-blau-h": 132,
+      "la-roca-la-roca-vermell-d": 120,
+      "la-roca-la-roca-vermell-h": 120,
+      "la-roca-la-roca-taronja-d": 144,
+      "la-roca-la-roca-taronja-h": 144
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.633022,
+       "lng": 2.350807
+      },
+      "entrada": {
+       "lat": 41.634339,
+       "lng": 2.351185
+      },
+      "centre": {
+       "lat": 41.634473,
+       "lng": 2.351224
+      },
+      "fons": {
+       "lat": 41.634599,
+       "lng": 2.35126
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.634356,
+        "lng": 2.351009
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.634335,
+        "lng": 2.351358
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.634527,
+        "lng": 2.351065
+       }
+      ]
+     }
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 516,
+      "la-roca-la-roca-blanc-h": 516,
+      "la-roca-la-roca-groc-d": 472,
+      "la-roca-la-roca-groc-h": 472,
+      "la-roca-la-roca-blau-d": 430,
+      "la-roca-la-roca-blau-h": 430,
+      "la-roca-la-roca-vermell-d": 402,
+      "la-roca-la-roca-vermell-h": 402,
+      "la-roca-la-roca-taronja-d": 446,
+      "la-roca-la-roca-taronja-h": 446
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.634215,
+       "lng": 2.352177
+      },
+      "entrada": {
+       "lat": 41.629709,
+       "lng": 2.351527
+      },
+      "centre": {
+       "lat": 41.629589,
+       "lng": 2.351497
+      },
+      "fons": {
+       "lat": 41.62947,
+       "lng": 2.351467
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.63227,
+        "lng": 2.351723
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.631997,
+        "lng": 2.35216
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.630632,
+        "lng": 2.351989
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.630367,
+        "lng": 2.351853
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.629731,
+        "lng": 2.351431
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.629596,
+        "lng": 2.351719
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 414,
+      "la-roca-la-roca-blanc-h": 414,
+      "la-roca-la-roca-groc-d": 385,
+      "la-roca-la-roca-groc-h": 385,
+      "la-roca-la-roca-blau-d": 331,
+      "la-roca-la-roca-blau-h": 331,
+      "la-roca-la-roca-vermell-d": 301,
+      "la-roca-la-roca-vermell-h": 301,
+      "la-roca-la-roca-taronja-d": 353,
+      "la-roca-la-roca-taronja-h": 353
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.629446,
+       "lng": 2.352033
+      },
+      "entrada": {
+       "lat": 41.63287,
+       "lng": 2.352621
+      },
+      "centre": {
+       "lat": 41.633003,
+       "lng": 2.352613
+      },
+      "fons": {
+       "lat": 41.633142,
+       "lng": 2.352605
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.629596,
+        "lng": 2.351719
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.630632,
+        "lng": 2.351989
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.631504,
+        "lng": 2.352452
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.631593,
+        "lng": 2.352876
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.632672,
+        "lng": 2.352508
+       }
+      ]
+     }
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 293,
+      "la-roca-la-roca-blanc-h": 293,
+      "la-roca-la-roca-groc-d": 278,
+      "la-roca-la-roca-groc-h": 278,
+      "la-roca-la-roca-blau-d": 240,
+      "la-roca-la-roca-blau-h": 240,
+      "la-roca-la-roca-vermell-d": 229,
+      "la-roca-la-roca-vermell-h": 229,
+      "la-roca-la-roca-taronja-d": 266,
+      "la-roca-la-roca-taronja-h": 266
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.633484,
+       "lng": 2.352749
+      },
+      "entrada": {
+       "lat": 41.635782,
+       "lng": 2.351936
+      },
+      "centre": {
+       "lat": 41.635892,
+       "lng": 2.351924
+      },
+      "fons": {
+       "lat": 41.635992,
+       "lng": 2.351914
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.634978,
+        "lng": 2.351789
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.635041,
+        "lng": 2.351661
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.635545,
+        "lng": 2.352129
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.635488,
+        "lng": 2.351805
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.635784,
+        "lng": 2.352083
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 134,
+      "la-roca-la-roca-blanc-h": 134,
+      "la-roca-la-roca-groc-d": 126,
+      "la-roca-la-roca-groc-h": 126,
+      "la-roca-la-roca-blau-d": 104,
+      "la-roca-la-roca-blau-h": 104,
+      "la-roca-la-roca-vermell-d": 94,
+      "la-roca-la-roca-vermell-h": 94,
+      "la-roca-la-roca-taronja-d": 114,
+      "la-roca-la-roca-taronja-h": 114
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.635972,
+       "lng": 2.351383
+      },
+      "entrada": {
+       "lat": 41.634958,
+       "lng": 2.351559
+      },
+      "centre": {
+       "lat": 41.634832,
+       "lng": 2.351581
+      },
+      "fons": {
+       "lat": 41.634729,
+       "lng": 2.351599
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.635488,
+        "lng": 2.351805
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.635097,
+        "lng": 2.351523
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.635041,
+        "lng": 2.351661
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.634978,
+        "lng": 2.351789
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.634925,
+        "lng": 2.351396
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 545,
+      "la-roca-la-roca-blanc-h": 545,
+      "la-roca-la-roca-groc-d": 515,
+      "la-roca-la-roca-groc-h": 515,
+      "la-roca-la-roca-blau-d": 461,
+      "la-roca-la-roca-blau-h": 461,
+      "la-roca-la-roca-vermell-d": 423,
+      "la-roca-la-roca-vermell-h": 423,
+      "la-roca-la-roca-taronja-d": 473,
+      "la-roca-la-roca-taronja-h": 473
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.634173,
+       "lng": 2.351683
+      },
+      "entrada": {
+       "lat": 41.629743,
+       "lng": 2.350562
+      },
+      "centre": {
+       "lat": 41.629604,
+       "lng": 2.350492
+      },
+      "fons": {
+       "lat": 41.629486,
+       "lng": 2.350433
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.634335,
+        "lng": 2.351358
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.632554,
+        "lng": 2.351171
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.632464,
+        "lng": 2.350871
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.63227,
+        "lng": 2.351723
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.631998,
+        "lng": 2.351395
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.631067,
+        "lng": 2.350893
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.630859,
+        "lng": 2.350841
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.629944,
+        "lng": 2.350493
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.62979,
+        "lng": 2.35042
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.629559,
+        "lng": 2.350277
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.6294,
+        "lng": 2.350545
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "la-roca-la-roca-blanc-d": 130,
+      "la-roca-la-roca-blanc-h": 130,
+      "la-roca-la-roca-groc-d": 120,
+      "la-roca-la-roca-groc-h": 120,
+      "la-roca-la-roca-blau-d": 94,
+      "la-roca-la-roca-blau-h": 94,
+      "la-roca-la-roca-vermell-d": 84,
+      "la-roca-la-roca-vermell-h": 84,
+      "la-roca-la-roca-taronja-d": 109,
+      "la-roca-la-roca-taronja-h": 109
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.628685,
+       "lng": 2.349729
+      },
+      "entrada": {
+       "lat": 41.628188,
+       "lng": 2.34864
+      },
+      "centre": {
+       "lat": 41.62814,
+       "lng": 2.348536
+      },
+      "fons": {
+       "lat": 41.628098,
+       "lng": 2.348443
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.628587,
+        "lng": 2.349519
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628454,
+        "lng": 2.349723
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.62827,
+        "lng": 2.349495
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628269,
+        "lng": 2.348597
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.628062,
+        "lng": 2.348694
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "la-roca-la-roca-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 78.6,
+     "slope": 141,
+     "par": 71,
+     "metres": 6047
+    },
+    {
+     "id": "la-roca-la-roca-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 72.6,
+     "slope": 132,
+     "par": 71,
+     "metres": 6047
+    },
+    {
+     "id": "la-roca-la-roca-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 75.9,
+     "slope": 136,
+     "par": 71,
+     "metres": 5605
+    },
+    {
+     "id": "la-roca-la-roca-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.3,
+     "slope": 126,
+     "par": 71,
+     "metres": 5605
+    },
+    {
+     "id": "la-roca-la-roca-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 71.4,
+     "slope": 122,
+     "par": 71,
+     "metres": 4925,
+     "handicapPerForat": [
+      5,
+      1,
+      17,
+      7,
+      9,
+      13,
+      15,
+      11,
+      3,
+      10,
+      8,
+      18,
+      2,
+      6,
+      16,
+      12,
+      4,
+      14
+     ]
+    },
+    {
+     "id": "la-roca-la-roca-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 66.5,
+     "slope": 120,
+     "par": 71,
+     "metres": 4925,
+     "handicapPerForat": [
+      5,
+      1,
+      17,
+      7,
+      9,
+      13,
+      15,
+      11,
+      3,
+      10,
+      8,
+      18,
+      2,
+      6,
+      16,
+      12,
+      4,
+      14
+     ]
+    },
+    {
+     "id": "la-roca-la-roca-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 69.0,
+     "slope": 119,
+     "par": 71,
+     "metres": 4541,
+     "handicapPerForat": [
+      5,
+      1,
+      17,
+      7,
+      9,
+      13,
+      15,
+      11,
+      3,
+      10,
+      8,
+      18,
+      2,
+      6,
+      16,
+      12,
+      4,
+      14
+     ]
+    },
+    {
+     "id": "la-roca-la-roca-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 64.3,
+     "slope": 112,
+     "par": 71,
+     "metres": 4541,
+     "handicapPerForat": [
+      5,
+      1,
+      17,
+      3,
+      9,
+      13,
+      15,
+      11,
+      7,
+      10,
+      6,
+      18,
+      8,
+      2,
+      14,
+      12,
+      4,
+      16
+     ]
+    },
+    {
+     "id": "la-roca-la-roca-taronja-d",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "dona",
+     "courseRating": 73.3,
+     "slope": 127,
+     "par": 71,
+     "metres": 5199
+    },
+    {
+     "id": "la-roca-la-roca-taronja-h",
+     "nom": "Taronges",
+     "color": "taronja",
+     "genere": "home",
+     "courseRating": 67.9,
+     "slope": 126,
+     "par": 71,
+     "metres": 5199
+    }
+   ],
+   "font": "https://rfegolf.es/club/la-roca-golf",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/relation/10365099"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": true
+ }
+}

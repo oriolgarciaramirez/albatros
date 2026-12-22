@@ -1,0 +1,1117 @@
+{
+ "id": "pp-el-valles-golf",
+ "nom": "Pitch & Putt El Vallès Golf",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 9,
+ "municipi": "Terrassa",
+ "provincia": "Barcelona",
+ "adreca": "Plans de Bonvilar, 6, 08227 Terrassa",
+ "lat": 41.556009,
+ "lng": 2.06356,
+ "telefon": "93 725 99 98",
+ "correu": "pitchandputtelvalles@rcgep.com",
+ "web": "http://vallesgolf.com/es/recorrido-de-pitch-putt/",
+ "enllacReserva": "https://open.teeone.golf/es/valles/disponibilidad",
+ "horaris": {
+  "text": "Març a setembre: dilluns a dissabte de 7:30 a 20:45 i diumenge de 7:30 a 19:45. Octubre a febrer: dilluns a dissabte de 7:30 a 19:45 i diumenge de 7:30 a 17:45. Camp de pràctiques, diumenge de 7:30 a 14:00.",
+  "font": "http://vallesgolf.com/els-nostres-horaris/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "pp-el-valles-golf-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 27,
+   "nota": "Festiu: divendres des de les 14 h, caps de setmana i festius fins a les 13:59",
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "pp-el-valles-golf-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee de tarda",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 22,
+   "nota": "Caps de setmana i festius a partir de les 14 h",
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "pp-el-valles-golf-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 17,
+   "nota": null,
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "pp-el-valles-golf-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 21,
+   "nota": "Festiu: divendres des de les 14 h, caps de setmana i festius fins a les 13:59",
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "pp-el-valles-golf-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee de tarda",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 17,
+   "nota": "Caps de setmana i festius a partir de les 14 h",
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "pp-el-valles-golf-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 10,
+   "nota": "Fiança de 50 €",
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "pp-el-valles-golf-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 2,
+   "nota": null,
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "pp-el-valles-golf-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "pp-el-valles-golf-8"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/relation/18016683",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#181",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#181",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "http://vallesgolf.com/els-nostres-horaris/",
+  "http://vallesgolf.com/es/recorrido-de-pitch-putt/",
+  "http://vallesgolf.com/preus/",
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/relation/18016683",
+  "https://www.pitch.cat/camps/index.php#181"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-el-valles-golf-pp",
+   "campId": "pp-el-valles-golf",
+   "nom": "Pitch & Putt",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 47
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.556348,
+       "lng": 2.063067
+      },
+      "entrada": {
+       "lat": 41.556115,
+       "lng": 2.063416
+      },
+      "centre": {
+       "lat": 41.556061,
+       "lng": 2.063496
+      },
+      "fons": {
+       "lat": 41.556006,
+       "lng": 2.063579
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.556152,
+        "lng": 2.063519
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556,
+        "lng": 2.063426
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556092,
+        "lng": 2.063585
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 72
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.556155,
+       "lng": 2.063769
+      },
+      "entrada": {
+       "lat": 41.555576,
+       "lng": 2.063777
+      },
+      "centre": {
+       "lat": 41.555513,
+       "lng": 2.063778
+      },
+      "fons": {
+       "lat": 41.555447,
+       "lng": 2.063779
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.556092,
+        "lng": 2.063585
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556152,
+        "lng": 2.063519
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556,
+        "lng": 2.063426
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555507,
+        "lng": 2.063676
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555451,
+        "lng": 2.063845
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555311,
+        "lng": 2.063842
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555298,
+        "lng": 2.064029
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 61
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.555385,
+       "lng": 2.063585
+      },
+      "entrada": {
+       "lat": 41.55485,
+       "lng": 2.063805
+      },
+      "centre": {
+       "lat": 41.554799,
+       "lng": 2.063826
+      },
+      "fons": {
+       "lat": 41.554754,
+       "lng": 2.063844
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.555507,
+        "lng": 2.063676
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555451,
+        "lng": 2.063845
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555311,
+        "lng": 2.063842
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554867,
+        "lng": 2.063898
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554724,
+        "lng": 2.063765
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554734,
+        "lng": 2.063898
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 77
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.554614,
+       "lng": 2.064213
+      },
+      "entrada": {
+       "lat": 41.555216,
+       "lng": 2.063963
+      },
+      "centre": {
+       "lat": 41.555269,
+       "lng": 2.063941
+      },
+      "fons": {
+       "lat": 41.555323,
+       "lng": 2.063919
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.554772,
+        "lng": 2.064478
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554734,
+        "lng": 2.063898
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554867,
+        "lng": 2.063898
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554724,
+        "lng": 2.063765
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555298,
+        "lng": 2.064029
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555311,
+        "lng": 2.063842
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555451,
+        "lng": 2.063845
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 90
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.5554,
+       "lng": 2.064145
+      },
+      "entrada": {
+       "lat": 41.554835,
+       "lng": 2.06454
+      },
+      "centre": {
+       "lat": 41.55477,
+       "lng": 2.064586
+      },
+      "fons": {
+       "lat": 41.554713,
+       "lng": 2.064625
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.555298,
+        "lng": 2.064029
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555451,
+        "lng": 2.063845
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555311,
+        "lng": 2.063842
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554772,
+        "lng": 2.064478
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.55471,
+        "lng": 2.064687
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 79
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.55446,
+       "lng": 2.064728
+      },
+      "entrada": {
+       "lat": 41.554475,
+       "lng": 2.063878
+      },
+      "centre": {
+       "lat": 41.554477,
+       "lng": 2.063786
+      },
+      "fons": {
+       "lat": 41.554478,
+       "lng": 2.063692
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.55471,
+        "lng": 2.064687
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554412,
+        "lng": 2.063916
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554734,
+        "lng": 2.063898
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554404,
+        "lng": 2.06377
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554724,
+        "lng": 2.063765
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 80
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.554445,
+       "lng": 2.06347
+      },
+      "entrada": {
+       "lat": 41.555096,
+       "lng": 2.063287
+      },
+      "centre": {
+       "lat": 41.555159,
+       "lng": 2.063248
+      },
+      "fons": {
+       "lat": 41.555222,
+       "lng": 2.063209
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.554404,
+        "lng": 2.06377
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554724,
+        "lng": 2.063765
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555099,
+        "lng": 2.063153
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 75
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.555427,
+       "lng": 2.063478
+      },
+      "entrada": {
+       "lat": 41.555605,
+       "lng": 2.062731
+      },
+      "centre": {
+       "lat": 41.555626,
+       "lng": 2.062642
+      },
+      "fons": {
+       "lat": 41.555646,
+       "lng": 2.062562
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.555507,
+        "lng": 2.063676
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555451,
+        "lng": 2.063845
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555548,
+        "lng": 2.06266
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555686,
+        "lng": 2.062705
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555689,
+        "lng": 2.062569
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 87
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.555695,
+       "lng": 2.063448
+      },
+      "entrada": {
+       "lat": 41.55609,
+       "lng": 2.062529
+      },
+      "centre": {
+       "lat": 41.556135,
+       "lng": 2.062426
+      },
+      "fons": {
+       "lat": 41.556171,
+       "lng": 2.062342
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.555507,
+        "lng": 2.063676
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556,
+        "lng": 2.063426
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556166,
+        "lng": 2.06255
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 85
+     },
+     "posicions": {
+      "tee": null,
+      "entrada": {
+       "lat": 41.556115,
+       "lng": 2.063416
+      },
+      "centre": {
+       "lat": 41.556061,
+       "lng": 2.063496
+      },
+      "fons": {
+       "lat": 41.556006,
+       "lng": 2.063579
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.556152,
+        "lng": 2.063519
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556,
+        "lng": 2.063426
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556092,
+        "lng": 2.063585
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 64
+     },
+     "posicions": {
+      "tee": null,
+      "entrada": {
+       "lat": 41.555576,
+       "lng": 2.063777
+      },
+      "centre": {
+       "lat": 41.555513,
+       "lng": 2.063778
+      },
+      "fons": {
+       "lat": 41.555447,
+       "lng": 2.063779
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.556092,
+        "lng": 2.063585
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556152,
+        "lng": 2.063519
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556,
+        "lng": 2.063426
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555507,
+        "lng": 2.063676
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555451,
+        "lng": 2.063845
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555311,
+        "lng": 2.063842
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555298,
+        "lng": 2.064029
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 54
+     },
+     "posicions": {
+      "tee": null,
+      "entrada": {
+       "lat": 41.55485,
+       "lng": 2.063805
+      },
+      "centre": {
+       "lat": 41.554799,
+       "lng": 2.063826
+      },
+      "fons": {
+       "lat": 41.554754,
+       "lng": 2.063844
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.555507,
+        "lng": 2.063676
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555451,
+        "lng": 2.063845
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555311,
+        "lng": 2.063842
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554867,
+        "lng": 2.063898
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554724,
+        "lng": 2.063765
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554734,
+        "lng": 2.063898
+       }
+      ]
+     }
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 69
+     },
+     "posicions": {
+      "tee": null,
+      "entrada": {
+       "lat": 41.555216,
+       "lng": 2.063963
+      },
+      "centre": {
+       "lat": 41.555269,
+       "lng": 2.063941
+      },
+      "fons": {
+       "lat": 41.555323,
+       "lng": 2.063919
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.554772,
+        "lng": 2.064478
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554734,
+        "lng": 2.063898
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554867,
+        "lng": 2.063898
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554724,
+        "lng": 2.063765
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555298,
+        "lng": 2.064029
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555311,
+        "lng": 2.063842
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555451,
+        "lng": 2.063845
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 78
+     },
+     "posicions": {
+      "tee": null,
+      "entrada": {
+       "lat": 41.554835,
+       "lng": 2.06454
+      },
+      "centre": {
+       "lat": 41.55477,
+       "lng": 2.064586
+      },
+      "fons": {
+       "lat": 41.554713,
+       "lng": 2.064625
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.555298,
+        "lng": 2.064029
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555451,
+        "lng": 2.063845
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555311,
+        "lng": 2.063842
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554772,
+        "lng": 2.064478
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.55471,
+        "lng": 2.064687
+       }
+      ]
+     }
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 59
+     },
+     "posicions": {
+      "tee": null,
+      "entrada": {
+       "lat": 41.554475,
+       "lng": 2.063878
+      },
+      "centre": {
+       "lat": 41.554477,
+       "lng": 2.063786
+      },
+      "fons": {
+       "lat": 41.554478,
+       "lng": 2.063692
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.55471,
+        "lng": 2.064687
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554412,
+        "lng": 2.063916
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554734,
+        "lng": 2.063898
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554404,
+        "lng": 2.06377
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554724,
+        "lng": 2.063765
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 2,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 106
+     },
+     "posicions": {
+      "tee": null,
+      "entrada": {
+       "lat": 41.555096,
+       "lng": 2.063287
+      },
+      "centre": {
+       "lat": 41.555159,
+       "lng": 2.063248
+      },
+      "fons": {
+       "lat": 41.555222,
+       "lng": 2.063209
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.554404,
+        "lng": 2.06377
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.554724,
+        "lng": 2.063765
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555099,
+        "lng": 2.063153
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 86
+     },
+     "posicions": {
+      "tee": null,
+      "entrada": {
+       "lat": 41.555605,
+       "lng": 2.062731
+      },
+      "centre": {
+       "lat": 41.555626,
+       "lng": 2.062642
+      },
+      "fons": {
+       "lat": 41.555646,
+       "lng": 2.062562
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.555507,
+        "lng": 2.063676
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555451,
+        "lng": 2.063845
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555548,
+        "lng": 2.06266
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555686,
+        "lng": 2.062705
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.555689,
+        "lng": 2.062569
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "pp-el-valles-golf-pp-groc-m": 100
+     },
+     "posicions": {
+      "tee": null,
+      "entrada": {
+       "lat": 41.55609,
+       "lng": 2.062529
+      },
+      "centre": {
+       "lat": 41.556135,
+       "lng": 2.062426
+      },
+      "fons": {
+       "lat": 41.556171,
+       "lng": 2.062342
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.555507,
+        "lng": 2.063676
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556,
+        "lng": 2.063426
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.556166,
+        "lng": 2.06255
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-el-valles-golf-pp-groc-m",
+     "nom": "Estores",
+     "color": "groc",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 54,
+     "metres": 1369
+    }
+   ],
+   "font": "http://vallesgolf.com/es/recorrido-de-pitch-putt/",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/relation/18016683"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": true,
+  "posicions": true
+ }
+}

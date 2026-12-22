@@ -1,0 +1,59 @@
+{
+ "id": "pp-platja-d-aro",
+ "nom": "Pitch & Putt Platja d'Aro",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Castell d'Aro, Platja d'Aro i s'Agaró",
+ "provincia": "Girona",
+ "adreca": "Roques Martines, s/n, 17250 Platja d'Aro",
+ "lat": 41.818416,
+ "lng": 3.053935,
+ "telefon": "972 81 98 20",
+ "correu": "info@pitchdaro.com",
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/184709022",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#162",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#162",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/way/184709022",
+  "https://www.pitch.cat/camps/index.php#162"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

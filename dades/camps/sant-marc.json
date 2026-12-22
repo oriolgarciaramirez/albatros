@@ -1,0 +1,324 @@
+{
+ "id": "sant-marc",
+ "nom": "Golf Sant Marc",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Puigcerdà",
+ "provincia": "Girona",
+ "adreca": "Camí de Sant Marc, s/n. 17520 Puigcerdà",
+ "lat": 42.415,
+ "lng": 1.929,
+ "telefon": "689 200 605",
+ "correu": "info@golfsantmarc.com",
+ "web": "https://golfsantmarc.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Camp de pràctiques",
+  "Pitching green",
+  "Putting green",
+  "Casa club",
+  "Restaurant",
+  "Lloguer de pals",
+  "Classes particulars",
+  "Classes col·lectives",
+  "Botiga",
+  "Ludoteca",
+  "Hotel rural",
+  "Bar"
+ ],
+ "fotos": [],
+ "reglesLocals": {
+  "url": "https://golfsantmarc.com/golf",
+  "font": "https://golfsantmarc.com/golf",
+  "verificat": "2026-12-22"
+ },
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/club-puigcerda-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/club-puigcerda-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/club-puigcerda-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/golf-sant-marc-club-de-golf-puigcerda",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/golf-sant-marc-club-de-golf-puigcerda",
+  "https://www.catgolf.com/ca/camps/club-puigcerda-golf"
+ ],
+ "recorreguts": [
+  {
+   "id": "sant-marc-sant-marc",
+   "campId": "sant-marc",
+   "nom": "Sant Marc",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 316,
+      "sant-marc-sant-marc-vermell-d": 300,
+      "sant-marc-sant-marc-vermell-h": 300
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 106,
+      "sant-marc-sant-marc-vermell-d": 101,
+      "sant-marc-sant-marc-vermell-h": 101
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 100,
+      "sant-marc-sant-marc-vermell-d": 95,
+      "sant-marc-sant-marc-vermell-h": 95
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 300,
+      "sant-marc-sant-marc-vermell-d": 276,
+      "sant-marc-sant-marc-vermell-h": 276
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 82,
+      "sant-marc-sant-marc-vermell-d": 76,
+      "sant-marc-sant-marc-vermell-h": 76
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 150,
+      "sant-marc-sant-marc-vermell-d": 145,
+      "sant-marc-sant-marc-vermell-h": 145
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 157,
+      "sant-marc-sant-marc-vermell-d": 151,
+      "sant-marc-sant-marc-vermell-h": 151
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 100,
+      "sant-marc-sant-marc-vermell-d": 96,
+      "sant-marc-sant-marc-vermell-h": 96
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 181,
+      "sant-marc-sant-marc-vermell-d": 159,
+      "sant-marc-sant-marc-vermell-h": 159
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 166,
+      "sant-marc-sant-marc-vermell-d": 160,
+      "sant-marc-sant-marc-vermell-h": 160
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 115,
+      "sant-marc-sant-marc-vermell-d": 109,
+      "sant-marc-sant-marc-vermell-h": 109
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 87,
+      "sant-marc-sant-marc-vermell-d": 81,
+      "sant-marc-sant-marc-vermell-h": 81
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 104,
+      "sant-marc-sant-marc-vermell-d": 99,
+      "sant-marc-sant-marc-vermell-h": 99
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 133,
+      "sant-marc-sant-marc-vermell-d": 128,
+      "sant-marc-sant-marc-vermell-h": 128
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 93,
+      "sant-marc-sant-marc-vermell-d": 88,
+      "sant-marc-sant-marc-vermell-h": 88
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 109,
+      "sant-marc-sant-marc-vermell-d": 102,
+      "sant-marc-sant-marc-vermell-h": 102
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 136,
+      "sant-marc-sant-marc-vermell-d": 130,
+      "sant-marc-sant-marc-vermell-h": 130
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "sant-marc-sant-marc-groc-h": 315,
+      "sant-marc-sant-marc-vermell-d": 292,
+      "sant-marc-sant-marc-vermell-h": 292
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "sant-marc-sant-marc-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 56.5,
+     "slope": 90,
+     "par": 57,
+     "metres": 2750
+    },
+    {
+     "id": "sant-marc-sant-marc-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 57.0,
+     "slope": 76,
+     "par": 57,
+     "metres": 2588
+    },
+    {
+     "id": "sant-marc-sant-marc-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 54.9,
+     "slope": 69,
+     "par": 57,
+     "metres": 2588
+    }
+   ],
+   "font": "https://rfegolf.es/club/golf-sant-marc-club-de-golf-puigcerda",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

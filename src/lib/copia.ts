@@ -1,0 +1,66 @@
+import { bd } from './bd';
+
+/** Taules que entren a la còpia. La meteorologia és memòria cau i no s'exporta. */
+export const TAULES = ['perfil', 'pals', 'material', 'rondes', 'campsManuals', 'preferits', 'posicions', 'preus'] as const;
+type Taula = (typeof TAULES)[number];
+export type Copia = { app: 'albatros'; versio: 1; creada: string; dades: Record<Taula, any[]> };
+
+export async function exporta(): Promise<Copia> {
+  const dades = {} as Copia['dades'];
+  await bd.transaction('r', TAULES.map((t) => bd.table(t)), async () => {
+    for (const t of TAULES) dades[t] = await bd.table(t).toArray();
+  });
+  return { app: 'albatros', versio: 1, creada: new Date().toISOString(), dades };
+}
+
+const CLAU: Record<Taula, string> = { perfil: 'id', pals: 'id', material: 'id', rondes: 'id', campsManuals: 'id', preferits: 'campId', posicions: 'clau', preus: 'id' };
+const obj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
+const num = (x: unknown) => typeof x === 'number' && Number.isFinite(x);
+const numONull = (x: unknown) => x === null || num(x);
+
+/** Comprova el fitxer abans de tocar res. Llança un error llegible si no és vàlid. */
+export function validaCopia(text: string): Copia {
+  let j: unknown;
+  try { j = JSON.parse(text); } catch { throw new Error("El fitxer no és un JSON vàlid. Tria la còpia que vas exportar des d'Albatros."); }
+  if (!obj(j) || j.app !== 'albatros') throw new Error("Aquest fitxer no és una còpia d'Albatros.");
+  if (j.versio !== 1) throw new Error("La còpia és d'una versió més nova. Actualitza l'app i torna-ho a provar.");
+  if (!obj(j.dades)) throw new Error('La còpia no conté dades.');
+  for (const t of TAULES) {
+    const files = j.dades[t];
+    if (!Array.isArray(files)) throw new Error(`La còpia està incompleta: falta l'apartat «${t}».`);
+    const vistes = new Set<string>();
+    files.forEach((f, i) => {
+      const k = obj(f) ? f[CLAU[t]] : null;
+      if (typeof k !== 'string' || !k || vistes.has(k)) throw new Error(`La còpia està malmesa a l'apartat «${t}», registre ${i + 1}.`);
+      vistes.add(k);
+    });
+  }
+  const d = j.dades as Record<Taula, any[]>;
+  const perfil = d.perfil[0];
+  if (d.perfil.length !== 1 || perfil.id !== 'jo' || !numONull(perfil.hi) || typeof perfil.nom !== 'string') throw new Error('El perfil de la còpia no és vàlid.');
+  d.rondes.forEach((r, i) => {
+    const ok = typeof r.data === 'string' && !Number.isNaN(Date.parse(r.data)) && (r.estat === 'acabada' || r.estat === 'en_curs') && num(r.handicapJoc)
+      && Array.isArray(r.jugadors) && r.jugadors.filter((x: any) => obj(x) && x.jo === true).length === 1
+      && r.jugadors.every((x: any) => obj(x) && typeof x.id === 'string' && num(x.handicapJoc))
+      && Array.isArray(r.foratsJugats) && r.foratsJugats.length > 0 && Array.isArray(r.cops) && r.cops.every((c: any) => obj(c) && num(c.metres))
+      && Array.isArray(r.resultatsPerForat) && r.resultatsPerForat.every((x: any) => obj(x) && num(x.numero) && numONull(x.cops))
+      && obj(r.copia) && obj(r.copia.recorregut) && Array.isArray((r.copia.recorregut as any).forats) && obj(r.copia.tee)
+      && r.foratsJugats.every((n: any) => (r.copia.recorregut as any).forats.some((f: any) => obj(f) && f.numero === n && num(f.par)));
+    if (!ok) throw new Error(`La ronda ${i + 1} de la còpia està malmesa. No s'ha importat res.`);
+  });
+  if (d.rondes.filter((r) => r.estat === 'en_curs').length > 1) throw new Error('La còpia té més d’una ronda en curs.');
+  d.campsManuals.forEach((c, i) => {
+    if (!(num(c.lat) && num(c.lng) && typeof c.nom === 'string' && Array.isArray(c.recorreguts))) throw new Error(`El camp propi ${i + 1} de la còpia està malmès.`);
+  });
+  return j as Copia;
+}
+
+/** Substitueix totes les dades en una sola transacció: o entra tot, o no canvia res. */
+export async function importa(c: Copia) {
+  await bd.transaction('rw', TAULES.map((t) => bd.table(t)), async () => {
+    for (const t of TAULES) { await bd.table(t).clear(); await bd.table(t).bulkAdd(c.dades[t]); }
+  });
+}
+export async function esborraTot() {
+  await bd.transaction('rw', bd.tables, async () => { for (const t of bd.tables) await t.clear(); });
+}

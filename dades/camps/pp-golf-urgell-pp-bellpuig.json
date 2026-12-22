@@ -1,0 +1,58 @@
+{
+ "id": "pp-golf-urgell-pp-bellpuig",
+ "nom": "Golf Urgell Pitch & Putt Bellpuig",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Bellpuig",
+ "provincia": "Lleida",
+ "adreca": "Ctra. Bellpuig-Ivars, km 1,8, 25250 Bellpuig",
+ "lat": 41.646944,
+ "lng": 1.000278,
+ "telefon": "973 32 07 42",
+ "correu": "info@golfurgellpitchandputt.com",
+ "web": "https://golfurgellpitchandputt.com/ca/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#163",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#163",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#163",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#163"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

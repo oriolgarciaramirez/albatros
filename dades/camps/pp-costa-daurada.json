@@ -1,0 +1,132 @@
+{
+ "id": "pp-costa-daurada",
+ "nom": "Pitch & Putt Costa Daurada",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Tarragona",
+ "provincia": "Tarragona",
+ "adreca": "Ctra. del Catllar, km 2,7, 43764 El Catllar",
+ "lat": 41.154167,
+ "lng": 1.323333,
+ "telefon": "977 65 33 61",
+ "correu": "pitch@golfcostadaurada.com",
+ "web": "https://golfcostadaurada.com/pitch-putt/",
+ "enllacReserva": "https://golfcostadaurada.com/reservas-pitch-putt/",
+ "horaris": null,
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 23,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-pitch-putt/",
+   "verificat": "2026-12-22",
+   "id": "pp-costa-daurada-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, dissabte i diumenge",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 25,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-pitch-putt/",
+   "verificat": "2026-12-22",
+   "id": "pp-costa-daurada-1"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 6,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-pitch-putt/",
+   "verificat": "2026-12-22",
+   "id": "pp-costa-daurada-2"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro elèctric",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-pitch-putt/",
+   "verificat": "2026-12-22",
+   "id": "pp-costa-daurada-3"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-pitch-putt/",
+   "verificat": "2026-12-22",
+   "id": "pp-costa-daurada-4"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 16,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-pitch-putt/",
+   "verificat": "2026-12-22",
+   "id": "pp-costa-daurada-5"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#255",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#255",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#255",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://golfcostadaurada.com/tarifas-pitch-putt/",
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#255"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": true,
+  "horaris": false,
+  "posicions": false
+ }
+}

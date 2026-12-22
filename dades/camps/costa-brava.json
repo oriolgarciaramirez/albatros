@@ -1,0 +1,1827 @@
+{
+ "id": "costa-brava",
+ "nom": "Club de Golf Costa Brava",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Santa Cristina d'Aro",
+ "provincia": "Girona",
+ "adreca": "Urb. Golf Costa Brava, La Masia. 17246 Santa Cristina d'Aro",
+ "lat": 41.805785,
+ "lng": 2.984326,
+ "telefon": "972 837 150",
+ "correu": "info@golfcostabrava.com",
+ "web": "https://golfcostabrava.com",
+ "enllacReserva": null,
+ "horaris": {
+  "text": "Camp: de 8:00 a 17:30. Camp de pràctiques: de 8:00 a 19:00. Recepció: de 7:45 a 17:30.",
+  "font": "https://golfcostabrava.com/contacto/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada baixa (07/01 a 28/02/2026 i 01/11 a 31/12/2026)",
+   "importEur": 87,
+   "nota": null,
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Temporada baixa (07/01 a 28/02/2026 i 01/11 a 31/12/2026)",
+   "importEur": 52,
+   "nota": null,
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior, més de 50 anys",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Temporada baixa (07/01 a 28/02/2026 i 01/11 a 31/12/2026)",
+   "importEur": 70,
+   "nota": "De dilluns a dijous no festius",
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, menor de 21 anys",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada baixa (07/01 a 28/02/2026 i 01/11 a 31/12/2026)",
+   "importEur": 44,
+   "nota": null,
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada alta (01/03 a 31/10/2026)",
+   "importEur": 114,
+   "nota": null,
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Temporada alta (01/03 a 31/10/2026)",
+   "importEur": 62,
+   "nota": null,
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, menor de 21 anys",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Temporada alta (01/03 a 31/10/2026)",
+   "importEur": 57,
+   "nota": null,
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 49,
+   "nota": null,
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 31,
+   "nota": null,
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-8"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro elèctric",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 17,
+   "nota": null,
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-9"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 5,
+   "nota": null,
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-10"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Joc de pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 40,
+   "nota": null,
+   "font": "https://golfcostabrava.com/tarifas-y-paquetes/",
+   "verificat": "2026-12-22",
+   "id": "costa-brava-11"
+  }
+ ],
+ "serveis": [
+  "Putting i pitching green",
+  "Putting green",
+  "Camp de pràctiques",
+  "Restaurant",
+  "Lloguer de buggies",
+  "Casa club",
+  "Lloguer de pals",
+  "Botiga",
+  "Classes particulars",
+  "Classes col·lectives"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/costa-brava-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/costa-brava-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/costa-brava-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/club-de-golf-costa-brava",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://golfcostabrava.com/contacto/",
+  "https://golfcostabrava.com/tarifas-y-paquetes/",
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-costa-brava",
+  "https://www.catgolf.com/ca/camps/costa-brava-club-de-golf"
+ ],
+ "recorreguts": [
+  {
+   "id": "costa-brava-recorregut-verd",
+   "campId": "costa-brava",
+   "nom": "Recorregut Verd",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 276,
+      "costa-brava-recorregut-verd-blanc-h": 276,
+      "costa-brava-recorregut-verd-groc-d": 272,
+      "costa-brava-recorregut-verd-groc-h": 272,
+      "costa-brava-recorregut-verd-blau-d": 254,
+      "costa-brava-recorregut-verd-blau-h": 254,
+      "costa-brava-recorregut-verd-vermell-d": 247,
+      "costa-brava-recorregut-verd-vermell-h": 247
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 312,
+      "costa-brava-recorregut-verd-blanc-h": 312,
+      "costa-brava-recorregut-verd-groc-d": 307,
+      "costa-brava-recorregut-verd-groc-h": 307,
+      "costa-brava-recorregut-verd-blau-d": 271,
+      "costa-brava-recorregut-verd-blau-h": 271,
+      "costa-brava-recorregut-verd-vermell-d": 261,
+      "costa-brava-recorregut-verd-vermell-h": 261
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 146,
+      "costa-brava-recorregut-verd-blanc-h": 146,
+      "costa-brava-recorregut-verd-groc-d": 117,
+      "costa-brava-recorregut-verd-groc-h": 117,
+      "costa-brava-recorregut-verd-blau-d": 114,
+      "costa-brava-recorregut-verd-blau-h": 114,
+      "costa-brava-recorregut-verd-vermell-d": 105,
+      "costa-brava-recorregut-verd-vermell-h": 105
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 440,
+      "costa-brava-recorregut-verd-blanc-h": 440,
+      "costa-brava-recorregut-verd-groc-d": 428,
+      "costa-brava-recorregut-verd-groc-h": 428,
+      "costa-brava-recorregut-verd-blau-d": 387,
+      "costa-brava-recorregut-verd-blau-h": 387,
+      "costa-brava-recorregut-verd-vermell-d": 362,
+      "costa-brava-recorregut-verd-vermell-h": 362
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 180,
+      "costa-brava-recorregut-verd-blanc-h": 180,
+      "costa-brava-recorregut-verd-groc-d": 175,
+      "costa-brava-recorregut-verd-groc-h": 175,
+      "costa-brava-recorregut-verd-blau-d": 163,
+      "costa-brava-recorregut-verd-blau-h": 163,
+      "costa-brava-recorregut-verd-vermell-d": 153,
+      "costa-brava-recorregut-verd-vermell-h": 153
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 419,
+      "costa-brava-recorregut-verd-blanc-h": 419,
+      "costa-brava-recorregut-verd-groc-d": 412,
+      "costa-brava-recorregut-verd-groc-h": 412,
+      "costa-brava-recorregut-verd-blau-d": 360,
+      "costa-brava-recorregut-verd-blau-h": 360,
+      "costa-brava-recorregut-verd-vermell-d": 344,
+      "costa-brava-recorregut-verd-vermell-h": 344
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 325,
+      "costa-brava-recorregut-verd-blanc-h": 325,
+      "costa-brava-recorregut-verd-groc-d": 316,
+      "costa-brava-recorregut-verd-groc-h": 316,
+      "costa-brava-recorregut-verd-blau-d": 290,
+      "costa-brava-recorregut-verd-blau-h": 290,
+      "costa-brava-recorregut-verd-vermell-d": 284,
+      "costa-brava-recorregut-verd-vermell-h": 284
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 122,
+      "costa-brava-recorregut-verd-blanc-h": 122,
+      "costa-brava-recorregut-verd-groc-d": 119,
+      "costa-brava-recorregut-verd-groc-h": 119,
+      "costa-brava-recorregut-verd-blau-d": 109,
+      "costa-brava-recorregut-verd-blau-h": 109,
+      "costa-brava-recorregut-verd-vermell-d": 106,
+      "costa-brava-recorregut-verd-vermell-h": 106
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 306,
+      "costa-brava-recorregut-verd-blanc-h": 306,
+      "costa-brava-recorregut-verd-groc-d": 300,
+      "costa-brava-recorregut-verd-groc-h": 300,
+      "costa-brava-recorregut-verd-blau-d": 263,
+      "costa-brava-recorregut-verd-blau-h": 263,
+      "costa-brava-recorregut-verd-vermell-d": 258,
+      "costa-brava-recorregut-verd-vermell-h": 258
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 365,
+      "costa-brava-recorregut-verd-blanc-h": 365,
+      "costa-brava-recorregut-verd-groc-d": 351,
+      "costa-brava-recorregut-verd-groc-h": 351,
+      "costa-brava-recorregut-verd-blau-d": 315,
+      "costa-brava-recorregut-verd-blau-h": 315,
+      "costa-brava-recorregut-verd-vermell-d": 302,
+      "costa-brava-recorregut-verd-vermell-h": 302
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 5,
+     "handicap": 10,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 455,
+      "costa-brava-recorregut-verd-blanc-h": 455,
+      "costa-brava-recorregut-verd-groc-d": 452,
+      "costa-brava-recorregut-verd-groc-h": 452,
+      "costa-brava-recorregut-verd-blau-d": 405,
+      "costa-brava-recorregut-verd-blau-h": 405,
+      "costa-brava-recorregut-verd-vermell-d": 384,
+      "costa-brava-recorregut-verd-vermell-h": 384
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 205,
+      "costa-brava-recorregut-verd-blanc-h": 205,
+      "costa-brava-recorregut-verd-groc-d": 198,
+      "costa-brava-recorregut-verd-groc-h": 198,
+      "costa-brava-recorregut-verd-blau-d": 185,
+      "costa-brava-recorregut-verd-blau-h": 185,
+      "costa-brava-recorregut-verd-vermell-d": 179,
+      "costa-brava-recorregut-verd-vermell-h": 179
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 18,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 462,
+      "costa-brava-recorregut-verd-blanc-h": 462,
+      "costa-brava-recorregut-verd-groc-d": 450,
+      "costa-brava-recorregut-verd-groc-h": 450,
+      "costa-brava-recorregut-verd-blau-d": 414,
+      "costa-brava-recorregut-verd-blau-h": 414,
+      "costa-brava-recorregut-verd-vermell-d": 406,
+      "costa-brava-recorregut-verd-vermell-h": 406
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 5,
+     "handicap": 6,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 508,
+      "costa-brava-recorregut-verd-blanc-h": 508,
+      "costa-brava-recorregut-verd-groc-d": 490,
+      "costa-brava-recorregut-verd-groc-h": 490,
+      "costa-brava-recorregut-verd-blau-d": 435,
+      "costa-brava-recorregut-verd-blau-h": 435,
+      "costa-brava-recorregut-verd-vermell-d": 428,
+      "costa-brava-recorregut-verd-vermell-h": 428
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 173,
+      "costa-brava-recorregut-verd-blanc-h": 173,
+      "costa-brava-recorregut-verd-groc-d": 166,
+      "costa-brava-recorregut-verd-groc-h": 166,
+      "costa-brava-recorregut-verd-blau-d": 149,
+      "costa-brava-recorregut-verd-blau-h": 149,
+      "costa-brava-recorregut-verd-vermell-d": 143,
+      "costa-brava-recorregut-verd-vermell-h": 143
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 383,
+      "costa-brava-recorregut-verd-blanc-h": 383,
+      "costa-brava-recorregut-verd-groc-d": 369,
+      "costa-brava-recorregut-verd-groc-h": 369,
+      "costa-brava-recorregut-verd-blau-d": 316,
+      "costa-brava-recorregut-verd-blau-h": 316,
+      "costa-brava-recorregut-verd-vermell-d": 308,
+      "costa-brava-recorregut-verd-vermell-h": 308
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 134,
+      "costa-brava-recorregut-verd-blanc-h": 134,
+      "costa-brava-recorregut-verd-groc-d": 128,
+      "costa-brava-recorregut-verd-groc-h": 128,
+      "costa-brava-recorregut-verd-blau-d": 117,
+      "costa-brava-recorregut-verd-blau-h": 117,
+      "costa-brava-recorregut-verd-vermell-d": 111,
+      "costa-brava-recorregut-verd-vermell-h": 111
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "costa-brava-recorregut-verd-blanc-d": 380,
+      "costa-brava-recorregut-verd-blanc-h": 380,
+      "costa-brava-recorregut-verd-groc-d": 372,
+      "costa-brava-recorregut-verd-groc-h": 372,
+      "costa-brava-recorregut-verd-blau-d": 327,
+      "costa-brava-recorregut-verd-blau-h": 327,
+      "costa-brava-recorregut-verd-vermell-d": 314,
+      "costa-brava-recorregut-verd-vermell-h": 314
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "costa-brava-recorregut-verd-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 76.2,
+     "slope": 135,
+     "par": 70,
+     "metres": 5591
+    },
+    {
+     "id": "costa-brava-recorregut-verd-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 70.0,
+     "slope": 132,
+     "par": 70,
+     "metres": 5591
+    },
+    {
+     "id": "costa-brava-recorregut-verd-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 74.8,
+     "slope": 132,
+     "par": 70,
+     "metres": 5422
+    },
+    {
+     "id": "costa-brava-recorregut-verd-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 69.1,
+     "slope": 130,
+     "par": 70,
+     "metres": 5422
+    },
+    {
+     "id": "costa-brava-recorregut-verd-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 71.5,
+     "slope": 127,
+     "par": 70,
+     "metres": 4874,
+     "handicapPerForat": [
+      7,
+      13,
+      17,
+      3,
+      9,
+      1,
+      5,
+      11,
+      15,
+      10,
+      16,
+      8,
+      14,
+      2,
+      12,
+      4,
+      18,
+      6
+     ]
+    },
+    {
+     "id": "costa-brava-recorregut-verd-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 66.4,
+     "slope": 118,
+     "par": 70,
+     "metres": 4874,
+     "handicapPerForat": [
+      7,
+      13,
+      17,
+      3,
+      9,
+      1,
+      5,
+      11,
+      15,
+      10,
+      16,
+      8,
+      14,
+      2,
+      12,
+      4,
+      18,
+      6
+     ]
+    },
+    {
+     "id": "costa-brava-recorregut-verd-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 70.4,
+     "slope": 126,
+     "par": 70,
+     "metres": 4695,
+     "handicapPerForat": [
+      7,
+      13,
+      17,
+      3,
+      9,
+      1,
+      5,
+      11,
+      15,
+      10,
+      16,
+      8,
+      14,
+      2,
+      12,
+      4,
+      18,
+      6
+     ]
+    },
+    {
+     "id": "costa-brava-recorregut-verd-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 65.4,
+     "slope": 116,
+     "par": 70,
+     "metres": 4695,
+     "handicapPerForat": [
+      7,
+      13,
+      17,
+      3,
+      9,
+      1,
+      5,
+      11,
+      15,
+      10,
+      16,
+      8,
+      14,
+      2,
+      12,
+      4,
+      18,
+      6
+     ]
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-costa-brava",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "costa-brava-recorregut-vermell",
+   "campId": "costa-brava",
+   "nom": "Recorregut Vermell",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 365,
+      "costa-brava-recorregut-vermell-groc-h": 351,
+      "costa-brava-recorregut-vermell-blau-d": 315,
+      "costa-brava-recorregut-vermell-blau-h": 315,
+      "costa-brava-recorregut-vermell-vermell-d": 302,
+      "costa-brava-recorregut-vermell-vermell-h": 302
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 5,
+     "handicap": 14,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 455,
+      "costa-brava-recorregut-vermell-groc-h": 452,
+      "costa-brava-recorregut-vermell-blau-d": 405,
+      "costa-brava-recorregut-vermell-blau-h": 405,
+      "costa-brava-recorregut-vermell-vermell-d": 384,
+      "costa-brava-recorregut-vermell-vermell-h": 384
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 205,
+      "costa-brava-recorregut-vermell-groc-h": 198,
+      "costa-brava-recorregut-vermell-blau-d": 185,
+      "costa-brava-recorregut-vermell-blau-h": 185,
+      "costa-brava-recorregut-vermell-vermell-d": 179,
+      "costa-brava-recorregut-vermell-vermell-h": 179
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 18,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 462,
+      "costa-brava-recorregut-vermell-groc-h": 450,
+      "costa-brava-recorregut-vermell-blau-d": 414,
+      "costa-brava-recorregut-vermell-blau-h": 414,
+      "costa-brava-recorregut-vermell-vermell-d": 406,
+      "costa-brava-recorregut-vermell-vermell-h": 406
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 5,
+     "handicap": 12,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 508,
+      "costa-brava-recorregut-vermell-groc-h": 490,
+      "costa-brava-recorregut-vermell-blau-d": 435,
+      "costa-brava-recorregut-vermell-blau-h": 435,
+      "costa-brava-recorregut-vermell-vermell-d": 428,
+      "costa-brava-recorregut-vermell-vermell-h": 428
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 173,
+      "costa-brava-recorregut-vermell-groc-h": 166,
+      "costa-brava-recorregut-vermell-blau-d": 149,
+      "costa-brava-recorregut-vermell-blau-h": 149,
+      "costa-brava-recorregut-vermell-vermell-d": 143,
+      "costa-brava-recorregut-vermell-vermell-h": 143
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 383,
+      "costa-brava-recorregut-vermell-groc-h": 369,
+      "costa-brava-recorregut-vermell-blau-d": 316,
+      "costa-brava-recorregut-vermell-blau-h": 316,
+      "costa-brava-recorregut-vermell-vermell-d": 308,
+      "costa-brava-recorregut-vermell-vermell-h": 308
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 317,
+      "costa-brava-recorregut-vermell-groc-h": 298,
+      "costa-brava-recorregut-vermell-blau-d": 270,
+      "costa-brava-recorregut-vermell-blau-h": 270,
+      "costa-brava-recorregut-vermell-vermell-d": 232,
+      "costa-brava-recorregut-vermell-vermell-h": 232
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 5,
+     "handicap": 2,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 482,
+      "costa-brava-recorregut-vermell-groc-h": 461,
+      "costa-brava-recorregut-vermell-blau-d": 426,
+      "costa-brava-recorregut-vermell-blau-h": 426,
+      "costa-brava-recorregut-vermell-vermell-d": 390,
+      "costa-brava-recorregut-vermell-vermell-h": 390
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 306,
+      "costa-brava-recorregut-vermell-groc-h": 303,
+      "costa-brava-recorregut-vermell-blau-d": 272,
+      "costa-brava-recorregut-vermell-blau-h": 272,
+      "costa-brava-recorregut-vermell-vermell-d": 251,
+      "costa-brava-recorregut-vermell-vermell-h": 251
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 289,
+      "costa-brava-recorregut-vermell-groc-h": 273,
+      "costa-brava-recorregut-vermell-blau-d": 220,
+      "costa-brava-recorregut-vermell-blau-h": 220,
+      "costa-brava-recorregut-vermell-vermell-d": 206,
+      "costa-brava-recorregut-vermell-vermell-h": 206
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 328,
+      "costa-brava-recorregut-vermell-groc-h": 303,
+      "costa-brava-recorregut-vermell-blau-d": 279,
+      "costa-brava-recorregut-vermell-blau-h": 279,
+      "costa-brava-recorregut-vermell-vermell-d": 230,
+      "costa-brava-recorregut-vermell-vermell-h": 230
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 155,
+      "costa-brava-recorregut-vermell-groc-h": 137,
+      "costa-brava-recorregut-vermell-blau-d": 128,
+      "costa-brava-recorregut-vermell-blau-h": 128,
+      "costa-brava-recorregut-vermell-vermell-d": 99,
+      "costa-brava-recorregut-vermell-vermell-h": 99
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 296,
+      "costa-brava-recorregut-vermell-groc-h": 273,
+      "costa-brava-recorregut-vermell-blau-d": 236,
+      "costa-brava-recorregut-vermell-blau-h": 236,
+      "costa-brava-recorregut-vermell-vermell-d": 216,
+      "costa-brava-recorregut-vermell-vermell-h": 216
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 5,
+     "handicap": 17,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 459,
+      "costa-brava-recorregut-vermell-groc-h": 438,
+      "costa-brava-recorregut-vermell-blau-d": 405,
+      "costa-brava-recorregut-vermell-blau-h": 405,
+      "costa-brava-recorregut-vermell-vermell-d": 370,
+      "costa-brava-recorregut-vermell-vermell-h": 370
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 269,
+      "costa-brava-recorregut-vermell-groc-h": 254,
+      "costa-brava-recorregut-vermell-blau-d": 226,
+      "costa-brava-recorregut-vermell-blau-h": 226,
+      "costa-brava-recorregut-vermell-vermell-d": 223,
+      "costa-brava-recorregut-vermell-vermell-h": 223
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 134,
+      "costa-brava-recorregut-vermell-groc-h": 128,
+      "costa-brava-recorregut-vermell-blau-d": 117,
+      "costa-brava-recorregut-vermell-blau-h": 117,
+      "costa-brava-recorregut-vermell-vermell-d": 111,
+      "costa-brava-recorregut-vermell-vermell-h": 111
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "costa-brava-recorregut-vermell-blanc-h": 380,
+      "costa-brava-recorregut-vermell-groc-h": 372,
+      "costa-brava-recorregut-vermell-blau-d": 327,
+      "costa-brava-recorregut-vermell-blau-h": 327,
+      "costa-brava-recorregut-vermell-vermell-d": 314,
+      "costa-brava-recorregut-vermell-vermell-h": 314
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "costa-brava-recorregut-vermell-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 72.2,
+     "slope": 144,
+     "par": 73,
+     "metres": 5966
+    },
+    {
+     "id": "costa-brava-recorregut-vermell-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.8,
+     "slope": 141,
+     "par": 73,
+     "metres": 5716
+    },
+    {
+     "id": "costa-brava-recorregut-vermell-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.0,
+     "slope": 132,
+     "par": 73,
+     "metres": 5125,
+     "handicapPerForat": [
+      5,
+      17,
+      3,
+      11,
+      1,
+      9,
+      13,
+      15,
+      7,
+      18,
+      14,
+      2,
+      10,
+      16,
+      12,
+      8,
+      6,
+      4
+     ]
+    },
+    {
+     "id": "costa-brava-recorregut-vermell-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.0,
+     "slope": 123,
+     "par": 73,
+     "metres": 5125,
+     "handicapPerForat": [
+      5,
+      17,
+      3,
+      11,
+      1,
+      9,
+      13,
+      15,
+      7,
+      18,
+      14,
+      2,
+      10,
+      16,
+      12,
+      8,
+      6,
+      4
+     ]
+    },
+    {
+     "id": "costa-brava-recorregut-vermell-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 71.0,
+     "slope": 128,
+     "par": 73,
+     "metres": 4792,
+     "handicapPerForat": [
+      5,
+      17,
+      3,
+      11,
+      1,
+      9,
+      13,
+      15,
+      7,
+      18,
+      14,
+      2,
+      10,
+      16,
+      12,
+      8,
+      6,
+      4
+     ]
+    },
+    {
+     "id": "costa-brava-recorregut-vermell-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.4,
+     "slope": 120,
+     "par": 73,
+     "metres": 4792,
+     "handicapPerForat": [
+      5,
+      17,
+      3,
+      11,
+      1,
+      9,
+      13,
+      15,
+      7,
+      18,
+      14,
+      2,
+      10,
+      16,
+      12,
+      8,
+      6,
+      4
+     ]
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-costa-brava",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "costa-brava-recorregut-groc",
+   "campId": "costa-brava",
+   "nom": "Recorregut Groc",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 306,
+      "costa-brava-recorregut-groc-groc-h": 303,
+      "costa-brava-recorregut-groc-blau-d": 272,
+      "costa-brava-recorregut-groc-blau-h": 272,
+      "costa-brava-recorregut-groc-vermell-d": 251,
+      "costa-brava-recorregut-groc-vermell-h": 251
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 289,
+      "costa-brava-recorregut-groc-groc-h": 273,
+      "costa-brava-recorregut-groc-blau-d": 220,
+      "costa-brava-recorregut-groc-blau-h": 220,
+      "costa-brava-recorregut-groc-vermell-d": 206,
+      "costa-brava-recorregut-groc-vermell-h": 206
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 328,
+      "costa-brava-recorregut-groc-groc-h": 303,
+      "costa-brava-recorregut-groc-blau-d": 279,
+      "costa-brava-recorregut-groc-blau-h": 279,
+      "costa-brava-recorregut-groc-vermell-d": 230,
+      "costa-brava-recorregut-groc-vermell-h": 230
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 155,
+      "costa-brava-recorregut-groc-groc-h": 137,
+      "costa-brava-recorregut-groc-blau-d": 128,
+      "costa-brava-recorregut-groc-blau-h": 128,
+      "costa-brava-recorregut-groc-vermell-d": 99,
+      "costa-brava-recorregut-groc-vermell-h": 99
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 296,
+      "costa-brava-recorregut-groc-groc-h": 273,
+      "costa-brava-recorregut-groc-blau-d": 236,
+      "costa-brava-recorregut-groc-blau-h": 236,
+      "costa-brava-recorregut-groc-vermell-d": 216,
+      "costa-brava-recorregut-groc-vermell-h": 216
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 5,
+     "handicap": 5,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 459,
+      "costa-brava-recorregut-groc-groc-h": 438,
+      "costa-brava-recorregut-groc-blau-d": 405,
+      "costa-brava-recorregut-groc-blau-h": 405,
+      "costa-brava-recorregut-groc-vermell-d": 370,
+      "costa-brava-recorregut-groc-vermell-h": 370
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 269,
+      "costa-brava-recorregut-groc-groc-h": 254,
+      "costa-brava-recorregut-groc-blau-d": 226,
+      "costa-brava-recorregut-groc-blau-h": 226,
+      "costa-brava-recorregut-groc-vermell-d": 223,
+      "costa-brava-recorregut-groc-vermell-h": 223
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 134,
+      "costa-brava-recorregut-groc-groc-h": 128,
+      "costa-brava-recorregut-groc-blau-d": 117,
+      "costa-brava-recorregut-groc-blau-h": 117,
+      "costa-brava-recorregut-groc-vermell-d": 111,
+      "costa-brava-recorregut-groc-vermell-h": 111
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 380,
+      "costa-brava-recorregut-groc-groc-h": 372,
+      "costa-brava-recorregut-groc-blau-d": 327,
+      "costa-brava-recorregut-groc-blau-h": 327,
+      "costa-brava-recorregut-groc-vermell-d": 314,
+      "costa-brava-recorregut-groc-vermell-h": 314
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 276,
+      "costa-brava-recorregut-groc-groc-h": 272,
+      "costa-brava-recorregut-groc-blau-d": 254,
+      "costa-brava-recorregut-groc-blau-h": 254,
+      "costa-brava-recorregut-groc-vermell-d": 247,
+      "costa-brava-recorregut-groc-vermell-h": 247
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 312,
+      "costa-brava-recorregut-groc-groc-h": 307,
+      "costa-brava-recorregut-groc-blau-d": 271,
+      "costa-brava-recorregut-groc-blau-h": 271,
+      "costa-brava-recorregut-groc-vermell-d": 261,
+      "costa-brava-recorregut-groc-vermell-h": 261
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 146,
+      "costa-brava-recorregut-groc-groc-h": 140,
+      "costa-brava-recorregut-groc-blau-d": 124,
+      "costa-brava-recorregut-groc-blau-h": 124,
+      "costa-brava-recorregut-groc-vermell-d": 120,
+      "costa-brava-recorregut-groc-vermell-h": 120
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 440,
+      "costa-brava-recorregut-groc-groc-h": 428,
+      "costa-brava-recorregut-groc-blau-d": 387,
+      "costa-brava-recorregut-groc-blau-h": 387,
+      "costa-brava-recorregut-groc-vermell-d": 362,
+      "costa-brava-recorregut-groc-vermell-h": 362
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 180,
+      "costa-brava-recorregut-groc-groc-h": 175,
+      "costa-brava-recorregut-groc-blau-d": 163,
+      "costa-brava-recorregut-groc-blau-h": 163,
+      "costa-brava-recorregut-groc-vermell-d": 153,
+      "costa-brava-recorregut-groc-vermell-h": 153
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 419,
+      "costa-brava-recorregut-groc-groc-h": 412,
+      "costa-brava-recorregut-groc-blau-d": 360,
+      "costa-brava-recorregut-groc-blau-h": 360,
+      "costa-brava-recorregut-groc-vermell-d": 344,
+      "costa-brava-recorregut-groc-vermell-h": 344
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 325,
+      "costa-brava-recorregut-groc-groc-h": 316,
+      "costa-brava-recorregut-groc-blau-d": 290,
+      "costa-brava-recorregut-groc-blau-h": 290,
+      "costa-brava-recorregut-groc-vermell-d": 284,
+      "costa-brava-recorregut-groc-vermell-h": 284
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 131,
+      "costa-brava-recorregut-groc-groc-h": 126,
+      "costa-brava-recorregut-groc-blau-d": 109,
+      "costa-brava-recorregut-groc-blau-h": 109,
+      "costa-brava-recorregut-groc-vermell-d": 106,
+      "costa-brava-recorregut-groc-vermell-h": 106
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "costa-brava-recorregut-groc-blanc-h": 306,
+      "costa-brava-recorregut-groc-groc-h": 300,
+      "costa-brava-recorregut-groc-blau-d": 263,
+      "costa-brava-recorregut-groc-blau-h": 263,
+      "costa-brava-recorregut-groc-vermell-d": 258,
+      "costa-brava-recorregut-groc-vermell-h": 258
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "costa-brava-recorregut-groc-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 68.5,
+     "slope": 132,
+     "par": 69,
+     "metres": 5151
+    },
+    {
+     "id": "costa-brava-recorregut-groc-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 66.1,
+     "slope": 117,
+     "par": 69,
+     "metres": 4957
+    },
+    {
+     "id": "costa-brava-recorregut-groc-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 68.9,
+     "slope": 124,
+     "par": 69,
+     "metres": 4431
+    },
+    {
+     "id": "costa-brava-recorregut-groc-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 69.1,
+     "slope": 124,
+     "par": 69,
+     "metres": 4431
+    },
+    {
+     "id": "costa-brava-recorregut-groc-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 67.5,
+     "slope": 122,
+     "par": 69,
+     "metres": 4155
+    },
+    {
+     "id": "costa-brava-recorregut-groc-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 65.3,
+     "slope": 114,
+     "par": 69,
+     "metres": 4155
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-costa-brava",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "costa-brava-recorregut-blau",
+   "campId": "costa-brava",
+   "nom": "Recorregut Blau",
+   "tipus": "golf",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 317,
+      "costa-brava-recorregut-blau-groc-h": 298,
+      "costa-brava-recorregut-blau-blau-d": 270,
+      "costa-brava-recorregut-blau-blau-h": 270,
+      "costa-brava-recorregut-blau-vermell-d": 232,
+      "costa-brava-recorregut-blau-vermell-h": 232
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 482,
+      "costa-brava-recorregut-blau-groc-h": 461,
+      "costa-brava-recorregut-blau-blau-d": 426,
+      "costa-brava-recorregut-blau-blau-h": 426,
+      "costa-brava-recorregut-blau-vermell-d": 390,
+      "costa-brava-recorregut-blau-vermell-h": 390
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 306,
+      "costa-brava-recorregut-blau-groc-h": 303,
+      "costa-brava-recorregut-blau-blau-d": 272,
+      "costa-brava-recorregut-blau-blau-h": 272,
+      "costa-brava-recorregut-blau-vermell-d": 251,
+      "costa-brava-recorregut-blau-vermell-h": 251
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 289,
+      "costa-brava-recorregut-blau-groc-h": 273,
+      "costa-brava-recorregut-blau-blau-d": 220,
+      "costa-brava-recorregut-blau-blau-h": 220,
+      "costa-brava-recorregut-blau-vermell-d": 206,
+      "costa-brava-recorregut-blau-vermell-h": 206
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 328,
+      "costa-brava-recorregut-blau-groc-h": 303,
+      "costa-brava-recorregut-blau-blau-d": 279,
+      "costa-brava-recorregut-blau-blau-h": 279,
+      "costa-brava-recorregut-blau-vermell-d": 230,
+      "costa-brava-recorregut-blau-vermell-h": 230
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 155,
+      "costa-brava-recorregut-blau-groc-h": 137,
+      "costa-brava-recorregut-blau-blau-d": 128,
+      "costa-brava-recorregut-blau-blau-h": 128,
+      "costa-brava-recorregut-blau-vermell-d": 99,
+      "costa-brava-recorregut-blau-vermell-h": 99
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 296,
+      "costa-brava-recorregut-blau-groc-h": 273,
+      "costa-brava-recorregut-blau-blau-d": 236,
+      "costa-brava-recorregut-blau-blau-h": 236,
+      "costa-brava-recorregut-blau-vermell-d": 216,
+      "costa-brava-recorregut-blau-vermell-h": 216
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 5,
+     "handicap": 17,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 459,
+      "costa-brava-recorregut-blau-groc-h": 438,
+      "costa-brava-recorregut-blau-blau-d": 405,
+      "costa-brava-recorregut-blau-blau-h": 405,
+      "costa-brava-recorregut-blau-vermell-d": 370,
+      "costa-brava-recorregut-blau-vermell-h": 370
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 269,
+      "costa-brava-recorregut-blau-groc-h": 254,
+      "costa-brava-recorregut-blau-blau-d": 226,
+      "costa-brava-recorregut-blau-blau-h": 226,
+      "costa-brava-recorregut-blau-vermell-d": 223,
+      "costa-brava-recorregut-blau-vermell-h": 223
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 317,
+      "costa-brava-recorregut-blau-groc-h": 298,
+      "costa-brava-recorregut-blau-blau-d": 270,
+      "costa-brava-recorregut-blau-blau-h": 270,
+      "costa-brava-recorregut-blau-vermell-d": 232,
+      "costa-brava-recorregut-blau-vermell-h": 232
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 482,
+      "costa-brava-recorregut-blau-groc-h": 461,
+      "costa-brava-recorregut-blau-blau-d": 426,
+      "costa-brava-recorregut-blau-blau-h": 426,
+      "costa-brava-recorregut-blau-vermell-d": 390,
+      "costa-brava-recorregut-blau-vermell-h": 390
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 306,
+      "costa-brava-recorregut-blau-groc-h": 303,
+      "costa-brava-recorregut-blau-blau-d": 272,
+      "costa-brava-recorregut-blau-blau-h": 272,
+      "costa-brava-recorregut-blau-vermell-d": 251,
+      "costa-brava-recorregut-blau-vermell-h": 251
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 289,
+      "costa-brava-recorregut-blau-groc-h": 273,
+      "costa-brava-recorregut-blau-blau-d": 220,
+      "costa-brava-recorregut-blau-blau-h": 220,
+      "costa-brava-recorregut-blau-vermell-d": 206,
+      "costa-brava-recorregut-blau-vermell-h": 206
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 328,
+      "costa-brava-recorregut-blau-groc-h": 303,
+      "costa-brava-recorregut-blau-blau-d": 279,
+      "costa-brava-recorregut-blau-blau-h": 279,
+      "costa-brava-recorregut-blau-vermell-d": 230,
+      "costa-brava-recorregut-blau-vermell-h": 230
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 155,
+      "costa-brava-recorregut-blau-groc-h": 137,
+      "costa-brava-recorregut-blau-blau-d": 128,
+      "costa-brava-recorregut-blau-blau-h": 128,
+      "costa-brava-recorregut-blau-vermell-d": 99,
+      "costa-brava-recorregut-blau-vermell-h": 99
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 296,
+      "costa-brava-recorregut-blau-groc-h": 273,
+      "costa-brava-recorregut-blau-blau-d": 236,
+      "costa-brava-recorregut-blau-blau-h": 236,
+      "costa-brava-recorregut-blau-vermell-d": 216,
+      "costa-brava-recorregut-blau-vermell-h": 216
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 5,
+     "handicap": 18,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 459,
+      "costa-brava-recorregut-blau-groc-h": 438,
+      "costa-brava-recorregut-blau-blau-d": 405,
+      "costa-brava-recorregut-blau-blau-h": 405,
+      "costa-brava-recorregut-blau-vermell-d": 370,
+      "costa-brava-recorregut-blau-vermell-h": 370
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "costa-brava-recorregut-blau-blanc-h": 269,
+      "costa-brava-recorregut-blau-groc-h": 254,
+      "costa-brava-recorregut-blau-blau-d": 226,
+      "costa-brava-recorregut-blau-blau-h": 226,
+      "costa-brava-recorregut-blau-vermell-d": 223,
+      "costa-brava-recorregut-blau-vermell-h": 223
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "costa-brava-recorregut-blau-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 71.9,
+     "slope": 145,
+     "par": 74,
+     "metres": 5802
+    },
+    {
+     "id": "costa-brava-recorregut-blau-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.4,
+     "slope": 144,
+     "par": 74,
+     "metres": 5480
+    },
+    {
+     "id": "costa-brava-recorregut-blau-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 72.9,
+     "slope": 131,
+     "par": 74,
+     "metres": 4924,
+     "handicapPerForat": [
+      13,
+      3,
+      17,
+      11,
+      1,
+      7,
+      15,
+      9,
+      5,
+      14,
+      4,
+      18,
+      12,
+      2,
+      8,
+      16,
+      10,
+      6
+     ]
+    },
+    {
+     "id": "costa-brava-recorregut-blau-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 67.8,
+     "slope": 129,
+     "par": 74,
+     "metres": 4924,
+     "handicapPerForat": [
+      13,
+      3,
+      17,
+      11,
+      1,
+      7,
+      15,
+      9,
+      5,
+      14,
+      4,
+      18,
+      12,
+      2,
+      8,
+      16,
+      10,
+      6
+     ]
+    },
+    {
+     "id": "costa-brava-recorregut-blau-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 69.7,
+     "slope": 125,
+     "par": 74,
+     "metres": 4434,
+     "handicapPerForat": [
+      13,
+      3,
+      17,
+      11,
+      1,
+      7,
+      15,
+      9,
+      5,
+      14,
+      4,
+      18,
+      12,
+      2,
+      8,
+      16,
+      10,
+      6
+     ]
+    },
+    {
+     "id": "costa-brava-recorregut-blau-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 65.4,
+     "slope": 112,
+     "par": 74,
+     "metres": 4434,
+     "handicapPerForat": [
+      13,
+      3,
+      17,
+      11,
+      1,
+      7,
+      15,
+      9,
+      5,
+      14,
+      4,
+      18,
+      12,
+      2,
+      8,
+      16,
+      10,
+      6
+     ]
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-costa-brava",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": true,
+  "posicions": false
+ }
+}

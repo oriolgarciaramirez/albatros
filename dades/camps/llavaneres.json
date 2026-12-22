@@ -1,0 +1,1456 @@
+{
+ "id": "llavaneres",
+ "nom": "Club de Golf Llavaneres",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Sant Andreu de Llavaneres",
+ "provincia": "Barcelona",
+ "adreca": "Camí del Golf 49-51. 08392 Sant Andreu de Llavaneres",
+ "lat": 41.564636,
+ "lng": 2.484937,
+ "telefon": "937 926 227",
+ "correu": "club@golfllavaneras.com",
+ "web": "https://golfllavaneras.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/llavaneras-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/llavaneras-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/llavaneras-club-de-golf",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-de-llavaneras",
+  "https://www.catgolf.com/ca/camps/llavaneras-club-de-golf",
+  "https://www.openstreetmap.org/way/172545406"
+ ],
+ "recorreguts": [
+  {
+   "id": "llavaneres-llavaneres",
+   "campId": "llavaneres",
+   "nom": "Llavaneres",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 250,
+      "llavaneres-llavaneres-blanc-h": 250,
+      "llavaneres-llavaneres-groc-d": 240,
+      "llavaneres-llavaneres-groc-h": 240,
+      "llavaneres-llavaneres-blau-d": 230,
+      "llavaneres-llavaneres-blau-h": 230,
+      "llavaneres-llavaneres-vermell-d": 220,
+      "llavaneres-llavaneres-vermell-h": 220
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.563848,
+       "lng": 2.487213
+      },
+      "entrada": {
+       "lat": 41.563387,
+       "lng": 2.484618
+      },
+      "centre": {
+       "lat": 41.563348,
+       "lng": 2.48448
+      },
+      "fons": {
+       "lat": 41.563313,
+       "lng": 2.484358
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.564068,
+        "lng": 2.486503
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563443,
+        "lng": 2.485255
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563338,
+        "lng": 2.484747
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563459,
+        "lng": 2.484597
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563519,
+        "lng": 2.484243
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 147,
+      "llavaneres-llavaneres-blanc-h": 147,
+      "llavaneres-llavaneres-groc-d": 134,
+      "llavaneres-llavaneres-groc-h": 134,
+      "llavaneres-llavaneres-blau-d": 125,
+      "llavaneres-llavaneres-blau-h": 125,
+      "llavaneres-llavaneres-vermell-d": 109,
+      "llavaneres-llavaneres-vermell-h": 109
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.563791,
+       "lng": 2.483836
+      },
+      "entrada": {
+       "lat": 41.562708,
+       "lng": 2.483101
+      },
+      "centre": {
+       "lat": 41.562623,
+       "lng": 2.483052
+      },
+      "fons": {
+       "lat": 41.562537,
+       "lng": 2.483002
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.563901,
+        "lng": 2.48401
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563574,
+        "lng": 2.484106
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563484,
+        "lng": 2.484025
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563519,
+        "lng": 2.484243
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563169,
+        "lng": 2.482951
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562789,
+        "lng": 2.483179
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562618,
+        "lng": 2.483237
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.5626,
+        "lng": 2.482911
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 504,
+      "llavaneres-llavaneres-blanc-h": 504,
+      "llavaneres-llavaneres-groc-d": 487,
+      "llavaneres-llavaneres-groc-h": 487,
+      "llavaneres-llavaneres-blau-d": 435,
+      "llavaneres-llavaneres-blau-h": 435,
+      "llavaneres-llavaneres-vermell-d": 425,
+      "llavaneres-llavaneres-vermell-h": 425
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.562375,
+       "lng": 2.482998
+      },
+      "entrada": {
+       "lat": 41.563695,
+       "lng": 2.488388
+      },
+      "centre": {
+       "lat": 41.563713,
+       "lng": 2.488536
+      },
+      "fons": {
+       "lat": 41.563729,
+       "lng": 2.488671
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.562174,
+        "lng": 2.483061
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.5626,
+        "lng": 2.482911
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562618,
+        "lng": 2.483237
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562789,
+        "lng": 2.483179
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563174,
+        "lng": 2.484059
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563338,
+        "lng": 2.484747
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562944,
+        "lng": 2.485243
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563443,
+        "lng": 2.485255
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563558,
+        "lng": 2.488327
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563826,
+        "lng": 2.488372
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563595,
+        "lng": 2.488626
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563766,
+        "lng": 2.488726
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 319,
+      "llavaneres-llavaneres-blanc-h": 319,
+      "llavaneres-llavaneres-groc-d": 310,
+      "llavaneres-llavaneres-groc-h": 310,
+      "llavaneres-llavaneres-blau-d": 305,
+      "llavaneres-llavaneres-blau-h": 305,
+      "llavaneres-llavaneres-vermell-d": 286,
+      "llavaneres-llavaneres-vermell-h": 286
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.563437,
+       "lng": 2.488564
+      },
+      "entrada": {
+       "lat": 41.562859,
+       "lng": 2.485432
+      },
+      "centre": {
+       "lat": 41.56283,
+       "lng": 2.485261
+      },
+      "fons": {
+       "lat": 41.5628,
+       "lng": 2.485089
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.563358,
+        "lng": 2.488417
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563595,
+        "lng": 2.488626
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563558,
+        "lng": 2.488327
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562785,
+        "lng": 2.486734
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562419,
+        "lng": 2.486845
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562408,
+        "lng": 2.486728
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562424,
+        "lng": 2.48658
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562455,
+        "lng": 2.485836
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562713,
+        "lng": 2.485619
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562697,
+        "lng": 2.485363
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562944,
+        "lng": 2.485243
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 182,
+      "llavaneres-llavaneres-blanc-h": 182,
+      "llavaneres-llavaneres-groc-d": 166,
+      "llavaneres-llavaneres-groc-h": 166,
+      "llavaneres-llavaneres-blau-d": 156,
+      "llavaneres-llavaneres-blau-h": 156,
+      "llavaneres-llavaneres-vermell-d": 150,
+      "llavaneres-llavaneres-vermell-h": 150
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.562796,
+       "lng": 2.484909
+      },
+      "entrada": {
+       "lat": 41.562059,
+       "lng": 2.483178
+      },
+      "centre": {
+       "lat": 41.562039,
+       "lng": 2.48303
+      },
+      "fons": {
+       "lat": 41.562019,
+       "lng": 2.482887
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.562944,
+        "lng": 2.485243
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562559,
+        "lng": 2.48468
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562174,
+        "lng": 2.483061
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561939,
+        "lng": 2.48316
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 304,
+      "llavaneres-llavaneres-blanc-h": 304,
+      "llavaneres-llavaneres-groc-d": 295,
+      "llavaneres-llavaneres-groc-h": 295,
+      "llavaneres-llavaneres-blau-d": 268,
+      "llavaneres-llavaneres-blau-h": 268,
+      "llavaneres-llavaneres-vermell-d": 258,
+      "llavaneres-llavaneres-vermell-h": 258
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.561506,
+       "lng": 2.482931
+      },
+      "entrada": {
+       "lat": 41.562324,
+       "lng": 2.485952
+      },
+      "centre": {
+       "lat": 41.562287,
+       "lng": 2.486099
+      },
+      "fons": {
+       "lat": 41.562246,
+       "lng": 2.486259
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.561939,
+        "lng": 2.48316
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.5617,
+        "lng": 2.483682
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561846,
+        "lng": 2.484051
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562559,
+        "lng": 2.48468
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.56231,
+        "lng": 2.485545
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562697,
+        "lng": 2.485363
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562713,
+        "lng": 2.485619
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562265,
+        "lng": 2.485895
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562455,
+        "lng": 2.485836
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 452,
+      "llavaneres-llavaneres-blanc-h": 452,
+      "llavaneres-llavaneres-groc-d": 440,
+      "llavaneres-llavaneres-groc-h": 440,
+      "llavaneres-llavaneres-blau-d": 409,
+      "llavaneres-llavaneres-blau-h": 409,
+      "llavaneres-llavaneres-vermell-d": 390,
+      "llavaneres-llavaneres-vermell-h": 390
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.56211,
+       "lng": 2.485316
+      },
+      "entrada": {
+       "lat": 41.559764,
+       "lng": 2.481969
+      },
+      "centre": {
+       "lat": 41.559679,
+       "lng": 2.481818
+      },
+      "fons": {
+       "lat": 41.559603,
+       "lng": 2.481685
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.56231,
+        "lng": 2.485545
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561804,
+        "lng": 2.48507
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561736,
+        "lng": 2.484785
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561846,
+        "lng": 2.484051
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.5617,
+        "lng": 2.483682
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561348,
+        "lng": 2.483786
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560606,
+        "lng": 2.483203
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560764,
+        "lng": 2.482726
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.56061,
+        "lng": 2.482523
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560461,
+        "lng": 2.482455
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560054,
+        "lng": 2.482848
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.559698,
+        "lng": 2.482081
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.559831,
+        "lng": 2.481882
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.55997,
+        "lng": 2.481658
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.559445,
+        "lng": 2.481925
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.559704,
+        "lng": 2.481579
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 137,
+      "llavaneres-llavaneres-blanc-h": 137,
+      "llavaneres-llavaneres-groc-d": 125,
+      "llavaneres-llavaneres-groc-h": 125,
+      "llavaneres-llavaneres-blau-d": 114,
+      "llavaneres-llavaneres-blau-h": 114,
+      "llavaneres-llavaneres-vermell-d": 93,
+      "llavaneres-llavaneres-vermell-h": 93
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.559517,
+       "lng": 2.482161
+      },
+      "entrada": {
+       "lat": 41.559904,
+       "lng": 2.483379
+      },
+      "centre": {
+       "lat": 41.559968,
+       "lng": 2.483479
+      },
+      "fons": {
+       "lat": 41.560027,
+       "lng": 2.483571
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.559419,
+        "lng": 2.481947
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.559698,
+        "lng": 2.482081
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.559692,
+        "lng": 2.483115
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560008,
+        "lng": 2.483222
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.559802,
+        "lng": 2.483519
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.559976,
+        "lng": 2.483657
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 11,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 302,
+      "llavaneres-llavaneres-blanc-h": 302,
+      "llavaneres-llavaneres-groc-d": 284,
+      "llavaneres-llavaneres-groc-h": 284,
+      "llavaneres-llavaneres-blau-d": 277,
+      "llavaneres-llavaneres-blau-h": 277,
+      "llavaneres-llavaneres-vermell-d": 267,
+      "llavaneres-llavaneres-vermell-h": 267
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.560358,
+       "lng": 2.483292
+      },
+      "entrada": {
+       "lat": 41.561831,
+       "lng": 2.485791
+      },
+      "centre": {
+       "lat": 41.561915,
+       "lng": 2.48588
+      },
+      "fons": {
+       "lat": 41.561976,
+       "lng": 2.485944
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.560321,
+        "lng": 2.483617
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560606,
+        "lng": 2.483203
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560461,
+        "lng": 2.483748
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561095,
+        "lng": 2.484575
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561218,
+        "lng": 2.484728
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.56142,
+        "lng": 2.48498
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561736,
+        "lng": 2.484785
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561804,
+        "lng": 2.48507
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561875,
+        "lng": 2.485657
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561759,
+        "lng": 2.485888
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 286,
+      "llavaneres-llavaneres-blanc-h": 286,
+      "llavaneres-llavaneres-groc-d": 268,
+      "llavaneres-llavaneres-groc-h": 268,
+      "llavaneres-llavaneres-blau-d": 259,
+      "llavaneres-llavaneres-blau-h": 259,
+      "llavaneres-llavaneres-vermell-d": 239,
+      "llavaneres-llavaneres-vermell-h": 239
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.561877,
+       "lng": 2.486415
+      },
+      "entrada": {
+       "lat": 41.560412,
+       "lng": 2.483868
+      },
+      "centre": {
+       "lat": 41.560304,
+       "lng": 2.483815
+      },
+      "fons": {
+       "lat": 41.560215,
+       "lng": 2.483772
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.561759,
+        "lng": 2.485888
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.56142,
+        "lng": 2.48498
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561218,
+        "lng": 2.484728
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561095,
+        "lng": 2.484575
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560653,
+        "lng": 2.48447
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.56039,
+        "lng": 2.484007
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560461,
+        "lng": 2.483748
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560321,
+        "lng": 2.483617
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 285,
+      "llavaneres-llavaneres-blanc-h": 285,
+      "llavaneres-llavaneres-groc-d": 270,
+      "llavaneres-llavaneres-groc-h": 270,
+      "llavaneres-llavaneres-blau-d": 255,
+      "llavaneres-llavaneres-blau-h": 255,
+      "llavaneres-llavaneres-vermell-d": 236,
+      "llavaneres-llavaneres-vermell-h": 236
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.559408,
+       "lng": 2.482595
+      },
+      "entrada": {
+       "lat": 41.558935,
+       "lng": 2.479618
+      },
+      "centre": {
+       "lat": 41.558917,
+       "lng": 2.479481
+      },
+      "fons": {
+       "lat": 41.558898,
+       "lng": 2.479342
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.559378,
+        "lng": 2.481949
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.559157,
+        "lng": 2.480442
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.558866,
+        "lng": 2.479797
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.558994,
+        "lng": 2.479695
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.558944,
+        "lng": 2.479249
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 331,
+      "llavaneres-llavaneres-blanc-h": 331,
+      "llavaneres-llavaneres-groc-d": 318,
+      "llavaneres-llavaneres-groc-h": 318,
+      "llavaneres-llavaneres-blau-d": 303,
+      "llavaneres-llavaneres-blau-h": 303,
+      "llavaneres-llavaneres-vermell-d": 294,
+      "llavaneres-llavaneres-vermell-h": 294
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.558674,
+       "lng": 2.47911
+      },
+      "entrada": {
+       "lat": 41.561024,
+       "lng": 2.477299
+      },
+      "centre": {
+       "lat": 41.561159,
+       "lng": 2.477236
+      },
+      "fons": {
+       "lat": 41.561298,
+       "lng": 2.47717
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.558944,
+        "lng": 2.479249
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560224,
+        "lng": 2.477487
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561019,
+        "lng": 2.47744
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561229,
+        "lng": 2.477394
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561213,
+        "lng": 2.477015
+       }
+      ]
+     }
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 274,
+      "llavaneres-llavaneres-blanc-h": 274,
+      "llavaneres-llavaneres-groc-d": 265,
+      "llavaneres-llavaneres-groc-h": 265,
+      "llavaneres-llavaneres-blau-d": 243,
+      "llavaneres-llavaneres-blau-h": 243,
+      "llavaneres-llavaneres-vermell-d": 237,
+      "llavaneres-llavaneres-vermell-h": 237
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.561423,
+       "lng": 2.477671
+      },
+      "entrada": {
+       "lat": 41.559374,
+       "lng": 2.479078
+      },
+      "centre": {
+       "lat": 41.559353,
+       "lng": 2.479173
+      },
+      "fons": {
+       "lat": 41.559334,
+       "lng": 2.479258
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.561229,
+        "lng": 2.477394
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561019,
+        "lng": 2.47744
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.559764,
+        "lng": 2.478968
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.559343,
+        "lng": 2.479356
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 304,
+      "llavaneres-llavaneres-blanc-h": 304,
+      "llavaneres-llavaneres-groc-d": 280,
+      "llavaneres-llavaneres-groc-h": 280,
+      "llavaneres-llavaneres-blau-d": 280,
+      "llavaneres-llavaneres-blau-h": 280,
+      "llavaneres-llavaneres-vermell-d": 260,
+      "llavaneres-llavaneres-vermell-h": 260
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.559142,
+       "lng": 2.479695
+      },
+      "entrada": {
+       "lat": 41.560702,
+       "lng": 2.482466
+      },
+      "centre": {
+       "lat": 41.56078,
+       "lng": 2.482545
+      },
+      "fons": {
+       "lat": 41.560852,
+       "lng": 2.482619
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.558994,
+        "lng": 2.479695
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.558866,
+        "lng": 2.479797
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.559157,
+        "lng": 2.480442
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.559346,
+        "lng": 2.480792
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.55997,
+        "lng": 2.481658
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560461,
+        "lng": 2.482455
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.56061,
+        "lng": 2.482523
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.560764,
+        "lng": 2.482726
+       }
+      ]
+     }
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 117,
+      "llavaneres-llavaneres-blanc-h": 117,
+      "llavaneres-llavaneres-groc-d": 105,
+      "llavaneres-llavaneres-groc-h": 105,
+      "llavaneres-llavaneres-blau-d": 93,
+      "llavaneres-llavaneres-blau-h": 93,
+      "llavaneres-llavaneres-vermell-d": 73,
+      "llavaneres-llavaneres-vermell-h": 73
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.561059,
+       "lng": 2.482672
+      },
+      "entrada": {
+       "lat": 41.561468,
+       "lng": 2.481756
+      },
+      "centre": {
+       "lat": 41.561514,
+       "lng": 2.481657
+      },
+      "fons": {
+       "lat": 41.561561,
+       "lng": 2.481555
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.560764,
+        "lng": 2.482726
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561285,
+        "lng": 2.481868
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561464,
+        "lng": 2.481881
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.561582,
+        "lng": 2.481829
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 6,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 441,
+      "llavaneres-llavaneres-blanc-h": 441,
+      "llavaneres-llavaneres-groc-d": 429,
+      "llavaneres-llavaneres-groc-h": 429,
+      "llavaneres-llavaneres-blau-d": 404,
+      "llavaneres-llavaneres-blau-h": 404,
+      "llavaneres-llavaneres-vermell-d": 379,
+      "llavaneres-llavaneres-vermell-h": 379
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.561306,
+       "lng": 2.48267
+      },
+      "entrada": {
+       "lat": 41.564793,
+       "lng": 2.483778
+      },
+      "centre": {
+       "lat": 41.564859,
+       "lng": 2.483869
+      },
+      "fons": {
+       "lat": 41.564918,
+       "lng": 2.48395
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.561464,
+        "lng": 2.481881
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.562811,
+        "lng": 2.482632
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563103,
+        "lng": 2.48227
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563169,
+        "lng": 2.482951
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.564688,
+        "lng": 2.48382
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.564738,
+        "lng": 2.48365
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.564758,
+        "lng": 2.484032
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.564873,
+        "lng": 2.483713
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 258,
+      "llavaneres-llavaneres-blanc-h": 258,
+      "llavaneres-llavaneres-groc-d": 245,
+      "llavaneres-llavaneres-groc-h": 245,
+      "llavaneres-llavaneres-blau-d": 230,
+      "llavaneres-llavaneres-blau-h": 230,
+      "llavaneres-llavaneres-vermell-d": 225,
+      "llavaneres-llavaneres-vermell-h": 225
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.565584,
+       "lng": 2.484113
+      },
+      "entrada": {
+       "lat": 41.563463,
+       "lng": 2.484141
+      },
+      "centre": {
+       "lat": 41.563339,
+       "lng": 2.484108
+      },
+      "fons": {
+       "lat": 41.56323,
+       "lng": 2.48408
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.564758,
+        "lng": 2.484032
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.564688,
+        "lng": 2.48382
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563901,
+        "lng": 2.48401
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563574,
+        "lng": 2.484106
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563519,
+        "lng": 2.484243
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563484,
+        "lng": 2.484025
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563459,
+        "lng": 2.484597
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563174,
+        "lng": 2.484059
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "llavaneres-llavaneres-blanc-d": 131,
+      "llavaneres-llavaneres-blanc-h": 131,
+      "llavaneres-llavaneres-groc-d": 126,
+      "llavaneres-llavaneres-groc-h": 126,
+      "llavaneres-llavaneres-blau-d": 121,
+      "llavaneres-llavaneres-blau-h": 121,
+      "llavaneres-llavaneres-vermell-d": 121,
+      "llavaneres-llavaneres-vermell-h": 121
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.563635,
+       "lng": 2.484519
+      },
+      "entrada": {
+       "lat": 41.563976,
+       "lng": 2.4857
+      },
+      "centre": {
+       "lat": 41.564063,
+       "lng": 2.485869
+      },
+      "fons": {
+       "lat": 41.564144,
+       "lng": 2.486028
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.563459,
+        "lng": 2.484597
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.563519,
+        "lng": 2.484243
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.564137,
+        "lng": 2.485785
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "llavaneres-llavaneres-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 73.1,
+     "slope": 134,
+     "par": 70,
+     "metres": 5024
+    },
+    {
+     "id": "llavaneres-llavaneres-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 68.1,
+     "slope": 133,
+     "par": 70,
+     "metres": 5024
+    },
+    {
+     "id": "llavaneres-llavaneres-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 71.5,
+     "slope": 131,
+     "par": 70,
+     "metres": 4787
+    },
+    {
+     "id": "llavaneres-llavaneres-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 66.8,
+     "slope": 130,
+     "par": 70,
+     "metres": 4787
+    },
+    {
+     "id": "llavaneres-llavaneres-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 69.5,
+     "slope": 129,
+     "par": 70,
+     "metres": 4507
+    },
+    {
+     "id": "llavaneres-llavaneres-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 65.6,
+     "slope": 123,
+     "par": 70,
+     "metres": 4507
+    },
+    {
+     "id": "llavaneres-llavaneres-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 67.9,
+     "slope": 124,
+     "par": 70,
+     "metres": 4262
+    },
+    {
+     "id": "llavaneres-llavaneres-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 64.3,
+     "slope": 118,
+     "par": 70,
+     "metres": 4262
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-de-llavaneras",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/way/172545406"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": true
+ }
+}

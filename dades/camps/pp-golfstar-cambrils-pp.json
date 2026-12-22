@@ -1,0 +1,63 @@
+{
+ "id": "pp-golfstar-cambrils-pp",
+ "nom": "GolfStar Cambrils Pitch & Putt",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 9,
+ "municipi": "Cambrils",
+ "provincia": "Tarragona",
+ "adreca": "Av. Vilafortuny, 134, 43850 Cambrils",
+ "lat": 41.088306,
+ "lng": 1.091083,
+ "telefon": "977 13 20 11",
+ "correu": "hola@golfstarcambrils.com",
+ "web": "https://golfstarcambrils.se/",
+ "enllacReserva": null,
+ "horaris": {
+  "text": "Casa club: cada dia de 8:00 a 18:15. Camp de pràctiques: cada dia de 8:00 a 19:00.",
+  "font": "https://golfstarcambrils.se/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#225",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#225",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#225",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://golfstarcambrils.se/",
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#225"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": true,
+  "posicions": false
+ }
+}

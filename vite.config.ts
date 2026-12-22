@@ -1,0 +1,53 @@
+import { readFileSync } from 'node:fs';
+import react from '@vitejs/plugin-react';
+import { defineConfig, type Plugin } from 'vite';
+import { VitePWA } from 'vite-plugin-pwa';
+
+const { version } = JSON.parse(readFileSync('package.json', 'utf8'));
+// GitHub Pages serveix a /<repositori>/. El flux de desplegament passa BASE; en local és l'arrel.
+const base = process.env.BASE ?? '/';
+
+/** Pantalles d'arrencada d'iOS: mides en punts i densitat dels iPhone actuals */
+const IPHONES: [number, number, number][] = [[375, 667, 2], [375, 812, 3], [390, 844, 3], [393, 852, 3], [402, 874, 3], [414, 896, 2], [414, 896, 3], [420, 912, 3], [428, 926, 3], [430, 932, 3], [440, 956, 3]];
+const arrencada = (): Plugin => ({
+  name: 'arrencada',
+  transformIndexHtml: (html) => html.replace('<!--ARRENCADA-->', IPHONES.map(([w, h, d]) => `<link rel="apple-touch-startup-image" media="screen and (device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${d}) and (orientation: portrait)" href="${base}arrencada/${w * d}x${h * d}.png" />`).join('\n    ')),
+});
+
+export default defineConfig({
+  base,
+  define: { __VERSIO__: JSON.stringify(version) },
+  worker: { format: 'es' },
+  build: { target: 'safari16.4', chunkSizeWarningLimit: 1300 },
+  plugins: [
+    react(),
+    arrencada(),
+    VitePWA({
+      registerType: 'prompt',
+      injectRegister: null,
+      includeAssets: ['icona.svg', 'apple-touch-icon.png', 'icona-192.png'],
+      manifest: {
+        id: base, name: 'Albatros', short_name: 'Albatros', description: 'Targeta, camps i estadístiques de golf i pitch and putt de Catalunya.',
+        lang: 'ca', dir: 'ltr', start_url: base, scope: base, display: 'standalone', orientation: 'portrait',
+        background_color: '#0b3d25', theme_color: '#f1f3ef', categories: ['sports'],
+        icons: [
+          { src: 'icona-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icona-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icona-mascara-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'icona-*.png'],
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        navigateFallback: `${base}index.html`,
+        cleanupOutdatedCaches: true,
+        runtimeCaching: [{
+          // Només els mosaics que l'usuari ja ha vist. Cap descàrrega en massa.
+          urlPattern: /^https:\/\/geoserveis\.icgc\.cat\/servei\/catalunya\/mapa-base\/wmts\/.*\.png$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'mapes-icgc', expiration: { maxEntries: 1200, maxAgeSeconds: 90 * 86400, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+        }],
+      },
+    }),
+  ],
+});

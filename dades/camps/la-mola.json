@@ -1,0 +1,57 @@
+{
+ "id": "la-mola",
+ "nom": "Camp de Golf Municipal de Matadepera (La Mola)",
+ "tipus": "golf",
+ "nombreForats": 9,
+ "municipi": "Matadepera",
+ "provincia": "Barcelona",
+ "adreca": "Pompeu Fabra, s/n, 08230 Matadepera",
+ "lat": 41.599931,
+ "lng": 2.033978,
+ "telefon": null,
+ "correu": null,
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "no_verificat",
+ "estatNota": "L'Ajuntament de Matadepera va aprovar tancar-lo. No hem pogut confirmar si encara s'hi juga.",
+ "afiliacio": [],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/relation/7117935",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.openstreetmap.org/relation/7117935",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.3cat.cat/3catinfo/lajuntament-de-matadepera-aprova-tancar-el-camp-de-golf-municipal-amb-una-ajustada-votacio/noticia/3333051/",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.3cat.cat/3catinfo/lajuntament-de-matadepera-aprova-tancar-el-camp-de-golf-municipal-amb-una-ajustada-votacio/noticia/3333051/",
+  "https://www.openstreetmap.org/relation/7117935"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

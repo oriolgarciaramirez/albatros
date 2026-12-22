@@ -1,0 +1,782 @@
+{
+ "id": "castelltercol",
+ "nom": "Club de Golf Castellterçol",
+ "tipus": "golf",
+ "nombreForats": 9,
+ "municipi": "Castellterçol",
+ "provincia": "Barcelona",
+ "adreca": "Masia Les Comes. 08193 Castellterçol",
+ "lat": 41.754,
+ "lng": 2.126,
+ "telefon": "618 564 583",
+ "correu": "golfcastell@gmail.com",
+ "web": "http://golfcastell.blogspot.com.es/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": null,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "http://golfcastell.blogspot.com/",
+   "verificat": "2026-12-22",
+   "id": "castelltercol-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": null,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 20,
+   "nota": null,
+   "font": "http://golfcastell.blogspot.com/",
+   "verificat": "2026-12-22",
+   "id": "castelltercol-1"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/castelltercol-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/castelltercol-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/castelltercol-club-de-golf",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "http://golfcastell.blogspot.com/",
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-castelltercol",
+  "https://www.catgolf.com/ca/camps/castelltercol-club-de-golf",
+  "https://www.openstreetmap.org/relation/7146763"
+ ],
+ "recorreguts": [
+  {
+   "id": "castelltercol-castelltercol",
+   "campId": "castelltercol",
+   "nom": "Castellterçol",
+   "tipus": "golf",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 238,
+      "castelltercol-castelltercol-groc-h": 238,
+      "castelltercol-castelltercol-vermell-d": 203,
+      "castelltercol-castelltercol-vermell-h": 203
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.756109,
+       "lng": 2.128527
+      },
+      "entrada": {
+       "lat": 41.757461,
+       "lng": 2.12659
+      },
+      "centre": {
+       "lat": 41.757518,
+       "lng": 2.126554
+      },
+      "fons": {
+       "lat": 41.75758,
+       "lng": 2.126514
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.756015,
+        "lng": 2.128202
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.757369,
+        "lng": 2.126562
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 147,
+      "castelltercol-castelltercol-groc-h": 147,
+      "castelltercol-castelltercol-vermell-d": 127,
+      "castelltercol-castelltercol-vermell-h": 127
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.757184,
+       "lng": 2.126308
+      },
+      "entrada": {
+       "lat": 41.758084,
+       "lng": 2.125204
+      },
+      "centre": {
+       "lat": 41.758139,
+       "lng": 2.125135
+      },
+      "fons": {
+       "lat": 41.758193,
+       "lng": 2.125069
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.757369,
+        "lng": 2.126562
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.757997,
+        "lng": 2.125187
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 140,
+      "castelltercol-castelltercol-groc-h": 140,
+      "castelltercol-castelltercol-vermell-d": 136,
+      "castelltercol-castelltercol-vermell-h": 136
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.757313,
+       "lng": 2.125312
+      },
+      "entrada": {
+       "lat": 41.758235,
+       "lng": 2.124334
+      },
+      "centre": {
+       "lat": 41.758301,
+       "lng": 2.124264
+      },
+      "fons": {
+       "lat": 41.758356,
+       "lng": 2.124206
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 238,
+      "castelltercol-castelltercol-groc-h": 238,
+      "castelltercol-castelltercol-vermell-d": 211,
+      "castelltercol-castelltercol-vermell-h": 211
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.758205,
+       "lng": 2.123816
+      },
+      "entrada": {
+       "lat": 41.756465,
+       "lng": 2.125265
+      },
+      "centre": {
+       "lat": 41.756405,
+       "lng": 2.125289
+      },
+      "fons": {
+       "lat": 41.756346,
+       "lng": 2.125312
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.756565,
+        "lng": 2.125298
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.756457,
+        "lng": 2.125179
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 337,
+      "castelltercol-castelltercol-groc-h": 337,
+      "castelltercol-castelltercol-vermell-d": 281,
+      "castelltercol-castelltercol-vermell-h": 281
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.757201,
+       "lng": 2.125294
+      },
+      "entrada": {
+       "lat": 41.75467,
+       "lng": 2.127272
+      },
+      "centre": {
+       "lat": 41.754636,
+       "lng": 2.127304
+      },
+      "fons": {
+       "lat": 41.754601,
+       "lng": 2.127336
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 279,
+      "castelltercol-castelltercol-groc-h": 279,
+      "castelltercol-castelltercol-vermell-d": 231,
+      "castelltercol-castelltercol-vermell-h": 231
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.754387,
+       "lng": 2.127112
+      },
+      "entrada": {
+       "lat": 41.753014,
+       "lng": 2.129672
+      },
+      "centre": {
+       "lat": 41.753004,
+       "lng": 2.129737
+      },
+      "fons": {
+       "lat": 41.752995,
+       "lng": 2.129805
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 235,
+      "castelltercol-castelltercol-groc-h": 235,
+      "castelltercol-castelltercol-vermell-d": 201,
+      "castelltercol-castelltercol-vermell-h": 201
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.752699,
+       "lng": 2.129134
+      },
+      "entrada": {
+       "lat": 41.754488,
+       "lng": 2.127655
+      },
+      "centre": {
+       "lat": 41.754551,
+       "lng": 2.127683
+      },
+      "fons": {
+       "lat": 41.754608,
+       "lng": 2.127708
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.754483,
+        "lng": 2.127743
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 289,
+      "castelltercol-castelltercol-groc-h": 289,
+      "castelltercol-castelltercol-vermell-d": 232,
+      "castelltercol-castelltercol-vermell-h": 232
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.754916,
+       "lng": 2.127514
+      },
+      "entrada": {
+       "lat": 41.757092,
+       "lng": 2.125776
+      },
+      "centre": {
+       "lat": 41.757156,
+       "lng": 2.125705
+      },
+      "fons": {
+       "lat": 41.757234,
+       "lng": 2.125617
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 164,
+      "castelltercol-castelltercol-groc-h": 164,
+      "castelltercol-castelltercol-vermell-d": 126,
+      "castelltercol-castelltercol-vermell-h": 126
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.756606,
+       "lng": 2.126615
+      },
+      "entrada": {
+       "lat": 41.755917,
+       "lng": 2.128192
+      },
+      "centre": {
+       "lat": 41.755892,
+       "lng": 2.128259
+      },
+      "fons": {
+       "lat": 41.755866,
+       "lng": 2.128329
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.755882,
+        "lng": 2.128091
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.756015,
+        "lng": 2.128202
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 238,
+      "castelltercol-castelltercol-groc-h": 238,
+      "castelltercol-castelltercol-vermell-d": 203,
+      "castelltercol-castelltercol-vermell-h": 203
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.756109,
+       "lng": 2.128527
+      },
+      "entrada": {
+       "lat": 41.757461,
+       "lng": 2.12659
+      },
+      "centre": {
+       "lat": 41.757518,
+       "lng": 2.126554
+      },
+      "fons": {
+       "lat": 41.75758,
+       "lng": 2.126514
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.756015,
+        "lng": 2.128202
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.757369,
+        "lng": 2.126562
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 147,
+      "castelltercol-castelltercol-groc-h": 147,
+      "castelltercol-castelltercol-vermell-d": 127,
+      "castelltercol-castelltercol-vermell-h": 127
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.757184,
+       "lng": 2.126308
+      },
+      "entrada": {
+       "lat": 41.758084,
+       "lng": 2.125204
+      },
+      "centre": {
+       "lat": 41.758139,
+       "lng": 2.125135
+      },
+      "fons": {
+       "lat": 41.758193,
+       "lng": 2.125069
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.757369,
+        "lng": 2.126562
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.757997,
+        "lng": 2.125187
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 140,
+      "castelltercol-castelltercol-groc-h": 140,
+      "castelltercol-castelltercol-vermell-d": 136,
+      "castelltercol-castelltercol-vermell-h": 136
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.757313,
+       "lng": 2.125312
+      },
+      "entrada": {
+       "lat": 41.758235,
+       "lng": 2.124334
+      },
+      "centre": {
+       "lat": 41.758301,
+       "lng": 2.124264
+      },
+      "fons": {
+       "lat": 41.758356,
+       "lng": 2.124206
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 238,
+      "castelltercol-castelltercol-groc-h": 238,
+      "castelltercol-castelltercol-vermell-d": 211,
+      "castelltercol-castelltercol-vermell-h": 211
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.758205,
+       "lng": 2.123816
+      },
+      "entrada": {
+       "lat": 41.756465,
+       "lng": 2.125265
+      },
+      "centre": {
+       "lat": 41.756405,
+       "lng": 2.125289
+      },
+      "fons": {
+       "lat": 41.756346,
+       "lng": 2.125312
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.756565,
+        "lng": 2.125298
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.756457,
+        "lng": 2.125179
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 337,
+      "castelltercol-castelltercol-groc-h": 337,
+      "castelltercol-castelltercol-vermell-d": 281,
+      "castelltercol-castelltercol-vermell-h": 281
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.757201,
+       "lng": 2.125294
+      },
+      "entrada": {
+       "lat": 41.75467,
+       "lng": 2.127272
+      },
+      "centre": {
+       "lat": 41.754636,
+       "lng": 2.127304
+      },
+      "fons": {
+       "lat": 41.754601,
+       "lng": 2.127336
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 279,
+      "castelltercol-castelltercol-groc-h": 279,
+      "castelltercol-castelltercol-vermell-d": 231,
+      "castelltercol-castelltercol-vermell-h": 231
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.754387,
+       "lng": 2.127112
+      },
+      "entrada": {
+       "lat": 41.753014,
+       "lng": 2.129672
+      },
+      "centre": {
+       "lat": 41.753004,
+       "lng": 2.129737
+      },
+      "fons": {
+       "lat": 41.752995,
+       "lng": 2.129805
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 235,
+      "castelltercol-castelltercol-groc-h": 235,
+      "castelltercol-castelltercol-vermell-d": 201,
+      "castelltercol-castelltercol-vermell-h": 201
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.752699,
+       "lng": 2.129134
+      },
+      "entrada": {
+       "lat": 41.754488,
+       "lng": 2.127655
+      },
+      "centre": {
+       "lat": 41.754551,
+       "lng": 2.127683
+      },
+      "fons": {
+       "lat": 41.754608,
+       "lng": 2.127708
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.754483,
+        "lng": 2.127743
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 289,
+      "castelltercol-castelltercol-groc-h": 289,
+      "castelltercol-castelltercol-vermell-d": 232,
+      "castelltercol-castelltercol-vermell-h": 232
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.754916,
+       "lng": 2.127514
+      },
+      "entrada": {
+       "lat": 41.757092,
+       "lng": 2.125776
+      },
+      "centre": {
+       "lat": 41.757156,
+       "lng": 2.125705
+      },
+      "fons": {
+       "lat": 41.757234,
+       "lng": 2.125617
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "castelltercol-castelltercol-groc-d": 164,
+      "castelltercol-castelltercol-groc-h": 164,
+      "castelltercol-castelltercol-vermell-d": 126,
+      "castelltercol-castelltercol-vermell-h": 126
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.756606,
+       "lng": 2.126615
+      },
+      "entrada": {
+       "lat": 41.755917,
+       "lng": 2.128192
+      },
+      "centre": {
+       "lat": 41.755892,
+       "lng": 2.128259
+      },
+      "fons": {
+       "lat": 41.755866,
+       "lng": 2.128329
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.755882,
+        "lng": 2.128091
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.756015,
+        "lng": 2.128202
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "castelltercol-castelltercol-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 63.4,
+     "slope": 112,
+     "par": 66,
+     "metres": 4134
+    },
+    {
+     "id": "castelltercol-castelltercol-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 62.4,
+     "slope": 106,
+     "par": 66,
+     "metres": 4134
+    },
+    {
+     "id": "castelltercol-castelltercol-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 61.6,
+     "slope": 106,
+     "par": 66,
+     "metres": 3496
+    },
+    {
+     "id": "castelltercol-castelltercol-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 61.0,
+     "slope": 98,
+     "par": 66,
+     "metres": 3496
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-castelltercol",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/relation/7146763"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": false,
+  "posicions": true
+ }
+}

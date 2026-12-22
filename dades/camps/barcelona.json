@@ -1,0 +1,1086 @@
+{
+ "id": "barcelona",
+ "nom": "Club de Golf Barcelona",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Sant Esteve Sesrovires",
+ "provincia": "Barcelona",
+ "adreca": "Av. Golf Masia Bach 1",
+ "lat": 41.492449,
+ "lng": 1.84886,
+ "telefon": "937 728 800",
+ "correu": "info@golfbarcelona.com",
+ "web": "https://golfbarcelona.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Camp de pràctiques",
+  "Restaurant",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Casa club",
+  "Lloguer de pals",
+  "Botiga",
+  "Classes particulars",
+  "Classes col·lectives",
+  "Sala de reunions"
+ ],
+ "fotos": [],
+ "reglesLocals": {
+  "url": "https://golfbarcelona.com/reglas-locales/",
+  "font": "https://golfbarcelona.com/reglas-locales/",
+  "verificat": "2026-12-22"
+ },
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/barcelona-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/barcelona-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/barcelona-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/club-de-golf-de-barcelona",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-de-barcelona",
+  "https://www.catgolf.com/ca/camps/barcelona-club-de-golf"
+ ],
+ "recorreguts": [
+  {
+   "id": "barcelona-masia-bach-old-course",
+   "campId": "barcelona",
+   "nom": "Masia Bach (Old Course)",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 510,
+      "barcelona-masia-bach-old-course-blanc-h": 510,
+      "barcelona-masia-bach-old-course-groc-h": 484,
+      "barcelona-masia-bach-old-course-blau-d": 438,
+      "barcelona-masia-bach-old-course-blau-h": 438,
+      "barcelona-masia-bach-old-course-vermell-d": 416,
+      "barcelona-masia-bach-old-course-vermell-h": 416,
+      "barcelona-masia-bach-old-course-rosa-d": 400,
+      "barcelona-masia-bach-old-course-rosa-h": 400
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 152,
+      "barcelona-masia-bach-old-course-blanc-h": 152,
+      "barcelona-masia-bach-old-course-groc-h": 146,
+      "barcelona-masia-bach-old-course-blau-d": 143,
+      "barcelona-masia-bach-old-course-blau-h": 143,
+      "barcelona-masia-bach-old-course-vermell-d": 139,
+      "barcelona-masia-bach-old-course-vermell-h": 139,
+      "barcelona-masia-bach-old-course-rosa-d": 96,
+      "barcelona-masia-bach-old-course-rosa-h": 96
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 378,
+      "barcelona-masia-bach-old-course-blanc-h": 369,
+      "barcelona-masia-bach-old-course-groc-h": 272,
+      "barcelona-masia-bach-old-course-blau-d": 272,
+      "barcelona-masia-bach-old-course-blau-h": 272,
+      "barcelona-masia-bach-old-course-vermell-d": 225,
+      "barcelona-masia-bach-old-course-vermell-h": 225,
+      "barcelona-masia-bach-old-course-rosa-d": 221,
+      "barcelona-masia-bach-old-course-rosa-h": 221
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 380,
+      "barcelona-masia-bach-old-course-blanc-h": 374,
+      "barcelona-masia-bach-old-course-groc-h": 363,
+      "barcelona-masia-bach-old-course-blau-d": 318,
+      "barcelona-masia-bach-old-course-blau-h": 318,
+      "barcelona-masia-bach-old-course-vermell-d": 297,
+      "barcelona-masia-bach-old-course-vermell-h": 297,
+      "barcelona-masia-bach-old-course-rosa-d": 253,
+      "barcelona-masia-bach-old-course-rosa-h": 253
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 172,
+      "barcelona-masia-bach-old-course-blanc-h": 172,
+      "barcelona-masia-bach-old-course-groc-h": 164,
+      "barcelona-masia-bach-old-course-blau-d": 140,
+      "barcelona-masia-bach-old-course-blau-h": 140,
+      "barcelona-masia-bach-old-course-vermell-d": 136,
+      "barcelona-masia-bach-old-course-vermell-h": 136,
+      "barcelona-masia-bach-old-course-rosa-d": 95,
+      "barcelona-masia-bach-old-course-rosa-h": 95
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 402,
+      "barcelona-masia-bach-old-course-blanc-h": 402,
+      "barcelona-masia-bach-old-course-groc-h": 386,
+      "barcelona-masia-bach-old-course-blau-d": 358,
+      "barcelona-masia-bach-old-course-blau-h": 358,
+      "barcelona-masia-bach-old-course-vermell-d": 352,
+      "barcelona-masia-bach-old-course-vermell-h": 352,
+      "barcelona-masia-bach-old-course-rosa-d": 278,
+      "barcelona-masia-bach-old-course-rosa-h": 278
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 13,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 504,
+      "barcelona-masia-bach-old-course-blanc-h": 504,
+      "barcelona-masia-bach-old-course-groc-h": 499,
+      "barcelona-masia-bach-old-course-blau-d": 451,
+      "barcelona-masia-bach-old-course-blau-h": 451,
+      "barcelona-masia-bach-old-course-vermell-d": 431,
+      "barcelona-masia-bach-old-course-vermell-h": 431,
+      "barcelona-masia-bach-old-course-rosa-d": 390,
+      "barcelona-masia-bach-old-course-rosa-h": 390
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 335,
+      "barcelona-masia-bach-old-course-blanc-h": 335,
+      "barcelona-masia-bach-old-course-groc-h": 324,
+      "barcelona-masia-bach-old-course-blau-d": 284,
+      "barcelona-masia-bach-old-course-blau-h": 284,
+      "barcelona-masia-bach-old-course-vermell-d": 274,
+      "barcelona-masia-bach-old-course-vermell-h": 274,
+      "barcelona-masia-bach-old-course-rosa-d": 270,
+      "barcelona-masia-bach-old-course-rosa-h": 270
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 274,
+      "barcelona-masia-bach-old-course-blanc-h": 274,
+      "barcelona-masia-bach-old-course-groc-h": 257,
+      "barcelona-masia-bach-old-course-blau-d": 239,
+      "barcelona-masia-bach-old-course-blau-h": 239,
+      "barcelona-masia-bach-old-course-vermell-d": 235,
+      "barcelona-masia-bach-old-course-vermell-h": 235,
+      "barcelona-masia-bach-old-course-rosa-d": 188,
+      "barcelona-masia-bach-old-course-rosa-h": 188
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 552,
+      "barcelona-masia-bach-old-course-blanc-h": 497,
+      "barcelona-masia-bach-old-course-groc-h": 472,
+      "barcelona-masia-bach-old-course-blau-d": 442,
+      "barcelona-masia-bach-old-course-blau-h": 442,
+      "barcelona-masia-bach-old-course-vermell-d": 410,
+      "barcelona-masia-bach-old-course-vermell-h": 410,
+      "barcelona-masia-bach-old-course-rosa-d": 398,
+      "barcelona-masia-bach-old-course-rosa-h": 398
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 328,
+      "barcelona-masia-bach-old-course-blanc-h": 328,
+      "barcelona-masia-bach-old-course-groc-h": 314,
+      "barcelona-masia-bach-old-course-blau-d": 293,
+      "barcelona-masia-bach-old-course-blau-h": 293,
+      "barcelona-masia-bach-old-course-vermell-d": 281,
+      "barcelona-masia-bach-old-course-vermell-h": 281,
+      "barcelona-masia-bach-old-course-rosa-d": 212,
+      "barcelona-masia-bach-old-course-rosa-h": 212
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 374,
+      "barcelona-masia-bach-old-course-blanc-h": 374,
+      "barcelona-masia-bach-old-course-groc-h": 361,
+      "barcelona-masia-bach-old-course-blau-d": 348,
+      "barcelona-masia-bach-old-course-blau-h": 348,
+      "barcelona-masia-bach-old-course-vermell-d": 326,
+      "barcelona-masia-bach-old-course-vermell-h": 326,
+      "barcelona-masia-bach-old-course-rosa-d": 228,
+      "barcelona-masia-bach-old-course-rosa-h": 228
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 2,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 521,
+      "barcelona-masia-bach-old-course-blanc-h": 521,
+      "barcelona-masia-bach-old-course-groc-h": 483,
+      "barcelona-masia-bach-old-course-blau-d": 458,
+      "barcelona-masia-bach-old-course-blau-h": 458,
+      "barcelona-masia-bach-old-course-vermell-d": 445,
+      "barcelona-masia-bach-old-course-vermell-h": 445,
+      "barcelona-masia-bach-old-course-rosa-d": 323,
+      "barcelona-masia-bach-old-course-rosa-h": 323
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 151,
+      "barcelona-masia-bach-old-course-blanc-h": 151,
+      "barcelona-masia-bach-old-course-groc-h": 130,
+      "barcelona-masia-bach-old-course-blau-d": 117,
+      "barcelona-masia-bach-old-course-blau-h": 117,
+      "barcelona-masia-bach-old-course-vermell-d": 112,
+      "barcelona-masia-bach-old-course-vermell-h": 112,
+      "barcelona-masia-bach-old-course-rosa-d": 107,
+      "barcelona-masia-bach-old-course-rosa-h": 107
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 341,
+      "barcelona-masia-bach-old-course-blanc-h": 341,
+      "barcelona-masia-bach-old-course-groc-h": 317,
+      "barcelona-masia-bach-old-course-blau-d": 311,
+      "barcelona-masia-bach-old-course-blau-h": 311,
+      "barcelona-masia-bach-old-course-vermell-d": 255,
+      "barcelona-masia-bach-old-course-vermell-h": 255,
+      "barcelona-masia-bach-old-course-rosa-d": 224,
+      "barcelona-masia-bach-old-course-rosa-h": 224
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 155,
+      "barcelona-masia-bach-old-course-blanc-h": 155,
+      "barcelona-masia-bach-old-course-groc-h": 142,
+      "barcelona-masia-bach-old-course-blau-d": 126,
+      "barcelona-masia-bach-old-course-blau-h": 126,
+      "barcelona-masia-bach-old-course-vermell-d": 113,
+      "barcelona-masia-bach-old-course-vermell-h": 113,
+      "barcelona-masia-bach-old-course-rosa-d": 110,
+      "barcelona-masia-bach-old-course-rosa-h": 110
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 387,
+      "barcelona-masia-bach-old-course-blanc-h": 387,
+      "barcelona-masia-bach-old-course-groc-h": 364,
+      "barcelona-masia-bach-old-course-blau-d": 345,
+      "barcelona-masia-bach-old-course-blau-h": 345,
+      "barcelona-masia-bach-old-course-vermell-d": 337,
+      "barcelona-masia-bach-old-course-vermell-h": 337,
+      "barcelona-masia-bach-old-course-rosa-d": 262,
+      "barcelona-masia-bach-old-course-rosa-h": 262
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "barcelona-masia-bach-old-course-negre-h": 338,
+      "barcelona-masia-bach-old-course-blanc-h": 338,
+      "barcelona-masia-bach-old-course-groc-h": 321,
+      "barcelona-masia-bach-old-course-blau-d": 300,
+      "barcelona-masia-bach-old-course-blau-h": 300,
+      "barcelona-masia-bach-old-course-vermell-d": 293,
+      "barcelona-masia-bach-old-course-vermell-h": 293,
+      "barcelona-masia-bach-old-course-rosa-d": 243,
+      "barcelona-masia-bach-old-course-rosa-h": 243
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "barcelona-masia-bach-old-course-negre-h",
+     "nom": "Negres",
+     "color": "negre",
+     "genere": "home",
+     "courseRating": 73.0,
+     "slope": 143,
+     "par": 72,
+     "metres": 6254
+    },
+    {
+     "id": "barcelona-masia-bach-old-course-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 72.7,
+     "slope": 141,
+     "par": 72,
+     "metres": 6184
+    },
+    {
+     "id": "barcelona-masia-bach-old-course-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.4,
+     "slope": 141,
+     "par": 72,
+     "metres": 5799
+    },
+    {
+     "id": "barcelona-masia-bach-old-course-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 74.1,
+     "slope": 133,
+     "par": 72,
+     "metres": 5383
+    },
+    {
+     "id": "barcelona-masia-bach-old-course-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.4,
+     "slope": 135,
+     "par": 72,
+     "metres": 5383
+    },
+    {
+     "id": "barcelona-masia-bach-old-course-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.1,
+     "slope": 132,
+     "par": 72,
+     "metres": 5077
+    },
+    {
+     "id": "barcelona-masia-bach-old-course-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 67.2,
+     "slope": 125,
+     "par": 72,
+     "metres": 5077
+    },
+    {
+     "id": "barcelona-masia-bach-old-course-rosa-d",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "dona",
+     "courseRating": 67.3,
+     "slope": 120,
+     "par": 72,
+     "metres": 4298
+    },
+    {
+     "id": "barcelona-masia-bach-old-course-rosa-h",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "home",
+     "courseRating": 63.6,
+     "slope": 109,
+     "par": 72,
+     "metres": 4298
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-de-barcelona",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "barcelona-masia-bach-new-course",
+   "campId": "barcelona",
+   "nom": "Masia Bach (New Course)",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 510,
+      "barcelona-masia-bach-new-course-groc-h": 478,
+      "barcelona-masia-bach-new-course-blau-d": 441,
+      "barcelona-masia-bach-new-course-blau-h": 441,
+      "barcelona-masia-bach-new-course-vermell-d": 417,
+      "barcelona-masia-bach-new-course-vermell-h": 417
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 152,
+      "barcelona-masia-bach-new-course-groc-h": 141,
+      "barcelona-masia-bach-new-course-blau-d": 145,
+      "barcelona-masia-bach-new-course-blau-h": 145,
+      "barcelona-masia-bach-new-course-vermell-d": 134,
+      "barcelona-masia-bach-new-course-vermell-h": 134
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 272,
+      "barcelona-masia-bach-new-course-groc-h": 272,
+      "barcelona-masia-bach-new-course-blau-d": 272,
+      "barcelona-masia-bach-new-course-blau-h": 272,
+      "barcelona-masia-bach-new-course-vermell-d": 230,
+      "barcelona-masia-bach-new-course-vermell-h": 230
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 374,
+      "barcelona-masia-bach-new-course-groc-h": 353,
+      "barcelona-masia-bach-new-course-blau-d": 319,
+      "barcelona-masia-bach-new-course-blau-h": 319,
+      "barcelona-masia-bach-new-course-vermell-d": 296,
+      "barcelona-masia-bach-new-course-vermell-h": 296
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 172,
+      "barcelona-masia-bach-new-course-groc-h": 150,
+      "barcelona-masia-bach-new-course-blau-d": 142,
+      "barcelona-masia-bach-new-course-blau-h": 142,
+      "barcelona-masia-bach-new-course-vermell-d": 135,
+      "barcelona-masia-bach-new-course-vermell-h": 135
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 402,
+      "barcelona-masia-bach-new-course-groc-h": 379,
+      "barcelona-masia-bach-new-course-blau-d": 363,
+      "barcelona-masia-bach-new-course-blau-h": 363,
+      "barcelona-masia-bach-new-course-vermell-d": 349,
+      "barcelona-masia-bach-new-course-vermell-h": 349
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 13,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 504,
+      "barcelona-masia-bach-new-course-groc-h": 492,
+      "barcelona-masia-bach-new-course-blau-d": 450,
+      "barcelona-masia-bach-new-course-blau-h": 450,
+      "barcelona-masia-bach-new-course-vermell-d": 433,
+      "barcelona-masia-bach-new-course-vermell-h": 433
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 343,
+      "barcelona-masia-bach-new-course-groc-h": 322,
+      "barcelona-masia-bach-new-course-blau-d": 288,
+      "barcelona-masia-bach-new-course-blau-h": 288,
+      "barcelona-masia-bach-new-course-vermell-d": 278,
+      "barcelona-masia-bach-new-course-vermell-h": 278
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 274,
+      "barcelona-masia-bach-new-course-groc-h": 255,
+      "barcelona-masia-bach-new-course-blau-d": 238,
+      "barcelona-masia-bach-new-course-blau-h": 238,
+      "barcelona-masia-bach-new-course-vermell-d": 240,
+      "barcelona-masia-bach-new-course-vermell-h": 240
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 497,
+      "barcelona-masia-bach-new-course-groc-h": 466,
+      "barcelona-masia-bach-new-course-blau-d": 447,
+      "barcelona-masia-bach-new-course-blau-h": 447,
+      "barcelona-masia-bach-new-course-vermell-d": 406,
+      "barcelona-masia-bach-new-course-vermell-h": 406
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 328,
+      "barcelona-masia-bach-new-course-groc-h": 311,
+      "barcelona-masia-bach-new-course-blau-d": 293,
+      "barcelona-masia-bach-new-course-blau-h": 293,
+      "barcelona-masia-bach-new-course-vermell-d": 280,
+      "barcelona-masia-bach-new-course-vermell-h": 280
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 374,
+      "barcelona-masia-bach-new-course-groc-h": 357,
+      "barcelona-masia-bach-new-course-blau-d": 348,
+      "barcelona-masia-bach-new-course-blau-h": 348,
+      "barcelona-masia-bach-new-course-vermell-d": 323,
+      "barcelona-masia-bach-new-course-vermell-h": 323
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 2,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 521,
+      "barcelona-masia-bach-new-course-groc-h": 483,
+      "barcelona-masia-bach-new-course-blau-d": 459,
+      "barcelona-masia-bach-new-course-blau-h": 459,
+      "barcelona-masia-bach-new-course-vermell-d": 445,
+      "barcelona-masia-bach-new-course-vermell-h": 445
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 151,
+      "barcelona-masia-bach-new-course-groc-h": 127,
+      "barcelona-masia-bach-new-course-blau-d": 116,
+      "barcelona-masia-bach-new-course-blau-h": 116,
+      "barcelona-masia-bach-new-course-vermell-d": 111,
+      "barcelona-masia-bach-new-course-vermell-h": 111
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 341,
+      "barcelona-masia-bach-new-course-groc-h": 317,
+      "barcelona-masia-bach-new-course-blau-d": 312,
+      "barcelona-masia-bach-new-course-blau-h": 312,
+      "barcelona-masia-bach-new-course-vermell-d": 254,
+      "barcelona-masia-bach-new-course-vermell-h": 254
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 155,
+      "barcelona-masia-bach-new-course-groc-h": 139,
+      "barcelona-masia-bach-new-course-blau-d": 129,
+      "barcelona-masia-bach-new-course-blau-h": 129,
+      "barcelona-masia-bach-new-course-vermell-d": 115,
+      "barcelona-masia-bach-new-course-vermell-h": 115
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 387,
+      "barcelona-masia-bach-new-course-groc-h": 361,
+      "barcelona-masia-bach-new-course-blau-d": 345,
+      "barcelona-masia-bach-new-course-blau-h": 345,
+      "barcelona-masia-bach-new-course-vermell-d": 331,
+      "barcelona-masia-bach-new-course-vermell-h": 331
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "barcelona-masia-bach-new-course-blanc-h": 338,
+      "barcelona-masia-bach-new-course-groc-h": 321,
+      "barcelona-masia-bach-new-course-blau-d": 301,
+      "barcelona-masia-bach-new-course-blau-h": 301,
+      "barcelona-masia-bach-new-course-vermell-d": 293,
+      "barcelona-masia-bach-new-course-vermell-h": 293
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "barcelona-masia-bach-new-course-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 72.8,
+     "slope": 141,
+     "par": 72,
+     "metres": 6095
+    },
+    {
+     "id": "barcelona-masia-bach-new-course-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.7,
+     "slope": 139,
+     "par": 72,
+     "metres": 5724
+    },
+    {
+     "id": "barcelona-masia-bach-new-course-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 74.8,
+     "slope": 136,
+     "par": 72,
+     "metres": 5408
+    },
+    {
+     "id": "barcelona-masia-bach-new-course-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 69.1,
+     "slope": 132,
+     "par": 72,
+     "metres": 5408
+    },
+    {
+     "id": "barcelona-masia-bach-new-course-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.7,
+     "slope": 133,
+     "par": 72,
+     "metres": 5070
+    },
+    {
+     "id": "barcelona-masia-bach-new-course-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 67.4,
+     "slope": 124,
+     "par": 72,
+     "metres": 5070
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-de-barcelona",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "barcelona-sant-esteve-executive",
+   "campId": "barcelona",
+   "nom": "Sant Esteve (Executive)",
+   "tipus": "golf",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 220,
+      "barcelona-sant-esteve-executive-groc-h": 220,
+      "barcelona-sant-esteve-executive-vermell-d": 184,
+      "barcelona-sant-esteve-executive-vermell-h": 184
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 100,
+      "barcelona-sant-esteve-executive-groc-h": 100,
+      "barcelona-sant-esteve-executive-vermell-d": 78,
+      "barcelona-sant-esteve-executive-vermell-h": 78
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 130,
+      "barcelona-sant-esteve-executive-groc-h": 130,
+      "barcelona-sant-esteve-executive-vermell-d": 92,
+      "barcelona-sant-esteve-executive-vermell-h": 92
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 252,
+      "barcelona-sant-esteve-executive-groc-h": 252,
+      "barcelona-sant-esteve-executive-vermell-d": 237,
+      "barcelona-sant-esteve-executive-vermell-h": 237
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 278,
+      "barcelona-sant-esteve-executive-groc-h": 278,
+      "barcelona-sant-esteve-executive-vermell-d": 242,
+      "barcelona-sant-esteve-executive-vermell-h": 242
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 154,
+      "barcelona-sant-esteve-executive-groc-h": 154,
+      "barcelona-sant-esteve-executive-vermell-d": 143,
+      "barcelona-sant-esteve-executive-vermell-h": 143
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 410,
+      "barcelona-sant-esteve-executive-groc-h": 410,
+      "barcelona-sant-esteve-executive-vermell-d": 402,
+      "barcelona-sant-esteve-executive-vermell-h": 402
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 107,
+      "barcelona-sant-esteve-executive-groc-h": 107,
+      "barcelona-sant-esteve-executive-vermell-d": 94,
+      "barcelona-sant-esteve-executive-vermell-h": 94
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 85,
+      "barcelona-sant-esteve-executive-groc-h": 85,
+      "barcelona-sant-esteve-executive-vermell-d": 73,
+      "barcelona-sant-esteve-executive-vermell-h": 73
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 220,
+      "barcelona-sant-esteve-executive-groc-h": 220,
+      "barcelona-sant-esteve-executive-vermell-d": 184,
+      "barcelona-sant-esteve-executive-vermell-h": 184
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 100,
+      "barcelona-sant-esteve-executive-groc-h": 100,
+      "barcelona-sant-esteve-executive-vermell-d": 78,
+      "barcelona-sant-esteve-executive-vermell-h": 78
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 130,
+      "barcelona-sant-esteve-executive-groc-h": 130,
+      "barcelona-sant-esteve-executive-vermell-d": 92,
+      "barcelona-sant-esteve-executive-vermell-h": 92
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 252,
+      "barcelona-sant-esteve-executive-groc-h": 252,
+      "barcelona-sant-esteve-executive-vermell-d": 237,
+      "barcelona-sant-esteve-executive-vermell-h": 237
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 278,
+      "barcelona-sant-esteve-executive-groc-h": 278,
+      "barcelona-sant-esteve-executive-vermell-d": 242,
+      "barcelona-sant-esteve-executive-vermell-h": 242
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 154,
+      "barcelona-sant-esteve-executive-groc-h": 154,
+      "barcelona-sant-esteve-executive-vermell-d": 143,
+      "barcelona-sant-esteve-executive-vermell-h": 143
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 410,
+      "barcelona-sant-esteve-executive-groc-h": 410,
+      "barcelona-sant-esteve-executive-vermell-d": 402,
+      "barcelona-sant-esteve-executive-vermell-h": 402
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 107,
+      "barcelona-sant-esteve-executive-groc-h": 107,
+      "barcelona-sant-esteve-executive-vermell-d": 94,
+      "barcelona-sant-esteve-executive-vermell-h": 94
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "barcelona-sant-esteve-executive-groc-d": 85,
+      "barcelona-sant-esteve-executive-groc-h": 85,
+      "barcelona-sant-esteve-executive-vermell-d": 73,
+      "barcelona-sant-esteve-executive-vermell-h": 73
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "barcelona-sant-esteve-executive-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 61.4,
+     "slope": 101,
+     "par": 64,
+     "metres": 3472
+    },
+    {
+     "id": "barcelona-sant-esteve-executive-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 60.0,
+     "slope": 106,
+     "par": 64,
+     "metres": 3472
+    },
+    {
+     "id": "barcelona-sant-esteve-executive-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 60.0,
+     "slope": 96,
+     "par": 64,
+     "metres": 3090
+    },
+    {
+     "id": "barcelona-sant-esteve-executive-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 58.4,
+     "slope": 102,
+     "par": 64,
+     "metres": 3090
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-de-barcelona",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

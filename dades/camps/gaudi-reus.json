@@ -1,0 +1,443 @@
+{
+ "id": "gaudi-reus",
+ "nom": "Gaudí Reus Golf Club",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Reus",
+ "provincia": "Tarragona",
+ "adreca": "Ctra. de Reus a Cambrils, km 1,8. 43206 Reus",
+ "lat": 41.120987,
+ "lng": 1.103384,
+ "telefon": "977 752 725",
+ "correu": "reservas@gaudigolfclub.com",
+ "web": "https://gaudigolfclub.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/gaudi-reus-golf-club",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/gaudi-reus-golf-club",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/gaudi-reus-golf-club",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/gaudi-golf-club",
+  "https://www.catgolf.com/ca/camps/gaudi-reus-golf-club"
+ ],
+ "recorreguts": [
+  {
+   "id": "gaudi-reus-gaudi",
+   "campId": "gaudi-reus",
+   "nom": "Gaudí",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 360,
+      "gaudi-reus-gaudi-blanc-h": 360,
+      "gaudi-reus-gaudi-groc-d": 354,
+      "gaudi-reus-gaudi-groc-h": 354,
+      "gaudi-reus-gaudi-blau-d": 310,
+      "gaudi-reus-gaudi-blau-h": 310,
+      "gaudi-reus-gaudi-vermell-d": 296,
+      "gaudi-reus-gaudi-vermell-h": 296
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 305,
+      "gaudi-reus-gaudi-blanc-h": 305,
+      "gaudi-reus-gaudi-groc-d": 302,
+      "gaudi-reus-gaudi-groc-h": 302,
+      "gaudi-reus-gaudi-blau-d": 281,
+      "gaudi-reus-gaudi-blau-h": 281,
+      "gaudi-reus-gaudi-vermell-d": 245,
+      "gaudi-reus-gaudi-vermell-h": 245
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 454,
+      "gaudi-reus-gaudi-blanc-h": 454,
+      "gaudi-reus-gaudi-groc-d": 444,
+      "gaudi-reus-gaudi-groc-h": 444,
+      "gaudi-reus-gaudi-blau-d": 403,
+      "gaudi-reus-gaudi-blau-h": 403,
+      "gaudi-reus-gaudi-vermell-d": 396,
+      "gaudi-reus-gaudi-vermell-h": 396
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 127,
+      "gaudi-reus-gaudi-blanc-h": 127,
+      "gaudi-reus-gaudi-groc-d": 122,
+      "gaudi-reus-gaudi-groc-h": 122,
+      "gaudi-reus-gaudi-blau-d": 116,
+      "gaudi-reus-gaudi-blau-h": 116,
+      "gaudi-reus-gaudi-vermell-d": 108,
+      "gaudi-reus-gaudi-vermell-h": 108
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 541,
+      "gaudi-reus-gaudi-blanc-h": 541,
+      "gaudi-reus-gaudi-groc-d": 529,
+      "gaudi-reus-gaudi-groc-h": 529,
+      "gaudi-reus-gaudi-blau-d": 460,
+      "gaudi-reus-gaudi-blau-h": 460,
+      "gaudi-reus-gaudi-vermell-d": 450,
+      "gaudi-reus-gaudi-vermell-h": 450
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 114,
+      "gaudi-reus-gaudi-blanc-h": 114,
+      "gaudi-reus-gaudi-groc-d": 114,
+      "gaudi-reus-gaudi-groc-h": 114,
+      "gaudi-reus-gaudi-blau-d": 104,
+      "gaudi-reus-gaudi-blau-h": 104,
+      "gaudi-reus-gaudi-vermell-d": 104,
+      "gaudi-reus-gaudi-vermell-h": 104
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 400,
+      "gaudi-reus-gaudi-blanc-h": 400,
+      "gaudi-reus-gaudi-groc-d": 390,
+      "gaudi-reus-gaudi-groc-h": 390,
+      "gaudi-reus-gaudi-blau-d": 360,
+      "gaudi-reus-gaudi-blau-h": 360,
+      "gaudi-reus-gaudi-vermell-d": 320,
+      "gaudi-reus-gaudi-vermell-h": 320
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 145,
+      "gaudi-reus-gaudi-blanc-h": 145,
+      "gaudi-reus-gaudi-groc-d": 142,
+      "gaudi-reus-gaudi-groc-h": 142,
+      "gaudi-reus-gaudi-blau-d": 116,
+      "gaudi-reus-gaudi-blau-h": 116,
+      "gaudi-reus-gaudi-vermell-d": 110,
+      "gaudi-reus-gaudi-vermell-h": 110
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 310,
+      "gaudi-reus-gaudi-blanc-h": 310,
+      "gaudi-reus-gaudi-groc-d": 295,
+      "gaudi-reus-gaudi-groc-h": 295,
+      "gaudi-reus-gaudi-blau-d": 258,
+      "gaudi-reus-gaudi-blau-h": 258,
+      "gaudi-reus-gaudi-vermell-d": 250,
+      "gaudi-reus-gaudi-vermell-h": 250
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 5,
+     "handicap": 18,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 433,
+      "gaudi-reus-gaudi-blanc-h": 433,
+      "gaudi-reus-gaudi-groc-d": 428,
+      "gaudi-reus-gaudi-groc-h": 428,
+      "gaudi-reus-gaudi-blau-d": 426,
+      "gaudi-reus-gaudi-blau-h": 426,
+      "gaudi-reus-gaudi-vermell-d": 414,
+      "gaudi-reus-gaudi-vermell-h": 414
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 385,
+      "gaudi-reus-gaudi-blanc-h": 385,
+      "gaudi-reus-gaudi-groc-d": 383,
+      "gaudi-reus-gaudi-groc-h": 383,
+      "gaudi-reus-gaudi-blau-d": 333,
+      "gaudi-reus-gaudi-blau-h": 333,
+      "gaudi-reus-gaudi-vermell-d": 323,
+      "gaudi-reus-gaudi-vermell-h": 323
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 167,
+      "gaudi-reus-gaudi-blanc-h": 167,
+      "gaudi-reus-gaudi-groc-d": 162,
+      "gaudi-reus-gaudi-groc-h": 162,
+      "gaudi-reus-gaudi-blau-d": 158,
+      "gaudi-reus-gaudi-blau-h": 158,
+      "gaudi-reus-gaudi-vermell-d": 145,
+      "gaudi-reus-gaudi-vermell-h": 145
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 290,
+      "gaudi-reus-gaudi-blanc-h": 290,
+      "gaudi-reus-gaudi-groc-d": 281,
+      "gaudi-reus-gaudi-groc-h": 281,
+      "gaudi-reus-gaudi-blau-d": 247,
+      "gaudi-reus-gaudi-blau-h": 247,
+      "gaudi-reus-gaudi-vermell-d": 240,
+      "gaudi-reus-gaudi-vermell-h": 240
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 495,
+      "gaudi-reus-gaudi-blanc-h": 495,
+      "gaudi-reus-gaudi-groc-d": 486,
+      "gaudi-reus-gaudi-groc-h": 486,
+      "gaudi-reus-gaudi-blau-d": 471,
+      "gaudi-reus-gaudi-blau-h": 471,
+      "gaudi-reus-gaudi-vermell-d": 445,
+      "gaudi-reus-gaudi-vermell-h": 445
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 309,
+      "gaudi-reus-gaudi-blanc-h": 309,
+      "gaudi-reus-gaudi-groc-d": 304,
+      "gaudi-reus-gaudi-groc-h": 304,
+      "gaudi-reus-gaudi-blau-d": 273,
+      "gaudi-reus-gaudi-blau-h": 273,
+      "gaudi-reus-gaudi-vermell-d": 255,
+      "gaudi-reus-gaudi-vermell-h": 255
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 340,
+      "gaudi-reus-gaudi-blanc-h": 340,
+      "gaudi-reus-gaudi-groc-d": 335,
+      "gaudi-reus-gaudi-groc-h": 335,
+      "gaudi-reus-gaudi-blau-d": 279,
+      "gaudi-reus-gaudi-blau-h": 279,
+      "gaudi-reus-gaudi-vermell-d": 278,
+      "gaudi-reus-gaudi-vermell-h": 278
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 220,
+      "gaudi-reus-gaudi-blanc-h": 220,
+      "gaudi-reus-gaudi-groc-d": 196,
+      "gaudi-reus-gaudi-groc-h": 196,
+      "gaudi-reus-gaudi-blau-d": 183,
+      "gaudi-reus-gaudi-blau-h": 183,
+      "gaudi-reus-gaudi-vermell-d": 168,
+      "gaudi-reus-gaudi-vermell-h": 168
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "gaudi-reus-gaudi-blanc-d": 349,
+      "gaudi-reus-gaudi-blanc-h": 349,
+      "gaudi-reus-gaudi-groc-d": 340,
+      "gaudi-reus-gaudi-groc-h": 340,
+      "gaudi-reus-gaudi-blau-d": 328,
+      "gaudi-reus-gaudi-blau-h": 328,
+      "gaudi-reus-gaudi-vermell-d": 317,
+      "gaudi-reus-gaudi-vermell-h": 317
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "gaudi-reus-gaudi-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 76.2,
+     "slope": 139,
+     "par": 71,
+     "metres": 5744
+    },
+    {
+     "id": "gaudi-reus-gaudi-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 70.6,
+     "slope": 128,
+     "par": 71,
+     "metres": 5744
+    },
+    {
+     "id": "gaudi-reus-gaudi-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 75.4,
+     "slope": 136,
+     "par": 71,
+     "metres": 5607
+    },
+    {
+     "id": "gaudi-reus-gaudi-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 69.9,
+     "slope": 127,
+     "par": 71,
+     "metres": 5607
+    },
+    {
+     "id": "gaudi-reus-gaudi-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 72.1,
+     "slope": 131,
+     "par": 71,
+     "metres": 5106
+    },
+    {
+     "id": "gaudi-reus-gaudi-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 67.4,
+     "slope": 118,
+     "par": 71,
+     "metres": 5106
+    },
+    {
+     "id": "gaudi-reus-gaudi-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 70.8,
+     "slope": 125,
+     "par": 71,
+     "metres": 4864
+    },
+    {
+     "id": "gaudi-reus-gaudi-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.1,
+     "slope": 117,
+     "par": 71,
+     "metres": 4864
+    }
+   ],
+   "font": "https://rfegolf.es/club/gaudi-golf-club",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

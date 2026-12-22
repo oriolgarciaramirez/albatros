@@ -1,0 +1,573 @@
+{
+ "id": "costa-daurada",
+ "nom": "Golf Costa Daurada",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Tarragona",
+ "provincia": "Tarragona",
+ "adreca": "Ctra. del Catllar km 2,7 43007 Tarragona. Ap. correus 4. 43764 El Catllar.",
+ "lat": 41.154437,
+ "lng": 1.323756,
+ "telefon": "977 653 361",
+ "correu": "reservas@golfcostadaurada.com",
+ "web": "https://golfcostadaurada.com",
+ "enllacReserva": "https://golfcostadaurada.com/reservas-golf/",
+ "horaris": null,
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee dilluns, amb carro elèctric",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 63,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-golf/",
+   "verificat": "2026-12-22",
+   "id": "costa-daurada-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee dimarts a dijous, amb carro elèctric",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 73,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-golf/",
+   "verificat": "2026-12-22",
+   "id": "costa-daurada-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, amb carro elèctric",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 80,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-golf/",
+   "verificat": "2026-12-22",
+   "id": "costa-daurada-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "A partir de les 12:30 h, amb carro elèctric",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 65,
+   "nota": "Dimarts, dimecres, divendres, dissabte i diumenge",
+   "font": "https://golfcostadaurada.com/tarifas-golf/",
+   "verificat": "2026-12-22",
+   "id": "costa-daurada-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Dia del sènior (dijous)",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 58,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-golf/",
+   "verificat": "2026-12-22",
+   "id": "costa-daurada-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 42,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-golf/",
+   "verificat": "2026-12-22",
+   "id": "costa-daurada-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 49,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-golf/",
+   "verificat": "2026-12-22",
+   "id": "costa-daurada-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-golf/",
+   "verificat": "2026-12-22",
+   "id": "costa-daurada-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro elèctric",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-golf/",
+   "verificat": "2026-12-22",
+   "id": "costa-daurada-8"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 6,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-golf/",
+   "verificat": "2026-12-22",
+   "id": "costa-daurada-9"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Bossa de pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 38,
+   "nota": null,
+   "font": "https://golfcostadaurada.com/tarifas-golf/",
+   "verificat": "2026-12-22",
+   "id": "costa-daurada-10"
+  }
+ ],
+ "serveis": [
+  "Pitching green",
+  "Putting green",
+  "Camp de pràctiques",
+  "Restaurant",
+  "Casa club",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Lloguer de pals",
+  "Classes particulars",
+  "Piscina",
+  "Botiga",
+  "Guarderia"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/golf-costa-daurada",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/golf-costa-daurada",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/golf-costa-daurada",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/golf-costa-daurada",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://golfcostadaurada.com/tarifas-golf/",
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/golf-costa-daurada",
+  "https://www.catgolf.com/ca/camps/golf-costa-daurada",
+  "https://www.openstreetmap.org/way/268412621"
+ ],
+ "recorreguts": [
+  {
+   "id": "costa-daurada-costa-daurada",
+   "campId": "costa-daurada",
+   "nom": "Costa Daurada",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 5,
+     "handicap": 6,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 508,
+      "costa-daurada-costa-daurada-groc-h": 490,
+      "costa-daurada-costa-daurada-blau-d": 459,
+      "costa-daurada-costa-daurada-blau-h": 459,
+      "costa-daurada-costa-daurada-vermell-d": 439,
+      "costa-daurada-costa-daurada-vermell-h": 439
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.154,
+       "lng": 1.324284
+      },
+      "entrada": {
+       "lat": 41.149753,
+       "lng": 1.325822
+      },
+      "centre": {
+       "lat": 41.149649,
+       "lng": 1.325848
+      },
+      "fons": {
+       "lat": 41.149541,
+       "lng": 1.325874
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.152803,
+        "lng": 1.32517
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.149749,
+        "lng": 1.325627
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.149582,
+        "lng": 1.325661
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 155,
+      "costa-daurada-costa-daurada-groc-h": 149,
+      "costa-daurada-costa-daurada-blau-d": 125,
+      "costa-daurada-costa-daurada-blau-h": 125,
+      "costa-daurada-costa-daurada-vermell-d": 117,
+      "costa-daurada-costa-daurada-vermell-h": 117
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 5,
+     "handicap": 18,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 447,
+      "costa-daurada-costa-daurada-groc-h": 415,
+      "costa-daurada-costa-daurada-blau-d": 391,
+      "costa-daurada-costa-daurada-blau-h": 391,
+      "costa-daurada-costa-daurada-vermell-d": 362,
+      "costa-daurada-costa-daurada-vermell-h": 362
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 296,
+      "costa-daurada-costa-daurada-groc-h": 288,
+      "costa-daurada-costa-daurada-blau-d": 260,
+      "costa-daurada-costa-daurada-blau-h": 260,
+      "costa-daurada-costa-daurada-vermell-d": 250,
+      "costa-daurada-costa-daurada-vermell-h": 250
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 373,
+      "costa-daurada-costa-daurada-groc-h": 367,
+      "costa-daurada-costa-daurada-blau-d": 339,
+      "costa-daurada-costa-daurada-blau-h": 339,
+      "costa-daurada-costa-daurada-vermell-d": 305,
+      "costa-daurada-costa-daurada-vermell-h": 305
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 335,
+      "costa-daurada-costa-daurada-groc-h": 308,
+      "costa-daurada-costa-daurada-blau-d": 264,
+      "costa-daurada-costa-daurada-blau-h": 264,
+      "costa-daurada-costa-daurada-vermell-d": 258,
+      "costa-daurada-costa-daurada-vermell-h": 258
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 328,
+      "costa-daurada-costa-daurada-groc-h": 317,
+      "costa-daurada-costa-daurada-blau-d": 296,
+      "costa-daurada-costa-daurada-blau-h": 296,
+      "costa-daurada-costa-daurada-vermell-d": 279,
+      "costa-daurada-costa-daurada-vermell-h": 279
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 338,
+      "costa-daurada-costa-daurada-groc-h": 320,
+      "costa-daurada-costa-daurada-blau-d": 297,
+      "costa-daurada-costa-daurada-blau-h": 297,
+      "costa-daurada-costa-daurada-vermell-d": 280,
+      "costa-daurada-costa-daurada-vermell-h": 280
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 340,
+      "costa-daurada-costa-daurada-groc-h": 325,
+      "costa-daurada-costa-daurada-blau-d": 305,
+      "costa-daurada-costa-daurada-blau-h": 305,
+      "costa-daurada-costa-daurada-vermell-d": 298,
+      "costa-daurada-costa-daurada-vermell-h": 298
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 158,
+      "costa-daurada-costa-daurada-groc-h": 144,
+      "costa-daurada-costa-daurada-blau-d": 134,
+      "costa-daurada-costa-daurada-blau-h": 134,
+      "costa-daurada-costa-daurada-vermell-d": 122,
+      "costa-daurada-costa-daurada-vermell-h": 122
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 469,
+      "costa-daurada-costa-daurada-groc-h": 448,
+      "costa-daurada-costa-daurada-blau-d": 422,
+      "costa-daurada-costa-daurada-blau-h": 422,
+      "costa-daurada-costa-daurada-vermell-d": 402,
+      "costa-daurada-costa-daurada-vermell-h": 402
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 146,
+      "costa-daurada-costa-daurada-groc-h": 136,
+      "costa-daurada-costa-daurada-blau-d": 115,
+      "costa-daurada-costa-daurada-blau-h": 115,
+      "costa-daurada-costa-daurada-vermell-d": 94,
+      "costa-daurada-costa-daurada-vermell-h": 94
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 369,
+      "costa-daurada-costa-daurada-groc-h": 346,
+      "costa-daurada-costa-daurada-blau-d": 336,
+      "costa-daurada-costa-daurada-blau-h": 336,
+      "costa-daurada-costa-daurada-vermell-d": 280,
+      "costa-daurada-costa-daurada-vermell-h": 280
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 283,
+      "costa-daurada-costa-daurada-groc-h": 274,
+      "costa-daurada-costa-daurada-blau-d": 241,
+      "costa-daurada-costa-daurada-blau-h": 241,
+      "costa-daurada-costa-daurada-vermell-d": 235,
+      "costa-daurada-costa-daurada-vermell-h": 235
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 475,
+      "costa-daurada-costa-daurada-groc-h": 466,
+      "costa-daurada-costa-daurada-blau-d": 402,
+      "costa-daurada-costa-daurada-blau-h": 402,
+      "costa-daurada-costa-daurada-vermell-d": 378,
+      "costa-daurada-costa-daurada-vermell-h": 378
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 375,
+      "costa-daurada-costa-daurada-groc-h": 359,
+      "costa-daurada-costa-daurada-blau-d": 320,
+      "costa-daurada-costa-daurada-blau-h": 320,
+      "costa-daurada-costa-daurada-vermell-d": 292,
+      "costa-daurada-costa-daurada-vermell-h": 292
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 161,
+      "costa-daurada-costa-daurada-groc-h": 153,
+      "costa-daurada-costa-daurada-blau-d": 131,
+      "costa-daurada-costa-daurada-blau-h": 131,
+      "costa-daurada-costa-daurada-vermell-d": 129,
+      "costa-daurada-costa-daurada-vermell-h": 129
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "costa-daurada-costa-daurada-blanc-h": 345,
+      "costa-daurada-costa-daurada-groc-h": 313,
+      "costa-daurada-costa-daurada-blau-d": 288,
+      "costa-daurada-costa-daurada-blau-h": 288,
+      "costa-daurada-costa-daurada-vermell-d": 256,
+      "costa-daurada-costa-daurada-vermell-h": 256
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "costa-daurada-costa-daurada-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 71.3,
+     "slope": 135,
+     "par": 72,
+     "metres": 5901
+    },
+    {
+     "id": "costa-daurada-costa-daurada-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 69.8,
+     "slope": 132,
+     "par": 72,
+     "metres": 5618
+    },
+    {
+     "id": "costa-daurada-costa-daurada-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.0,
+     "slope": 129,
+     "par": 72,
+     "metres": 5125
+    },
+    {
+     "id": "costa-daurada-costa-daurada-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 67.6,
+     "slope": 123,
+     "par": 72,
+     "metres": 5125
+    },
+    {
+     "id": "costa-daurada-costa-daurada-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 70.6,
+     "slope": 124,
+     "par": 72,
+     "metres": 4776
+    },
+    {
+     "id": "costa-daurada-costa-daurada-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.0,
+     "slope": 115,
+     "par": 72,
+     "metres": 4776
+    }
+   ],
+   "font": "https://rfegolf.es/club/golf-costa-daurada",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/way/268412621"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": false,
+  "posicions": true
+ }
+}

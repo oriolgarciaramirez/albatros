@@ -1,0 +1,576 @@
+{
+ "id": "pp-golf-pp-can-mascaro",
+ "nom": "Golf Pitch & Putt Can Mascaró",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "La Palma de Cervelló",
+ "provincia": "Barcelona",
+ "adreca": "Ctra. N-340, km 1240, 08756 La Palma de Cervelló",
+ "lat": 41.401225,
+ "lng": 1.98,
+ "telefon": "608 49 35 33",
+ "correu": "info@canmascaro.com",
+ "web": "https://www.canmascaro.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#250",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#250",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#250",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/way/335651972",
+  "https://www.pitch.cat/camps/index.php#250"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-golf-pp-can-mascaro-pp",
+   "campId": "pp-golf-pp-can-mascaro",
+   "nom": "Pitch & Putt",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.401438,
+       "lng": 1.979358
+      },
+      "entrada": {
+       "lat": 41.401741,
+       "lng": 1.978605
+      },
+      "centre": {
+       "lat": 41.401771,
+       "lng": 1.97853
+      },
+      "fons": {
+       "lat": 41.401801,
+       "lng": 1.978457
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.401192,
+        "lng": 1.979268
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.401988,
+       "lng": 1.978495
+      },
+      "entrada": {
+       "lat": 41.402457,
+       "lng": 1.977608
+      },
+      "centre": {
+       "lat": 41.402504,
+       "lng": 1.977521
+      },
+      "fons": {
+       "lat": 41.402549,
+       "lng": 1.977436
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.402396,
+       "lng": 1.977186
+      },
+      "entrada": {
+       "lat": 41.401623,
+       "lng": 1.978041
+      },
+      "centre": {
+       "lat": 41.40157,
+       "lng": 1.978099
+      },
+      "fons": {
+       "lat": 41.401518,
+       "lng": 1.978156
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.402297,
+        "lng": 1.976993
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.400929,
+       "lng": 1.9782
+      },
+      "entrada": {
+       "lat": 41.401378,
+       "lng": 1.977474
+      },
+      "centre": {
+       "lat": 41.401419,
+       "lng": 1.977408
+      },
+      "fons": {
+       "lat": 41.401462,
+       "lng": 1.977339
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.401351,
+       "lng": 1.977046
+      },
+      "entrada": {
+       "lat": 41.401113,
+       "lng": 1.977425
+      },
+      "centre": {
+       "lat": 41.401076,
+       "lng": 1.977483
+      },
+      "fons": {
+       "lat": 41.401037,
+       "lng": 1.977545
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.400949,
+       "lng": 1.977343
+      },
+      "entrada": {
+       "lat": 41.401144,
+       "lng": 1.976754
+      },
+      "centre": {
+       "lat": 41.401169,
+       "lng": 1.976679
+      },
+      "fons": {
+       "lat": 41.401193,
+       "lng": 1.976606
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.401191,
+       "lng": 1.976082
+      },
+      "entrada": {
+       "lat": 41.40143,
+       "lng": 1.97504
+      },
+      "centre": {
+       "lat": 41.401447,
+       "lng": 1.974967
+      },
+      "fons": {
+       "lat": 41.401463,
+       "lng": 1.974897
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.401527,
+       "lng": 1.975529
+      },
+      "entrada": {
+       "lat": 41.401578,
+       "lng": 1.976301
+      },
+      "centre": {
+       "lat": 41.401582,
+       "lng": 1.976371
+      },
+      "fons": {
+       "lat": 41.401587,
+       "lng": 1.976441
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.401306,
+       "lng": 1.976425
+      },
+      "entrada": {
+       "lat": 41.401702,
+       "lng": 1.977106
+      },
+      "centre": {
+       "lat": 41.401736,
+       "lng": 1.977163
+      },
+      "fons": {
+       "lat": 41.401768,
+       "lng": 1.977219
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.401526,
+       "lng": 1.977763
+      },
+      "entrada": {
+       "lat": 41.402033,
+       "lng": 1.977321
+      },
+      "centre": {
+       "lat": 41.402078,
+       "lng": 1.977281
+      },
+      "fons": {
+       "lat": 41.402124,
+       "lng": 1.977241
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.402118,
+        "lng": 1.976946
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.402242,
+       "lng": 1.977081
+      },
+      "entrada": {
+       "lat": 41.401889,
+       "lng": 1.976329
+      },
+      "centre": {
+       "lat": 41.401861,
+       "lng": 1.976271
+      },
+      "fons": {
+       "lat": 41.401833,
+       "lng": 1.976209
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.402254,
+        "lng": 1.977031
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.401703,
+       "lng": 1.976173
+      },
+      "entrada": {
+       "lat": 41.401645,
+       "lng": 1.975328
+      },
+      "centre": {
+       "lat": 41.40164,
+       "lng": 1.975247
+      },
+      "fons": {
+       "lat": 41.401635,
+       "lng": 1.975168
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.401642,
+       "lng": 1.974761
+      },
+      "entrada": {
+       "lat": 41.401871,
+       "lng": 1.975313
+      },
+      "centre": {
+       "lat": 41.401902,
+       "lng": 1.975388
+      },
+      "fons": {
+       "lat": 41.401934,
+       "lng": 1.975463
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.401969,
+       "lng": 1.975702
+      },
+      "entrada": {
+       "lat": 41.402419,
+       "lng": 1.976807
+      },
+      "centre": {
+       "lat": 41.402448,
+       "lng": 1.976878
+      },
+      "fons": {
+       "lat": 41.402477,
+       "lng": 1.97695
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.402034,
+        "lng": 1.976619
+       }
+      ]
+     }
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.402625,
+       "lng": 1.976799
+      },
+      "entrada": {
+       "lat": 41.402796,
+       "lng": 1.976158
+      },
+      "centre": {
+       "lat": 41.402816,
+       "lng": 1.976083
+      },
+      "fons": {
+       "lat": 41.402836,
+       "lng": 1.976005
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.402367,
+        "lng": 1.976725
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.402937,
+       "lng": 1.976844
+      },
+      "entrada": {
+       "lat": 41.4026,
+       "lng": 1.977872
+      },
+      "centre": {
+       "lat": 41.40257,
+       "lng": 1.977964
+      },
+      "fons": {
+       "lat": 41.402538,
+       "lng": 1.978061
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.402861,
+       "lng": 1.978432
+      },
+      "entrada": {
+       "lat": 41.402243,
+       "lng": 1.97862
+      },
+      "centre": {
+       "lat": 41.402178,
+       "lng": 1.978639
+      },
+      "fons": {
+       "lat": 41.40211,
+       "lng": 1.97866
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": null,
+     "metresPerTee": {},
+     "posicions": {
+      "tee": {
+       "lat": 41.401389,
+       "lng": 1.978469
+      },
+      "entrada": {
+       "lat": 41.401278,
+       "lng": 1.979084
+      },
+      "centre": {
+       "lat": 41.401263,
+       "lng": 1.979165
+      },
+      "fons": {
+       "lat": 41.401249,
+       "lng": 1.979241
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.401192,
+        "lng": 1.979268
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-golf-pp-can-mascaro-pp-unic",
+     "nom": "Únic",
+     "color": "gris",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 54,
+     "metres": null
+    }
+   ],
+   "font": "https://www.openstreetmap.org/way/335651972",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/way/335651972"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": true
+ }
+}

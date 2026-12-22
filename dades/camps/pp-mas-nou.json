@@ -1,0 +1,72 @@
+{
+ "id": "pp-mas-nou",
+ "nom": "Pitch & Putt Mas Nou",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 9,
+ "municipi": "Santa Cristina d'Aro",
+ "provincia": "Girona",
+ "adreca": "Urb. Mas Nou, s/n, 17250 Platja d'Aro",
+ "lat": 41.838333,
+ "lng": 3.017222,
+ "telefon": "972 81 67 27",
+ "correu": "booking@golfdaro.com",
+ "web": "https://golfdaro.com/executive-course/green-fees/",
+ "enllacReserva": "https://golfdaro.com/executive-course/green-fees/",
+ "horaris": null,
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Tarifa oficial",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://golfdaro.com/executive-course/green-fees/",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-nou-0"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#212",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#212",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#212",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://golfdaro.com/executive-course/green-fees/",
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#212"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": true,
+  "horaris": false,
+  "posicions": false
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "ampolla",
+ "nom": "Pitch & Putt L'Ampolla",
+ "tipus": "pitch_and_putt",
+ "nombreForats": null,
+ "municipi": "L'Ampolla",
+ "provincia": "Tarragona",
+ "adreca": null,
+ "lat": 40.789494,
+ "lng": 0.679294,
+ "telefon": null,
+ "correu": null,
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "no_verificat",
+ "estatNota": "Cartografiat a OpenStreetMap, però fora dels directoris de les federacions.",
+ "afiliacio": [],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/relation/20584686",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.openstreetmap.org/relation/20584686",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.openstreetmap.org/relation/20584686",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/relation/20584686"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

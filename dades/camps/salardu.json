@@ -1,0 +1,56 @@
+{
+ "id": "salardu",
+ "nom": "Golf Pitch & Putt Salardú",
+ "tipus": "pitch_and_putt",
+ "nombreForats": null,
+ "municipi": "Naut Aran",
+ "provincia": "Lleida",
+ "adreca": null,
+ "lat": 42.704463,
+ "lng": 0.906587,
+ "telefon": null,
+ "correu": null,
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "no_verificat",
+ "estatNota": "OpenStreetMap l'indica sense accés i no surt als directoris de les federacions.",
+ "afiliacio": [],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/relation/7192793",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.openstreetmap.org/relation/7192793",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.openstreetmap.org/relation/7192793",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/relation/7192793"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": false,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

@@ -1,0 +1,276 @@
+{
+ "id": "pp-mas-pages-golf-pp",
+ "nom": "Mas Pagès Golf Pitch & Putt",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Vilademuls",
+ "provincia": "Girona",
+ "adreca": "Mas Pagès, s/n, 17468 Sant Esteve de Guialbes",
+ "lat": 42.118056,
+ "lng": 2.875,
+ "telefon": "972 56 10 01",
+ "correu": "maspages@maspages.com",
+ "web": "https://www.maspages.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP",
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#65",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#65",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#65",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/mas-pages-golf",
+  "https://www.pitch.cat/camps/index.php#65"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-mas-pages-golf-pp-mas-pages",
+   "campId": "pp-mas-pages-golf-pp",
+   "nom": "Mas Pagès",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 85,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 85
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 97,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 97
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 63,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 63
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 2,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 70,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 70
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 58,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 58
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 69,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 69
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 64,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 64
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 82,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 82
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 89,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 89
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 155,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 155
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 122,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 122
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 111,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 111
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 102,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 102
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 124,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 124
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 153,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 153
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 100,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 100
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 157,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 157
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "pp-mas-pages-golf-pp-mas-pages-groc-d": 113,
+      "pp-mas-pages-golf-pp-mas-pages-groc-h": 113
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-mas-pages-golf-pp-mas-pages-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 53.6,
+     "slope": 70,
+     "par": 54,
+     "metres": 1814
+    },
+    {
+     "id": "pp-mas-pages-golf-pp-mas-pages-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 51.9,
+     "slope": 67,
+     "par": 54,
+     "metres": 1814
+    }
+   ],
+   "font": "https://rfegolf.es/club/mas-pages-golf",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

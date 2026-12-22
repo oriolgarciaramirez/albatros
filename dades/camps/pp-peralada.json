@@ -1,0 +1,58 @@
+{
+ "id": "pp-peralada",
+ "nom": "Pitch & Putt Peralada",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 9,
+ "municipi": "Peralada",
+ "provincia": "Girona",
+ "adreca": "Av. Rocabertí, s/n, 17491 Peralada",
+ "lat": 42.31,
+ "lng": 3.016944,
+ "telefon": "972 53 82 87",
+ "correu": "pitchandputt@golfperalada.com",
+ "web": "https://golfperalada.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#213",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#213",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#213",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#213"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

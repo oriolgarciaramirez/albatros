@@ -1,0 +1,515 @@
+{
+ "id": "aravell",
+ "nom": "UGOLF Aravell",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Montferrer i Castellbò",
+ "provincia": "Lleida",
+ "adreca": "Av. Cadí 6. 25712 Aravell",
+ "lat": 42.360226,
+ "lng": 1.405719,
+ "telefon": "973 360 066",
+ "correu": "secretaria@aravellgolfclub.com",
+ "web": "https://aravellgolfclub.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Pitching green",
+  "Putting green",
+  "Camp de pràctiques",
+  "Casa club",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Lloguer de pals",
+  "Restaurant",
+  "Botiga",
+  "Classes particulars",
+  "Classes col·lectives"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/aravell-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/aravell-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/aravell-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/ugolf-aravell-andorra",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/ugolf-aravell-andorra",
+  "https://www.catgolf.com/ca/camps/aravell-golf"
+ ],
+ "recorreguts": [
+  {
+   "id": "aravell-aravell",
+   "campId": "aravell",
+   "nom": "Aravell",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 403,
+      "aravell-aravell-negre-h": 403,
+      "aravell-aravell-blanc-d": 392,
+      "aravell-aravell-blanc-h": 392,
+      "aravell-aravell-groc-d": 357,
+      "aravell-aravell-groc-h": 357,
+      "aravell-aravell-blau-d": 316,
+      "aravell-aravell-blau-h": 316,
+      "aravell-aravell-vermell-d": 304,
+      "aravell-aravell-vermell-h": 304
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 174,
+      "aravell-aravell-negre-h": 174,
+      "aravell-aravell-blanc-d": 167,
+      "aravell-aravell-blanc-h": 167,
+      "aravell-aravell-groc-d": 153,
+      "aravell-aravell-groc-h": 153,
+      "aravell-aravell-blau-d": 146,
+      "aravell-aravell-blau-h": 146,
+      "aravell-aravell-vermell-d": 122,
+      "aravell-aravell-vermell-h": 122
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 306,
+      "aravell-aravell-negre-h": 306,
+      "aravell-aravell-blanc-d": 299,
+      "aravell-aravell-blanc-h": 299,
+      "aravell-aravell-groc-d": 283,
+      "aravell-aravell-groc-h": 283,
+      "aravell-aravell-blau-d": 258,
+      "aravell-aravell-blau-h": 258,
+      "aravell-aravell-vermell-d": 242,
+      "aravell-aravell-vermell-h": 242
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 16,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 483,
+      "aravell-aravell-negre-h": 483,
+      "aravell-aravell-blanc-d": 473,
+      "aravell-aravell-blanc-h": 473,
+      "aravell-aravell-groc-d": 411,
+      "aravell-aravell-groc-h": 411,
+      "aravell-aravell-blau-d": 380,
+      "aravell-aravell-blau-h": 380,
+      "aravell-aravell-vermell-d": 369,
+      "aravell-aravell-vermell-h": 369
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 377,
+      "aravell-aravell-negre-h": 377,
+      "aravell-aravell-blanc-d": 357,
+      "aravell-aravell-blanc-h": 357,
+      "aravell-aravell-groc-d": 328,
+      "aravell-aravell-groc-h": 328,
+      "aravell-aravell-blau-d": 305,
+      "aravell-aravell-blau-h": 305,
+      "aravell-aravell-vermell-d": 294,
+      "aravell-aravell-vermell-h": 294
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 191,
+      "aravell-aravell-negre-h": 191,
+      "aravell-aravell-blanc-d": 182,
+      "aravell-aravell-blanc-h": 182,
+      "aravell-aravell-groc-d": 161,
+      "aravell-aravell-groc-h": 161,
+      "aravell-aravell-blau-d": 152,
+      "aravell-aravell-blau-h": 152,
+      "aravell-aravell-vermell-d": 146,
+      "aravell-aravell-vermell-h": 146
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 484,
+      "aravell-aravell-negre-h": 484,
+      "aravell-aravell-blanc-d": 469,
+      "aravell-aravell-blanc-h": 469,
+      "aravell-aravell-groc-d": 428,
+      "aravell-aravell-groc-h": 428,
+      "aravell-aravell-blau-d": 394,
+      "aravell-aravell-blau-h": 394,
+      "aravell-aravell-vermell-d": 338,
+      "aravell-aravell-vermell-h": 338
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 403,
+      "aravell-aravell-negre-h": 403,
+      "aravell-aravell-blanc-d": 373,
+      "aravell-aravell-blanc-h": 373,
+      "aravell-aravell-groc-d": 346,
+      "aravell-aravell-groc-h": 346,
+      "aravell-aravell-blau-d": 339,
+      "aravell-aravell-blau-h": 339,
+      "aravell-aravell-vermell-d": 337,
+      "aravell-aravell-vermell-h": 337
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 190,
+      "aravell-aravell-negre-h": 190,
+      "aravell-aravell-blanc-d": 180,
+      "aravell-aravell-blanc-h": 180,
+      "aravell-aravell-groc-d": 158,
+      "aravell-aravell-groc-h": 158,
+      "aravell-aravell-blau-d": 131,
+      "aravell-aravell-blau-h": 131,
+      "aravell-aravell-vermell-d": 106,
+      "aravell-aravell-vermell-h": 106
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 354,
+      "aravell-aravell-negre-h": 354,
+      "aravell-aravell-blanc-d": 346,
+      "aravell-aravell-blanc-h": 346,
+      "aravell-aravell-groc-d": 317,
+      "aravell-aravell-groc-h": 317,
+      "aravell-aravell-blau-d": 284,
+      "aravell-aravell-blau-h": 284,
+      "aravell-aravell-vermell-d": 271,
+      "aravell-aravell-vermell-h": 271
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 400,
+      "aravell-aravell-negre-h": 400,
+      "aravell-aravell-blanc-d": 353,
+      "aravell-aravell-blanc-h": 353,
+      "aravell-aravell-groc-d": 346,
+      "aravell-aravell-groc-h": 346,
+      "aravell-aravell-blau-d": 322,
+      "aravell-aravell-blau-h": 322,
+      "aravell-aravell-vermell-d": 275,
+      "aravell-aravell-vermell-h": 275
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 183,
+      "aravell-aravell-negre-h": 183,
+      "aravell-aravell-blanc-d": 175,
+      "aravell-aravell-blanc-h": 175,
+      "aravell-aravell-groc-d": 171,
+      "aravell-aravell-groc-h": 171,
+      "aravell-aravell-blau-d": 154,
+      "aravell-aravell-blau-h": 154,
+      "aravell-aravell-vermell-d": 149,
+      "aravell-aravell-vermell-h": 149
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 350,
+      "aravell-aravell-negre-h": 350,
+      "aravell-aravell-blanc-d": 342,
+      "aravell-aravell-blanc-h": 342,
+      "aravell-aravell-groc-d": 293,
+      "aravell-aravell-groc-h": 293,
+      "aravell-aravell-blau-d": 273,
+      "aravell-aravell-blau-h": 273,
+      "aravell-aravell-vermell-d": 262,
+      "aravell-aravell-vermell-h": 262
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 487,
+      "aravell-aravell-negre-h": 487,
+      "aravell-aravell-blanc-d": 462,
+      "aravell-aravell-blanc-h": 462,
+      "aravell-aravell-groc-d": 420,
+      "aravell-aravell-groc-h": 420,
+      "aravell-aravell-blau-d": 384,
+      "aravell-aravell-blau-h": 384,
+      "aravell-aravell-vermell-d": 370,
+      "aravell-aravell-vermell-h": 370
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 206,
+      "aravell-aravell-negre-h": 206,
+      "aravell-aravell-blanc-d": 188,
+      "aravell-aravell-blanc-h": 188,
+      "aravell-aravell-groc-d": 171,
+      "aravell-aravell-groc-h": 171,
+      "aravell-aravell-blau-d": 154,
+      "aravell-aravell-blau-h": 154,
+      "aravell-aravell-vermell-d": 128,
+      "aravell-aravell-vermell-h": 128
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 530,
+      "aravell-aravell-negre-h": 530,
+      "aravell-aravell-blanc-d": 520,
+      "aravell-aravell-blanc-h": 520,
+      "aravell-aravell-groc-d": 464,
+      "aravell-aravell-groc-h": 464,
+      "aravell-aravell-blau-d": 443,
+      "aravell-aravell-blau-h": 443,
+      "aravell-aravell-vermell-d": 439,
+      "aravell-aravell-vermell-h": 439
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 146,
+      "aravell-aravell-negre-h": 146,
+      "aravell-aravell-blanc-d": 133,
+      "aravell-aravell-blanc-h": 133,
+      "aravell-aravell-groc-d": 119,
+      "aravell-aravell-groc-h": 119,
+      "aravell-aravell-blau-d": 116,
+      "aravell-aravell-blau-h": 116,
+      "aravell-aravell-vermell-d": 104,
+      "aravell-aravell-vermell-h": 104
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "aravell-aravell-negre-d": 488,
+      "aravell-aravell-negre-h": 488,
+      "aravell-aravell-blanc-d": 461,
+      "aravell-aravell-blanc-h": 461,
+      "aravell-aravell-groc-d": 411,
+      "aravell-aravell-groc-h": 411,
+      "aravell-aravell-blau-d": 385,
+      "aravell-aravell-blau-h": 385,
+      "aravell-aravell-vermell-d": 378,
+      "aravell-aravell-vermell-h": 378
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "aravell-aravell-negre-d",
+     "nom": "Negres",
+     "color": "negre",
+     "genere": "dona",
+     "courseRating": 78.3,
+     "slope": 145,
+     "par": 71,
+     "metres": 6155
+    },
+    {
+     "id": "aravell-aravell-negre-h",
+     "nom": "Negres",
+     "color": "negre",
+     "genere": "home",
+     "courseRating": 72.4,
+     "slope": 140,
+     "par": 71,
+     "metres": 6155
+    },
+    {
+     "id": "aravell-aravell-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 76.8,
+     "slope": 140,
+     "par": 71,
+     "metres": 5872
+    },
+    {
+     "id": "aravell-aravell-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 70.9,
+     "slope": 135,
+     "par": 71,
+     "metres": 5872
+    },
+    {
+     "id": "aravell-aravell-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 73.5,
+     "slope": 134,
+     "par": 71,
+     "metres": 5337
+    },
+    {
+     "id": "aravell-aravell-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 69.2,
+     "slope": 125,
+     "par": 71,
+     "metres": 5337
+    },
+    {
+     "id": "aravell-aravell-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 71.7,
+     "slope": 128,
+     "par": 71,
+     "metres": 4936
+    },
+    {
+     "id": "aravell-aravell-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 66.4,
+     "slope": 119,
+     "par": 71,
+     "metres": 4936
+    },
+    {
+     "id": "aravell-aravell-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 69.8,
+     "slope": 121,
+     "par": 71,
+     "metres": 4634
+    },
+    {
+     "id": "aravell-aravell-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 64.7,
+     "slope": 115,
+     "par": 71,
+     "metres": 4634
+    }
+   ],
+   "font": "https://rfegolf.es/club/ugolf-aravell-andorra",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

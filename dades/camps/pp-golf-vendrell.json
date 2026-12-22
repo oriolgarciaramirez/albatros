@@ -1,0 +1,63 @@
+{
+ "id": "pp-golf-vendrell",
+ "nom": "Pitch & Putt Golf Vendrell",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "El Vendrell",
+ "provincia": "Tarragona",
+ "adreca": "Schubert, s/n, urb. Vendrell Mar, 43700 El Vendrell",
+ "lat": 41.204423,
+ "lng": 1.550087,
+ "telefon": "977 66 80 31",
+ "correu": "info@pitchandputtvendrell.es",
+ "web": "https://pitchandputtvendrell.es/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": {
+  "url": "https://pitchandputtvendrell.es/reglas-de-juego/",
+  "font": "https://pitchandputtvendrell.es/reglas-de-juego/",
+  "verificat": "2026-12-22"
+ },
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/223261702",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#140",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#140",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/way/223261702",
+  "https://www.pitch.cat/camps/index.php#140"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

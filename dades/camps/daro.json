@@ -1,0 +1,500 @@
+{
+ "id": "daro",
+ "nom": "Club Golf d'Aro",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Santa Cristina d'Aro",
+ "provincia": "Girona",
+ "adreca": "Urb. Mas Nou. 17250 Platja d'Aro",
+ "lat": 41.837824,
+ "lng": 3.017393,
+ "telefon": "972 816 727",
+ "correu": "info@golfdaro.com",
+ "web": "https://golfdaro.com",
+ "enllacReserva": "https://golfdaro.com/championship-course/green-fees/",
+ "horaris": null,
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Tarifa oficial",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 115,
+   "nota": null,
+   "font": "https://golfdaro.com/championship-course/green-fees/",
+   "verificat": "2026-12-22",
+   "id": "daro-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Early bird, primera hora del matí",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 86,
+   "nota": null,
+   "font": "https://golfdaro.com/championship-course/green-fees/",
+   "verificat": "2026-12-22",
+   "id": "daro-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "All you can play, 3 h 30 min abans del tancament",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 81,
+   "nota": null,
+   "font": "https://golfdaro.com/championship-course/green-fees/",
+   "verificat": "2026-12-22",
+   "id": "daro-2"
+  }
+ ],
+ "serveis": [
+  "Pitching green",
+  "Putting green",
+  "Camp de pràctiques",
+  "Casa club",
+  "Taquilles",
+  "Vestidors",
+  "Sauna",
+  "Caddie master",
+  "Lloguer de buggies",
+  "Lloguer de carros",
+  "Botiga",
+  "Lloguer de pals",
+  "Restaurant",
+  "Classes col·lectives"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/aro-mas-nou-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/aro-mas-nou-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/aro-mas-nou-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/club-de-golf-daro",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://golfdaro.com/championship-course/green-fees/",
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-daro",
+  "https://www.catgolf.com/ca/camps/aro-mas-nou-club-de-golf"
+ ],
+ "recorreguts": [
+  {
+   "id": "daro-golf-d-aro",
+   "campId": "daro",
+   "nom": "Golf d'Aro",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 373,
+      "daro-golf-d-aro-blanc-h": 373,
+      "daro-golf-d-aro-groc-d": 360,
+      "daro-golf-d-aro-groc-h": 360,
+      "daro-golf-d-aro-blau-d": 298,
+      "daro-golf-d-aro-blau-h": 298,
+      "daro-golf-d-aro-vermell-d": 287,
+      "daro-golf-d-aro-vermell-h": 287
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 371,
+      "daro-golf-d-aro-blanc-h": 371,
+      "daro-golf-d-aro-groc-d": 358,
+      "daro-golf-d-aro-groc-h": 358,
+      "daro-golf-d-aro-blau-d": 341,
+      "daro-golf-d-aro-blau-h": 341,
+      "daro-golf-d-aro-vermell-d": 331,
+      "daro-golf-d-aro-vermell-h": 331
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 174,
+      "daro-golf-d-aro-blanc-h": 174,
+      "daro-golf-d-aro-groc-d": 169,
+      "daro-golf-d-aro-groc-h": 169,
+      "daro-golf-d-aro-blau-d": 140,
+      "daro-golf-d-aro-blau-h": 140,
+      "daro-golf-d-aro-vermell-d": 122,
+      "daro-golf-d-aro-vermell-h": 122
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 490,
+      "daro-golf-d-aro-blanc-h": 490,
+      "daro-golf-d-aro-groc-d": 469,
+      "daro-golf-d-aro-groc-h": 469,
+      "daro-golf-d-aro-blau-d": 419,
+      "daro-golf-d-aro-blau-h": 419,
+      "daro-golf-d-aro-vermell-d": 401,
+      "daro-golf-d-aro-vermell-h": 401
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 167,
+      "daro-golf-d-aro-blanc-h": 167,
+      "daro-golf-d-aro-groc-d": 164,
+      "daro-golf-d-aro-groc-h": 164,
+      "daro-golf-d-aro-blau-d": 146,
+      "daro-golf-d-aro-blau-h": 146,
+      "daro-golf-d-aro-vermell-d": 132,
+      "daro-golf-d-aro-vermell-h": 132
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 378,
+      "daro-golf-d-aro-blanc-h": 378,
+      "daro-golf-d-aro-groc-d": 360,
+      "daro-golf-d-aro-groc-h": 360,
+      "daro-golf-d-aro-blau-d": 306,
+      "daro-golf-d-aro-blau-h": 306,
+      "daro-golf-d-aro-vermell-d": 298,
+      "daro-golf-d-aro-vermell-h": 298
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 297,
+      "daro-golf-d-aro-blanc-h": 297,
+      "daro-golf-d-aro-groc-d": 281,
+      "daro-golf-d-aro-groc-h": 281,
+      "daro-golf-d-aro-blau-d": 265,
+      "daro-golf-d-aro-blau-h": 265,
+      "daro-golf-d-aro-vermell-d": 249,
+      "daro-golf-d-aro-vermell-h": 249
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 507,
+      "daro-golf-d-aro-blanc-h": 507,
+      "daro-golf-d-aro-groc-d": 501,
+      "daro-golf-d-aro-groc-h": 501,
+      "daro-golf-d-aro-blau-d": 410,
+      "daro-golf-d-aro-blau-h": 410,
+      "daro-golf-d-aro-vermell-d": 398,
+      "daro-golf-d-aro-vermell-h": 398
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 355,
+      "daro-golf-d-aro-blanc-h": 355,
+      "daro-golf-d-aro-groc-d": 348,
+      "daro-golf-d-aro-groc-h": 348,
+      "daro-golf-d-aro-blau-d": 319,
+      "daro-golf-d-aro-blau-h": 319,
+      "daro-golf-d-aro-vermell-d": 308,
+      "daro-golf-d-aro-vermell-h": 308
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 332,
+      "daro-golf-d-aro-blanc-h": 332,
+      "daro-golf-d-aro-groc-d": 311,
+      "daro-golf-d-aro-groc-h": 311,
+      "daro-golf-d-aro-blau-d": 292,
+      "daro-golf-d-aro-blau-h": 292,
+      "daro-golf-d-aro-vermell-d": 278,
+      "daro-golf-d-aro-vermell-h": 278
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 190,
+      "daro-golf-d-aro-blanc-h": 190,
+      "daro-golf-d-aro-groc-d": 184,
+      "daro-golf-d-aro-groc-h": 184,
+      "daro-golf-d-aro-blau-d": 152,
+      "daro-golf-d-aro-blau-h": 152,
+      "daro-golf-d-aro-vermell-d": 129,
+      "daro-golf-d-aro-vermell-h": 129
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 350,
+      "daro-golf-d-aro-blanc-h": 350,
+      "daro-golf-d-aro-groc-d": 338,
+      "daro-golf-d-aro-groc-h": 338,
+      "daro-golf-d-aro-blau-d": 292,
+      "daro-golf-d-aro-blau-h": 292,
+      "daro-golf-d-aro-vermell-d": 280,
+      "daro-golf-d-aro-vermell-h": 280
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 2,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 492,
+      "daro-golf-d-aro-blanc-h": 492,
+      "daro-golf-d-aro-groc-d": 485,
+      "daro-golf-d-aro-groc-h": 485,
+      "daro-golf-d-aro-blau-d": 424,
+      "daro-golf-d-aro-blau-h": 424,
+      "daro-golf-d-aro-vermell-d": 415,
+      "daro-golf-d-aro-vermell-h": 415
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 167,
+      "daro-golf-d-aro-blanc-h": 167,
+      "daro-golf-d-aro-groc-d": 161,
+      "daro-golf-d-aro-groc-h": 161,
+      "daro-golf-d-aro-blau-d": 128,
+      "daro-golf-d-aro-blau-h": 128,
+      "daro-golf-d-aro-vermell-d": 112,
+      "daro-golf-d-aro-vermell-h": 112
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 377,
+      "daro-golf-d-aro-blanc-h": 377,
+      "daro-golf-d-aro-groc-d": 368,
+      "daro-golf-d-aro-groc-h": 368,
+      "daro-golf-d-aro-blau-d": 304,
+      "daro-golf-d-aro-blau-h": 304,
+      "daro-golf-d-aro-vermell-d": 288,
+      "daro-golf-d-aro-vermell-h": 288
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 362,
+      "daro-golf-d-aro-blanc-h": 362,
+      "daro-golf-d-aro-groc-d": 349,
+      "daro-golf-d-aro-groc-h": 349,
+      "daro-golf-d-aro-blau-d": 305,
+      "daro-golf-d-aro-blau-h": 305,
+      "daro-golf-d-aro-vermell-d": 300,
+      "daro-golf-d-aro-vermell-h": 300
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 5,
+     "handicap": 14,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 489,
+      "daro-golf-d-aro-blanc-h": 489,
+      "daro-golf-d-aro-groc-d": 481,
+      "daro-golf-d-aro-groc-h": 481,
+      "daro-golf-d-aro-blau-d": 438,
+      "daro-golf-d-aro-blau-h": 438,
+      "daro-golf-d-aro-vermell-d": 419,
+      "daro-golf-d-aro-vermell-h": 419
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "daro-golf-d-aro-blanc-d": 339,
+      "daro-golf-d-aro-blanc-h": 339,
+      "daro-golf-d-aro-groc-d": 314,
+      "daro-golf-d-aro-groc-h": 314,
+      "daro-golf-d-aro-blau-d": 291,
+      "daro-golf-d-aro-blau-h": 291,
+      "daro-golf-d-aro-vermell-d": 285,
+      "daro-golf-d-aro-vermell-h": 285
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "daro-golf-d-aro-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 80.2,
+     "slope": 141,
+     "par": 72,
+     "metres": 6210
+    },
+    {
+     "id": "daro-golf-d-aro-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 73.6,
+     "slope": 135,
+     "par": 72,
+     "metres": 6210
+    },
+    {
+     "id": "daro-golf-d-aro-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 78.8,
+     "slope": 139,
+     "par": 72,
+     "metres": 6001
+    },
+    {
+     "id": "daro-golf-d-aro-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 72.5,
+     "slope": 133,
+     "par": 72,
+     "metres": 6001
+    },
+    {
+     "id": "daro-golf-d-aro-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.6,
+     "slope": 126,
+     "par": 72,
+     "metres": 5270
+    },
+    {
+     "id": "daro-golf-d-aro-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.3,
+     "slope": 128,
+     "par": 72,
+     "metres": 5270
+    },
+    {
+     "id": "daro-golf-d-aro-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.2,
+     "slope": 122,
+     "par": 72,
+     "metres": 5032
+    },
+    {
+     "id": "daro-golf-d-aro-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 67.2,
+     "slope": 125,
+     "par": 72,
+     "metres": 5032
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-daro",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": false,
+  "posicions": false
+ }
+}

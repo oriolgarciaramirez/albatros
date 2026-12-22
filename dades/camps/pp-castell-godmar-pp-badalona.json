@@ -1,0 +1,58 @@
+{
+ "id": "pp-castell-godmar-pp-badalona",
+ "nom": "Castell Godmar Pitch & Putt Badalona",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 9,
+ "municipi": "Badalona",
+ "provincia": "Barcelona",
+ "adreca": "Castell de Godmar, ctra. de Pomar s/n, 08916 Badalona",
+ "lat": 41.474694,
+ "lng": 2.245222,
+ "telefon": "93 395 27 79",
+ "correu": "castillogodmar@telefonica.net",
+ "web": "http://www.pitchandputt-badalona.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#164",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#164",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#164",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#164"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

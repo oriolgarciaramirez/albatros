@@ -1,0 +1,1052 @@
+{
+ "id": "valles-golf",
+ "nom": "El Vallès Golf",
+ "tipus": "golf",
+ "nombreForats": 9,
+ "municipi": "Terrassa",
+ "provincia": "Barcelona",
+ "adreca": "Plans de Bonvilar 6. 08227 Terrassa",
+ "lat": 41.556,
+ "lng": 2.062,
+ "telefon": "937 259 998",
+ "correu": "vallesgolf@rcgep.com",
+ "web": "http://vallesgolf.com",
+ "enllacReserva": "https://open.teeone.golf/es/valles/disponibilidad",
+ "horaris": {
+  "text": "Març a setembre: dilluns a dissabte de 7:30 a 20:45 i diumenge de 7:30 a 19:45. Octubre a febrer: dilluns a dissabte de 7:30 a 19:45 i diumenge de 7:30 a 17:45. Camp de pràctiques, diumenge de 7:30 a 14:00.",
+  "font": "http://vallesgolf.com/els-nostres-horaris/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 52,
+   "nota": null,
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "valles-golf-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 65,
+   "nota": "Festiu: divendres des de les 14 h, caps de setmana i festius fins a les 13:59",
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "valles-golf-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee de tarda",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 52,
+   "nota": "Caps de setmana i festius a partir de les 14 h",
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "valles-golf-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 38,
+   "nota": null,
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "valles-golf-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 46,
+   "nota": "Festiu: divendres des de les 14 h, caps de setmana i festius fins a les 13:59",
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "valles-golf-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee de tarda",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 38,
+   "nota": "Caps de setmana i festius a partir de les 14 h",
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "valles-golf-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 10,
+   "nota": "Fiança de 50 €",
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "valles-golf-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 2,
+   "nota": null,
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "valles-golf-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "http://vallesgolf.com/preus/",
+   "verificat": "2026-12-22",
+   "id": "valles-golf-8"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/el-valles-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/el-valles-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/el-valles-golf",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "http://vallesgolf.com/els-nostres-horaris/",
+  "http://vallesgolf.com/preus/",
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/valles-golf",
+  "https://www.catgolf.com/ca/camps/el-valles-golf"
+ ],
+ "recorreguts": [
+  {
+   "id": "valles-golf-el-valles",
+   "campId": "valles-golf",
+   "nom": "El Vallès",
+   "tipus": "golf",
+   "dobleVolta": true,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 338,
+      "valles-golf-el-valles-negre-h": 338,
+      "valles-golf-el-valles-blanc-d": 323,
+      "valles-golf-el-valles-blanc-h": 323,
+      "valles-golf-el-valles-groc-d": 317,
+      "valles-golf-el-valles-groc-h": 317,
+      "valles-golf-el-valles-blau-d": 271,
+      "valles-golf-el-valles-blau-h": 271,
+      "valles-golf-el-valles-vermell-d": 250,
+      "valles-golf-el-valles-vermell-h": 250
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 151,
+      "valles-golf-el-valles-negre-h": 151,
+      "valles-golf-el-valles-blanc-d": 145,
+      "valles-golf-el-valles-blanc-h": 145,
+      "valles-golf-el-valles-groc-d": 128,
+      "valles-golf-el-valles-groc-h": 128,
+      "valles-golf-el-valles-blau-d": 111,
+      "valles-golf-el-valles-blau-h": 111,
+      "valles-golf-el-valles-vermell-d": 101,
+      "valles-golf-el-valles-vermell-h": 101
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 474,
+      "valles-golf-el-valles-negre-h": 474,
+      "valles-golf-el-valles-blanc-d": 468,
+      "valles-golf-el-valles-blanc-h": 468,
+      "valles-golf-el-valles-groc-d": 461,
+      "valles-golf-el-valles-groc-h": 461,
+      "valles-golf-el-valles-blau-d": 416,
+      "valles-golf-el-valles-blau-h": 416,
+      "valles-golf-el-valles-vermell-d": 397,
+      "valles-golf-el-valles-vermell-h": 397
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 15,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 451,
+      "valles-golf-el-valles-negre-h": 451,
+      "valles-golf-el-valles-blanc-d": 446,
+      "valles-golf-el-valles-blanc-h": 446,
+      "valles-golf-el-valles-groc-d": 432,
+      "valles-golf-el-valles-groc-h": 432,
+      "valles-golf-el-valles-blau-d": 376,
+      "valles-golf-el-valles-blau-h": 376,
+      "valles-golf-el-valles-vermell-d": 347,
+      "valles-golf-el-valles-vermell-h": 347
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 161,
+      "valles-golf-el-valles-negre-h": 161,
+      "valles-golf-el-valles-blanc-d": 156,
+      "valles-golf-el-valles-blanc-h": 156,
+      "valles-golf-el-valles-groc-d": 140,
+      "valles-golf-el-valles-groc-h": 140,
+      "valles-golf-el-valles-blau-d": 114,
+      "valles-golf-el-valles-blau-h": 114,
+      "valles-golf-el-valles-vermell-d": 95,
+      "valles-golf-el-valles-vermell-h": 95
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 357,
+      "valles-golf-el-valles-negre-h": 357,
+      "valles-golf-el-valles-blanc-d": 352,
+      "valles-golf-el-valles-blanc-h": 352,
+      "valles-golf-el-valles-groc-d": 334,
+      "valles-golf-el-valles-groc-h": 334,
+      "valles-golf-el-valles-blau-d": 303,
+      "valles-golf-el-valles-blau-h": 303,
+      "valles-golf-el-valles-vermell-d": 280,
+      "valles-golf-el-valles-vermell-h": 280
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 173,
+      "valles-golf-el-valles-negre-h": 173,
+      "valles-golf-el-valles-blanc-d": 152,
+      "valles-golf-el-valles-blanc-h": 152,
+      "valles-golf-el-valles-groc-d": 146,
+      "valles-golf-el-valles-groc-h": 146,
+      "valles-golf-el-valles-blau-d": 117,
+      "valles-golf-el-valles-blau-h": 117,
+      "valles-golf-el-valles-vermell-d": 96,
+      "valles-golf-el-valles-vermell-h": 96
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 300,
+      "valles-golf-el-valles-negre-h": 300,
+      "valles-golf-el-valles-blanc-d": 288,
+      "valles-golf-el-valles-blanc-h": 288,
+      "valles-golf-el-valles-groc-d": 264,
+      "valles-golf-el-valles-groc-h": 264,
+      "valles-golf-el-valles-blau-d": 237,
+      "valles-golf-el-valles-blau-h": 237,
+      "valles-golf-el-valles-vermell-d": 231,
+      "valles-golf-el-valles-vermell-h": 231
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 345,
+      "valles-golf-el-valles-negre-h": 345,
+      "valles-golf-el-valles-blanc-d": 332,
+      "valles-golf-el-valles-blanc-h": 332,
+      "valles-golf-el-valles-groc-d": 324,
+      "valles-golf-el-valles-groc-h": 324,
+      "valles-golf-el-valles-blau-d": 280,
+      "valles-golf-el-valles-blau-h": 280,
+      "valles-golf-el-valles-vermell-d": 258,
+      "valles-golf-el-valles-vermell-h": 258
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 338,
+      "valles-golf-el-valles-negre-h": 338,
+      "valles-golf-el-valles-blanc-d": 323,
+      "valles-golf-el-valles-blanc-h": 323,
+      "valles-golf-el-valles-groc-d": 317,
+      "valles-golf-el-valles-groc-h": 317,
+      "valles-golf-el-valles-blau-d": 271,
+      "valles-golf-el-valles-blau-h": 271,
+      "valles-golf-el-valles-vermell-d": 250,
+      "valles-golf-el-valles-vermell-h": 250
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 151,
+      "valles-golf-el-valles-negre-h": 151,
+      "valles-golf-el-valles-blanc-d": 145,
+      "valles-golf-el-valles-blanc-h": 145,
+      "valles-golf-el-valles-groc-d": 128,
+      "valles-golf-el-valles-groc-h": 128,
+      "valles-golf-el-valles-blau-d": 111,
+      "valles-golf-el-valles-blau-h": 111,
+      "valles-golf-el-valles-vermell-d": 101,
+      "valles-golf-el-valles-vermell-h": 101
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 5,
+     "handicap": 2,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 474,
+      "valles-golf-el-valles-negre-h": 474,
+      "valles-golf-el-valles-blanc-d": 468,
+      "valles-golf-el-valles-blanc-h": 468,
+      "valles-golf-el-valles-groc-d": 461,
+      "valles-golf-el-valles-groc-h": 461,
+      "valles-golf-el-valles-blau-d": 416,
+      "valles-golf-el-valles-blau-h": 416,
+      "valles-golf-el-valles-vermell-d": 397,
+      "valles-golf-el-valles-vermell-h": 397
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 16,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 451,
+      "valles-golf-el-valles-negre-h": 451,
+      "valles-golf-el-valles-blanc-d": 446,
+      "valles-golf-el-valles-blanc-h": 446,
+      "valles-golf-el-valles-groc-d": 432,
+      "valles-golf-el-valles-groc-h": 432,
+      "valles-golf-el-valles-blau-d": 376,
+      "valles-golf-el-valles-blau-h": 376,
+      "valles-golf-el-valles-vermell-d": 347,
+      "valles-golf-el-valles-vermell-h": 347
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 161,
+      "valles-golf-el-valles-negre-h": 161,
+      "valles-golf-el-valles-blanc-d": 156,
+      "valles-golf-el-valles-blanc-h": 156,
+      "valles-golf-el-valles-groc-d": 140,
+      "valles-golf-el-valles-groc-h": 140,
+      "valles-golf-el-valles-blau-d": 114,
+      "valles-golf-el-valles-blau-h": 114,
+      "valles-golf-el-valles-vermell-d": 95,
+      "valles-golf-el-valles-vermell-h": 95
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 357,
+      "valles-golf-el-valles-negre-h": 357,
+      "valles-golf-el-valles-blanc-d": 352,
+      "valles-golf-el-valles-blanc-h": 352,
+      "valles-golf-el-valles-groc-d": 334,
+      "valles-golf-el-valles-groc-h": 334,
+      "valles-golf-el-valles-blau-d": 303,
+      "valles-golf-el-valles-blau-h": 303,
+      "valles-golf-el-valles-vermell-d": 280,
+      "valles-golf-el-valles-vermell-h": 280
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 173,
+      "valles-golf-el-valles-negre-h": 173,
+      "valles-golf-el-valles-blanc-d": 152,
+      "valles-golf-el-valles-blanc-h": 152,
+      "valles-golf-el-valles-groc-d": 146,
+      "valles-golf-el-valles-groc-h": 146,
+      "valles-golf-el-valles-blau-d": 117,
+      "valles-golf-el-valles-blau-h": 117,
+      "valles-golf-el-valles-vermell-d": 96,
+      "valles-golf-el-valles-vermell-h": 96
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 300,
+      "valles-golf-el-valles-negre-h": 300,
+      "valles-golf-el-valles-blanc-d": 288,
+      "valles-golf-el-valles-blanc-h": 288,
+      "valles-golf-el-valles-groc-d": 264,
+      "valles-golf-el-valles-groc-h": 264,
+      "valles-golf-el-valles-blau-d": 237,
+      "valles-golf-el-valles-blau-h": 237,
+      "valles-golf-el-valles-vermell-d": 231,
+      "valles-golf-el-valles-vermell-h": 231
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "valles-golf-el-valles-negre-d": 345,
+      "valles-golf-el-valles-negre-h": 345,
+      "valles-golf-el-valles-blanc-d": 332,
+      "valles-golf-el-valles-blanc-h": 332,
+      "valles-golf-el-valles-groc-d": 324,
+      "valles-golf-el-valles-groc-h": 324,
+      "valles-golf-el-valles-blau-d": 280,
+      "valles-golf-el-valles-blau-h": 280,
+      "valles-golf-el-valles-vermell-d": 258,
+      "valles-golf-el-valles-vermell-h": 258
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "valles-golf-el-valles-negre-d",
+     "nom": "Negres",
+     "color": "negre",
+     "genere": "dona",
+     "courseRating": 74.4,
+     "slope": 132,
+     "par": 70,
+     "metres": 5500
+    },
+    {
+     "id": "valles-golf-el-valles-negre-h",
+     "nom": "Negres",
+     "color": "negre",
+     "genere": "home",
+     "courseRating": 68.8,
+     "slope": 123,
+     "par": 70,
+     "metres": 5500
+    },
+    {
+     "id": "valles-golf-el-valles-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 73.2,
+     "slope": 130,
+     "par": 70,
+     "metres": 5324
+    },
+    {
+     "id": "valles-golf-el-valles-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 67.8,
+     "slope": 120,
+     "par": 70,
+     "metres": 5324
+    },
+    {
+     "id": "valles-golf-el-valles-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 71.8,
+     "slope": 128,
+     "par": 70,
+     "metres": 5092
+    },
+    {
+     "id": "valles-golf-el-valles-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 66.6,
+     "slope": 116,
+     "par": 70,
+     "metres": 5092
+    },
+    {
+     "id": "valles-golf-el-valles-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 68.0,
+     "slope": 120,
+     "par": 70,
+     "metres": 4450
+    },
+    {
+     "id": "valles-golf-el-valles-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 63.8,
+     "slope": 103,
+     "par": 70,
+     "metres": 4450
+    },
+    {
+     "id": "valles-golf-el-valles-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 66.0,
+     "slope": 114,
+     "par": 70,
+     "metres": 4110
+    },
+    {
+     "id": "valles-golf-el-valles-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 61.8,
+     "slope": 103,
+     "par": 70,
+     "metres": 4110
+    }
+   ],
+   "font": "https://rfegolf.es/club/valles-golf",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "valles-golf-recorregut-verd",
+   "campId": "valles-golf",
+   "nom": "Recorregut Verd",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 416,
+      "valles-golf-recorregut-verd-negre-h": 416,
+      "valles-golf-recorregut-verd-blanc-d": 395,
+      "valles-golf-recorregut-verd-blanc-h": 395,
+      "valles-golf-recorregut-verd-groc-d": 369,
+      "valles-golf-recorregut-verd-groc-h": 369,
+      "valles-golf-recorregut-verd-blau-d": 343,
+      "valles-golf-recorregut-verd-blau-h": 343,
+      "valles-golf-recorregut-verd-vermell-d": 319,
+      "valles-golf-recorregut-verd-vermell-h": 319
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 5,
+     "handicap": 13,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 520,
+      "valles-golf-recorregut-verd-negre-h": 520,
+      "valles-golf-recorregut-verd-blanc-d": 498,
+      "valles-golf-recorregut-verd-blanc-h": 498,
+      "valles-golf-recorregut-verd-groc-d": 473,
+      "valles-golf-recorregut-verd-groc-h": 473,
+      "valles-golf-recorregut-verd-blau-d": 458,
+      "valles-golf-recorregut-verd-blau-h": 458,
+      "valles-golf-recorregut-verd-vermell-d": 426,
+      "valles-golf-recorregut-verd-vermell-h": 426
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 187,
+      "valles-golf-recorregut-verd-negre-h": 187,
+      "valles-golf-recorregut-verd-blanc-d": 163,
+      "valles-golf-recorregut-verd-blanc-h": 163,
+      "valles-golf-recorregut-verd-groc-d": 147,
+      "valles-golf-recorregut-verd-groc-h": 147,
+      "valles-golf-recorregut-verd-blau-d": 115,
+      "valles-golf-recorregut-verd-blau-h": 115,
+      "valles-golf-recorregut-verd-vermell-d": 104,
+      "valles-golf-recorregut-verd-vermell-h": 104
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 399,
+      "valles-golf-recorregut-verd-negre-h": 399,
+      "valles-golf-recorregut-verd-blanc-d": 377,
+      "valles-golf-recorregut-verd-blanc-h": 377,
+      "valles-golf-recorregut-verd-groc-d": 357,
+      "valles-golf-recorregut-verd-groc-h": 357,
+      "valles-golf-recorregut-verd-blau-d": 340,
+      "valles-golf-recorregut-verd-blau-h": 340,
+      "valles-golf-recorregut-verd-vermell-d": 325,
+      "valles-golf-recorregut-verd-vermell-h": 325
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 424,
+      "valles-golf-recorregut-verd-negre-h": 424,
+      "valles-golf-recorregut-verd-blanc-d": 389,
+      "valles-golf-recorregut-verd-blanc-h": 389,
+      "valles-golf-recorregut-verd-groc-d": 369,
+      "valles-golf-recorregut-verd-groc-h": 369,
+      "valles-golf-recorregut-verd-blau-d": 343,
+      "valles-golf-recorregut-verd-blau-h": 343,
+      "valles-golf-recorregut-verd-vermell-d": 319,
+      "valles-golf-recorregut-verd-vermell-h": 319
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 5,
+     "handicap": 17,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 451,
+      "valles-golf-recorregut-verd-negre-h": 451,
+      "valles-golf-recorregut-verd-blanc-d": 446,
+      "valles-golf-recorregut-verd-blanc-h": 446,
+      "valles-golf-recorregut-verd-groc-d": 432,
+      "valles-golf-recorregut-verd-groc-h": 432,
+      "valles-golf-recorregut-verd-blau-d": 376,
+      "valles-golf-recorregut-verd-blau-h": 376,
+      "valles-golf-recorregut-verd-vermell-d": 347,
+      "valles-golf-recorregut-verd-vermell-h": 347
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 161,
+      "valles-golf-recorregut-verd-negre-h": 161,
+      "valles-golf-recorregut-verd-blanc-d": 156,
+      "valles-golf-recorregut-verd-blanc-h": 156,
+      "valles-golf-recorregut-verd-groc-d": 140,
+      "valles-golf-recorregut-verd-groc-h": 140,
+      "valles-golf-recorregut-verd-blau-d": 114,
+      "valles-golf-recorregut-verd-blau-h": 114,
+      "valles-golf-recorregut-verd-vermell-d": 95,
+      "valles-golf-recorregut-verd-vermell-h": 95
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 357,
+      "valles-golf-recorregut-verd-negre-h": 357,
+      "valles-golf-recorregut-verd-blanc-d": 352,
+      "valles-golf-recorregut-verd-blanc-h": 352,
+      "valles-golf-recorregut-verd-groc-d": 334,
+      "valles-golf-recorregut-verd-groc-h": 334,
+      "valles-golf-recorregut-verd-blau-d": 303,
+      "valles-golf-recorregut-verd-blau-h": 303,
+      "valles-golf-recorregut-verd-vermell-d": 280,
+      "valles-golf-recorregut-verd-vermell-h": 280
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 173,
+      "valles-golf-recorregut-verd-negre-h": 173,
+      "valles-golf-recorregut-verd-blanc-d": 152,
+      "valles-golf-recorregut-verd-blanc-h": 152,
+      "valles-golf-recorregut-verd-groc-d": 146,
+      "valles-golf-recorregut-verd-groc-h": 146,
+      "valles-golf-recorregut-verd-blau-d": 117,
+      "valles-golf-recorregut-verd-blau-h": 117,
+      "valles-golf-recorregut-verd-vermell-d": 96,
+      "valles-golf-recorregut-verd-vermell-h": 96
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 300,
+      "valles-golf-recorregut-verd-negre-h": 300,
+      "valles-golf-recorregut-verd-blanc-d": 288,
+      "valles-golf-recorregut-verd-blanc-h": 288,
+      "valles-golf-recorregut-verd-groc-d": 264,
+      "valles-golf-recorregut-verd-groc-h": 264,
+      "valles-golf-recorregut-verd-blau-d": 237,
+      "valles-golf-recorregut-verd-blau-h": 237,
+      "valles-golf-recorregut-verd-vermell-d": 231,
+      "valles-golf-recorregut-verd-vermell-h": 231
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 345,
+      "valles-golf-recorregut-verd-negre-h": 345,
+      "valles-golf-recorregut-verd-blanc-d": 332,
+      "valles-golf-recorregut-verd-blanc-h": 332,
+      "valles-golf-recorregut-verd-groc-d": 324,
+      "valles-golf-recorregut-verd-groc-h": 324,
+      "valles-golf-recorregut-verd-blau-d": 280,
+      "valles-golf-recorregut-verd-blau-h": 280,
+      "valles-golf-recorregut-verd-vermell-d": 258,
+      "valles-golf-recorregut-verd-vermell-h": 258
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 338,
+      "valles-golf-recorregut-verd-negre-h": 338,
+      "valles-golf-recorregut-verd-blanc-d": 323,
+      "valles-golf-recorregut-verd-blanc-h": 323,
+      "valles-golf-recorregut-verd-groc-d": 317,
+      "valles-golf-recorregut-verd-groc-h": 317,
+      "valles-golf-recorregut-verd-blau-d": 271,
+      "valles-golf-recorregut-verd-blau-h": 271,
+      "valles-golf-recorregut-verd-vermell-d": 250,
+      "valles-golf-recorregut-verd-vermell-h": 250
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 151,
+      "valles-golf-recorregut-verd-negre-h": 151,
+      "valles-golf-recorregut-verd-blanc-d": 145,
+      "valles-golf-recorregut-verd-blanc-h": 145,
+      "valles-golf-recorregut-verd-groc-d": 128,
+      "valles-golf-recorregut-verd-groc-h": 128,
+      "valles-golf-recorregut-verd-blau-d": 111,
+      "valles-golf-recorregut-verd-blau-h": 111,
+      "valles-golf-recorregut-verd-vermell-d": 101,
+      "valles-golf-recorregut-verd-vermell-h": 101
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 5,
+     "handicap": 6,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 474,
+      "valles-golf-recorregut-verd-negre-h": 474,
+      "valles-golf-recorregut-verd-blanc-d": 468,
+      "valles-golf-recorregut-verd-blanc-h": 468,
+      "valles-golf-recorregut-verd-groc-d": 461,
+      "valles-golf-recorregut-verd-groc-h": 461,
+      "valles-golf-recorregut-verd-blau-d": 416,
+      "valles-golf-recorregut-verd-blau-h": 416,
+      "valles-golf-recorregut-verd-vermell-d": 397,
+      "valles-golf-recorregut-verd-vermell-h": 397
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 428,
+      "valles-golf-recorregut-verd-negre-h": 428,
+      "valles-golf-recorregut-verd-blanc-d": 413,
+      "valles-golf-recorregut-verd-blanc-h": 413,
+      "valles-golf-recorregut-verd-groc-d": 381,
+      "valles-golf-recorregut-verd-groc-h": 381,
+      "valles-golf-recorregut-verd-blau-d": 367,
+      "valles-golf-recorregut-verd-blau-h": 367,
+      "valles-golf-recorregut-verd-vermell-d": 339,
+      "valles-golf-recorregut-verd-vermell-h": 339
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 493,
+      "valles-golf-recorregut-verd-negre-h": 493,
+      "valles-golf-recorregut-verd-blanc-d": 478,
+      "valles-golf-recorregut-verd-blanc-h": 478,
+      "valles-golf-recorregut-verd-groc-d": 456,
+      "valles-golf-recorregut-verd-groc-h": 456,
+      "valles-golf-recorregut-verd-blau-d": 435,
+      "valles-golf-recorregut-verd-blau-h": 435,
+      "valles-golf-recorregut-verd-vermell-d": 387,
+      "valles-golf-recorregut-verd-vermell-h": 387
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 147,
+      "valles-golf-recorregut-verd-negre-h": 147,
+      "valles-golf-recorregut-verd-blanc-d": 137,
+      "valles-golf-recorregut-verd-blanc-h": 137,
+      "valles-golf-recorregut-verd-groc-d": 126,
+      "valles-golf-recorregut-verd-groc-h": 126,
+      "valles-golf-recorregut-verd-blau-d": 116,
+      "valles-golf-recorregut-verd-blau-h": 116,
+      "valles-golf-recorregut-verd-vermell-d": 97,
+      "valles-golf-recorregut-verd-vermell-h": 97
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "valles-golf-recorregut-verd-negre-d": 424,
+      "valles-golf-recorregut-verd-negre-h": 424,
+      "valles-golf-recorregut-verd-blanc-d": 407,
+      "valles-golf-recorregut-verd-blanc-h": 407,
+      "valles-golf-recorregut-verd-groc-d": 364,
+      "valles-golf-recorregut-verd-groc-h": 364,
+      "valles-golf-recorregut-verd-blau-d": 337,
+      "valles-golf-recorregut-verd-blau-h": 337,
+      "valles-golf-recorregut-verd-vermell-d": 315,
+      "valles-golf-recorregut-verd-vermell-h": 315
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "valles-golf-recorregut-verd-negre-d",
+     "nom": "Negres",
+     "color": "negre",
+     "genere": "dona",
+     "courseRating": 79.0,
+     "slope": 138,
+     "par": 71,
+     "metres": 6188
+    },
+    {
+     "id": "valles-golf-recorregut-verd-negre-h",
+     "nom": "Negres",
+     "color": "negre",
+     "genere": "home",
+     "courseRating": 72.7,
+     "slope": 132,
+     "par": 71,
+     "metres": 6188
+    },
+    {
+     "id": "valles-golf-recorregut-verd-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 77.2,
+     "slope": 135,
+     "par": 71,
+     "metres": 5919
+    },
+    {
+     "id": "valles-golf-recorregut-verd-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 71.2,
+     "slope": 127,
+     "par": 71,
+     "metres": 5919
+    },
+    {
+     "id": "valles-golf-recorregut-verd-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 75.3,
+     "slope": 132,
+     "par": 71,
+     "metres": 5588
+    },
+    {
+     "id": "valles-golf-recorregut-verd-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 69.4,
+     "slope": 124,
+     "par": 71,
+     "metres": 5588
+    },
+    {
+     "id": "valles-golf-recorregut-verd-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 72.2,
+     "slope": 126,
+     "par": 71,
+     "metres": 5079
+    },
+    {
+     "id": "valles-golf-recorregut-verd-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 66.9,
+     "slope": 116,
+     "par": 71,
+     "metres": 5079
+    },
+    {
+     "id": "valles-golf-recorregut-verd-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 69.8,
+     "slope": 122,
+     "par": 71,
+     "metres": 4686
+    },
+    {
+     "id": "valles-golf-recorregut-verd-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 64.9,
+     "slope": 112,
+     "par": 71,
+     "metres": 4686
+    }
+   ],
+   "font": "https://rfegolf.es/club/valles-golf",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": true,
+  "posicions": false
+ }
+}

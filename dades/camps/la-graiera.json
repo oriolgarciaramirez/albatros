@@ -1,0 +1,384 @@
+{
+ "id": "la-graiera",
+ "nom": "Club de Golf La Graiera",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Calafell",
+ "provincia": "Tarragona",
+ "adreca": "Ctra. de Calafell a Bellvei, km 2, 43820 Calafell",
+ "lat": 41.224259,
+ "lng": 1.58161,
+ "telefon": "977 168 032",
+ "correu": "info@graiera.es",
+ "web": null,
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "no_verificat",
+ "estatNota": "Surt al directori de la RFEG però no al de la FCGolf. Truca abans d'anar-hi.",
+ "afiliacio": [],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/223260889",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.openstreetmap.org/way/223260889",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://rfegolf.es/club/club-de-golf-la-graiera",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-la-graiera",
+  "https://www.openstreetmap.org/way/223260889"
+ ],
+ "recorreguts": [
+  {
+   "id": "la-graiera-la-graiera",
+   "campId": "la-graiera",
+   "nom": "La Graiera",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 345,
+      "la-graiera-la-graiera-groc-h": 325,
+      "la-graiera-la-graiera-blau-d": 312,
+      "la-graiera-la-graiera-blau-h": 312,
+      "la-graiera-la-graiera-vermell-d": 299,
+      "la-graiera-la-graiera-vermell-h": 299
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 404,
+      "la-graiera-la-graiera-groc-h": 373,
+      "la-graiera-la-graiera-blau-d": 331,
+      "la-graiera-la-graiera-blau-h": 331,
+      "la-graiera-la-graiera-vermell-d": 314,
+      "la-graiera-la-graiera-vermell-h": 314
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 393,
+      "la-graiera-la-graiera-groc-h": 376,
+      "la-graiera-la-graiera-blau-d": 360,
+      "la-graiera-la-graiera-blau-h": 360,
+      "la-graiera-la-graiera-vermell-d": 341,
+      "la-graiera-la-graiera-vermell-h": 341
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 378,
+      "la-graiera-la-graiera-groc-h": 363,
+      "la-graiera-la-graiera-blau-d": 337,
+      "la-graiera-la-graiera-blau-h": 337,
+      "la-graiera-la-graiera-vermell-d": 327,
+      "la-graiera-la-graiera-vermell-h": 327
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 395,
+      "la-graiera-la-graiera-groc-h": 380,
+      "la-graiera-la-graiera-blau-d": 349,
+      "la-graiera-la-graiera-blau-h": 349,
+      "la-graiera-la-graiera-vermell-d": 334,
+      "la-graiera-la-graiera-vermell-h": 334
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 5,
+     "handicap": 6,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 518,
+      "la-graiera-la-graiera-groc-h": 499,
+      "la-graiera-la-graiera-blau-d": 476,
+      "la-graiera-la-graiera-blau-h": 476,
+      "la-graiera-la-graiera-vermell-d": 456,
+      "la-graiera-la-graiera-vermell-h": 456
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 166,
+      "la-graiera-la-graiera-groc-h": 153,
+      "la-graiera-la-graiera-blau-d": 144,
+      "la-graiera-la-graiera-blau-h": 144,
+      "la-graiera-la-graiera-vermell-d": 130,
+      "la-graiera-la-graiera-vermell-h": 130
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 378,
+      "la-graiera-la-graiera-groc-h": 356,
+      "la-graiera-la-graiera-blau-d": 329,
+      "la-graiera-la-graiera-blau-h": 329,
+      "la-graiera-la-graiera-vermell-d": 315,
+      "la-graiera-la-graiera-vermell-h": 315
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 5,
+     "handicap": 2,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 538,
+      "la-graiera-la-graiera-groc-h": 506,
+      "la-graiera-la-graiera-blau-d": 468,
+      "la-graiera-la-graiera-blau-h": 468,
+      "la-graiera-la-graiera-vermell-d": 435,
+      "la-graiera-la-graiera-vermell-h": 435
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 187,
+      "la-graiera-la-graiera-groc-h": 177,
+      "la-graiera-la-graiera-blau-d": 159,
+      "la-graiera-la-graiera-blau-h": 159,
+      "la-graiera-la-graiera-vermell-d": 145,
+      "la-graiera-la-graiera-vermell-h": 145
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 365,
+      "la-graiera-la-graiera-groc-h": 346,
+      "la-graiera-la-graiera-blau-d": 326,
+      "la-graiera-la-graiera-blau-h": 326,
+      "la-graiera-la-graiera-vermell-d": 310,
+      "la-graiera-la-graiera-vermell-h": 310
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 503,
+      "la-graiera-la-graiera-groc-h": 493,
+      "la-graiera-la-graiera-blau-d": 468,
+      "la-graiera-la-graiera-blau-h": 468,
+      "la-graiera-la-graiera-vermell-d": 439,
+      "la-graiera-la-graiera-vermell-h": 439
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 428,
+      "la-graiera-la-graiera-groc-h": 385,
+      "la-graiera-la-graiera-blau-d": 363,
+      "la-graiera-la-graiera-blau-h": 363,
+      "la-graiera-la-graiera-vermell-d": 322,
+      "la-graiera-la-graiera-vermell-h": 322
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 148,
+      "la-graiera-la-graiera-groc-h": 139,
+      "la-graiera-la-graiera-blau-d": 124,
+      "la-graiera-la-graiera-blau-h": 124,
+      "la-graiera-la-graiera-vermell-d": 118,
+      "la-graiera-la-graiera-vermell-h": 118
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 387,
+      "la-graiera-la-graiera-groc-h": 358,
+      "la-graiera-la-graiera-blau-d": 331,
+      "la-graiera-la-graiera-blau-h": 331,
+      "la-graiera-la-graiera-vermell-d": 310,
+      "la-graiera-la-graiera-vermell-h": 310
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 188,
+      "la-graiera-la-graiera-groc-h": 174,
+      "la-graiera-la-graiera-blau-d": 146,
+      "la-graiera-la-graiera-blau-h": 146,
+      "la-graiera-la-graiera-vermell-d": 128,
+      "la-graiera-la-graiera-vermell-h": 128
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 379,
+      "la-graiera-la-graiera-groc-h": 355,
+      "la-graiera-la-graiera-blau-d": 314,
+      "la-graiera-la-graiera-blau-h": 314,
+      "la-graiera-la-graiera-vermell-d": 298,
+      "la-graiera-la-graiera-vermell-h": 298
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "la-graiera-la-graiera-blanc-h": 485,
+      "la-graiera-la-graiera-groc-h": 468,
+      "la-graiera-la-graiera-blau-d": 452,
+      "la-graiera-la-graiera-blau-h": 452,
+      "la-graiera-la-graiera-vermell-d": 424,
+      "la-graiera-la-graiera-vermell-h": 424
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "la-graiera-la-graiera-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 74.5,
+     "slope": 138,
+     "par": 72,
+     "metres": 6585
+    },
+    {
+     "id": "la-graiera-la-graiera-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 72.6,
+     "slope": 135,
+     "par": 72,
+     "metres": 6226
+    },
+    {
+     "id": "la-graiera-la-graiera-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 76.3,
+     "slope": 137,
+     "par": 72,
+     "metres": 5789
+    },
+    {
+     "id": "la-graiera-la-graiera-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 70.5,
+     "slope": 129,
+     "par": 72,
+     "metres": 5789
+    },
+    {
+     "id": "la-graiera-la-graiera-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 74.4,
+     "slope": 131,
+     "par": 72,
+     "metres": 5445
+    },
+    {
+     "id": "la-graiera-la-graiera-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 69.0,
+     "slope": 126,
+     "par": 72,
+     "metres": 5445
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-la-graiera",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": false,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

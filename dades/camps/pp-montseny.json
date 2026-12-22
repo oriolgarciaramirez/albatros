@@ -1,0 +1,58 @@
+{
+ "id": "pp-montseny",
+ "nom": "Pitch & Putt Montseny",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Gualba",
+ "provincia": "Barcelona",
+ "adreca": "Ctra. de Gualba, s/n, Finca Can Cambó, 08474 Gualba",
+ "lat": 41.716944,
+ "lng": 2.520278,
+ "telefon": "93 848 72 03",
+ "correu": "montsenycat@hotmail.com",
+ "web": "https://golfmontseny.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#167",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#167",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#167",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#167"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

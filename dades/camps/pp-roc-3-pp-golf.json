@@ -1,0 +1,148 @@
+{
+ "id": "pp-roc-3-pp-golf",
+ "nom": "Roc 3 Pitch & Putt Golf",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Santa Coloma de Cervelló",
+ "provincia": "Barcelona",
+ "adreca": "Ctra. BV-2002, km 3, 08690 Santa Coloma de Cervelló",
+ "lat": 41.378611,
+ "lng": 2.0175,
+ "telefon": "93 656 25 90",
+ "correu": "info@roc3.es",
+ "web": "https://roc3.es/",
+ "enllacReserva": null,
+ "horaris": {
+  "text": "Gener a març i novembre a desembre: de 8:00 a 19:00. Abril, maig, setembre i octubre: de 8:00 a 21:00. Juny a agost: de 7:00 a 22:00. Tancat el 25 de desembre, l’1 de gener i el 6 de gener.",
+  "font": "https://roc3.es/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "No federat P&P",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Tarifes 2024 publicades al web",
+   "importEur": 16,
+   "nota": null,
+   "font": "https://roc3.es/",
+   "verificat": "2026-12-22",
+   "id": "pp-roc-3-pp-golf-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "No federat P&P",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Tarifes 2024 publicades al web",
+   "importEur": 22,
+   "nota": null,
+   "font": "https://roc3.es/",
+   "verificat": "2026-12-22",
+   "id": "pp-roc-3-pp-golf-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "No federat P&P",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": "Tarifes 2024 publicades al web",
+   "importEur": 13,
+   "nota": null,
+   "font": "https://roc3.es/",
+   "verificat": "2026-12-22",
+   "id": "pp-roc-3-pp-golf-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "No federat P&P",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": "Tarifes 2024 publicades al web",
+   "importEur": 18,
+   "nota": null,
+   "font": "https://roc3.es/",
+   "verificat": "2026-12-22",
+   "id": "pp-roc-3-pp-golf-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat P&P",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Tarifes 2024 publicades al web",
+   "importEur": 15,
+   "nota": null,
+   "font": "https://roc3.es/",
+   "verificat": "2026-12-22",
+   "id": "pp-roc-3-pp-golf-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat P&P",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Tarifes 2024 publicades al web",
+   "importEur": 21,
+   "nota": null,
+   "font": "https://roc3.es/",
+   "verificat": "2026-12-22",
+   "id": "pp-roc-3-pp-golf-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pals o carro",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 5,
+   "nota": null,
+   "font": "https://roc3.es/",
+   "verificat": "2026-12-22",
+   "id": "pp-roc-3-pp-golf-6"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#143",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#143",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#143",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://roc3.es/",
+  "https://www.pitch.cat/camps/index.php#143"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": true,
+  "horaris": true,
+  "posicions": false
+ }
+}

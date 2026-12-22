@@ -1,0 +1,1608 @@
+{
+ "id": "sant-cugat",
+ "nom": "Club de Golf Sant Cugat",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Sant Cugat del Vallès",
+ "provincia": "Barcelona",
+ "adreca": "Villa 79. 08173 Sant Cugat del Vallès",
+ "lat": 41.463,
+ "lng": 2.077,
+ "telefon": "936 743 908",
+ "correu": "recepcion@golfsantcugat.com",
+ "web": "https://golfsantcugat.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Pitching green",
+  "Putting green",
+  "Camp de pràctiques il·luminat",
+  "Restaurant",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Caddies",
+  "Casa club",
+  "Lloguer de pals",
+  "Piscina",
+  "Classes particulars",
+  "Botiga",
+  "Guarderia",
+  "Gimnàs"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/sant-cugat-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/sant-cugat-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/sant-cugat-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/club-de-golf-sant-cugat",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-sant-cugat",
+  "https://www.catgolf.com/ca/camps/sant-cugat-club-de-golf"
+ ],
+ "recorreguts": [
+  {
+   "id": "sant-cugat-recorregut-negre",
+   "campId": "sant-cugat",
+   "nom": "Recorregut Negre",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 298,
+      "sant-cugat-recorregut-negre-groc-h": 298,
+      "sant-cugat-recorregut-negre-blau-d": 263,
+      "sant-cugat-recorregut-negre-blau-h": 263,
+      "sant-cugat-recorregut-negre-vermell-d": 256,
+      "sant-cugat-recorregut-negre-vermell-h": 256,
+      "sant-cugat-recorregut-negre-rosa-d": 256,
+      "sant-cugat-recorregut-negre-rosa-h": 256
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 185,
+      "sant-cugat-recorregut-negre-groc-h": 185,
+      "sant-cugat-recorregut-negre-blau-d": 161,
+      "sant-cugat-recorregut-negre-blau-h": 161,
+      "sant-cugat-recorregut-negre-vermell-d": 121,
+      "sant-cugat-recorregut-negre-vermell-h": 121,
+      "sant-cugat-recorregut-negre-rosa-d": 82,
+      "sant-cugat-recorregut-negre-rosa-h": 82
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 517,
+      "sant-cugat-recorregut-negre-groc-h": 517,
+      "sant-cugat-recorregut-negre-blau-d": 441,
+      "sant-cugat-recorregut-negre-blau-h": 441,
+      "sant-cugat-recorregut-negre-vermell-d": 430,
+      "sant-cugat-recorregut-negre-vermell-h": 430,
+      "sant-cugat-recorregut-negre-rosa-d": 430,
+      "sant-cugat-recorregut-negre-rosa-h": 430
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 325,
+      "sant-cugat-recorregut-negre-groc-h": 325,
+      "sant-cugat-recorregut-negre-blau-d": 293,
+      "sant-cugat-recorregut-negre-blau-h": 293,
+      "sant-cugat-recorregut-negre-vermell-d": 279,
+      "sant-cugat-recorregut-negre-vermell-h": 279,
+      "sant-cugat-recorregut-negre-rosa-d": 279,
+      "sant-cugat-recorregut-negre-rosa-h": 279
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 319,
+      "sant-cugat-recorregut-negre-groc-h": 319,
+      "sant-cugat-recorregut-negre-blau-d": 290,
+      "sant-cugat-recorregut-negre-blau-h": 290,
+      "sant-cugat-recorregut-negre-vermell-d": 279,
+      "sant-cugat-recorregut-negre-vermell-h": 279,
+      "sant-cugat-recorregut-negre-rosa-d": 231,
+      "sant-cugat-recorregut-negre-rosa-h": 231
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 164,
+      "sant-cugat-recorregut-negre-groc-h": 164,
+      "sant-cugat-recorregut-negre-blau-d": 146,
+      "sant-cugat-recorregut-negre-blau-h": 146,
+      "sant-cugat-recorregut-negre-vermell-d": 137,
+      "sant-cugat-recorregut-negre-vermell-h": 137,
+      "sant-cugat-recorregut-negre-rosa-d": 137,
+      "sant-cugat-recorregut-negre-rosa-h": 137
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 448,
+      "sant-cugat-recorregut-negre-groc-h": 448,
+      "sant-cugat-recorregut-negre-blau-d": 391,
+      "sant-cugat-recorregut-negre-blau-h": 391,
+      "sant-cugat-recorregut-negre-vermell-d": 381,
+      "sant-cugat-recorregut-negre-vermell-h": 381,
+      "sant-cugat-recorregut-negre-rosa-d": 381,
+      "sant-cugat-recorregut-negre-rosa-h": 381
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 300,
+      "sant-cugat-recorregut-negre-groc-h": 300,
+      "sant-cugat-recorregut-negre-blau-d": 278,
+      "sant-cugat-recorregut-negre-blau-h": 278,
+      "sant-cugat-recorregut-negre-vermell-d": 268,
+      "sant-cugat-recorregut-negre-vermell-h": 268,
+      "sant-cugat-recorregut-negre-rosa-d": 268,
+      "sant-cugat-recorregut-negre-rosa-h": 268
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 304,
+      "sant-cugat-recorregut-negre-groc-h": 304,
+      "sant-cugat-recorregut-negre-blau-d": 279,
+      "sant-cugat-recorregut-negre-blau-h": 279,
+      "sant-cugat-recorregut-negre-vermell-d": 269,
+      "sant-cugat-recorregut-negre-vermell-h": 269,
+      "sant-cugat-recorregut-negre-rosa-d": 270,
+      "sant-cugat-recorregut-negre-rosa-h": 270
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 330,
+      "sant-cugat-recorregut-negre-groc-h": 330,
+      "sant-cugat-recorregut-negre-blau-d": 293,
+      "sant-cugat-recorregut-negre-blau-h": 293,
+      "sant-cugat-recorregut-negre-vermell-d": 290,
+      "sant-cugat-recorregut-negre-vermell-h": 290,
+      "sant-cugat-recorregut-negre-rosa-d": 290,
+      "sant-cugat-recorregut-negre-rosa-h": 290
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 251,
+      "sant-cugat-recorregut-negre-groc-h": 251,
+      "sant-cugat-recorregut-negre-blau-d": 233,
+      "sant-cugat-recorregut-negre-blau-h": 233,
+      "sant-cugat-recorregut-negre-vermell-d": 227,
+      "sant-cugat-recorregut-negre-vermell-h": 227,
+      "sant-cugat-recorregut-negre-rosa-d": 174,
+      "sant-cugat-recorregut-negre-rosa-h": 174
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 323,
+      "sant-cugat-recorregut-negre-groc-h": 323,
+      "sant-cugat-recorregut-negre-blau-d": 303,
+      "sant-cugat-recorregut-negre-blau-h": 303,
+      "sant-cugat-recorregut-negre-vermell-d": 298,
+      "sant-cugat-recorregut-negre-vermell-h": 298,
+      "sant-cugat-recorregut-negre-rosa-d": 298,
+      "sant-cugat-recorregut-negre-rosa-h": 298
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 250,
+      "sant-cugat-recorregut-negre-groc-h": 250,
+      "sant-cugat-recorregut-negre-blau-d": 234,
+      "sant-cugat-recorregut-negre-blau-h": 234,
+      "sant-cugat-recorregut-negre-vermell-d": 224,
+      "sant-cugat-recorregut-negre-vermell-h": 224,
+      "sant-cugat-recorregut-negre-rosa-d": 223,
+      "sant-cugat-recorregut-negre-rosa-h": 223
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 271,
+      "sant-cugat-recorregut-negre-groc-h": 271,
+      "sant-cugat-recorregut-negre-blau-d": 249,
+      "sant-cugat-recorregut-negre-blau-h": 249,
+      "sant-cugat-recorregut-negre-vermell-d": 241,
+      "sant-cugat-recorregut-negre-vermell-h": 241,
+      "sant-cugat-recorregut-negre-rosa-d": 241,
+      "sant-cugat-recorregut-negre-rosa-h": 241
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 171,
+      "sant-cugat-recorregut-negre-groc-h": 171,
+      "sant-cugat-recorregut-negre-blau-d": 151,
+      "sant-cugat-recorregut-negre-blau-h": 151,
+      "sant-cugat-recorregut-negre-vermell-d": 144,
+      "sant-cugat-recorregut-negre-vermell-h": 144,
+      "sant-cugat-recorregut-negre-rosa-d": 144,
+      "sant-cugat-recorregut-negre-rosa-h": 144
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 293,
+      "sant-cugat-recorregut-negre-groc-h": 293,
+      "sant-cugat-recorregut-negre-blau-d": 263,
+      "sant-cugat-recorregut-negre-blau-h": 263,
+      "sant-cugat-recorregut-negre-vermell-d": 255,
+      "sant-cugat-recorregut-negre-vermell-h": 255,
+      "sant-cugat-recorregut-negre-rosa-d": 255,
+      "sant-cugat-recorregut-negre-rosa-h": 255
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 122,
+      "sant-cugat-recorregut-negre-groc-h": 122,
+      "sant-cugat-recorregut-negre-blau-d": 114,
+      "sant-cugat-recorregut-negre-blau-h": 114,
+      "sant-cugat-recorregut-negre-vermell-d": 107,
+      "sant-cugat-recorregut-negre-vermell-h": 107,
+      "sant-cugat-recorregut-negre-rosa-d": 107,
+      "sant-cugat-recorregut-negre-rosa-h": 107
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "sant-cugat-recorregut-negre-groc-d": 340,
+      "sant-cugat-recorregut-negre-groc-h": 340,
+      "sant-cugat-recorregut-negre-blau-d": 322,
+      "sant-cugat-recorregut-negre-blau-h": 322,
+      "sant-cugat-recorregut-negre-vermell-d": 316,
+      "sant-cugat-recorregut-negre-vermell-h": 316,
+      "sant-cugat-recorregut-negre-rosa-d": 316,
+      "sant-cugat-recorregut-negre-rosa-h": 316
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "sant-cugat-recorregut-negre-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 74.2,
+     "slope": 132,
+     "par": 70,
+     "metres": 5211
+    },
+    {
+     "id": "sant-cugat-recorregut-negre-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 68.3,
+     "slope": 133,
+     "par": 70,
+     "metres": 5211
+    },
+    {
+     "id": "sant-cugat-recorregut-negre-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 70.2,
+     "slope": 124,
+     "par": 70,
+     "metres": 4704
+    },
+    {
+     "id": "sant-cugat-recorregut-negre-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 66.1,
+     "slope": 119,
+     "par": 70,
+     "metres": 4704
+    },
+    {
+     "id": "sant-cugat-recorregut-negre-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 69.1,
+     "slope": 122,
+     "par": 70,
+     "metres": 4522
+    },
+    {
+     "id": "sant-cugat-recorregut-negre-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 65.2,
+     "slope": 116,
+     "par": 70,
+     "metres": 4522
+    },
+    {
+     "id": "sant-cugat-recorregut-negre-rosa-d",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "dona",
+     "courseRating": 68.2,
+     "slope": 122,
+     "par": 70,
+     "metres": 4382
+    },
+    {
+     "id": "sant-cugat-recorregut-negre-rosa-h",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "home",
+     "courseRating": 64.5,
+     "slope": 113,
+     "par": 70,
+     "metres": 4382
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-sant-cugat",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "sant-cugat-recorregut-vermell",
+   "campId": "sant-cugat",
+   "nom": "Recorregut Vermell",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 325,
+      "sant-cugat-recorregut-vermell-groc-h": 325,
+      "sant-cugat-recorregut-vermell-blau-d": 293,
+      "sant-cugat-recorregut-vermell-blau-h": 293,
+      "sant-cugat-recorregut-vermell-vermell-d": 279,
+      "sant-cugat-recorregut-vermell-vermell-h": 279,
+      "sant-cugat-recorregut-vermell-rosa-d": 279,
+      "sant-cugat-recorregut-vermell-rosa-h": 279
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 319,
+      "sant-cugat-recorregut-vermell-groc-h": 319,
+      "sant-cugat-recorregut-vermell-blau-d": 290,
+      "sant-cugat-recorregut-vermell-blau-h": 290,
+      "sant-cugat-recorregut-vermell-vermell-d": 279,
+      "sant-cugat-recorregut-vermell-vermell-h": 279,
+      "sant-cugat-recorregut-vermell-rosa-d": 231,
+      "sant-cugat-recorregut-vermell-rosa-h": 231
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 164,
+      "sant-cugat-recorregut-vermell-groc-h": 164,
+      "sant-cugat-recorregut-vermell-blau-d": 146,
+      "sant-cugat-recorregut-vermell-blau-h": 146,
+      "sant-cugat-recorregut-vermell-vermell-d": 137,
+      "sant-cugat-recorregut-vermell-vermell-h": 137,
+      "sant-cugat-recorregut-vermell-rosa-d": 137,
+      "sant-cugat-recorregut-vermell-rosa-h": 137
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 448,
+      "sant-cugat-recorregut-vermell-groc-h": 448,
+      "sant-cugat-recorregut-vermell-blau-d": 391,
+      "sant-cugat-recorregut-vermell-blau-h": 391,
+      "sant-cugat-recorregut-vermell-vermell-d": 381,
+      "sant-cugat-recorregut-vermell-vermell-h": 381,
+      "sant-cugat-recorregut-vermell-rosa-d": 381,
+      "sant-cugat-recorregut-vermell-rosa-h": 381
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 300,
+      "sant-cugat-recorregut-vermell-groc-h": 300,
+      "sant-cugat-recorregut-vermell-blau-d": 278,
+      "sant-cugat-recorregut-vermell-blau-h": 278,
+      "sant-cugat-recorregut-vermell-vermell-d": 268,
+      "sant-cugat-recorregut-vermell-vermell-h": 268,
+      "sant-cugat-recorregut-vermell-rosa-d": 268,
+      "sant-cugat-recorregut-vermell-rosa-h": 268
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 304,
+      "sant-cugat-recorregut-vermell-groc-h": 304,
+      "sant-cugat-recorregut-vermell-blau-d": 279,
+      "sant-cugat-recorregut-vermell-blau-h": 279,
+      "sant-cugat-recorregut-vermell-vermell-d": 269,
+      "sant-cugat-recorregut-vermell-vermell-h": 269,
+      "sant-cugat-recorregut-vermell-rosa-d": 270,
+      "sant-cugat-recorregut-vermell-rosa-h": 270
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 330,
+      "sant-cugat-recorregut-vermell-groc-h": 330,
+      "sant-cugat-recorregut-vermell-blau-d": 293,
+      "sant-cugat-recorregut-vermell-blau-h": 293,
+      "sant-cugat-recorregut-vermell-vermell-d": 290,
+      "sant-cugat-recorregut-vermell-vermell-h": 290,
+      "sant-cugat-recorregut-vermell-rosa-d": 290,
+      "sant-cugat-recorregut-vermell-rosa-h": 290
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 251,
+      "sant-cugat-recorregut-vermell-groc-h": 251,
+      "sant-cugat-recorregut-vermell-blau-d": 233,
+      "sant-cugat-recorregut-vermell-blau-h": 233,
+      "sant-cugat-recorregut-vermell-vermell-d": 227,
+      "sant-cugat-recorregut-vermell-vermell-h": 227,
+      "sant-cugat-recorregut-vermell-rosa-d": 174,
+      "sant-cugat-recorregut-vermell-rosa-h": 174
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 323,
+      "sant-cugat-recorregut-vermell-groc-h": 323,
+      "sant-cugat-recorregut-vermell-blau-d": 303,
+      "sant-cugat-recorregut-vermell-blau-h": 303,
+      "sant-cugat-recorregut-vermell-vermell-d": 298,
+      "sant-cugat-recorregut-vermell-vermell-h": 298,
+      "sant-cugat-recorregut-vermell-rosa-d": 298,
+      "sant-cugat-recorregut-vermell-rosa-h": 298
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 250,
+      "sant-cugat-recorregut-vermell-groc-h": 250,
+      "sant-cugat-recorregut-vermell-blau-d": 234,
+      "sant-cugat-recorregut-vermell-blau-h": 234,
+      "sant-cugat-recorregut-vermell-vermell-d": 224,
+      "sant-cugat-recorregut-vermell-vermell-h": 224,
+      "sant-cugat-recorregut-vermell-rosa-d": 223,
+      "sant-cugat-recorregut-vermell-rosa-h": 223
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 271,
+      "sant-cugat-recorregut-vermell-groc-h": 271,
+      "sant-cugat-recorregut-vermell-blau-d": 249,
+      "sant-cugat-recorregut-vermell-blau-h": 249,
+      "sant-cugat-recorregut-vermell-vermell-d": 241,
+      "sant-cugat-recorregut-vermell-vermell-h": 241,
+      "sant-cugat-recorregut-vermell-rosa-d": 241,
+      "sant-cugat-recorregut-vermell-rosa-h": 241
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 171,
+      "sant-cugat-recorregut-vermell-groc-h": 171,
+      "sant-cugat-recorregut-vermell-blau-d": 151,
+      "sant-cugat-recorregut-vermell-blau-h": 151,
+      "sant-cugat-recorregut-vermell-vermell-d": 144,
+      "sant-cugat-recorregut-vermell-vermell-h": 144,
+      "sant-cugat-recorregut-vermell-rosa-d": 144,
+      "sant-cugat-recorregut-vermell-rosa-h": 144
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 293,
+      "sant-cugat-recorregut-vermell-groc-h": 293,
+      "sant-cugat-recorregut-vermell-blau-d": 263,
+      "sant-cugat-recorregut-vermell-blau-h": 263,
+      "sant-cugat-recorregut-vermell-vermell-d": 255,
+      "sant-cugat-recorregut-vermell-vermell-h": 255,
+      "sant-cugat-recorregut-vermell-rosa-d": 255,
+      "sant-cugat-recorregut-vermell-rosa-h": 255
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 122,
+      "sant-cugat-recorregut-vermell-groc-h": 122,
+      "sant-cugat-recorregut-vermell-blau-d": 114,
+      "sant-cugat-recorregut-vermell-blau-h": 114,
+      "sant-cugat-recorregut-vermell-vermell-d": 107,
+      "sant-cugat-recorregut-vermell-vermell-h": 107,
+      "sant-cugat-recorregut-vermell-rosa-d": 107,
+      "sant-cugat-recorregut-vermell-rosa-h": 107
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 340,
+      "sant-cugat-recorregut-vermell-groc-h": 340,
+      "sant-cugat-recorregut-vermell-blau-d": 322,
+      "sant-cugat-recorregut-vermell-blau-h": 322,
+      "sant-cugat-recorregut-vermell-vermell-d": 316,
+      "sant-cugat-recorregut-vermell-vermell-h": 316,
+      "sant-cugat-recorregut-vermell-rosa-d": 316,
+      "sant-cugat-recorregut-vermell-rosa-h": 316
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 298,
+      "sant-cugat-recorregut-vermell-groc-h": 298,
+      "sant-cugat-recorregut-vermell-blau-d": 263,
+      "sant-cugat-recorregut-vermell-blau-h": 263,
+      "sant-cugat-recorregut-vermell-vermell-d": 256,
+      "sant-cugat-recorregut-vermell-vermell-h": 256,
+      "sant-cugat-recorregut-vermell-rosa-d": 256,
+      "sant-cugat-recorregut-vermell-rosa-h": 256
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 185,
+      "sant-cugat-recorregut-vermell-groc-h": 185,
+      "sant-cugat-recorregut-vermell-blau-d": 161,
+      "sant-cugat-recorregut-vermell-blau-h": 161,
+      "sant-cugat-recorregut-vermell-vermell-d": 121,
+      "sant-cugat-recorregut-vermell-vermell-h": 121,
+      "sant-cugat-recorregut-vermell-rosa-d": 82,
+      "sant-cugat-recorregut-vermell-rosa-h": 82
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 2,
+     "metresPerTee": {
+      "sant-cugat-recorregut-vermell-groc-d": 517,
+      "sant-cugat-recorregut-vermell-groc-h": 517,
+      "sant-cugat-recorregut-vermell-blau-d": 441,
+      "sant-cugat-recorregut-vermell-blau-h": 441,
+      "sant-cugat-recorregut-vermell-vermell-d": 430,
+      "sant-cugat-recorregut-vermell-vermell-h": 430,
+      "sant-cugat-recorregut-vermell-rosa-d": 430,
+      "sant-cugat-recorregut-vermell-rosa-h": 430
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "sant-cugat-recorregut-vermell-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 74.2,
+     "slope": 132,
+     "par": 70,
+     "metres": 5211
+    },
+    {
+     "id": "sant-cugat-recorregut-vermell-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 68.3,
+     "slope": 133,
+     "par": 70,
+     "metres": 5211
+    },
+    {
+     "id": "sant-cugat-recorregut-vermell-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 70.2,
+     "slope": 124,
+     "par": 70,
+     "metres": 4704
+    },
+    {
+     "id": "sant-cugat-recorregut-vermell-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 66.1,
+     "slope": 119,
+     "par": 70,
+     "metres": 4704
+    },
+    {
+     "id": "sant-cugat-recorregut-vermell-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 69.1,
+     "slope": 122,
+     "par": 70,
+     "metres": 4522
+    },
+    {
+     "id": "sant-cugat-recorregut-vermell-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 65.2,
+     "slope": 116,
+     "par": 70,
+     "metres": 4522
+    },
+    {
+     "id": "sant-cugat-recorregut-vermell-rosa-d",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "dona",
+     "courseRating": 68.2,
+     "slope": 122,
+     "par": 70,
+     "metres": 4382
+    },
+    {
+     "id": "sant-cugat-recorregut-vermell-rosa-h",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "home",
+     "courseRating": 64.5,
+     "slope": 113,
+     "par": 70,
+     "metres": 4382
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-sant-cugat",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "sant-cugat-recorregut-taronja",
+   "campId": "sant-cugat",
+   "nom": "Recorregut Taronja",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 325,
+      "sant-cugat-recorregut-taronja-groc-h": 325,
+      "sant-cugat-recorregut-taronja-blau-d": 293,
+      "sant-cugat-recorregut-taronja-blau-h": 293,
+      "sant-cugat-recorregut-taronja-vermell-d": 279,
+      "sant-cugat-recorregut-taronja-vermell-h": 279,
+      "sant-cugat-recorregut-taronja-rosa-d": 279,
+      "sant-cugat-recorregut-taronja-rosa-h": 279
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 319,
+      "sant-cugat-recorregut-taronja-groc-h": 319,
+      "sant-cugat-recorregut-taronja-blau-d": 290,
+      "sant-cugat-recorregut-taronja-blau-h": 290,
+      "sant-cugat-recorregut-taronja-vermell-d": 279,
+      "sant-cugat-recorregut-taronja-vermell-h": 279,
+      "sant-cugat-recorregut-taronja-rosa-d": 231,
+      "sant-cugat-recorregut-taronja-rosa-h": 231
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 164,
+      "sant-cugat-recorregut-taronja-groc-h": 164,
+      "sant-cugat-recorregut-taronja-blau-d": 146,
+      "sant-cugat-recorregut-taronja-blau-h": 146,
+      "sant-cugat-recorregut-taronja-vermell-d": 137,
+      "sant-cugat-recorregut-taronja-vermell-h": 137,
+      "sant-cugat-recorregut-taronja-rosa-d": 137,
+      "sant-cugat-recorregut-taronja-rosa-h": 137
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 448,
+      "sant-cugat-recorregut-taronja-groc-h": 448,
+      "sant-cugat-recorregut-taronja-blau-d": 391,
+      "sant-cugat-recorregut-taronja-blau-h": 391,
+      "sant-cugat-recorregut-taronja-vermell-d": 381,
+      "sant-cugat-recorregut-taronja-vermell-h": 381,
+      "sant-cugat-recorregut-taronja-rosa-d": 381,
+      "sant-cugat-recorregut-taronja-rosa-h": 381
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 300,
+      "sant-cugat-recorregut-taronja-groc-h": 300,
+      "sant-cugat-recorregut-taronja-blau-d": 278,
+      "sant-cugat-recorregut-taronja-blau-h": 278,
+      "sant-cugat-recorregut-taronja-vermell-d": 268,
+      "sant-cugat-recorregut-taronja-vermell-h": 268,
+      "sant-cugat-recorregut-taronja-rosa-d": 268,
+      "sant-cugat-recorregut-taronja-rosa-h": 268
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 304,
+      "sant-cugat-recorregut-taronja-groc-h": 304,
+      "sant-cugat-recorregut-taronja-blau-d": 279,
+      "sant-cugat-recorregut-taronja-blau-h": 279,
+      "sant-cugat-recorregut-taronja-vermell-d": 269,
+      "sant-cugat-recorregut-taronja-vermell-h": 269,
+      "sant-cugat-recorregut-taronja-rosa-d": 270,
+      "sant-cugat-recorregut-taronja-rosa-h": 270
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 330,
+      "sant-cugat-recorregut-taronja-groc-h": 330,
+      "sant-cugat-recorregut-taronja-blau-d": 293,
+      "sant-cugat-recorregut-taronja-blau-h": 293,
+      "sant-cugat-recorregut-taronja-vermell-d": 290,
+      "sant-cugat-recorregut-taronja-vermell-h": 290,
+      "sant-cugat-recorregut-taronja-rosa-d": 290,
+      "sant-cugat-recorregut-taronja-rosa-h": 290
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 251,
+      "sant-cugat-recorregut-taronja-groc-h": 251,
+      "sant-cugat-recorregut-taronja-blau-d": 233,
+      "sant-cugat-recorregut-taronja-blau-h": 233,
+      "sant-cugat-recorregut-taronja-vermell-d": 227,
+      "sant-cugat-recorregut-taronja-vermell-h": 227,
+      "sant-cugat-recorregut-taronja-rosa-d": 174,
+      "sant-cugat-recorregut-taronja-rosa-h": 174
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 162,
+      "sant-cugat-recorregut-taronja-groc-h": 162,
+      "sant-cugat-recorregut-taronja-blau-d": 146,
+      "sant-cugat-recorregut-taronja-blau-h": 146,
+      "sant-cugat-recorregut-taronja-vermell-d": 142,
+      "sant-cugat-recorregut-taronja-vermell-h": 142,
+      "sant-cugat-recorregut-taronja-rosa-d": 142,
+      "sant-cugat-recorregut-taronja-rosa-h": 142
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 250,
+      "sant-cugat-recorregut-taronja-groc-h": 250,
+      "sant-cugat-recorregut-taronja-blau-d": 234,
+      "sant-cugat-recorregut-taronja-blau-h": 234,
+      "sant-cugat-recorregut-taronja-vermell-d": 224,
+      "sant-cugat-recorregut-taronja-vermell-h": 224,
+      "sant-cugat-recorregut-taronja-rosa-d": 223,
+      "sant-cugat-recorregut-taronja-rosa-h": 223
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 271,
+      "sant-cugat-recorregut-taronja-groc-h": 271,
+      "sant-cugat-recorregut-taronja-blau-d": 249,
+      "sant-cugat-recorregut-taronja-blau-h": 249,
+      "sant-cugat-recorregut-taronja-vermell-d": 241,
+      "sant-cugat-recorregut-taronja-vermell-h": 241,
+      "sant-cugat-recorregut-taronja-rosa-d": 241,
+      "sant-cugat-recorregut-taronja-rosa-h": 241
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 171,
+      "sant-cugat-recorregut-taronja-groc-h": 171,
+      "sant-cugat-recorregut-taronja-blau-d": 151,
+      "sant-cugat-recorregut-taronja-blau-h": 151,
+      "sant-cugat-recorregut-taronja-vermell-d": 144,
+      "sant-cugat-recorregut-taronja-vermell-h": 144,
+      "sant-cugat-recorregut-taronja-rosa-d": 144,
+      "sant-cugat-recorregut-taronja-rosa-h": 144
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 293,
+      "sant-cugat-recorregut-taronja-groc-h": 293,
+      "sant-cugat-recorregut-taronja-blau-d": 263,
+      "sant-cugat-recorregut-taronja-blau-h": 263,
+      "sant-cugat-recorregut-taronja-vermell-d": 255,
+      "sant-cugat-recorregut-taronja-vermell-h": 255,
+      "sant-cugat-recorregut-taronja-rosa-d": 255,
+      "sant-cugat-recorregut-taronja-rosa-h": 255
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 122,
+      "sant-cugat-recorregut-taronja-groc-h": 122,
+      "sant-cugat-recorregut-taronja-blau-d": 114,
+      "sant-cugat-recorregut-taronja-blau-h": 114,
+      "sant-cugat-recorregut-taronja-vermell-d": 107,
+      "sant-cugat-recorregut-taronja-vermell-h": 107,
+      "sant-cugat-recorregut-taronja-rosa-d": 107,
+      "sant-cugat-recorregut-taronja-rosa-h": 107
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 340,
+      "sant-cugat-recorregut-taronja-groc-h": 340,
+      "sant-cugat-recorregut-taronja-blau-d": 322,
+      "sant-cugat-recorregut-taronja-blau-h": 322,
+      "sant-cugat-recorregut-taronja-vermell-d": 316,
+      "sant-cugat-recorregut-taronja-vermell-h": 316,
+      "sant-cugat-recorregut-taronja-rosa-d": 316,
+      "sant-cugat-recorregut-taronja-rosa-h": 316
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 298,
+      "sant-cugat-recorregut-taronja-groc-h": 298,
+      "sant-cugat-recorregut-taronja-blau-d": 263,
+      "sant-cugat-recorregut-taronja-blau-h": 263,
+      "sant-cugat-recorregut-taronja-vermell-d": 256,
+      "sant-cugat-recorregut-taronja-vermell-h": 256,
+      "sant-cugat-recorregut-taronja-rosa-d": 256,
+      "sant-cugat-recorregut-taronja-rosa-h": 256
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 185,
+      "sant-cugat-recorregut-taronja-groc-h": 185,
+      "sant-cugat-recorregut-taronja-blau-d": 161,
+      "sant-cugat-recorregut-taronja-blau-h": 161,
+      "sant-cugat-recorregut-taronja-vermell-d": 121,
+      "sant-cugat-recorregut-taronja-vermell-h": 121,
+      "sant-cugat-recorregut-taronja-rosa-d": 82,
+      "sant-cugat-recorregut-taronja-rosa-h": 82
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 2,
+     "metresPerTee": {
+      "sant-cugat-recorregut-taronja-groc-d": 517,
+      "sant-cugat-recorregut-taronja-groc-h": 517,
+      "sant-cugat-recorregut-taronja-blau-d": 441,
+      "sant-cugat-recorregut-taronja-blau-h": 441,
+      "sant-cugat-recorregut-taronja-vermell-d": 430,
+      "sant-cugat-recorregut-taronja-vermell-h": 430,
+      "sant-cugat-recorregut-taronja-rosa-d": 430,
+      "sant-cugat-recorregut-taronja-rosa-h": 430
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "sant-cugat-recorregut-taronja-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 73.2,
+     "slope": 130,
+     "par": 69,
+     "metres": 5050
+    },
+    {
+     "id": "sant-cugat-recorregut-taronja-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 67.5,
+     "slope": 131,
+     "par": 69,
+     "metres": 5050
+    },
+    {
+     "id": "sant-cugat-recorregut-taronja-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 69.3,
+     "slope": 122,
+     "par": 69,
+     "metres": 4547
+    },
+    {
+     "id": "sant-cugat-recorregut-taronja-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 65.4,
+     "slope": 118,
+     "par": 69,
+     "metres": 4547
+    },
+    {
+     "id": "sant-cugat-recorregut-taronja-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 68.2,
+     "slope": 121,
+     "par": 69,
+     "metres": 4366
+    },
+    {
+     "id": "sant-cugat-recorregut-taronja-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 64.5,
+     "slope": 115,
+     "par": 69,
+     "metres": 4366
+    },
+    {
+     "id": "sant-cugat-recorregut-taronja-rosa-d",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "dona",
+     "courseRating": 67.2,
+     "slope": 121,
+     "par": 69,
+     "metres": 4226
+    },
+    {
+     "id": "sant-cugat-recorregut-taronja-rosa-h",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "home",
+     "courseRating": 63.8,
+     "slope": 112,
+     "par": 69,
+     "metres": 4226
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-sant-cugat",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "sant-cugat-recorregut-groc",
+   "campId": "sant-cugat",
+   "nom": "Recorregut Groc",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 298,
+      "sant-cugat-recorregut-groc-groc-h": 298,
+      "sant-cugat-recorregut-groc-blau-d": 263,
+      "sant-cugat-recorregut-groc-blau-h": 263,
+      "sant-cugat-recorregut-groc-vermell-d": 256,
+      "sant-cugat-recorregut-groc-vermell-h": 256,
+      "sant-cugat-recorregut-groc-rosa-d": 256,
+      "sant-cugat-recorregut-groc-rosa-h": 256
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 185,
+      "sant-cugat-recorregut-groc-groc-h": 185,
+      "sant-cugat-recorregut-groc-blau-d": 161,
+      "sant-cugat-recorregut-groc-blau-h": 161,
+      "sant-cugat-recorregut-groc-vermell-d": 121,
+      "sant-cugat-recorregut-groc-vermell-h": 121,
+      "sant-cugat-recorregut-groc-rosa-d": 82,
+      "sant-cugat-recorregut-groc-rosa-h": 82
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 517,
+      "sant-cugat-recorregut-groc-groc-h": 517,
+      "sant-cugat-recorregut-groc-blau-d": 441,
+      "sant-cugat-recorregut-groc-blau-h": 441,
+      "sant-cugat-recorregut-groc-vermell-d": 430,
+      "sant-cugat-recorregut-groc-vermell-h": 430,
+      "sant-cugat-recorregut-groc-rosa-d": 430,
+      "sant-cugat-recorregut-groc-rosa-h": 430
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 325,
+      "sant-cugat-recorregut-groc-groc-h": 325,
+      "sant-cugat-recorregut-groc-blau-d": 293,
+      "sant-cugat-recorregut-groc-blau-h": 293,
+      "sant-cugat-recorregut-groc-vermell-d": 279,
+      "sant-cugat-recorregut-groc-vermell-h": 279,
+      "sant-cugat-recorregut-groc-rosa-d": 279,
+      "sant-cugat-recorregut-groc-rosa-h": 279
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 319,
+      "sant-cugat-recorregut-groc-groc-h": 319,
+      "sant-cugat-recorregut-groc-blau-d": 290,
+      "sant-cugat-recorregut-groc-blau-h": 290,
+      "sant-cugat-recorregut-groc-vermell-d": 279,
+      "sant-cugat-recorregut-groc-vermell-h": 279,
+      "sant-cugat-recorregut-groc-rosa-d": 231,
+      "sant-cugat-recorregut-groc-rosa-h": 231
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 164,
+      "sant-cugat-recorregut-groc-groc-h": 164,
+      "sant-cugat-recorregut-groc-blau-d": 146,
+      "sant-cugat-recorregut-groc-blau-h": 146,
+      "sant-cugat-recorregut-groc-vermell-d": 137,
+      "sant-cugat-recorregut-groc-vermell-h": 137,
+      "sant-cugat-recorregut-groc-rosa-d": 137,
+      "sant-cugat-recorregut-groc-rosa-h": 137
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 448,
+      "sant-cugat-recorregut-groc-groc-h": 448,
+      "sant-cugat-recorregut-groc-blau-d": 391,
+      "sant-cugat-recorregut-groc-blau-h": 391,
+      "sant-cugat-recorregut-groc-vermell-d": 381,
+      "sant-cugat-recorregut-groc-vermell-h": 381,
+      "sant-cugat-recorregut-groc-rosa-d": 381,
+      "sant-cugat-recorregut-groc-rosa-h": 381
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 300,
+      "sant-cugat-recorregut-groc-groc-h": 300,
+      "sant-cugat-recorregut-groc-blau-d": 278,
+      "sant-cugat-recorregut-groc-blau-h": 278,
+      "sant-cugat-recorregut-groc-vermell-d": 268,
+      "sant-cugat-recorregut-groc-vermell-h": 268,
+      "sant-cugat-recorregut-groc-rosa-d": 268,
+      "sant-cugat-recorregut-groc-rosa-h": 268
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 304,
+      "sant-cugat-recorregut-groc-groc-h": 304,
+      "sant-cugat-recorregut-groc-blau-d": 279,
+      "sant-cugat-recorregut-groc-blau-h": 279,
+      "sant-cugat-recorregut-groc-vermell-d": 269,
+      "sant-cugat-recorregut-groc-vermell-h": 269,
+      "sant-cugat-recorregut-groc-rosa-d": 270,
+      "sant-cugat-recorregut-groc-rosa-h": 270
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 330,
+      "sant-cugat-recorregut-groc-groc-h": 330,
+      "sant-cugat-recorregut-groc-blau-d": 293,
+      "sant-cugat-recorregut-groc-blau-h": 293,
+      "sant-cugat-recorregut-groc-vermell-d": 290,
+      "sant-cugat-recorregut-groc-vermell-h": 290,
+      "sant-cugat-recorregut-groc-rosa-d": 290,
+      "sant-cugat-recorregut-groc-rosa-h": 290
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 251,
+      "sant-cugat-recorregut-groc-groc-h": 251,
+      "sant-cugat-recorregut-groc-blau-d": 233,
+      "sant-cugat-recorregut-groc-blau-h": 233,
+      "sant-cugat-recorregut-groc-vermell-d": 227,
+      "sant-cugat-recorregut-groc-vermell-h": 227,
+      "sant-cugat-recorregut-groc-rosa-d": 174,
+      "sant-cugat-recorregut-groc-rosa-h": 174
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 162,
+      "sant-cugat-recorregut-groc-groc-h": 162,
+      "sant-cugat-recorregut-groc-blau-d": 146,
+      "sant-cugat-recorregut-groc-blau-h": 146,
+      "sant-cugat-recorregut-groc-vermell-d": 142,
+      "sant-cugat-recorregut-groc-vermell-h": 142,
+      "sant-cugat-recorregut-groc-rosa-d": 142,
+      "sant-cugat-recorregut-groc-rosa-h": 142
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 18,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 250,
+      "sant-cugat-recorregut-groc-groc-h": 250,
+      "sant-cugat-recorregut-groc-blau-d": 234,
+      "sant-cugat-recorregut-groc-blau-h": 234,
+      "sant-cugat-recorregut-groc-vermell-d": 224,
+      "sant-cugat-recorregut-groc-vermell-h": 224,
+      "sant-cugat-recorregut-groc-rosa-d": 223,
+      "sant-cugat-recorregut-groc-rosa-h": 223
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 271,
+      "sant-cugat-recorregut-groc-groc-h": 271,
+      "sant-cugat-recorregut-groc-blau-d": 249,
+      "sant-cugat-recorregut-groc-blau-h": 249,
+      "sant-cugat-recorregut-groc-vermell-d": 241,
+      "sant-cugat-recorregut-groc-vermell-h": 241,
+      "sant-cugat-recorregut-groc-rosa-d": 241,
+      "sant-cugat-recorregut-groc-rosa-h": 241
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 171,
+      "sant-cugat-recorregut-groc-groc-h": 171,
+      "sant-cugat-recorregut-groc-blau-d": 151,
+      "sant-cugat-recorregut-groc-blau-h": 151,
+      "sant-cugat-recorregut-groc-vermell-d": 144,
+      "sant-cugat-recorregut-groc-vermell-h": 144,
+      "sant-cugat-recorregut-groc-rosa-d": 144,
+      "sant-cugat-recorregut-groc-rosa-h": 144
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 293,
+      "sant-cugat-recorregut-groc-groc-h": 293,
+      "sant-cugat-recorregut-groc-blau-d": 263,
+      "sant-cugat-recorregut-groc-blau-h": 263,
+      "sant-cugat-recorregut-groc-vermell-d": 255,
+      "sant-cugat-recorregut-groc-vermell-h": 255,
+      "sant-cugat-recorregut-groc-rosa-d": 255,
+      "sant-cugat-recorregut-groc-rosa-h": 255
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 122,
+      "sant-cugat-recorregut-groc-groc-h": 122,
+      "sant-cugat-recorregut-groc-blau-d": 114,
+      "sant-cugat-recorregut-groc-blau-h": 114,
+      "sant-cugat-recorregut-groc-vermell-d": 107,
+      "sant-cugat-recorregut-groc-vermell-h": 107,
+      "sant-cugat-recorregut-groc-rosa-d": 107,
+      "sant-cugat-recorregut-groc-rosa-h": 107
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "sant-cugat-recorregut-groc-groc-d": 340,
+      "sant-cugat-recorregut-groc-groc-h": 340,
+      "sant-cugat-recorregut-groc-blau-d": 322,
+      "sant-cugat-recorregut-groc-blau-h": 322,
+      "sant-cugat-recorregut-groc-vermell-d": 316,
+      "sant-cugat-recorregut-groc-vermell-h": 316,
+      "sant-cugat-recorregut-groc-rosa-d": 316,
+      "sant-cugat-recorregut-groc-rosa-h": 316
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "sant-cugat-recorregut-groc-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 73.2,
+     "slope": 130,
+     "par": 69,
+     "metres": 5050
+    },
+    {
+     "id": "sant-cugat-recorregut-groc-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 67.5,
+     "slope": 131,
+     "par": 69,
+     "metres": 5050
+    },
+    {
+     "id": "sant-cugat-recorregut-groc-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 69.3,
+     "slope": 122,
+     "par": 69,
+     "metres": 4547
+    },
+    {
+     "id": "sant-cugat-recorregut-groc-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 65.4,
+     "slope": 118,
+     "par": 69,
+     "metres": 4547
+    },
+    {
+     "id": "sant-cugat-recorregut-groc-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 68.2,
+     "slope": 121,
+     "par": 69,
+     "metres": 4366
+    },
+    {
+     "id": "sant-cugat-recorregut-groc-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 64.5,
+     "slope": 115,
+     "par": 69,
+     "metres": 4366
+    },
+    {
+     "id": "sant-cugat-recorregut-groc-rosa-d",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "dona",
+     "courseRating": 67.2,
+     "slope": 121,
+     "par": 69,
+     "metres": 4226
+    },
+    {
+     "id": "sant-cugat-recorregut-groc-rosa-h",
+     "nom": "Roses",
+     "color": "rosa",
+     "genere": "home",
+     "courseRating": 63.8,
+     "slope": 112,
+     "par": 69,
+     "metres": 4226
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-sant-cugat",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

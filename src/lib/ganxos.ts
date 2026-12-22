@@ -1,0 +1,95 @@
+import { useLiveQuery } from 'dexie-react-hooks';
+import { useEffect, useState } from 'react';
+import type { Camp, Perfil, Punt } from '../tipus';
+import { bd } from './bd';
+import { carregaCamps } from './camps';
+
+export const usePerfil = (): Perfil | undefined => useLiveQuery(() => bd.perfil.get('jo'));
+
+/** Camps de l'app més els que ha creat l'usuari. */
+export function useCamps(): { camps: Camp[] | null; error: boolean; reintenta: () => void } {
+  const [fixos, setFixos] = useState<Camp[] | null>(null);
+  const [error, setError] = useState(false);
+  const [n, setN] = useState(0);
+  const propis = useLiveQuery(() => bd.campsManuals.toArray());
+  useEffect(() => { setError(false); carregaCamps().then(setFixos, () => setError(true)); }, [n]);
+  return { camps: fixos && propis ? [...propis, ...fixos] : null, error, reintenta: () => setN(n + 1) };
+}
+
+export type EstatUbicacio = { punt: (Punt & { precisio: number; quan: number }) | null; error: 'denegat' | 'no_disponible' | null; buscant: boolean };
+const BUIT: EstatUbicacio = { punt: null, error: null, buscant: false };
+/** GPS en viu. S'atura quan `actiu` és fals i quan l'app deixa de ser visible. */
+export function useGps(actiu: boolean): EstatUbicacio {
+  const [e, setE] = useState<EstatUbicacio>(BUIT);
+  const [visible, setVisible] = useState(!document.hidden);
+  useEffect(() => { const f = () => setVisible(!document.hidden); document.addEventListener('visibilitychange', f); return () => document.removeEventListener('visibilitychange', f); }, []);
+  useEffect(() => {
+    if (!actiu) { setE(BUIT); return; }
+    if (!visible) return;
+    if (!('geolocation' in navigator)) { setE({ ...BUIT, error: 'no_disponible' }); return; }
+    setE((x) => ({ ...x, buscant: true, error: null }));
+    const id = navigator.geolocation.watchPosition(
+      (p) => setE({ punt: { lat: p.coords.latitude, lng: p.coords.longitude, precisio: p.coords.accuracy, quan: p.timestamp }, error: null, buscant: false }),
+      (err) => setE((x) => ({ punt: err.code === 1 ? null : x.punt, error: err.code === 1 ? 'denegat' : 'no_disponible', buscant: err.code !== 1 })),
+      { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 },
+    );
+    return () => navigator.geolocation.clearWatch(id);
+  }, [actiu, visible]);
+  return e;
+}
+
+let ultima: Punt | null = null;
+export const ultimaUbicacio = () => ultima;
+export function ubicacioPuntual(): Promise<Punt> {
+  return new Promise((ok, no) => {
+    if (!('geolocation' in navigator)) { no(new Error('no_disponible')); return; }
+    navigator.geolocation.getCurrentPosition((p) => ok((ultima = { lat: p.coords.latitude, lng: p.coords.longitude })), (e) => no(new Error(e.code === 1 ? 'denegat' : 'no_disponible')), { enableHighAccuracy: false, maximumAge: 300000, timeout: 15000 });
+  });
+}
+export const textErrorUbicacio = (e: string) => e === 'denegat'
+  ? "No tens activat el permís d'ubicació. Obre Configuració, Privacitat i seguretat, Localització, i permet-la per a Albatros o per als llocs web de Safari."
+  : "No s'ha pogut obtenir la ubicació. Surt a cel obert i torna-ho a provar.";
+
+/** Pantalla encesa durant el joc. El sistema allibera el bloqueig en amagar l'app, i es torna a demanar en tornar. */
+export function usePantallaEncesa(actiu: boolean): 'actiu' | 'inactiu' | 'no_disponible' {
+  const [e, setE] = useState<'actiu' | 'inactiu' | 'no_disponible'>('inactiu');
+  useEffect(() => {
+    if (!actiu) { setE('inactiu'); return; }
+    if (!('wakeLock' in navigator)) { setE('no_disponible'); return; }
+    let s: WakeLockSentinel | null = null, mort = false;
+    const demana = async () => {
+      if (document.hidden || (s && !s.released)) return;
+      try {
+        const nou = await navigator.wakeLock.request('screen');
+        if (mort) { void nou.release(); return; }
+        s = nou; setE('actiu');
+        nou.addEventListener('release', () => !mort && setE('inactiu'));
+      } catch { if (!mort) setE('inactiu'); }
+    };
+    void demana();
+    const v = () => void demana();
+    document.addEventListener('visibilitychange', v);
+    return () => { mort = true; document.removeEventListener('visibilitychange', v); void s?.release(); };
+  }, [actiu]);
+  return e;
+}
+
+export function useConnexio() {
+  const [c, setC] = useState(navigator.onLine);
+  useEffect(() => { const f = () => setC(navigator.onLine); addEventListener('online', f); addEventListener('offline', f); return () => { removeEventListener('online', f); removeEventListener('offline', f); }; }, []);
+  return c;
+}
+export const instalada = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+export const esIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+export async function comparteixFitxer(fitxer: File, titol: string): Promise<'compartit' | 'baixat' | 'cancel·lat'> {
+  if (navigator.canShare?.({ files: [fitxer] })) {
+    try { await navigator.share({ files: [fitxer], title: titol }); return 'compartit'; }
+    catch (e) { if ((e as DOMException).name === 'AbortError') return 'cancel·lat'; }
+  }
+  const u = URL.createObjectURL(fitxer);
+  const a = Object.assign(document.createElement('a'), { href: u, download: fitxer.name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 10000);
+  return 'baixat';
+}

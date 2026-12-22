@@ -1,0 +1,952 @@
+{
+ "id": "peralada",
+ "nom": "Golf Club Peralada",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Peralada",
+ "provincia": "Girona",
+ "adreca": "Av. Rocaberti s/n. 17491 Peralada",
+ "lat": 42.313168,
+ "lng": 3.02312,
+ "telefon": "972 538 287",
+ "correu": "casa.club@golfperalada.com",
+ "web": "https://golfperalada.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/peralada-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/peralada-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/peralada-golf",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/golf-club-perelada",
+  "https://www.catgolf.com/ca/camps/peralada-golf",
+  "https://www.openstreetmap.org/way/369066655"
+ ],
+ "recorreguts": [
+  {
+   "id": "peralada-peralada",
+   "campId": "peralada",
+   "nom": "Peralada",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 287,
+      "peralada-peralada-blanc-h": 287,
+      "peralada-peralada-groc-d": 284,
+      "peralada-peralada-groc-h": 284,
+      "peralada-peralada-blau-d": 237,
+      "peralada-peralada-blau-h": 237,
+      "peralada-peralada-vermell-d": 235,
+      "peralada-peralada-vermell-h": 235
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.313653,
+       "lng": 3.023343
+      },
+      "entrada": {
+       "lat": 42.312827,
+       "lng": 3.026407
+      },
+      "centre": {
+       "lat": 42.312829,
+       "lng": 3.0266
+      },
+      "fons": {
+       "lat": 42.312832,
+       "lng": 3.026793
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.313008,
+        "lng": 3.025585
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.312713,
+        "lng": 3.025871
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.312719,
+        "lng": 3.026443
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 393,
+      "peralada-peralada-blanc-h": 393,
+      "peralada-peralada-groc-d": 351,
+      "peralada-peralada-groc-h": 351,
+      "peralada-peralada-blau-d": 310,
+      "peralada-peralada-blau-h": 310,
+      "peralada-peralada-vermell-d": 301,
+      "peralada-peralada-vermell-h": 301
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.312895,
+       "lng": 3.027337
+      },
+      "entrada": {
+       "lat": 42.316293,
+       "lng": 3.028073
+      },
+      "centre": {
+       "lat": 42.316449,
+       "lng": 3.028162
+      },
+      "fons": {
+       "lat": 42.316584,
+       "lng": 3.028238
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.314841,
+        "lng": 3.027238
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.316408,
+        "lng": 3.028315
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.316622,
+        "lng": 3.028233
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 15,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 358,
+      "peralada-peralada-blanc-h": 358,
+      "peralada-peralada-groc-d": 336,
+      "peralada-peralada-groc-h": 336,
+      "peralada-peralada-blau-d": 303,
+      "peralada-peralada-blau-h": 303,
+      "peralada-peralada-vermell-d": 295,
+      "peralada-peralada-vermell-h": 295
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.316696,
+       "lng": 3.028731
+      },
+      "entrada": {
+       "lat": 42.314268,
+       "lng": 3.029511
+      },
+      "centre": {
+       "lat": 42.314219,
+       "lng": 3.029718
+      },
+      "fons": {
+       "lat": 42.314172,
+       "lng": 3.029918
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.316622,
+        "lng": 3.028233
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.316408,
+        "lng": 3.028315
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.314354,
+        "lng": 3.029486
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.31434,
+        "lng": 3.029694
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.314094,
+        "lng": 3.029665
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 494,
+      "peralada-peralada-blanc-h": 494,
+      "peralada-peralada-groc-d": 460,
+      "peralada-peralada-groc-h": 460,
+      "peralada-peralada-blau-d": 440,
+      "peralada-peralada-blau-h": 440,
+      "peralada-peralada-vermell-d": 388,
+      "peralada-peralada-vermell-h": 388
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.314828,
+       "lng": 3.030223
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.318907,
+       "lng": 3.03134
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 360,
+      "peralada-peralada-blanc-h": 360,
+      "peralada-peralada-groc-d": 346,
+      "peralada-peralada-groc-h": 346,
+      "peralada-peralada-blau-d": 317,
+      "peralada-peralada-blau-h": 317,
+      "peralada-peralada-vermell-d": 311,
+      "peralada-peralada-vermell-h": 311
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.31909,
+       "lng": 3.03064
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.320708,
+       "lng": 3.034228
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 200,
+      "peralada-peralada-blanc-h": 200,
+      "peralada-peralada-groc-d": 186,
+      "peralada-peralada-groc-h": 186,
+      "peralada-peralada-blau-d": 140,
+      "peralada-peralada-blau-h": 140,
+      "peralada-peralada-vermell-d": 128,
+      "peralada-peralada-vermell-h": 128
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.320427,
+       "lng": 3.034789
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.319047,
+       "lng": 3.033598
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 7,
+     "par": 5,
+     "handicap": 5,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 539,
+      "peralada-peralada-blanc-h": 539,
+      "peralada-peralada-groc-d": 485,
+      "peralada-peralada-groc-h": 485,
+      "peralada-peralada-blau-d": 438,
+      "peralada-peralada-blau-h": 438,
+      "peralada-peralada-vermell-d": 390,
+      "peralada-peralada-vermell-h": 390
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.319017,
+       "lng": 3.031969
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.314551,
+       "lng": 3.030632
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 321,
+      "peralada-peralada-blanc-h": 321,
+      "peralada-peralada-groc-d": 306,
+      "peralada-peralada-groc-h": 306,
+      "peralada-peralada-blau-d": 267,
+      "peralada-peralada-blau-h": 267,
+      "peralada-peralada-vermell-d": 260,
+      "peralada-peralada-vermell-h": 260
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.314051,
+       "lng": 3.030197
+      },
+      "entrada": {
+       "lat": 42.312441,
+       "lng": 3.027267
+      },
+      "centre": {
+       "lat": 42.312346,
+       "lng": 3.027153
+      },
+      "fons": {
+       "lat": 42.312253,
+       "lng": 3.027041
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.314094,
+        "lng": 3.029665
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.312711,
+        "lng": 3.027908
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.312519,
+        "lng": 3.02725
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 168,
+      "peralada-peralada-blanc-h": 168,
+      "peralada-peralada-groc-d": 160,
+      "peralada-peralada-groc-h": 160,
+      "peralada-peralada-blau-d": 128,
+      "peralada-peralada-blau-h": 128,
+      "peralada-peralada-vermell-d": 120,
+      "peralada-peralada-vermell-h": 120
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.312271,
+       "lng": 3.026385
+      },
+      "entrada": {
+       "lat": 42.312626,
+       "lng": 3.024474
+      },
+      "centre": {
+       "lat": 42.312672,
+       "lng": 3.024222
+      },
+      "fons": {
+       "lat": 42.312707,
+       "lng": 3.024034
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.312524,
+        "lng": 3.024655
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 292,
+      "peralada-peralada-blanc-h": 292,
+      "peralada-peralada-groc-d": 284,
+      "peralada-peralada-groc-h": 284,
+      "peralada-peralada-blau-d": 274,
+      "peralada-peralada-blau-h": 274,
+      "peralada-peralada-vermell-d": 264,
+      "peralada-peralada-vermell-h": 264
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.313833,
+       "lng": 3.023284
+      },
+      "entrada": {
+       "lat": 42.316109,
+       "lng": 3.025066
+      },
+      "centre": {
+       "lat": 42.316238,
+       "lng": 3.025106
+      },
+      "fons": {
+       "lat": 42.316389,
+       "lng": 3.025153
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.315143,
+        "lng": 3.024503
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.315455,
+        "lng": 3.025102
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.315588,
+        "lng": 3.024942
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.316167,
+        "lng": 3.024833
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.316017,
+        "lng": 3.025202
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 323,
+      "peralada-peralada-blanc-h": 323,
+      "peralada-peralada-groc-d": 315,
+      "peralada-peralada-groc-h": 315,
+      "peralada-peralada-blau-d": 283,
+      "peralada-peralada-blau-h": 283,
+      "peralada-peralada-vermell-d": 272,
+      "peralada-peralada-vermell-h": 272
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.316788,
+       "lng": 3.025606
+      },
+      "entrada": {
+       "lat": 42.318294,
+       "lng": 3.028745
+      },
+      "centre": {
+       "lat": 42.318336,
+       "lng": 3.028867
+      },
+      "fons": {
+       "lat": 42.318379,
+       "lng": 3.028992
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.317713,
+        "lng": 3.027663
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.318392,
+        "lng": 3.028671
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 161,
+      "peralada-peralada-blanc-h": 161,
+      "peralada-peralada-groc-d": 151,
+      "peralada-peralada-groc-h": 151,
+      "peralada-peralada-blau-d": 136,
+      "peralada-peralada-blau-h": 136,
+      "peralada-peralada-vermell-d": 118,
+      "peralada-peralada-vermell-h": 118
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.317949,
+       "lng": 3.029055
+      },
+      "entrada": {
+       "lat": 42.319077,
+       "lng": 3.029941
+      },
+      "centre": {
+       "lat": 42.319205,
+       "lng": 3.030042
+      },
+      "fons": {
+       "lat": 42.319327,
+       "lng": 3.030137
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.318828,
+        "lng": 3.029845
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.319075,
+        "lng": 3.02978
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.318964,
+        "lng": 3.030089
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.319424,
+        "lng": 3.029893
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.319343,
+        "lng": 3.03022
+       }
+      ]
+     }
+    },
+    {
+     "numero": 13,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 512,
+      "peralada-peralada-blanc-h": 512,
+      "peralada-peralada-groc-d": 496,
+      "peralada-peralada-groc-h": 496,
+      "peralada-peralada-blau-d": 441,
+      "peralada-peralada-blau-h": 441,
+      "peralada-peralada-vermell-d": 426,
+      "peralada-peralada-vermell-h": 426
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.319825,
+       "lng": 3.030293
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.317216,
+       "lng": 3.025199
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.319424,
+        "lng": 3.029893
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 153,
+      "peralada-peralada-blanc-h": 153,
+      "peralada-peralada-groc-d": 143,
+      "peralada-peralada-groc-h": 143,
+      "peralada-peralada-blau-d": 137,
+      "peralada-peralada-blau-h": 137,
+      "peralada-peralada-vermell-d": 122,
+      "peralada-peralada-vermell-h": 122
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.316634,
+       "lng": 3.02464
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.31772,
+       "lng": 3.02357
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 402,
+      "peralada-peralada-blanc-h": 402,
+      "peralada-peralada-groc-d": 362,
+      "peralada-peralada-groc-h": 362,
+      "peralada-peralada-blau-d": 302,
+      "peralada-peralada-blau-h": 302,
+      "peralada-peralada-vermell-d": 299,
+      "peralada-peralada-vermell-h": 299
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.318453,
+       "lng": 3.023678
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.31564,
+       "lng": 3.020551
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 16,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 384,
+      "peralada-peralada-blanc-h": 384,
+      "peralada-peralada-groc-d": 345,
+      "peralada-peralada-groc-h": 345,
+      "peralada-peralada-blau-d": 315,
+      "peralada-peralada-blau-h": 315,
+      "peralada-peralada-vermell-d": 286,
+      "peralada-peralada-vermell-h": 286
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.315119,
+       "lng": 3.019972
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 42.312455,
+       "lng": 3.018863
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.313996,
+        "lng": 3.019634
+       },
+       {
+        "tipus": "aigua",
+        "lat": 42.31311,
+        "lng": 3.019292
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.312614,
+        "lng": 3.018731
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 5,
+     "handicap": 4,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 478,
+      "peralada-peralada-blanc-h": 478,
+      "peralada-peralada-groc-d": 470,
+      "peralada-peralada-groc-h": 470,
+      "peralada-peralada-blau-d": 423,
+      "peralada-peralada-blau-h": 423,
+      "peralada-peralada-vermell-d": 381,
+      "peralada-peralada-vermell-h": 381
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.311436,
+       "lng": 3.01919
+      },
+      "entrada": {
+       "lat": 42.315276,
+       "lng": 3.021014
+      },
+      "centre": {
+       "lat": 42.315412,
+       "lng": 3.021107
+      },
+      "fons": {
+       "lat": 42.315537,
+       "lng": 3.021192
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.313437,
+        "lng": 3.019592
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.314576,
+        "lng": 3.020726
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.315622,
+        "lng": 3.021177
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "peralada-peralada-blanc-d": 214,
+      "peralada-peralada-blanc-h": 214,
+      "peralada-peralada-groc-d": 166,
+      "peralada-peralada-groc-h": 166,
+      "peralada-peralada-blau-d": 161,
+      "peralada-peralada-blau-h": 161,
+      "peralada-peralada-vermell-d": 132,
+      "peralada-peralada-vermell-h": 132
+     },
+     "posicions": {
+      "tee": {
+       "lat": 42.313862,
+       "lng": 3.021656
+      },
+      "entrada": {
+       "lat": 42.312213,
+       "lng": 3.022543
+      },
+      "centre": {
+       "lat": 42.312081,
+       "lng": 3.022614
+      },
+      "fons": {
+       "lat": 42.31195,
+       "lng": 3.022684
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 42.3122,
+        "lng": 3.022299
+       },
+       {
+        "tipus": "bunker",
+        "lat": 42.312268,
+        "lng": 3.022685
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "peralada-peralada-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 79.3,
+     "slope": 138,
+     "par": 71,
+     "metres": 6039
+    },
+    {
+     "id": "peralada-peralada-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 72.5,
+     "slope": 136,
+     "par": 71,
+     "metres": 6039
+    },
+    {
+     "id": "peralada-peralada-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 76.9,
+     "slope": 132,
+     "par": 71,
+     "metres": 5646
+    },
+    {
+     "id": "peralada-peralada-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.2,
+     "slope": 138,
+     "par": 71,
+     "metres": 5646
+    },
+    {
+     "id": "peralada-peralada-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 72.1,
+     "slope": 129,
+     "par": 71,
+     "metres": 5052,
+     "handicapPerForat": [
+      17,
+      1,
+      5,
+      11,
+      3,
+      13,
+      7,
+      9,
+      15,
+      10,
+      8,
+      16,
+      12,
+      14,
+      6,
+      2,
+      4,
+      18
+     ]
+    },
+    {
+     "id": "peralada-peralada-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 66.9,
+     "slope": 121,
+     "par": 71,
+     "metres": 5052
+    },
+    {
+     "id": "peralada-peralada-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 70.4,
+     "slope": 127,
+     "par": 71,
+     "metres": 4728,
+     "handicapPerForat": [
+      17,
+      1,
+      5,
+      11,
+      3,
+      13,
+      7,
+      9,
+      15,
+      10,
+      8,
+      16,
+      12,
+      14,
+      6,
+      2,
+      4,
+      18
+     ]
+    },
+    {
+     "id": "peralada-peralada-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 64.9,
+     "slope": 118,
+     "par": 71,
+     "metres": 4728
+    }
+   ],
+   "font": "https://rfegolf.es/club/golf-club-perelada",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/way/369066655"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": true
+ }
+}

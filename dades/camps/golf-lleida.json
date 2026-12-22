@@ -1,0 +1,1197 @@
+{
+ "id": "golf-lleida",
+ "nom": "Golf Lleida & Country Club",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Lleida",
+ "provincia": "Lleida",
+ "adreca": "Afores s/n. 25111 Raimat",
+ "lat": 41.670701,
+ "lng": 0.516077,
+ "telefon": "973 737 539",
+ "correu": "recepcio@golflleida.com",
+ "web": "https://golflleida.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/raimat-golf-club",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/raimat-golf-club",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/raimat-golf-club",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/golf-lleida-country-club",
+  "https://www.catgolf.com/ca/camps/raimat-golf-club",
+  "https://www.openstreetmap.org/relation/1643090"
+ ],
+ "recorreguts": [
+  {
+   "id": "golf-lleida-golf-lleida",
+   "campId": "golf-lleida",
+   "nom": "Golf Lleida",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 5,
+     "handicap": 15,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 484,
+      "golf-lleida-golf-lleida-blanc-h": 484,
+      "golf-lleida-golf-lleida-groc-d": 474,
+      "golf-lleida-golf-lleida-groc-h": 474,
+      "golf-lleida-golf-lleida-blau-d": 442,
+      "golf-lleida-golf-lleida-blau-h": 442,
+      "golf-lleida-golf-lleida-vermell-d": 432,
+      "golf-lleida-golf-lleida-vermell-h": 432,
+      "golf-lleida-golf-lleida-verd-d": 287,
+      "golf-lleida-golf-lleida-verd-h": 287
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.670547,
+       "lng": 0.519008
+      },
+      "entrada": {
+       "lat": 41.67212,
+       "lng": 0.523744
+      },
+      "centre": {
+       "lat": 41.672223,
+       "lng": 0.523841
+      },
+      "fons": {
+       "lat": 41.672316,
+       "lng": 0.523929
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.670807,
+        "lng": 0.519022
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670475,
+        "lng": 0.521162
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671528,
+        "lng": 0.522736
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671458,
+        "lng": 0.523586
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.672261,
+        "lng": 0.52365
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.672324,
+        "lng": 0.524032
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 409,
+      "golf-lleida-golf-lleida-blanc-h": 409,
+      "golf-lleida-golf-lleida-groc-d": 369,
+      "golf-lleida-golf-lleida-groc-h": 369,
+      "golf-lleida-golf-lleida-blau-d": 303,
+      "golf-lleida-golf-lleida-blau-h": 303,
+      "golf-lleida-golf-lleida-vermell-d": 298,
+      "golf-lleida-golf-lleida-vermell-h": 298,
+      "golf-lleida-golf-lleida-verd-d": 204,
+      "golf-lleida-golf-lleida-verd-h": 204
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.672203,
+       "lng": 0.522712
+      },
+      "entrada": {
+       "lat": 41.670978,
+       "lng": 0.5191
+      },
+      "centre": {
+       "lat": 41.670976,
+       "lng": 0.518877
+      },
+      "fons": {
+       "lat": 41.670975,
+       "lng": 0.518719
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.671147,
+        "lng": 0.518934
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670807,
+        "lng": 0.519022
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 392,
+      "golf-lleida-golf-lleida-blanc-h": 392,
+      "golf-lleida-golf-lleida-groc-d": 376,
+      "golf-lleida-golf-lleida-groc-h": 376,
+      "golf-lleida-golf-lleida-blau-d": 338,
+      "golf-lleida-golf-lleida-blau-h": 338,
+      "golf-lleida-golf-lleida-vermell-d": 328,
+      "golf-lleida-golf-lleida-vermell-h": 328,
+      "golf-lleida-golf-lleida-verd-d": 221,
+      "golf-lleida-golf-lleida-verd-h": 221
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.669471,
+       "lng": 0.516049
+      },
+      "entrada": {
+       "lat": 41.66793,
+       "lng": 0.51981
+      },
+      "centre": {
+       "lat": 41.667836,
+       "lng": 0.519918
+      },
+      "fons": {
+       "lat": 41.667738,
+       "lng": 0.520029
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.66892,
+        "lng": 0.519058
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.668057,
+        "lng": 0.519898
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 150,
+      "golf-lleida-golf-lleida-blanc-h": 150,
+      "golf-lleida-golf-lleida-groc-d": 140,
+      "golf-lleida-golf-lleida-groc-h": 140,
+      "golf-lleida-golf-lleida-blau-d": 119,
+      "golf-lleida-golf-lleida-blau-h": 119,
+      "golf-lleida-golf-lleida-vermell-d": 116,
+      "golf-lleida-golf-lleida-vermell-h": 116,
+      "golf-lleida-golf-lleida-verd-d": 57,
+      "golf-lleida-golf-lleida-verd-h": 57
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.667731,
+       "lng": 0.51903
+      },
+      "entrada": {
+       "lat": 41.668277,
+       "lng": 0.517627
+      },
+      "centre": {
+       "lat": 41.668327,
+       "lng": 0.517498
+      },
+      "fons": {
+       "lat": 41.668372,
+       "lng": 0.517384
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.668169,
+        "lng": 0.517423
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.668476,
+        "lng": 0.51756
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 313,
+      "golf-lleida-golf-lleida-blanc-h": 313,
+      "golf-lleida-golf-lleida-groc-d": 285,
+      "golf-lleida-golf-lleida-groc-h": 285,
+      "golf-lleida-golf-lleida-blau-d": 264,
+      "golf-lleida-golf-lleida-blau-h": 264,
+      "golf-lleida-golf-lleida-vermell-d": 259,
+      "golf-lleida-golf-lleida-vermell-h": 259,
+      "golf-lleida-golf-lleida-verd-d": 176,
+      "golf-lleida-golf-lleida-verd-h": 176
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.668591,
+       "lng": 0.517258
+      },
+      "entrada": {
+       "lat": 41.669411,
+       "lng": 0.514266
+      },
+      "centre": {
+       "lat": 41.669455,
+       "lng": 0.51411
+      },
+      "fons": {
+       "lat": 41.669499,
+       "lng": 0.513958
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.668476,
+        "lng": 0.51756
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 162,
+      "golf-lleida-golf-lleida-blanc-h": 162,
+      "golf-lleida-golf-lleida-groc-d": 143,
+      "golf-lleida-golf-lleida-groc-h": 143,
+      "golf-lleida-golf-lleida-blau-d": 119,
+      "golf-lleida-golf-lleida-blau-h": 119,
+      "golf-lleida-golf-lleida-vermell-d": 117,
+      "golf-lleida-golf-lleida-vermell-h": 117,
+      "golf-lleida-golf-lleida-verd-d": 109,
+      "golf-lleida-golf-lleida-verd-h": 109
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.669567,
+       "lng": 0.513269
+      },
+      "entrada": {
+       "lat": 41.670083,
+       "lng": 0.511699
+      },
+      "centre": {
+       "lat": 41.670127,
+       "lng": 0.511564
+      },
+      "fons": {
+       "lat": 41.670173,
+       "lng": 0.511423
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.670005,
+        "lng": 0.51167
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670034,
+        "lng": 0.511294
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 380,
+      "golf-lleida-golf-lleida-blanc-h": 380,
+      "golf-lleida-golf-lleida-groc-d": 341,
+      "golf-lleida-golf-lleida-groc-h": 341,
+      "golf-lleida-golf-lleida-blau-d": 335,
+      "golf-lleida-golf-lleida-blau-h": 335,
+      "golf-lleida-golf-lleida-vermell-d": 295,
+      "golf-lleida-golf-lleida-vermell-h": 295,
+      "golf-lleida-golf-lleida-verd-d": 203,
+      "golf-lleida-golf-lleida-verd-h": 203
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.670179,
+       "lng": 0.511001
+      },
+      "entrada": {
+       "lat": 41.672057,
+       "lng": 0.507647
+      },
+      "centre": {
+       "lat": 41.672149,
+       "lng": 0.507562
+      },
+      "fons": {
+       "lat": 41.672239,
+       "lng": 0.507479
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.670034,
+        "lng": 0.511294
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670569,
+        "lng": 0.510921
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.672148,
+        "lng": 0.507815
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.672121,
+        "lng": 0.507335
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 17,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 279,
+      "golf-lleida-golf-lleida-blanc-h": 279,
+      "golf-lleida-golf-lleida-groc-d": 269,
+      "golf-lleida-golf-lleida-groc-h": 269,
+      "golf-lleida-golf-lleida-blau-d": 231,
+      "golf-lleida-golf-lleida-blau-h": 231,
+      "golf-lleida-golf-lleida-vermell-d": 222,
+      "golf-lleida-golf-lleida-vermell-h": 222,
+      "golf-lleida-golf-lleida-verd-d": 149,
+      "golf-lleida-golf-lleida-verd-h": 149
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.67245,
+       "lng": 0.507131
+      },
+      "entrada": {
+       "lat": 41.674357,
+       "lng": 0.508915
+      },
+      "centre": {
+       "lat": 41.674453,
+       "lng": 0.509007
+      },
+      "fons": {
+       "lat": 41.674543,
+       "lng": 0.509093
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.672121,
+        "lng": 0.507335
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.674342,
+        "lng": 0.509117
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 5,
+     "handicap": 1,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 502,
+      "golf-lleida-golf-lleida-blanc-h": 502,
+      "golf-lleida-golf-lleida-groc-d": 498,
+      "golf-lleida-golf-lleida-groc-h": 498,
+      "golf-lleida-golf-lleida-blau-d": 453,
+      "golf-lleida-golf-lleida-blau-h": 453,
+      "golf-lleida-golf-lleida-vermell-d": 447,
+      "golf-lleida-golf-lleida-vermell-h": 447,
+      "golf-lleida-golf-lleida-verd-d": 315,
+      "golf-lleida-golf-lleida-verd-h": 315
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.674116,
+       "lng": 0.509411
+      },
+      "entrada": {
+       "lat": 41.670793,
+       "lng": 0.510827
+      },
+      "centre": {
+       "lat": 41.670733,
+       "lng": 0.51094
+      },
+      "fons": {
+       "lat": 41.670671,
+       "lng": 0.511055
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.672536,
+        "lng": 0.507927
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.670912,
+        "lng": 0.510558
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670666,
+        "lng": 0.510678
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670734,
+        "lng": 0.511191
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670569,
+        "lng": 0.510921
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 355,
+      "golf-lleida-golf-lleida-blanc-h": 355,
+      "golf-lleida-golf-lleida-groc-d": 348,
+      "golf-lleida-golf-lleida-groc-h": 348,
+      "golf-lleida-golf-lleida-blau-d": 280,
+      "golf-lleida-golf-lleida-blau-h": 280,
+      "golf-lleida-golf-lleida-vermell-d": 276,
+      "golf-lleida-golf-lleida-vermell-h": 276,
+      "golf-lleida-golf-lleida-verd-d": 173,
+      "golf-lleida-golf-lleida-verd-h": 173
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.670839,
+       "lng": 0.512157
+      },
+      "entrada": {
+       "lat": 41.672798,
+       "lng": 0.509278
+      },
+      "centre": {
+       "lat": 41.672916,
+       "lng": 0.50919
+      },
+      "fons": {
+       "lat": 41.67302,
+       "lng": 0.509114
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.67143,
+        "lng": 0.511244
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.67288,
+        "lng": 0.509432
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.672818,
+        "lng": 0.509019
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 5,
+     "handicap": 18,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 437,
+      "golf-lleida-golf-lleida-blanc-h": 437,
+      "golf-lleida-golf-lleida-groc-d": 432,
+      "golf-lleida-golf-lleida-groc-h": 432,
+      "golf-lleida-golf-lleida-blau-d": 403,
+      "golf-lleida-golf-lleida-blau-h": 403,
+      "golf-lleida-golf-lleida-vermell-d": 391,
+      "golf-lleida-golf-lleida-vermell-h": 391,
+      "golf-lleida-golf-lleida-verd-d": 332,
+      "golf-lleida-golf-lleida-verd-h": 332
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 336,
+      "golf-lleida-golf-lleida-blanc-h": 336,
+      "golf-lleida-golf-lleida-groc-d": 328,
+      "golf-lleida-golf-lleida-groc-h": 328,
+      "golf-lleida-golf-lleida-blau-d": 290,
+      "golf-lleida-golf-lleida-blau-h": 290,
+      "golf-lleida-golf-lleida-vermell-d": 279,
+      "golf-lleida-golf-lleida-vermell-h": 279,
+      "golf-lleida-golf-lleida-verd-d": 190,
+      "golf-lleida-golf-lleida-verd-h": 190
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.672176,
+       "lng": 0.512775
+      },
+      "entrada": {
+       "lat": 41.671555,
+       "lng": 0.516512
+      },
+      "centre": {
+       "lat": 41.671543,
+       "lng": 0.51665
+      },
+      "fons": {
+       "lat": 41.671527,
+       "lng": 0.516815
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.67241,
+        "lng": 0.512647
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671582,
+        "lng": 0.514558
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671819,
+        "lng": 0.515805
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671649,
+        "lng": 0.516579
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.671614,
+        "lng": 0.516819
+       }
+      ]
+     }
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 151,
+      "golf-lleida-golf-lleida-blanc-h": 151,
+      "golf-lleida-golf-lleida-groc-d": 146,
+      "golf-lleida-golf-lleida-groc-h": 146,
+      "golf-lleida-golf-lleida-blau-d": 122,
+      "golf-lleida-golf-lleida-blau-h": 122,
+      "golf-lleida-golf-lleida-vermell-d": 118,
+      "golf-lleida-golf-lleida-vermell-h": 118,
+      "golf-lleida-golf-lleida-verd-d": 72,
+      "golf-lleida-golf-lleida-verd-h": 72
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.672095,
+       "lng": 0.5168
+      },
+      "entrada": {
+       "lat": 41.671122,
+       "lng": 0.517542
+      },
+      "centre": {
+       "lat": 41.671026,
+       "lng": 0.517616
+      },
+      "fons": {
+       "lat": 41.670927,
+       "lng": 0.517691
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.671614,
+        "lng": 0.516819
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.67112,
+        "lng": 0.517442
+       }
+      ]
+     }
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 357,
+      "golf-lleida-golf-lleida-blanc-h": 357,
+      "golf-lleida-golf-lleida-groc-d": 330,
+      "golf-lleida-golf-lleida-groc-h": 330,
+      "golf-lleida-golf-lleida-blau-d": 317,
+      "golf-lleida-golf-lleida-blau-h": 317,
+      "golf-lleida-golf-lleida-vermell-d": 310,
+      "golf-lleida-golf-lleida-vermell-h": 310,
+      "golf-lleida-golf-lleida-verd-d": 203,
+      "golf-lleida-golf-lleida-verd-h": 203
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.671871,
+       "lng": 0.517706
+      },
+      "entrada": {
+       "lat": 41.674474,
+       "lng": 0.519758
+      },
+      "centre": {
+       "lat": 41.674558,
+       "lng": 0.519848
+      },
+      "fons": {
+       "lat": 41.674626,
+       "lng": 0.51992
+      },
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 6,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 370,
+      "golf-lleida-golf-lleida-blanc-h": 370,
+      "golf-lleida-golf-lleida-groc-d": 364,
+      "golf-lleida-golf-lleida-groc-h": 364,
+      "golf-lleida-golf-lleida-blau-d": 344,
+      "golf-lleida-golf-lleida-blau-h": 344,
+      "golf-lleida-golf-lleida-vermell-d": 339,
+      "golf-lleida-golf-lleida-vermell-h": 339,
+      "golf-lleida-golf-lleida-verd-d": 204,
+      "golf-lleida-golf-lleida-verd-h": 204
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.67454,
+       "lng": 0.519084
+      },
+      "entrada": {
+       "lat": 41.672222,
+       "lng": 0.516244
+      },
+      "centre": {
+       "lat": 41.672146,
+       "lng": 0.516116
+      },
+      "fons": {
+       "lat": 41.672069,
+       "lng": 0.515986
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.672182,
+        "lng": 0.516333
+       }
+      ]
+     }
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 16,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 460,
+      "golf-lleida-golf-lleida-blanc-h": 460,
+      "golf-lleida-golf-lleida-groc-d": 452,
+      "golf-lleida-golf-lleida-groc-h": 452,
+      "golf-lleida-golf-lleida-blau-d": 420,
+      "golf-lleida-golf-lleida-blau-h": 420,
+      "golf-lleida-golf-lleida-vermell-d": 396,
+      "golf-lleida-golf-lleida-vermell-h": 396,
+      "golf-lleida-golf-lleida-verd-d": 300,
+      "golf-lleida-golf-lleida-verd-h": 300
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.672274,
+       "lng": 0.515015
+      },
+      "entrada": {
+       "lat": 41.673916,
+       "lng": 0.510317
+      },
+      "centre": {
+       "lat": 41.673987,
+       "lng": 0.510197
+      },
+      "fons": {
+       "lat": 41.674056,
+       "lng": 0.510081
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.67241,
+        "lng": 0.512647
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.673715,
+        "lng": 0.51043
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.67403,
+        "lng": 0.510421
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.673813,
+        "lng": 0.510146
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 172,
+      "golf-lleida-golf-lleida-blanc-h": 172,
+      "golf-lleida-golf-lleida-groc-d": 154,
+      "golf-lleida-golf-lleida-groc-h": 154,
+      "golf-lleida-golf-lleida-blau-d": 104,
+      "golf-lleida-golf-lleida-blau-h": 104,
+      "golf-lleida-golf-lleida-vermell-d": 99,
+      "golf-lleida-golf-lleida-vermell-h": 99,
+      "golf-lleida-golf-lleida-verd-d": 101,
+      "golf-lleida-golf-lleida-verd-h": 101
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.674349,
+       "lng": 0.509762
+      },
+      "entrada": {
+       "lat": 41.672982,
+       "lng": 0.509746
+      },
+      "centre": {
+       "lat": 41.672868,
+       "lng": 0.509744
+      },
+      "fons": {
+       "lat": 41.672759,
+       "lng": 0.509743
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.673813,
+        "lng": 0.510146
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.672942,
+        "lng": 0.509933
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.67288,
+        "lng": 0.509432
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 12,
+     "metresPerTee": {
+      "golf-lleida-golf-lleida-blanc-d": 486,
+      "golf-lleida-golf-lleida-blanc-h": 486,
+      "golf-lleida-golf-lleida-groc-d": 465,
+      "golf-lleida-golf-lleida-groc-h": 465,
+      "golf-lleida-golf-lleida-blau-d": 419,
+      "golf-lleida-golf-lleida-blau-h": 419,
+      "golf-lleida-golf-lleida-vermell-d": 409,
+      "golf-lleida-golf-lleida-vermell-h": 409,
+      "golf-lleida-golf-lleida-verd-d": 286,
+      "golf-lleida-golf-lleida-verd-h": 286
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.673032,
+       "lng": 0.510234
+      },
+      "entrada": {
+       "lat": 41.67026,
+       "lng": 0.514376
+      },
+      "centre": {
+       "lat": 41.670204,
+       "lng": 0.514509
+      },
+      "fons": {
+       "lat": 41.670148,
+       "lng": 0.514642
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.672942,
+        "lng": 0.509933
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.67143,
+        "lng": 0.511244
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.670368,
+        "lng": 0.514474
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "golf-lleida-golf-lleida-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 79.1,
+     "slope": 142,
+     "par": 72,
+     "metres": 6195,
+     "parPerForat": [
+      5,
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      4,
+      5,
+      4,
+      4,
+      4,
+      3,
+      4,
+      4,
+      5,
+      3,
+      5
+     ],
+     "handicapPerForat": [
+      9,
+      7,
+      5,
+      13,
+      3,
+      17,
+      11,
+      15,
+      1,
+      12,
+      10,
+      6,
+      14,
+      4,
+      8,
+      16,
+      18,
+      2
+     ]
+    },
+    {
+     "id": "golf-lleida-golf-lleida-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 72.8,
+     "slope": 131,
+     "par": 72,
+     "metres": 6195,
+     "parPerForat": [
+      5,
+      4,
+      4,
+      3,
+      4,
+      3,
+      4,
+      4,
+      5,
+      4,
+      4,
+      4,
+      3,
+      4,
+      4,
+      5,
+      3,
+      5
+     ]
+    },
+    {
+     "id": "golf-lleida-golf-lleida-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 77.5,
+     "slope": 138,
+     "par": 73,
+     "metres": 5914,
+     "handicapPerForat": [
+      9,
+      7,
+      5,
+      13,
+      3,
+      17,
+      11,
+      15,
+      1,
+      12,
+      10,
+      6,
+      14,
+      4,
+      8,
+      16,
+      18,
+      2
+     ]
+    },
+    {
+     "id": "golf-lleida-golf-lleida-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.4,
+     "slope": 129,
+     "par": 73,
+     "metres": 5914
+    },
+    {
+     "id": "golf-lleida-golf-lleida-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.3,
+     "slope": 126,
+     "par": 73,
+     "metres": 5303,
+     "handicapPerForat": [
+      9,
+      7,
+      5,
+      13,
+      3,
+      17,
+      11,
+      15,
+      1,
+      12,
+      10,
+      6,
+      14,
+      4,
+      8,
+      16,
+      18,
+      2
+     ]
+    },
+    {
+     "id": "golf-lleida-golf-lleida-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 67.9,
+     "slope": 122,
+     "par": 73,
+     "metres": 5303
+    },
+    {
+     "id": "golf-lleida-golf-lleida-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.3,
+     "slope": 124,
+     "par": 73,
+     "metres": 5131,
+     "handicapPerForat": [
+      9,
+      7,
+      5,
+      13,
+      3,
+      17,
+      11,
+      15,
+      1,
+      12,
+      10,
+      6,
+      14,
+      4,
+      8,
+      16,
+      18,
+      2
+     ]
+    },
+    {
+     "id": "golf-lleida-golf-lleida-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 67.0,
+     "slope": 119,
+     "par": 73,
+     "metres": 5131
+    },
+    {
+     "id": "golf-lleida-golf-lleida-verd-d",
+     "nom": "Verdes",
+     "color": "verd",
+     "genere": "dona",
+     "courseRating": 62.7,
+     "slope": 101,
+     "par": 73,
+     "metres": 3582,
+     "handicapPerForat": [
+      9,
+      7,
+      5,
+      13,
+      3,
+      17,
+      11,
+      15,
+      1,
+      12,
+      10,
+      6,
+      14,
+      4,
+      8,
+      16,
+      18,
+      2
+     ]
+    },
+    {
+     "id": "golf-lleida-golf-lleida-verd-h",
+     "nom": "Verdes",
+     "color": "verd",
+     "genere": "home",
+     "courseRating": 59.1,
+     "slope": 97,
+     "par": 73,
+     "metres": 3582
+    }
+   ],
+   "font": "https://rfegolf.es/club/golf-lleida-country-club",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/relation/1643090"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": true
+ }
+}

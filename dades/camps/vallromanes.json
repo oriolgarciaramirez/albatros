@@ -1,0 +1,986 @@
+{
+ "id": "vallromanes",
+ "nom": "Club de Golf Vallromanes",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Vallromanes",
+ "provincia": "Barcelona",
+ "adreca": "Passeig de la Torre Tavernera s/n. 08188 Vallromanes",
+ "lat": 41.531329,
+ "lng": 2.285825,
+ "telefon": "935 729 064",
+ "correu": "recepcio@golfvallromanes.com",
+ "web": "https://golfvallromanes.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Camp de pràctiques",
+  "Restaurant",
+  "Guarderia",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Casa club",
+  "Sauna",
+  "Piscina",
+  "Tennis",
+  "Pàdel",
+  "Quart de pals",
+  "Capella",
+  "Sales de conferències",
+  "Sala de jocs"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/vallromanes-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/vallromanes-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/vallromanes-club-de-golf",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/club-de-golf-vallromanes",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-vallromanes",
+  "https://www.catgolf.com/ca/camps/vallromanes-club-de-golf",
+  "https://www.openstreetmap.org/relation/14613034"
+ ],
+ "recorreguts": [
+  {
+   "id": "vallromanes-vallromanes",
+   "campId": "vallromanes",
+   "nom": "Vallromanes",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 12,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 349,
+      "vallromanes-vallromanes-blanc-h": 349,
+      "vallromanes-vallromanes-groc-d": 330,
+      "vallromanes-vallromanes-groc-h": 330,
+      "vallromanes-vallromanes-blau-d": 315,
+      "vallromanes-vallromanes-blau-h": 315,
+      "vallromanes-vallromanes-vermell-d": 298,
+      "vallromanes-vallromanes-vermell-h": 298
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.532337,
+       "lng": 2.286041
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.535033,
+       "lng": 2.28711
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.534863,
+        "lng": 2.286849
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.534826,
+        "lng": 2.287091
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.535149,
+        "lng": 2.286892
+       }
+      ]
+     }
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 170,
+      "vallromanes-vallromanes-blanc-h": 170,
+      "vallromanes-vallromanes-groc-d": 162,
+      "vallromanes-vallromanes-groc-h": 162,
+      "vallromanes-vallromanes-blau-d": 136,
+      "vallromanes-vallromanes-blau-h": 136,
+      "vallromanes-vallromanes-vermell-d": 130,
+      "vallromanes-vallromanes-vermell-h": 130
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.535319,
+       "lng": 2.287307
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.535455,
+       "lng": 2.285493
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.535149,
+        "lng": 2.286892
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.535452,
+        "lng": 2.285807
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.535577,
+        "lng": 2.2856
+       }
+      ]
+     }
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 333,
+      "vallromanes-vallromanes-blanc-h": 333,
+      "vallromanes-vallromanes-groc-d": 325,
+      "vallromanes-vallromanes-groc-h": 325,
+      "vallromanes-vallromanes-blau-d": 305,
+      "vallromanes-vallromanes-blau-h": 305,
+      "vallromanes-vallromanes-vermell-d": 289,
+      "vallromanes-vallromanes-vermell-h": 289
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.53624,
+       "lng": 2.284796
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.533384,
+       "lng": 2.285323
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.536266,
+        "lng": 2.28452
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.534427,
+        "lng": 2.285372
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.533612,
+        "lng": 2.285453
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.533556,
+        "lng": 2.285208
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.533429,
+        "lng": 2.285161
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.533316,
+        "lng": 2.285086
+       }
+      ]
+     }
+    },
+    {
+     "numero": 4,
+     "par": 5,
+     "handicap": 8,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 499,
+      "vallromanes-vallromanes-blanc-h": 499,
+      "vallromanes-vallromanes-groc-d": 486,
+      "vallromanes-vallromanes-groc-h": 486,
+      "vallromanes-vallromanes-blau-d": 443,
+      "vallromanes-vallromanes-blau-h": 443,
+      "vallromanes-vallromanes-vermell-d": 428,
+      "vallromanes-vallromanes-vermell-h": 428
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.53279,
+       "lng": 2.285286
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.536546,
+       "lng": 2.284221
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.532563,
+        "lng": 2.285057
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.532624,
+        "lng": 2.285596
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.533316,
+        "lng": 2.285086
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.533429,
+        "lng": 2.285161
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.534049,
+        "lng": 2.284588
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.534556,
+        "lng": 2.284048
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.536266,
+        "lng": 2.28452
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.536355,
+        "lng": 2.284124
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.536443,
+        "lng": 2.284444
+       }
+      ]
+     }
+    },
+    {
+     "numero": 5,
+     "par": 4,
+     "handicap": 10,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 319,
+      "vallromanes-vallromanes-blanc-h": 319,
+      "vallromanes-vallromanes-groc-d": 309,
+      "vallromanes-vallromanes-groc-h": 309,
+      "vallromanes-vallromanes-blau-d": 284,
+      "vallromanes-vallromanes-blau-h": 284,
+      "vallromanes-vallromanes-vermell-d": 274,
+      "vallromanes-vallromanes-vermell-h": 274
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.537046,
+       "lng": 2.283913
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.534565,
+       "lng": 2.283596
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.536355,
+        "lng": 2.284124
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.535539,
+        "lng": 2.283414
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.534813,
+        "lng": 2.283679
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.534597,
+        "lng": 2.283429
+       }
+      ]
+     }
+    },
+    {
+     "numero": 6,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 330,
+      "vallromanes-vallromanes-blanc-h": 330,
+      "vallromanes-vallromanes-groc-d": 321,
+      "vallromanes-vallromanes-groc-h": 321,
+      "vallromanes-vallromanes-blau-d": 286,
+      "vallromanes-vallromanes-blau-h": 286,
+      "vallromanes-vallromanes-vermell-d": 273,
+      "vallromanes-vallromanes-vermell-h": 273
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.535408,
+       "lng": 2.28313
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.53753,
+       "lng": 2.283742
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.535539,
+        "lng": 2.283414
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.535632,
+        "lng": 2.28279
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.537009,
+        "lng": 2.283239
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.537578,
+        "lng": 2.283551
+       }
+      ]
+     }
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 162,
+      "vallromanes-vallromanes-blanc-h": 162,
+      "vallromanes-vallromanes-groc-d": 151,
+      "vallromanes-vallromanes-groc-h": 151,
+      "vallromanes-vallromanes-blau-d": 132,
+      "vallromanes-vallromanes-blau-h": 132,
+      "vallromanes-vallromanes-vermell-d": 126,
+      "vallromanes-vallromanes-vermell-h": 126
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.537774,
+       "lng": 2.283895
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.537754,
+       "lng": 2.282077
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.537578,
+        "lng": 2.283551
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.537842,
+        "lng": 2.282285
+       }
+      ]
+     }
+    },
+    {
+     "numero": 8,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 342,
+      "vallromanes-vallromanes-blanc-h": 342,
+      "vallromanes-vallromanes-groc-d": 330,
+      "vallromanes-vallromanes-groc-h": 330,
+      "vallromanes-vallromanes-blau-d": 314,
+      "vallromanes-vallromanes-blau-h": 314,
+      "vallromanes-vallromanes-vermell-d": 303,
+      "vallromanes-vallromanes-vermell-h": 303
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.538182,
+       "lng": 2.281519
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.535401,
+       "lng": 2.28281
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.536327,
+        "lng": 2.28253
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.535632,
+        "lng": 2.28279
+       }
+      ]
+     }
+    },
+    {
+     "numero": 9,
+     "par": 5,
+     "handicap": 6,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 469,
+      "vallromanes-vallromanes-blanc-h": 469,
+      "vallromanes-vallromanes-groc-d": 441,
+      "vallromanes-vallromanes-groc-h": 441,
+      "vallromanes-vallromanes-blau-d": 403,
+      "vallromanes-vallromanes-blau-h": 403,
+      "vallromanes-vallromanes-vermell-d": 388,
+      "vallromanes-vallromanes-vermell-h": 388
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.535713,
+       "lng": 2.282164
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.532314,
+       "lng": 2.285207
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.534597,
+        "lng": 2.283429
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.532885,
+        "lng": 2.284314
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.532563,
+        "lng": 2.285057
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.532321,
+        "lng": 2.284974
+       }
+      ]
+     }
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 403,
+      "vallromanes-vallromanes-blanc-h": 403,
+      "vallromanes-vallromanes-groc-d": 386,
+      "vallromanes-vallromanes-groc-h": 386,
+      "vallromanes-vallromanes-blau-d": 364,
+      "vallromanes-vallromanes-blau-h": 364,
+      "vallromanes-vallromanes-vermell-d": 350,
+      "vallromanes-vallromanes-vermell-h": 350
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.532109,
+       "lng": 2.286015
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.532721,
+       "lng": 2.290124
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.532571,
+        "lng": 2.287664
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.532847,
+        "lng": 2.288189
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.532955,
+        "lng": 2.289831
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.532554,
+        "lng": 2.289997
+       }
+      ]
+     }
+    },
+    {
+     "numero": 11,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 472,
+      "vallromanes-vallromanes-blanc-h": 472,
+      "vallromanes-vallromanes-groc-d": 450,
+      "vallromanes-vallromanes-groc-h": 450,
+      "vallromanes-vallromanes-blau-d": 398,
+      "vallromanes-vallromanes-blau-h": 398,
+      "vallromanes-vallromanes-vermell-d": 390,
+      "vallromanes-vallromanes-vermell-h": 390
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.531897,
+       "lng": 2.290145
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.527914,
+       "lng": 2.290702
+      },
+      "fons": null,
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.530483,
+        "lng": 2.290182
+       }
+      ]
+     }
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 174,
+      "vallromanes-vallromanes-blanc-h": 174,
+      "vallromanes-vallromanes-groc-d": 166,
+      "vallromanes-vallromanes-groc-h": 166,
+      "vallromanes-vallromanes-blau-d": 148,
+      "vallromanes-vallromanes-blau-h": 148,
+      "vallromanes-vallromanes-vermell-d": 137,
+      "vallromanes-vallromanes-vermell-h": 137
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.526733,
+       "lng": 2.291106
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.525148,
+       "lng": 2.291238
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 9,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 267,
+      "vallromanes-vallromanes-blanc-h": 267,
+      "vallromanes-vallromanes-groc-d": 261,
+      "vallromanes-vallromanes-groc-h": 261,
+      "vallromanes-vallromanes-blau-d": 248,
+      "vallromanes-vallromanes-blau-h": 248,
+      "vallromanes-vallromanes-vermell-d": 239,
+      "vallromanes-vallromanes-vermell-h": 239
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.52464,
+       "lng": 2.291528
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.522334,
+       "lng": 2.291082
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 14,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 332,
+      "vallromanes-vallromanes-blanc-h": 332,
+      "vallromanes-vallromanes-groc-d": 322,
+      "vallromanes-vallromanes-groc-h": 322,
+      "vallromanes-vallromanes-blau-d": 296,
+      "vallromanes-vallromanes-blau-h": 296,
+      "vallromanes-vallromanes-vermell-d": 276,
+      "vallromanes-vallromanes-vermell-h": 276
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.522457,
+       "lng": 2.291537
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.524605,
+       "lng": 2.292607
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 15,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 357,
+      "vallromanes-vallromanes-blanc-h": 357,
+      "vallromanes-vallromanes-groc-d": 349,
+      "vallromanes-vallromanes-groc-h": 349,
+      "vallromanes-vallromanes-blau-d": 336,
+      "vallromanes-vallromanes-blau-h": 336,
+      "vallromanes-vallromanes-vermell-d": 318,
+      "vallromanes-vallromanes-vermell-h": 318
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.52518,
+       "lng": 2.291867
+      },
+      "entrada": null,
+      "centre": {
+       "lat": 41.527332,
+       "lng": 2.290791
+      },
+      "fons": null,
+      "obstacles": []
+     }
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 3,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 528,
+      "vallromanes-vallromanes-blanc-h": 528,
+      "vallromanes-vallromanes-groc-d": 514,
+      "vallromanes-vallromanes-groc-h": 514,
+      "vallromanes-vallromanes-blau-d": 470,
+      "vallromanes-vallromanes-blau-h": 470,
+      "vallromanes-vallromanes-vermell-d": 423,
+      "vallromanes-vallromanes-vermell-h": 423
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.527223,
+       "lng": 2.290264
+      },
+      "entrada": {
+       "lat": 41.531032,
+       "lng": 2.287683
+      },
+      "centre": {
+       "lat": 41.531093,
+       "lng": 2.287512
+      },
+      "fons": {
+       "lat": 41.531154,
+       "lng": 2.287341
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.530209,
+        "lng": 2.288519
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.530627,
+        "lng": 2.28889
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.530984,
+        "lng": 2.287486
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.53118,
+        "lng": 2.287633
+       }
+      ]
+     }
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 201,
+      "vallromanes-vallromanes-blanc-h": 201,
+      "vallromanes-vallromanes-groc-d": 180,
+      "vallromanes-vallromanes-groc-h": 180,
+      "vallromanes-vallromanes-blau-d": 154,
+      "vallromanes-vallromanes-blau-h": 154,
+      "vallromanes-vallromanes-vermell-d": 144,
+      "vallromanes-vallromanes-vermell-h": 144
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.531501,
+       "lng": 2.286873
+      },
+      "entrada": {
+       "lat": 41.531899,
+       "lng": 2.288676
+      },
+      "centre": {
+       "lat": 41.53196,
+       "lng": 2.288949
+      },
+      "fons": {
+       "lat": 41.532015,
+       "lng": 2.289201
+      },
+      "obstacles": [
+       {
+        "tipus": "aigua",
+        "lat": 41.531635,
+        "lng": 2.286825
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.531821,
+        "lng": 2.28859
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.531998,
+        "lng": 2.288567
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.531789,
+        "lng": 2.288965
+       }
+      ]
+     }
+    },
+    {
+     "numero": 18,
+     "par": 4,
+     "handicap": 7,
+     "metresPerTee": {
+      "vallromanes-vallromanes-blanc-d": 355,
+      "vallromanes-vallromanes-blanc-h": 355,
+      "vallromanes-vallromanes-groc-d": 345,
+      "vallromanes-vallromanes-groc-h": 345,
+      "vallromanes-vallromanes-blau-d": 324,
+      "vallromanes-vallromanes-blau-h": 324,
+      "vallromanes-vallromanes-vermell-d": 290,
+      "vallromanes-vallromanes-vermell-h": 290
+     },
+     "posicions": {
+      "tee": {
+       "lat": 41.532368,
+       "lng": 2.290177
+      },
+      "entrada": {
+       "lat": 41.531831,
+       "lng": 2.28648
+      },
+      "centre": {
+       "lat": 41.531735,
+       "lng": 2.286326
+      },
+      "fons": {
+       "lat": 41.531619,
+       "lng": 2.286139
+      },
+      "obstacles": [
+       {
+        "tipus": "bunker",
+        "lat": 41.532554,
+        "lng": 2.289997
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.532571,
+        "lng": 2.287664
+       },
+       {
+        "tipus": "aigua",
+        "lat": 41.53183,
+        "lng": 2.287062
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.531532,
+        "lng": 2.286177
+       },
+       {
+        "tipus": "bunker",
+        "lat": 41.531659,
+        "lng": 2.285948
+       }
+      ]
+     }
+    }
+   ],
+   "tees": [
+    {
+     "id": "vallromanes-vallromanes-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 78.6,
+     "slope": 131,
+     "par": 72,
+     "metres": 6062
+    },
+    {
+     "id": "vallromanes-vallromanes-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 71.8,
+     "slope": 139,
+     "par": 72,
+     "metres": 6062
+    },
+    {
+     "id": "vallromanes-vallromanes-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 77.5,
+     "slope": 130,
+     "par": 72,
+     "metres": 5828
+    },
+    {
+     "id": "vallromanes-vallromanes-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.6,
+     "slope": 137,
+     "par": 72,
+     "metres": 5828
+    },
+    {
+     "id": "vallromanes-vallromanes-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.8,
+     "slope": 132,
+     "par": 72,
+     "metres": 5356
+    },
+    {
+     "id": "vallromanes-vallromanes-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.0,
+     "slope": 125,
+     "par": 72,
+     "metres": 5356
+    },
+    {
+     "id": "vallromanes-vallromanes-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 72.0,
+     "slope": 128,
+     "par": 72,
+     "metres": 5076
+    },
+    {
+     "id": "vallromanes-vallromanes-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.8,
+     "slope": 120,
+     "par": 72,
+     "metres": 5076
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-vallromanes",
+   "verificat": "2026-12-22",
+   "fontPosicions": "https://www.openstreetmap.org/relation/14613034"
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": true
+ }
+}

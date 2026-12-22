@@ -1,0 +1,157 @@
+{
+ "id": "pp-franciac",
+ "nom": "Pitch & Putt Franciac",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Caldes de Malavella",
+ "provincia": "Girona",
+ "adreca": "Ctra. A-2, km 703, Franciac, 17455 Caldes de Malavella",
+ "lat": 41.872308,
+ "lng": 2.771547,
+ "telefon": "972 47 10 28",
+ "correu": "info@golffranciac.com",
+ "web": "https://www.golffranciac.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 16,
+   "nota": null,
+   "font": "https://www.golffranciac.com/serveis",
+   "verificat": "2026-12-22",
+   "id": "pp-franciac-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 21,
+   "nota": null,
+   "font": "https://www.golffranciac.com/serveis",
+   "verificat": "2026-12-22",
+   "id": "pp-franciac-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://www.golffranciac.com/serveis",
+   "verificat": "2026-12-22",
+   "id": "pp-franciac-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 20,
+   "nota": null,
+   "font": "https://www.golffranciac.com/serveis",
+   "verificat": "2026-12-22",
+   "id": "pp-franciac-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 12,
+   "nota": null,
+   "font": "https://www.golffranciac.com/serveis",
+   "verificat": "2026-12-22",
+   "id": "pp-franciac-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 16,
+   "nota": null,
+   "font": "https://www.golffranciac.com/serveis",
+   "verificat": "2026-12-22",
+   "id": "pp-franciac-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Bossa de pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 2,
+   "nota": null,
+   "font": "https://www.golffranciac.com/serveis",
+   "verificat": "2026-12-22",
+   "id": "pp-franciac-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 2,
+   "nota": null,
+   "font": "https://www.golffranciac.com/serveis",
+   "verificat": "2026-12-22",
+   "id": "pp-franciac-7"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/33637256",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#151",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#151",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.golffranciac.com/serveis",
+  "https://www.openstreetmap.org/way/33637256",
+  "https://www.pitch.cat/camps/index.php#151"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": true,
+  "horaris": false,
+  "posicions": false
+ }
+}

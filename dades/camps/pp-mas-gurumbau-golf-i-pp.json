@@ -1,0 +1,59 @@
+{
+ "id": "pp-mas-gurumbau-golf-i-pp",
+ "nom": "Mas Gurumbau Golf i Pitch & Putt",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Taradell",
+ "provincia": "Barcelona",
+ "adreca": "Mas Gurumbau, s/n, 08552 Taradell",
+ "lat": 41.876303,
+ "lng": 2.245261,
+ "telefon": "93 812 41 46",
+ "correu": "info@masgurumbau.com",
+ "web": "https://www.masgurumbau.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/relation/7935389",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#178",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#178",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/relation/7935389",
+  "https://www.pitch.cat/camps/index.php#178"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

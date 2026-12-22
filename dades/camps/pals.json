@@ -1,0 +1,844 @@
+{
+ "id": "pals",
+ "nom": "Golf de Pals",
+ "tipus": "golf",
+ "nombreForats": 18,
+ "municipi": "Pals",
+ "provincia": "Girona",
+ "adreca": "Carrer del Golf 162. 17256 Pals",
+ "lat": 41.993689,
+ "lng": 3.194618,
+ "telefon": "972 667 739",
+ "correu": "info@golfdepals.com",
+ "web": "https://golfdepals.com",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [
+  "Pitching green",
+  "Putting green",
+  "Camp de pràctiques",
+  "Restaurant",
+  "Hotel",
+  "Lloguer de carros",
+  "Lloguer de buggies",
+  "Lloguer de motos",
+  "Casa club",
+  "Lloguer de pals",
+  "Taquilles",
+  "Botiga",
+  "Classes particulars",
+  "Classes col·lectives"
+ ],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/pals-golf-de",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.catgolf.com/ca/camps/pals-golf-de",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.catgolf.com/ca/camps/pals-golf-de",
+   "verificat": "2026-12-22"
+  },
+  "serveis": {
+   "font": "https://rfegolf.es/club/golf-playa-de-pals",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/golf-playa-de-pals",
+  "https://www.catgolf.com/ca/camps/pals-golf-de"
+ ],
+ "recorreguts": [
+  {
+   "id": "pals-platja-de-pals",
+   "campId": "pals",
+   "nom": "Platja de Pals",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 289,
+      "pals-platja-de-pals-blanc-h": 289,
+      "pals-platja-de-pals-groc-d": 281,
+      "pals-platja-de-pals-groc-h": 281,
+      "pals-platja-de-pals-blau-d": 249,
+      "pals-platja-de-pals-blau-h": 249,
+      "pals-platja-de-pals-vermell-d": 239,
+      "pals-platja-de-pals-vermell-h": 239
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 313,
+      "pals-platja-de-pals-blanc-h": 313,
+      "pals-platja-de-pals-groc-d": 305,
+      "pals-platja-de-pals-groc-h": 305,
+      "pals-platja-de-pals-blau-d": 271,
+      "pals-platja-de-pals-blau-h": 271,
+      "pals-platja-de-pals-vermell-d": 263,
+      "pals-platja-de-pals-vermell-h": 263
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 315,
+      "pals-platja-de-pals-blanc-h": 315,
+      "pals-platja-de-pals-groc-d": 300,
+      "pals-platja-de-pals-groc-h": 300,
+      "pals-platja-de-pals-blau-d": 270,
+      "pals-platja-de-pals-blau-h": 270,
+      "pals-platja-de-pals-vermell-d": 253,
+      "pals-platja-de-pals-vermell-h": 253
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 373,
+      "pals-platja-de-pals-blanc-h": 373,
+      "pals-platja-de-pals-groc-d": 366,
+      "pals-platja-de-pals-groc-h": 366,
+      "pals-platja-de-pals-blau-d": 345,
+      "pals-platja-de-pals-blau-h": 345,
+      "pals-platja-de-pals-vermell-d": 326,
+      "pals-platja-de-pals-vermell-h": 326
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 5,
+     "handicap": 6,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 479,
+      "pals-platja-de-pals-blanc-h": 479,
+      "pals-platja-de-pals-groc-d": 465,
+      "pals-platja-de-pals-groc-h": 465,
+      "pals-platja-de-pals-blau-d": 417,
+      "pals-platja-de-pals-blau-h": 417,
+      "pals-platja-de-pals-vermell-d": 409,
+      "pals-platja-de-pals-vermell-h": 409
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 159,
+      "pals-platja-de-pals-blanc-h": 159,
+      "pals-platja-de-pals-groc-d": 151,
+      "pals-platja-de-pals-groc-h": 151,
+      "pals-platja-de-pals-blau-d": 137,
+      "pals-platja-de-pals-blau-h": 137,
+      "pals-platja-de-pals-vermell-d": 125,
+      "pals-platja-de-pals-vermell-h": 125
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 370,
+      "pals-platja-de-pals-blanc-h": 370,
+      "pals-platja-de-pals-groc-d": 357,
+      "pals-platja-de-pals-groc-h": 357,
+      "pals-platja-de-pals-blau-d": 323,
+      "pals-platja-de-pals-blau-h": 323,
+      "pals-platja-de-pals-vermell-d": 314,
+      "pals-platja-de-pals-vermell-h": 314
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 5,
+     "handicap": 10,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 512,
+      "pals-platja-de-pals-blanc-h": 512,
+      "pals-platja-de-pals-groc-d": 458,
+      "pals-platja-de-pals-groc-h": 458,
+      "pals-platja-de-pals-blau-d": 437,
+      "pals-platja-de-pals-blau-h": 437,
+      "pals-platja-de-pals-vermell-d": 413,
+      "pals-platja-de-pals-vermell-h": 413
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 148,
+      "pals-platja-de-pals-blanc-h": 148,
+      "pals-platja-de-pals-groc-d": 140,
+      "pals-platja-de-pals-groc-h": 140,
+      "pals-platja-de-pals-blau-d": 128,
+      "pals-platja-de-pals-blau-h": 128,
+      "pals-platja-de-pals-vermell-d": 125,
+      "pals-platja-de-pals-vermell-h": 125
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 325,
+      "pals-platja-de-pals-blanc-h": 325,
+      "pals-platja-de-pals-groc-d": 320,
+      "pals-platja-de-pals-groc-h": 320,
+      "pals-platja-de-pals-blau-d": 295,
+      "pals-platja-de-pals-blau-h": 295,
+      "pals-platja-de-pals-vermell-d": 285,
+      "pals-platja-de-pals-vermell-h": 285
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 132,
+      "pals-platja-de-pals-blanc-h": 132,
+      "pals-platja-de-pals-groc-d": 124,
+      "pals-platja-de-pals-groc-h": 124,
+      "pals-platja-de-pals-blau-d": 113,
+      "pals-platja-de-pals-blau-h": 113,
+      "pals-platja-de-pals-vermell-d": 101,
+      "pals-platja-de-pals-vermell-h": 101
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 4,
+     "handicap": 1,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 421,
+      "pals-platja-de-pals-blanc-h": 421,
+      "pals-platja-de-pals-groc-d": 387,
+      "pals-platja-de-pals-groc-h": 387,
+      "pals-platja-de-pals-blau-d": 361,
+      "pals-platja-de-pals-blau-h": 361,
+      "pals-platja-de-pals-vermell-d": 331,
+      "pals-platja-de-pals-vermell-h": 331
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 364,
+      "pals-platja-de-pals-blanc-h": 364,
+      "pals-platja-de-pals-groc-d": 350,
+      "pals-platja-de-pals-groc-h": 350,
+      "pals-platja-de-pals-blau-d": 325,
+      "pals-platja-de-pals-blau-h": 325,
+      "pals-platja-de-pals-vermell-d": 305,
+      "pals-platja-de-pals-vermell-h": 305
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 5,
+     "handicap": 7,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 513,
+      "pals-platja-de-pals-blanc-h": 513,
+      "pals-platja-de-pals-groc-d": 470,
+      "pals-platja-de-pals-groc-h": 470,
+      "pals-platja-de-pals-blau-d": 446,
+      "pals-platja-de-pals-blau-h": 446,
+      "pals-platja-de-pals-vermell-d": 431,
+      "pals-platja-de-pals-vermell-h": 431
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 183,
+      "pals-platja-de-pals-blanc-h": 183,
+      "pals-platja-de-pals-groc-d": 175,
+      "pals-platja-de-pals-groc-h": 175,
+      "pals-platja-de-pals-blau-d": 141,
+      "pals-platja-de-pals-blau-h": 141,
+      "pals-platja-de-pals-vermell-d": 128,
+      "pals-platja-de-pals-vermell-h": 128
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 498,
+      "pals-platja-de-pals-blanc-h": 498,
+      "pals-platja-de-pals-groc-d": 492,
+      "pals-platja-de-pals-groc-h": 492,
+      "pals-platja-de-pals-blau-d": 424,
+      "pals-platja-de-pals-blau-h": 424,
+      "pals-platja-de-pals-vermell-d": 415,
+      "pals-platja-de-pals-vermell-h": 415
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 369,
+      "pals-platja-de-pals-blanc-h": 369,
+      "pals-platja-de-pals-groc-d": 361,
+      "pals-platja-de-pals-groc-h": 361,
+      "pals-platja-de-pals-blau-d": 320,
+      "pals-platja-de-pals-blau-h": 320,
+      "pals-platja-de-pals-vermell-d": 310,
+      "pals-platja-de-pals-vermell-h": 310
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "pals-platja-de-pals-blanc-d": 493,
+      "pals-platja-de-pals-blanc-h": 493,
+      "pals-platja-de-pals-groc-d": 447,
+      "pals-platja-de-pals-groc-h": 447,
+      "pals-platja-de-pals-blau-d": 424,
+      "pals-platja-de-pals-blau-h": 424,
+      "pals-platja-de-pals-vermell-d": 390,
+      "pals-platja-de-pals-vermell-h": 390
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "pals-platja-de-pals-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 79.6,
+     "slope": 145,
+     "par": 73,
+     "metres": 6256
+    },
+    {
+     "id": "pals-platja-de-pals-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 73.6,
+     "slope": 138,
+     "par": 73,
+     "metres": 6256
+    },
+    {
+     "id": "pals-platja-de-pals-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 77.4,
+     "slope": 141,
+     "par": 73,
+     "metres": 5949
+    },
+    {
+     "id": "pals-platja-de-pals-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 71.9,
+     "slope": 135,
+     "par": 73,
+     "metres": 5949
+    },
+    {
+     "id": "pals-platja-de-pals-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 74.7,
+     "slope": 135,
+     "par": 73,
+     "metres": 5426
+    },
+    {
+     "id": "pals-platja-de-pals-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 69.3,
+     "slope": 127,
+     "par": 73,
+     "metres": 5426
+    },
+    {
+     "id": "pals-platja-de-pals-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 73.0,
+     "slope": 131,
+     "par": 73,
+     "metres": 5163
+    },
+    {
+     "id": "pals-platja-de-pals-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 68.0,
+     "slope": 124,
+     "par": 73,
+     "metres": 5163
+    }
+   ],
+   "font": "https://rfegolf.es/club/golf-playa-de-pals",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  },
+  {
+   "id": "pals-alternatiu-par-72",
+   "campId": "pals",
+   "nom": "Alternatiu par 72",
+   "tipus": "golf",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 4,
+     "handicap": 16,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 289,
+      "pals-alternatiu-par-72-blanc-h": 289,
+      "pals-alternatiu-par-72-groc-d": 281,
+      "pals-alternatiu-par-72-groc-h": 281,
+      "pals-alternatiu-par-72-blau-d": 249,
+      "pals-alternatiu-par-72-blau-h": 249,
+      "pals-alternatiu-par-72-vermell-d": 239,
+      "pals-alternatiu-par-72-vermell-h": 239
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 4,
+     "handicap": 8,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 312,
+      "pals-alternatiu-par-72-blanc-h": 312,
+      "pals-alternatiu-par-72-groc-d": 305,
+      "pals-alternatiu-par-72-groc-h": 305,
+      "pals-alternatiu-par-72-blau-d": 271,
+      "pals-alternatiu-par-72-blau-h": 271,
+      "pals-alternatiu-par-72-vermell-d": 263,
+      "pals-alternatiu-par-72-vermell-h": 263
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 4,
+     "handicap": 14,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 315,
+      "pals-alternatiu-par-72-blanc-h": 315,
+      "pals-alternatiu-par-72-groc-d": 300,
+      "pals-alternatiu-par-72-groc-h": 300,
+      "pals-alternatiu-par-72-blau-d": 270,
+      "pals-alternatiu-par-72-blau-h": 270,
+      "pals-alternatiu-par-72-vermell-d": 253,
+      "pals-alternatiu-par-72-vermell-h": 253
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 4,
+     "handicap": 4,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 373,
+      "pals-alternatiu-par-72-blanc-h": 373,
+      "pals-alternatiu-par-72-groc-d": 366,
+      "pals-alternatiu-par-72-groc-h": 366,
+      "pals-alternatiu-par-72-blau-d": 345,
+      "pals-alternatiu-par-72-blau-h": 345,
+      "pals-alternatiu-par-72-vermell-d": 326,
+      "pals-alternatiu-par-72-vermell-h": 326
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 5,
+     "handicap": 6,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 479,
+      "pals-alternatiu-par-72-blanc-h": 479,
+      "pals-alternatiu-par-72-groc-d": 465,
+      "pals-alternatiu-par-72-groc-h": 465,
+      "pals-alternatiu-par-72-blau-d": 417,
+      "pals-alternatiu-par-72-blau-h": 417,
+      "pals-alternatiu-par-72-vermell-d": 409,
+      "pals-alternatiu-par-72-vermell-h": 409
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 159,
+      "pals-alternatiu-par-72-blanc-h": 159,
+      "pals-alternatiu-par-72-groc-d": 151,
+      "pals-alternatiu-par-72-groc-h": 151,
+      "pals-alternatiu-par-72-blau-d": 137,
+      "pals-alternatiu-par-72-blau-h": 137,
+      "pals-alternatiu-par-72-vermell-d": 125,
+      "pals-alternatiu-par-72-vermell-h": 125
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 4,
+     "handicap": 2,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 370,
+      "pals-alternatiu-par-72-blanc-h": 370,
+      "pals-alternatiu-par-72-groc-d": 357,
+      "pals-alternatiu-par-72-groc-h": 357,
+      "pals-alternatiu-par-72-blau-d": 323,
+      "pals-alternatiu-par-72-blau-h": 323,
+      "pals-alternatiu-par-72-vermell-d": 314,
+      "pals-alternatiu-par-72-vermell-h": 314
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 5,
+     "handicap": 10,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 512,
+      "pals-alternatiu-par-72-blanc-h": 512,
+      "pals-alternatiu-par-72-groc-d": 458,
+      "pals-alternatiu-par-72-groc-h": 458,
+      "pals-alternatiu-par-72-blau-d": 437,
+      "pals-alternatiu-par-72-blau-h": 437,
+      "pals-alternatiu-par-72-vermell-d": 413,
+      "pals-alternatiu-par-72-vermell-h": 413
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 148,
+      "pals-alternatiu-par-72-blanc-h": 148,
+      "pals-alternatiu-par-72-groc-d": 140,
+      "pals-alternatiu-par-72-groc-h": 140,
+      "pals-alternatiu-par-72-blau-d": 128,
+      "pals-alternatiu-par-72-blau-h": 128,
+      "pals-alternatiu-par-72-vermell-d": 125,
+      "pals-alternatiu-par-72-vermell-h": 125
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 4,
+     "handicap": 5,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 325,
+      "pals-alternatiu-par-72-blanc-h": 325,
+      "pals-alternatiu-par-72-groc-d": 320,
+      "pals-alternatiu-par-72-groc-h": 320,
+      "pals-alternatiu-par-72-blau-d": 295,
+      "pals-alternatiu-par-72-blau-h": 295,
+      "pals-alternatiu-par-72-vermell-d": 285,
+      "pals-alternatiu-par-72-vermell-h": 285
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 132,
+      "pals-alternatiu-par-72-blanc-h": 132,
+      "pals-alternatiu-par-72-groc-d": 124,
+      "pals-alternatiu-par-72-groc-h": 124,
+      "pals-alternatiu-par-72-blau-d": 113,
+      "pals-alternatiu-par-72-blau-h": 113,
+      "pals-alternatiu-par-72-vermell-d": 101,
+      "pals-alternatiu-par-72-vermell-h": 101
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 132,
+      "pals-alternatiu-par-72-blanc-h": 132,
+      "pals-alternatiu-par-72-groc-d": 132,
+      "pals-alternatiu-par-72-groc-h": 132,
+      "pals-alternatiu-par-72-blau-d": 132,
+      "pals-alternatiu-par-72-blau-h": 132,
+      "pals-alternatiu-par-72-vermell-d": 132,
+      "pals-alternatiu-par-72-vermell-h": 132
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 4,
+     "handicap": 13,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 364,
+      "pals-alternatiu-par-72-blanc-h": 364,
+      "pals-alternatiu-par-72-groc-d": 350,
+      "pals-alternatiu-par-72-groc-h": 350,
+      "pals-alternatiu-par-72-blau-d": 325,
+      "pals-alternatiu-par-72-blau-h": 325,
+      "pals-alternatiu-par-72-vermell-d": 305,
+      "pals-alternatiu-par-72-vermell-h": 305
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 5,
+     "handicap": 7,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 513,
+      "pals-alternatiu-par-72-blanc-h": 513,
+      "pals-alternatiu-par-72-groc-d": 470,
+      "pals-alternatiu-par-72-groc-h": 470,
+      "pals-alternatiu-par-72-blau-d": 446,
+      "pals-alternatiu-par-72-blau-h": 446,
+      "pals-alternatiu-par-72-vermell-d": 431,
+      "pals-alternatiu-par-72-vermell-h": 431
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 183,
+      "pals-alternatiu-par-72-blanc-h": 183,
+      "pals-alternatiu-par-72-groc-d": 175,
+      "pals-alternatiu-par-72-groc-h": 175,
+      "pals-alternatiu-par-72-blau-d": 141,
+      "pals-alternatiu-par-72-blau-h": 141,
+      "pals-alternatiu-par-72-vermell-d": 128,
+      "pals-alternatiu-par-72-vermell-h": 128
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 5,
+     "handicap": 9,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 498,
+      "pals-alternatiu-par-72-blanc-h": 498,
+      "pals-alternatiu-par-72-groc-d": 492,
+      "pals-alternatiu-par-72-groc-h": 492,
+      "pals-alternatiu-par-72-blau-d": 424,
+      "pals-alternatiu-par-72-blau-h": 424,
+      "pals-alternatiu-par-72-vermell-d": 415,
+      "pals-alternatiu-par-72-vermell-h": 415
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 4,
+     "handicap": 3,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 369,
+      "pals-alternatiu-par-72-blanc-h": 369,
+      "pals-alternatiu-par-72-groc-d": 361,
+      "pals-alternatiu-par-72-groc-h": 361,
+      "pals-alternatiu-par-72-blau-d": 320,
+      "pals-alternatiu-par-72-blau-h": 320,
+      "pals-alternatiu-par-72-vermell-d": 310,
+      "pals-alternatiu-par-72-vermell-h": 310
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 5,
+     "handicap": 11,
+     "metresPerTee": {
+      "pals-alternatiu-par-72-blanc-d": 493,
+      "pals-alternatiu-par-72-blanc-h": 493,
+      "pals-alternatiu-par-72-groc-d": 447,
+      "pals-alternatiu-par-72-groc-h": 447,
+      "pals-alternatiu-par-72-blau-d": 424,
+      "pals-alternatiu-par-72-blau-h": 424,
+      "pals-alternatiu-par-72-vermell-d": 390,
+      "pals-alternatiu-par-72-vermell-h": 390
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "pals-alternatiu-par-72-blanc-d",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "dona",
+     "courseRating": 77.7,
+     "slope": 140,
+     "par": 72,
+     "metres": 5966
+    },
+    {
+     "id": "pals-alternatiu-par-72-blanc-h",
+     "nom": "Blanques",
+     "color": "blanc",
+     "genere": "home",
+     "courseRating": 71.9,
+     "slope": 133,
+     "par": 72,
+     "metres": 5966
+    },
+    {
+     "id": "pals-alternatiu-par-72-groc-d",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "dona",
+     "courseRating": 75.7,
+     "slope": 136,
+     "par": 72,
+     "metres": 5694
+    },
+    {
+     "id": "pals-alternatiu-par-72-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 70.5,
+     "slope": 130,
+     "par": 72,
+     "metres": 5694
+    },
+    {
+     "id": "pals-alternatiu-par-72-blau-d",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "dona",
+     "courseRating": 73.1,
+     "slope": 131,
+     "par": 72,
+     "metres": 5197
+    },
+    {
+     "id": "pals-alternatiu-par-72-blau-h",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "home",
+     "courseRating": 68.0,
+     "slope": 124,
+     "par": 72,
+     "metres": 5197
+    },
+    {
+     "id": "pals-alternatiu-par-72-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 71.6,
+     "slope": 128,
+     "par": 72,
+     "metres": 4964
+    },
+    {
+     "id": "pals-alternatiu-par-72-vermell-h",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "home",
+     "courseRating": 66.9,
+     "slope": 120,
+     "par": 72,
+     "metres": 4964
+    }
+   ],
+   "font": "https://rfegolf.es/club/golf-playa-de-pals",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

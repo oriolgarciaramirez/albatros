@@ -1,0 +1,58 @@
+{
+ "id": "pp-golf-lloret-pp",
+ "nom": "Golf Lloret Pitch & Putt",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Lloret de Mar",
+ "provincia": "Girona",
+ "adreca": "Urb. Papalús, s/n, 17310 Lloret de Mar",
+ "lat": 41.697789,
+ "lng": 2.817922,
+ "telefon": "609 132 133",
+ "correu": "golflloret@gmail.com",
+ "web": "http://www.pitchandputtlloret.com/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.pitch.cat/camps/index.php#160",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#160",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#160",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.pitch.cat/camps/index.php#160"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

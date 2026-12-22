@@ -1,0 +1,59 @@
+{
+ "id": "pp-sant-cebria",
+ "nom": "Pitch & Putt Sant Cebrià",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Sant Cebrià de Vallalta",
+ "provincia": "Barcelona",
+ "adreca": "Afores, s/n, 08396 Sant Cebrià de Vallalta",
+ "lat": 41.612133,
+ "lng": 2.605446,
+ "telefon": "93 763 12 77",
+ "correu": "info@santcebriapitchandputt.cat",
+ "web": "https://www.santcebriapitchandputt.cat/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.openstreetmap.org/way/845807107",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#144",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#144",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://www.openstreetmap.org/way/845807107",
+  "https://www.pitch.cat/camps/index.php#144"
+ ],
+ "recorreguts": [],
+ "completesa": {
+  "contacte": true,
+  "tecnica": false,
+  "preus": false,
+  "horaris": false,
+  "posicions": false
+ }
+}

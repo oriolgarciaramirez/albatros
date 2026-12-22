@@ -1,0 +1,343 @@
+{
+ "id": "pp-escola-de-golf-hcp-1",
+ "nom": "Escola de Golf HCP 1",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 18,
+ "municipi": "Sant Vicenç de Montalt",
+ "provincia": "Barcelona",
+ "adreca": "Ctra. BV-5031, km 7, 08394 Sant Vicenç de Montalt",
+ "lat": 41.575056,
+ "lng": 2.495194,
+ "telefon": "93 791 30 01",
+ "correu": "info@hcp1.es",
+ "web": "https://hcp1.es/",
+ "enllacReserva": null,
+ "horaris": null,
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 18,
+   "nota": null,
+   "font": "https://hcp1.es/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-escola-de-golf-hcp-1-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://hcp1.es/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-escola-de-golf-hcp-1-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 15,
+   "nota": null,
+   "font": "https://hcp1.es/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-escola-de-golf-hcp-1-2"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pals, amb bossa i carret",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 4,
+   "nota": null,
+   "font": "https://hcp1.es/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-escola-de-golf-hcp-1-3"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 2.5,
+   "nota": null,
+   "font": "https://hcp1.es/tarifes/",
+   "verificat": "2026-12-22",
+   "id": "pp-escola-de-golf-hcp-1-4"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": {
+  "url": "https://hcp1.es/",
+  "font": "https://hcp1.es/",
+  "verificat": "2026-12-22"
+ },
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP",
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://hcp1.es/",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://hcp1.es/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#145",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#145",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://hcp1.es/",
+  "https://hcp1.es/tarifes/",
+  "https://nominatim.openstreetmap.org/",
+  "https://rfegolf.es/club/club-de-golf-hcp1",
+  "https://www.pitch.cat/camps/index.php#145"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-escola-de-golf-hcp-1-hcp-1",
+   "campId": "pp-escola-de-golf-hcp-1",
+   "nom": "HCP 1",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 60,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 60
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 66,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 66
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 69,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 69
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 79,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 79
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 72,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 72
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 94,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 94
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 79,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 79
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 70,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 70
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 64,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 64
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 62,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 62
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 71,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 71
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 94,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 94
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 70,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 70
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 83,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 83
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 90,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 90
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 2,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 108,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 108
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 116,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 116
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "pp-escola-de-golf-hcp-1-hcp-1-groc-h": 118,
+      "pp-escola-de-golf-hcp-1-hcp-1-vermell-d": 118
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-escola-de-golf-hcp-1-hcp-1-groc-h",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "home",
+     "courseRating": 50.1,
+     "slope": 61,
+     "par": 54,
+     "metres": 1465
+    },
+    {
+     "id": "pp-escola-de-golf-hcp-1-hcp-1-vermell-d",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "dona",
+     "courseRating": 51.5,
+     "slope": 67,
+     "par": 54,
+     "metres": 1465
+    }
+   ],
+   "font": "https://rfegolf.es/club/club-de-golf-hcp1",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": false,
+  "posicions": false
+ }
+}

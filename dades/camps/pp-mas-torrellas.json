@@ -1,0 +1,407 @@
+{
+ "id": "pp-mas-torrellas",
+ "nom": "Pitch & Putt Mas Torrellas",
+ "tipus": "pitch_and_putt",
+ "nombreForats": 9,
+ "municipi": "Santa Cristina d'Aro",
+ "provincia": "Girona",
+ "adreca": "Ctra. antiga de Santa Cristina a Castell d'Aro, km 1,713, 17246 Santa Cristina d'Aro",
+ "lat": 41.81321,
+ "lng": 3.01837,
+ "telefon": "972 83 62 57",
+ "correu": "info@pitchmastorrellas.com",
+ "web": "https://pitchmastorrellas.com/",
+ "enllacReserva": null,
+ "horaris": {
+  "text": "De 8:00 fins a la posta de sol.",
+  "font": "https://pitchmastorrellas.com/wp-content/uploads/2026/07/PitchPutt.pdf",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://pitchmastorrellas.com/wp-content/uploads/2026/07/PitchPutt.pdf",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-torrellas-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 24,
+   "nota": null,
+   "font": "https://pitchmastorrellas.com/wp-content/uploads/2026/07/PitchPutt.pdf",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-torrellas-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 18,
+   "nota": null,
+   "font": "https://pitchmastorrellas.com/wp-content/uploads/2026/07/PitchPutt.pdf",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-torrellas-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 20,
+   "nota": null,
+   "font": "https://pitchmastorrellas.com/wp-content/uploads/2026/07/PitchPutt.pdf",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-torrellas-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 20,
+   "nota": null,
+   "font": "https://pitchmastorrellas.com/wp-content/uploads/2026/07/PitchPutt.pdf",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-torrellas-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://pitchmastorrellas.com/wp-content/uploads/2026/07/PitchPutt.pdf",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-torrellas-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carro",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 2,
+   "nota": null,
+   "font": "https://pitchmastorrellas.com/wp-content/uploads/2026/07/PitchPutt.pdf",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-torrellas-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Bossa",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 2,
+   "nota": null,
+   "font": "https://pitchmastorrellas.com/wp-content/uploads/2026/07/PitchPutt.pdf",
+   "verificat": "2026-12-22",
+   "id": "pp-mas-torrellas-7"
+  }
+ ],
+ "serveis": [],
+ "fotos": [],
+ "reglesLocals": null,
+ "gespa": null,
+ "greens": null,
+ "estat": "obert",
+ "estatNota": null,
+ "afiliacio": [
+  "FCPP",
+  "FCGolf",
+  "RFEG"
+ ],
+ "procedencia": {
+  "coordenades": {
+   "font": "https://www.catgolf.com/ca/camps/pitch-and-putt-mas-torrellas",
+   "verificat": "2026-12-22"
+  },
+  "municipi": {
+   "font": "https://nominatim.openstreetmap.org/",
+   "verificat": "2026-12-22"
+  },
+  "contacte": {
+   "font": "https://www.pitch.cat/camps/index.php#249",
+   "verificat": "2026-12-22"
+  },
+  "estat": {
+   "font": "https://www.pitch.cat/camps/index.php#249",
+   "verificat": "2026-12-22"
+  }
+ },
+ "verificat": "2026-12-22",
+ "fonts": [
+  "https://nominatim.openstreetmap.org/",
+  "https://pitchmastorrellas.com/wp-content/uploads/2022/04/RECORREGUT-PP-MAS-TORRELLAS-1.pdf",
+  "https://pitchmastorrellas.com/wp-content/uploads/2026/07/PitchPutt.pdf",
+  "https://www.catgolf.com/ca/camps/pitch-and-putt-mas-torrellas",
+  "https://www.pitch.cat/camps/index.php#249"
+ ],
+ "recorreguts": [
+  {
+   "id": "pp-mas-torrellas-pp",
+   "campId": "pp-mas-torrellas",
+   "nom": "Mas Torrellas",
+   "tipus": "pitch_and_putt",
+   "dobleVolta": false,
+   "forats": [
+    {
+     "numero": 1,
+     "par": 3,
+     "handicap": 5,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 82,
+      "pp-mas-torrellas-pp-blau-m": 72,
+      "pp-mas-torrellas-pp-vermell-m": 76
+     },
+     "posicions": null
+    },
+    {
+     "numero": 2,
+     "par": 3,
+     "handicap": 17,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 63,
+      "pp-mas-torrellas-pp-blau-m": 68,
+      "pp-mas-torrellas-pp-vermell-m": 56
+     },
+     "posicions": null
+    },
+    {
+     "numero": 3,
+     "par": 3,
+     "handicap": 13,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 72,
+      "pp-mas-torrellas-pp-blau-m": 75,
+      "pp-mas-torrellas-pp-vermell-m": 56
+     },
+     "posicions": null
+    },
+    {
+     "numero": 4,
+     "par": 3,
+     "handicap": 9,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 92,
+      "pp-mas-torrellas-pp-blau-m": 73,
+      "pp-mas-torrellas-pp-vermell-m": 41
+     },
+     "posicions": null
+    },
+    {
+     "numero": 5,
+     "par": 3,
+     "handicap": 11,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 98,
+      "pp-mas-torrellas-pp-blau-m": 84,
+      "pp-mas-torrellas-pp-vermell-m": 57
+     },
+     "posicions": null
+    },
+    {
+     "numero": 6,
+     "par": 3,
+     "handicap": 15,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 71,
+      "pp-mas-torrellas-pp-blau-m": 69,
+      "pp-mas-torrellas-pp-vermell-m": 73
+     },
+     "posicions": null
+    },
+    {
+     "numero": 7,
+     "par": 3,
+     "handicap": 3,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 116,
+      "pp-mas-torrellas-pp-blau-m": 82,
+      "pp-mas-torrellas-pp-vermell-m": 72
+     },
+     "posicions": null
+    },
+    {
+     "numero": 8,
+     "par": 3,
+     "handicap": 7,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 73,
+      "pp-mas-torrellas-pp-blau-m": 57,
+      "pp-mas-torrellas-pp-vermell-m": 45
+     },
+     "posicions": null
+    },
+    {
+     "numero": 9,
+     "par": 3,
+     "handicap": 1,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 100,
+      "pp-mas-torrellas-pp-blau-m": 78,
+      "pp-mas-torrellas-pp-vermell-m": 69
+     },
+     "posicions": null
+    },
+    {
+     "numero": 10,
+     "par": 3,
+     "handicap": 10,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 82,
+      "pp-mas-torrellas-pp-blau-m": 72,
+      "pp-mas-torrellas-pp-vermell-m": 76
+     },
+     "posicions": null
+    },
+    {
+     "numero": 11,
+     "par": 3,
+     "handicap": 18,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 63,
+      "pp-mas-torrellas-pp-blau-m": 68,
+      "pp-mas-torrellas-pp-vermell-m": 56
+     },
+     "posicions": null
+    },
+    {
+     "numero": 12,
+     "par": 3,
+     "handicap": 14,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 72,
+      "pp-mas-torrellas-pp-blau-m": 75,
+      "pp-mas-torrellas-pp-vermell-m": 56
+     },
+     "posicions": null
+    },
+    {
+     "numero": 13,
+     "par": 3,
+     "handicap": 8,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 92,
+      "pp-mas-torrellas-pp-blau-m": 73,
+      "pp-mas-torrellas-pp-vermell-m": 41
+     },
+     "posicions": null
+    },
+    {
+     "numero": 14,
+     "par": 3,
+     "handicap": 12,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 98,
+      "pp-mas-torrellas-pp-blau-m": 84,
+      "pp-mas-torrellas-pp-vermell-m": 57
+     },
+     "posicions": null
+    },
+    {
+     "numero": 15,
+     "par": 3,
+     "handicap": 16,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 71,
+      "pp-mas-torrellas-pp-blau-m": 69,
+      "pp-mas-torrellas-pp-vermell-m": 73
+     },
+     "posicions": null
+    },
+    {
+     "numero": 16,
+     "par": 3,
+     "handicap": 6,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 116,
+      "pp-mas-torrellas-pp-blau-m": 82,
+      "pp-mas-torrellas-pp-vermell-m": 72
+     },
+     "posicions": null
+    },
+    {
+     "numero": 17,
+     "par": 3,
+     "handicap": 4,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 73,
+      "pp-mas-torrellas-pp-blau-m": 57,
+      "pp-mas-torrellas-pp-vermell-m": 45
+     },
+     "posicions": null
+    },
+    {
+     "numero": 18,
+     "par": 3,
+     "handicap": 2,
+     "metresPerTee": {
+      "pp-mas-torrellas-pp-groc-m": 100,
+      "pp-mas-torrellas-pp-blau-m": 78,
+      "pp-mas-torrellas-pp-vermell-m": 69
+     },
+     "posicions": null
+    }
+   ],
+   "tees": [
+    {
+     "id": "pp-mas-torrellas-pp-groc-m",
+     "nom": "Grogues",
+     "color": "groc",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 54,
+     "metres": 1534
+    },
+    {
+     "id": "pp-mas-torrellas-pp-blau-m",
+     "nom": "Blaves",
+     "color": "blau",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 54,
+     "metres": 1316
+    },
+    {
+     "id": "pp-mas-torrellas-pp-vermell-m",
+     "nom": "Vermelles",
+     "color": "vermell",
+     "genere": "mixt",
+     "courseRating": null,
+     "slope": null,
+     "par": 54,
+     "metres": 1090
+    }
+   ],
+   "font": "https://pitchmastorrellas.com/wp-content/uploads/2022/04/RECORREGUT-PP-MAS-TORRELLAS-1.pdf",
+   "verificat": "2026-12-22",
+   "fontPosicions": null
+  }
+ ],
+ "completesa": {
+  "contacte": true,
+  "tecnica": true,
+  "preus": true,
+  "horaris": true,
+  "posicions": false
+ }
+}
