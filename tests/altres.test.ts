@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it } from 'vitest';
 import camps from '../src/lib/camps-dades';
 import Dexie from 'dexie';
 import { Bd, bd, desaRonda, inicialitza } from '../src/lib/bd';
-import { aplicaCorreccions, FILTRE_BUIT, filtraCamps, preuReferencia } from '../src/lib/camps';
+import { aplicaCorreccions, esOrientatiu, FILTRE_BUIT, filtraCamps, preuReferencia } from '../src/lib/camps';
 import { esborraTot, exporta, importa, validaCopia } from '../src/lib/copia';
 import { distancia, rumb, urlComArribarHi, ventRelatiu } from '../src/lib/geo';
 import { data, euros, handicap, llegeixHandicap, llegeixNombre, mesosDes, nombre, respectePar } from '../src/lib/format';
@@ -60,7 +60,10 @@ describe('camps', () => {
     expect(p('fontanals')).toBe(87);
     expect(p('costa-brava')).toBe(87);
     expect(p('pp-el-valles-golf')).toBe(22);
-    expect(p('torremirona')).toBeNull(); // només publica lloguers
+    // Preu d'una guia, no del club: serveix per ordenar, però es marca com a orientatiu
+    expect(p('torremirona')).toBe(107);
+    expect(esOrientatiu(camps.find((c) => c.id === 'torremirona')!)).toBe(true);
+    expect(esOrientatiu(camps.find((c) => c.id === 'terramar')!)).toBe(false);
     expect(p('golf-lleida')).toBeNull();
   });
   it('cerca sense accents i filtres', () => {

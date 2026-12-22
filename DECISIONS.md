@@ -41,7 +41,7 @@ Detalls que l'encàrrec no fixava, i què s'ha triat.
 ### Fitxes
 
 - **Fonts amagades**: la fitxa no diu d'on surt cada dada. La font i la data són al fitxer del camp. Les atribucions obligatòries són al mapa, a la foto, al costat del temps i a Crèdits.
-- **Preus orientatius**: quan el club no publica el preu i una guia de golf sí, es mostra amb ≈ i una nota. No serveixen per dir que un camp té el preu verificat.
+- **Preus orientatius**: quan el club no publica el preu i una guia de golf sí, es mostra amb ≈ i una nota. Serveixen per filtrar i ordenar, però no compten com a preu del club.
 - **Opinions**: només la nota mitjana, el nombre i l'enllaç a la plataforma, si n'hi ha tres o més. Cap text copiat.
 - **Preus contradictoris**: «No disponible», com a Sant Cugat.
 - **Dades de fa més de 6 mesos**: surt un avís, sense la data.
