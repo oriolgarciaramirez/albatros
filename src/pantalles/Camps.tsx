@@ -84,7 +84,7 @@ export function Camps() {
           <>
             {!conn && <Avis>{tr`Sense connexió: només es veuen les zones del mapa que ja has visitat.`}</Avis>}
             <Suspense fallback={<Carregant text={tr`Carregant el mapa…`} />}><MapaCamps files={llista} jo={jo} onUbica={ubica} /></Suspense>
-            <p className="nota" style={{ marginTop: 8 }}>{plural(llista.length, tr`camp`, tr`camps`)}. {tr`G: golf. P: pitch and putt. En gris, tancats o sense confirmar.`}</p>
+            <p className="nota" style={{ marginTop: 8 }}>{plural(llista.length, tr`camp`, tr`camps`)}. {tr`Verd: golf. Blau: pitch and putt. Gris: tancat o sense confirmar.`}</p>
           </>
         ) : (
           <>

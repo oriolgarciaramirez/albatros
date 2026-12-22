@@ -74,8 +74,14 @@ export function AccionsPartida({ r, acaba, tanca, dins }: { r: Ronda; acaba: () 
 /** Partides obertes, la més recent primer. N'hi pot haver més d'una si es juga des de dos aparells. */
 export const usePartides = () => useLiveQuery(() => bd.rondes.where('estat').equals('en_curs').toArray().then((l) => l.sort((a, b) => b.data.localeCompare(a.data))));
 
+/** Opcions d'una partida oberta: continuar-la, acabar-la o descartar-la */
+export function MenuPartida({ r, perfil, tanca }: { r: Ronda; perfil: Perfil; tanca: () => void }) {
+  const [final, setFinal] = useState(false), avisos = useAvisosPartida(r, perfil.avisos);
+  if (final) return <Final r={r} tanca={tanca} />;
+  return <Full titol={r.copia.campNom} tanca={tanca}>{avisos.map((a) => <Avis key={a.id} to={a.to}>{a.text}</Avis>)}<AccionsPartida r={r} dins={false} acaba={() => setFinal(true)} tanca={tanca} /></Full>;
+}
 export function BarraPartida({ r, perfil }: { r: Ronda; perfil: Perfil }) {
-  const [full, setFull] = useState<null | 'menu' | 'final'>(null);
+  const [menu, setMenu] = useState(false);
   const jo = r.jugadors.find((j) => j.jo)!, t = totals(r, jo);
   const avisos = useAvisosPartida(r, perfil.avisos);
   const greu = avisos.find((a) => a.to !== 'info');
@@ -86,15 +92,9 @@ export function BarraPartida({ r, perfil }: { r: Ronda; perfil: Perfil }) {
           <b>{r.foratActual}</b>
           <span>{r.copia.campNom}<small>{greu ? greu.text : <>{t.jugats ? `${t.jugats > t.aixecades ? respectePar(t.respecte) + ' · ' : ''}${tr`${t.punts} punts`} · ` : ''}{tr`Continua la partida`}</>}</small></span>
         </button>
-        <button className="mes" onClick={() => setFull('menu')} aria-label={tr`Opcions de la partida`}><Icona nom={greu ? 'avis' : 'punts'} /></button>
+        <button className="mes" onClick={() => setMenu(true)} aria-label={tr`Opcions de la partida`}><Icona nom={greu ? 'avis' : 'punts'} /></button>
       </div>
-      {full === 'menu' && (
-        <Full titol={r.copia.campNom} tanca={() => setFull(null)}>
-          {avisos.map((a) => <Avis key={a.id} to={a.to}>{a.text}</Avis>)}
-          <AccionsPartida r={r} dins={false} acaba={() => setFull('final')} tanca={() => setFull(null)} />
-        </Full>
-      )}
-      {full === 'final' && <Final r={r} tanca={() => setFull(null)} />}
+      {menu && <MenuPartida r={r} perfil={perfil} tanca={() => setMenu(false)} />}
     </>
   );
 }

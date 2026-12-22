@@ -5,9 +5,9 @@ import { readFileSync, globSync } from 'node:fs';
 import ts from 'ts-api';
 
 const claus = new Map(), solts = [];
-const PROPIS = /^(\d+dvh|#[0-9a-f]{6}|ui-rounded.*|GPS|gps|OpenStreetMap|, CC BY 4\.0 · ©|Golf|P&P|Hcp|Riu's Golf|Open-Meteo|ICGC|CC BY 4\.0|World Handicap System|© OpenStreetMap|CSV|React|Dexie|MapLibre GL JS|Firebase JS SDK|Three\.js|MediaPipe|Workbox|MIT|,? ?CC BY 4\.0|mm|Català|Castellano|English|Targeta pròpia|Únic|Apache 2\.0|BSD-3-Clause)[.,:/ ]*$/;
+const PROPIS = /^(\d+dvh|#[0-9a-f]{6}|ui-rounded.*|GPS|gps|OpenStreetMap|, CC BY 4\.0 · ©|Golf|P&P|Hcp|Riu's Golf|Open-Meteo|ICGC|ICGC, CC BY 4\.0 · © OpenStreetMap|CC BY 4\.0|World Handicap System|© OpenStreetMap|CSV|React|Dexie|MapLibre GL JS|Firebase JS SDK|Three\.js|MediaPipe|Workbox|MIT|,? ?CC BY 4\.0|mm|Català|Castellano|English|Targeta pròpia|Únic|Apache 2\.0|BSD-3-Clause)[.,:/ ]*$/;
 const PROPS = new Set(['titol', 'detall', 'valor', 'text', 'peu', 'lloc', 'etiqueta', 'subtitol', 'aria-label', 'placeholder', 'alt', 'accepta', 'cancella', 't', 'nom', 'que', 'exercici', 'origen']);
-for (const f of globSync('src/**/*.{ts,tsx}').filter((f) => !f.includes('textos/') && !f.includes('camps-dades') && !f.includes('escenaForat') && !f.includes('src/avatar'))) {
+for (const f of globSync('src/**/*.{ts,tsx}').filter((f) => !f.includes('textos/') && !f.includes('camps-dades') && !f.includes('src/paisatge') && !f.includes('src/avatar'))) {
   const src = ts.createSourceFile(f, readFileSync(f, 'utf8'), ts.ScriptTarget.Latest, true, f.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const on = (n) => `${f}:${src.getLineAndCharacterOfPosition(n.getStart()).line + 1}`;
   const solt = (n, s) => { if (/\p{L}{2,}/u.test(s) && !PROPIS.test(s.trim())) solts.push(`${on(n)}  ${s.trim()}`); };
@@ -22,6 +22,11 @@ for (const f of globSync('src/**/*.{ts,tsx}').filter((f) => !f.includes('textos/
       if (prop === 'nom' && ts.isJsxAttribute(p) && p.parent.parent.tagName?.getText() === 'Icona') return;
       const enJsx = ts.isJsxExpression(p) || (ts.isConditionalExpression(p) && ts.isJsxExpression(p.parent) && !ts.isJsxAttribute(p.parent.parent));
       if (PROPS.has(prop) || enJsx || (/\p{L}+ \p{L}+ \p{L}+/u.test(n.text) && !/^(M\d|var\(|http|calc)/.test(n.text) && prop !== 'className' && prop !== 'd')) solt(n, n.text);
+    }
+    // Plantilles sense tr amb paraules a dins, com `des de ${preu}`
+    if (ts.isTemplateExpression(n) && f.endsWith('x') && !/^`(marca|fila) /.test(n.getText()) && !(ts.isTaggedTemplateExpression(n.parent))) {
+      const s = [n.head.text, ...n.templateSpans.map((q) => q.literal.text)]; let p = n.parent; while (p && !ts.isJsxAttribute(p) && !ts.isStatement(p)) p = p.parent;
+      if (!(ts.isJsxAttribute(p) && /^(className|d|style|viewBox|transform|points|href|a|key|media|src)$/.test(p.name.getText())) && s.some((q) => /(^|\s)\p{Ll}{2,}\s/u.test(q) && !/[/#:=(]/.test(q))) solt(n, s.join('…'));
     }
     ts.forEachChild(n, v);
   })(src);

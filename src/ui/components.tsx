@@ -4,7 +4,7 @@ import { Icona, type NomIcona } from './Icona';
 import { direccioActual, enrere, ves } from '../lib/encaminador';
 import { tr } from '../lib/i18n';
 
-export function Pantalla({ titol, titolBarra, enrereA, accions, children, subtitol }: { titol: string; titolBarra?: string; enrereA?: string; accions?: ReactNode; children: ReactNode; subtitol?: ReactNode }) {
+export function Pantalla({ titol, titolBarra, enrereA, accions, children, subtitol, portada }: { titol: string; titolBarra?: string; enrereA?: string; portada?: (h1: ReactNode) => ReactNode; accions?: ReactNode; children: ReactNode; subtitol?: ReactNode }) {
   const h = useRef<HTMLHeadingElement>(null);
   const [fix, setFix] = useState(false);
   const [dir] = useState(direccioActual);
@@ -16,12 +16,12 @@ export function Pantalla({ titol, titolBarra, enrereA, accions, children, subtit
   }, [titol]);
   return (
     <main className={`pantalla ${dir}`}>
-      <div className={`nav ${fix ? 'fix' : ''}`}>
+      <div className={`nav ${fix ? 'fix' : ''} ${portada && !fix ? 'sobre' : ''}`}>
         <div>{enrereA !== undefined && <button className="rodo" onClick={() => enrere(enrereA)} aria-label={tr`Enrere`}><Icona nom="enrere" /></button>}</div>
         <div className="nav-titol" aria-hidden="true">{titolBarra ?? titol}</div>
         <div className="nav-dreta">{accions}</div>
       </div>
-      <h1 className="titol-gran" ref={h}>{titol}</h1>
+      {portada ? portada(<h1 className="titol-gran" ref={h}>{titol}</h1>) : <h1 className="titol-gran" ref={h}>{titol}</h1>}
       {subtitol && <p className="subtitol">{subtitol}</p>}
       {children}
     </main>

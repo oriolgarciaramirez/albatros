@@ -15,7 +15,7 @@ const arrencada = (): Plugin => ({
 });
 
 /** El relleu dels camps amb forats situats va amb l'app. El dels altres es desa la primera vegada que s'obre el camp */
-const AMB_FORATS = readdirSync('public/contorns').map((f) => f.replace('.json', ''));
+const AMB_FORATS = readdirSync('public/arbres').map((f) => f.replace('.bin', ''));
 
 /** El motor de MediaPipe surt del paquet instal·lat, sense copiar-lo al repositori */
 const mediapipe = (): Plugin => ({
@@ -57,7 +57,7 @@ export default defineConfig({
       },
       workbox: {
         globIgnores: ['models/**'],
-        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'cataleg.json', 'avatar/*.bin', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'cataleg.json', 'limits.json', 'avatar/*.bin', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
@@ -72,7 +72,7 @@ export default defineConfig({
           options: { cacheName: 'dades-camps', expiration: { maxEntries: 120, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
         }, {
           // Només els mosaics que l'usuari ja ha vist. Cap descàrrega en massa.
-          urlPattern: /^https:\/\/geoserveis\.icgc\.cat\/servei\/catalunya\/mapa-base\/wmts\/.*\.png$/,
+          urlPattern: /^https:\/\/geoserveis\.icgc\.cat\/(servei\/catalunya\/(mapa-base\/wmts|mapa-base2\/vt|contextmaps-terreny-5m-rgb)|vector-tiles\/simbologia\/glyphs)\/.*\.(png|pbf)$/,
           handler: 'CacheFirst',
           options: { cacheName: 'mapes-icgc', expiration: { maxEntries: 1200, maxAgeSeconds: 90 * 86400, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
         }],

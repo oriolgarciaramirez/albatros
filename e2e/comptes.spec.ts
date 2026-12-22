@@ -33,7 +33,7 @@ test('convidat que crea un compte: les dades pugen i el convidat queda buit', as
   await expect(page.getByRole('switch', { name: "Puja les dades d'aquest telèfon" })).toBeChecked();
   await omple(page, 'Crea un compte', a);
   await expect(page.getByRole('heading', { name: 'Hola, Pau' })).toBeVisible();
-  await page.locator('.partida .cos').tap();
+  await page.getByRole('button', { name: 'Continuar ronda' }).tap();
   await expect(page.locator('.joc-peu .totals')).toContainText('4');
   await sincronitza(page);
   await surt(page);
@@ -41,7 +41,7 @@ test('convidat que crea un compte: les dades pugen i el convidat queda buit', as
   const p2 = await altre(page.context());
   await primerCop(p2, 'Ja en tinc', a);
   await expect(p2.getByRole('heading', { name: 'Hola, Pau' })).toBeVisible();
-  await expect(p2.locator('.partida')).toContainText('Terramar');
+  await expect(p2.getByRole('button', { name: 'Continuar ronda' })).toBeVisible();
   await p2.context().close();
 });
 
@@ -70,17 +70,17 @@ test('dos aparells: es juga sense connexió i cada forat es barreja', async ({ p
   await sincronitza(page);
   const p2 = await altre(page.context());
   await primerCop(p2, 'Ja en tinc', a);
-  await p2.locator('.partida .cos').tap();
+  await p2.getByRole('button', { name: 'Continuar ronda' }).tap();
   // El primer apunta l'1 sense connexió mentre el segon apunta el 2
   await page.context().setOffline(true);
-  await page.goto('./#/'); await page.locator('.partida .cos').tap();
+  await page.goto('./#/'); await page.getByRole('button', { name: 'Continuar ronda' }).tap();
   await page.locator('.resultats .par').tap();
   await p2.getByRole('button', { name: 'Forat següent' }).tap();
   await p2.locator('.resultats .par').tap();
   await sincronitza(p2);
   await page.context().setOffline(false);
   await sincronitza(page); await sincronitza(p2);
-  for (const p of [page, p2]) { await p.goto('./#/'); await p.locator('.partida .cos').tap(); await p.locator('.joc-peu .totals').tap(); await expect(p.getByRole('dialog').locator('.targeta tr.suma').last()).toContainText('8'); await p.getByRole('button', { name: 'Tanca' }).tap(); }
+  for (const p of [page, p2]) { await p.goto('./#/'); await p.getByRole('button', { name: 'Continuar ronda' }).tap(); await p.locator('.joc-peu .totals').tap(); await expect(p.getByRole('dialog').locator('.targeta tr.suma').last()).toContainText('8'); await p.getByRole('button', { name: 'Tanca' }).tap(); }
   await p2.context().close();
 });
 
@@ -91,7 +91,7 @@ test('la partida oberta s\'actualitza sola quan canvia en un altre aparell', asy
   await page.waitForTimeout(4500);
   const p2 = await altre(page.context());
   await primerCop(p2, 'Ja en tinc', a);
-  await p2.locator('.partida .cos').tap();
+  await p2.getByRole('button', { name: 'Continuar ronda' }).tap();
   await page.locator('.resultats .par').tap();
   await page.waitForTimeout(4500);
   await p2.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
@@ -137,5 +137,5 @@ test('tancar la sessió no queda encallat si el servidor no respon, i no es perd
   await expect(page.getByRole('heading', { name: /Posa Riu's Golf|Benvingut/ })).toBeVisible({ timeout: 20_000 });
   await page.unroute(/:8085\//);
   await primerCop(page, 'Ja en tinc', a);
-  await expect(page.locator('.partida')).toContainText('Terramar');
+  await expect(page.getByRole('button', { name: 'Continuar ronda' })).toBeVisible();
 });

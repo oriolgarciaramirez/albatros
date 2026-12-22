@@ -4,7 +4,7 @@ const dos = (n: number) => String(n).padStart(2, '0');
 /** Sense xarxa externa: les proves no depenen de l'ICGC ni d'Open-Meteo. */
 export async function simulaXarxa(page: Page, meteo: 'be' | 'error' = 'be') {
   const gif = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
-  await page.context().route(/geoserveis\.icgc\.cat/, (r) => r.fulfill({ body: gif, contentType: 'image/png', headers: { 'access-control-allow-origin': '*' } }));
+  await page.context().route(/geoserveis\.icgc\.cat/, (r) => /\.pbf$/.test(r.request().url()) ? r.fulfill({ body: '', contentType: 'application/x-protobuf', headers: { 'access-control-allow-origin': '*' } }) : r.fulfill({ body: gif, contentType: 'image/png', headers: { 'access-control-allow-origin': '*' } }));
   await page.context().route(/api\.open-meteo\.com/, (r) => {
     if (meteo === 'error') return r.abort();
     const dies = Array.from({ length: 7 }, (_, i) => { const d = new Date(Date.now() + i * 864e5); return `${d.getFullYear()}-${dos(d.getMonth() + 1)}-${dos(d.getDate())}`; });

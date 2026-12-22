@@ -211,7 +211,7 @@ test('els mapes es veuen: tessel·les, marques i forat', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(e.message));
   await configura(page);
   await page.goto('./#/camps');
-  const tessela = page.waitForRequest(/topografic\/MON3857NW/);
+  const tessela = page.waitForRequest(/mapa-base2\/vt\//);
   await page.getByRole('radio', { name: 'Mapa' }).click();
   await tessela;
   expect((await page.locator('.maplibregl-canvas').boundingBox())!.height).toBeGreaterThan(280);
@@ -277,7 +277,7 @@ test('esborrar un resultat, corregir una ronda acabada i tornar-hi', async ({ pa
   await page.getByRole('button', { name: /^Desa i acaba la partida/ }).tap();
   await acaba(page);
   await expect(page.getByText('Greens ràpids')).toBeVisible();
-  await page.getByRole('button', { name: 'Corregeix la targeta' }).click();
+  await page.getByRole('button', { name: 'Corregeix' }).click();
   await page.getByRole('button', { name: '5 Bogey' }).tap();
   await page.getByRole('button', { name: /^Torna a la ronda/ }).tap();
   await expect(page.locator('.dada', { hasText: 'Cops' }).first()).toContainText('5');
@@ -367,7 +367,7 @@ test('partida en curs: es veu a tota l\'app, es continua, es deixa i s\'esborra'
   await comencaRonda(page, 'terramar');
   await page.locator('.resultats .par').tap();
   await page.getByRole('button', { name: /^Surt a l'inici/ }).tap();
-  for (const r of ['', 'camps', 'camps/fontanals', 'estadistiques', 'ajustos']) { await page.goto(`./#/${r}`); await expect(page.getByRole('region', { name: 'Partida en curs' })).toBeVisible(); }
+  for (const r of ['camps', 'camps/fontanals', 'estadistiques', 'ajustos']) { await page.goto(`./#/${r}`); await expect(page.getByRole('region', { name: 'Partida en curs' })).toBeVisible(); }
   await page.locator('.partida .cos').tap();
   await expect(page.locator('.joc-peu .totals')).toContainText('4');
   await obreOpcions(page);
@@ -598,7 +598,7 @@ test('vídeo de la ronda i rècords', async ({ page, browserName }) => {
   }
   await expect(page.getByRole('heading', { name: /Rècord.* personal/ })).toBeVisible();
   await expect(page.locator('.fila', { hasText: 'Millor forat' })).toContainText('Par');
-  await page.getByRole('button', { name: 'Vídeo de la ronda' }).tap();
+  await page.getByRole('button', { name: 'Vídeo', exact: true }).tap();
   const c = page.locator('canvas.pellicula'); await expect(c).toBeVisible();
   // La vista prèvia es mou
   const foto = () => c.evaluate((x: HTMLCanvasElement) => x.toDataURL('image/jpeg', 0.4).length); const a = await foto(); await page.waitForTimeout(900); expect(await foto()).not.toBe(a);
@@ -674,4 +674,42 @@ test('golfista: surt a l\'inici, es personalitza, es desa i mai no és a la pant
   await comencaRonda(page, 'terramar');
   await expect(page.getByRole('button', { name: '4 Par' })).toBeVisible();
   expect(await page.locator('img[src^="data:image"], .escenari, .golfista').count()).toBe(0);
+});
+
+test('inici: portada amb accés a la partida, dreceres i cap barra repetida', async ({ page }) => {
+  await configura(page);
+  await expect(page.locator('.coberta')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Començar ronda' })).toBeVisible();
+  await comencaRonda(page, 'terramar');
+  await page.getByRole('button', { name: '4 Par' }).tap();
+  await page.goto('./#/');
+  await expect(page.getByRole('button', { name: 'Continuar ronda' })).toBeVisible();
+  await expect(page.getByRole('region', { name: 'Partida en curs' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Opcions de la partida' }).tap();
+  await page.getByRole('button', { name: /^Desa i acaba la partida/ }).tap(); await acaba(page);
+  await page.goto('./#/'); await page.getByRole('button', { name: '1 ronda' }).tap();
+  await expect(page.getByRole('heading', { name: 'Rondes' })).toBeVisible();
+});
+
+test('jugar: el botó de començar és sempre a la vista, i el mode ràpid passa sol de forat', async ({ page }) => {
+  await configura(page);
+  await page.goto('./#/jugar?camp=terramar');
+  await expect(page.getByRole('button', { name: /Començar ronda/ })).toBeInViewport({ ratio: 0.9 });
+  await page.getByRole('button', { name: /Començar ronda/ }).tap();
+  await obreOpcions(page); await page.getByRole('radio', { name: 'Ràpid' }).tap(); await expect(page.getByRole('switch', { name: /Passa sol/ })).toBeChecked(); await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: '4 Par' }).tap();
+  await expect(page.locator('.forat-num')).toHaveText('2');
+  // Tornar enrere i corregir no fa saltar res
+  await page.getByRole('button', { name: 'Forat anterior' }).tap(); await page.getByRole('button', { name: '5 Bogey' }).tap(); await page.waitForTimeout(1500);
+  await expect(page.locator('.forat-num')).toHaveText('1');
+});
+
+test('mapa: tres capes, terreny en 3D i fitxa del camp', async ({ page }) => {
+  await configura(page);
+  await page.goto('./#/camps'); await page.getByRole('radio', { name: 'Mapa' }).tap();
+  const m = page.locator('.mapa'); await expect(page.locator('.mapa-botons')).toBeVisible({ timeout: 30_000 });
+  for (const [nom, capa] of [['Relleu', 'relleu'], ['Satèl·lit', 'satellit']] as const) { await page.getByRole('button', { name: 'Capes del mapa' }).tap(); await page.getByRole('radio', { name: nom }).tap(); await expect(m).toHaveAttribute('data-capa', capa); }
+  await page.getByRole('button', { name: 'Terreny en 3D' }).tap(); await expect(page.getByRole('button', { name: 'Terreny en 3D' })).toHaveAttribute('aria-pressed', 'true');
+  await page.getByPlaceholder('Nom o municipi').fill('terramar'); await page.getByRole('button', { name: 'Club de Golf Terramar' }).first().dispatchEvent('click');
+  await expect(page.locator('.fitxa-mapa')).toContainText('Club de Golf Terramar'); await expect(page.getByRole('button', { name: 'Vola-hi' })).toBeVisible();
 });

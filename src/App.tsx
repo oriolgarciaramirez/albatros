@@ -119,7 +119,8 @@ export function App() {
     return <Pantalla titol={tr`No hi ha res aquí`} enrereA="/"><Avis to="info">{tr`L'enllaç no porta a cap pantalla de l'app.`}</Avis></Pantalla>;
   };
   const activa = PARE[arrel(ruta)] ?? arrel(ruta);
-  const oberta = !jugant ? partides?.[0] : undefined;
+  // A l'inici, la portada ja porta a la partida: dos accessos iguals fan nosa
+  const oberta = !jugant && !(a === undefined && perfil.inici.includes('jugar')) ? partides?.[0] : undefined;
   return (
     <ProveidorAvisos key={llengua}>
       <div key={ruta.split('?')[0]} className={oberta ? 'amb-partida' : undefined}><Xarxa clau={ruta}>{cos()}</Xarxa></div>

@@ -12,7 +12,7 @@ const MapaForat = lazy(() => import('./MapaForat'));
 const CAP: Pal[] = [], RES: Ronda[] = [];
 
 /** Mesura lliure sobre l'ortofoto: un o dos punts, obstacles, layups i, si n'hi ha, la dispersió d'un pal. */
-export function Mesurador({ pos, centreCamp, jo, perfil, alt, competicio, onObjectiu, extra }: { pos: Posicions; centreCamp: Punt; jo: (Punt & { precisio: number }) | null; perfil: Perfil; alt?: string; competicio?: boolean; onObjectiu?: (p: Punt | null) => void; extra?: ReactNode }) {
+export function Mesurador({ pos, centreCamp, jo, perfil, alt, competicio, onObjectiu, extra, campId }: { campId?: string; pos: Posicions; centreCamp: Punt; jo: (Punt & { precisio: number }) | null; perfil: Perfil; alt?: string; competicio?: boolean; onObjectiu?: (p: Punt | null) => void; extra?: ReactNode }) {
   const [punts, setPunts] = useState<Punt[]>([]);
   const [ambLay, setAmbLay] = useState(false);
   const [palId, setPalId] = useState('');
@@ -36,7 +36,7 @@ export function Mesurador({ pos, centreCamp, jo, perfil, alt, competicio, onObje
   return (
     <>
       <Suspense fallback={<Carregant text={tr`Carregant l'ortofoto…`} />}>
-        <MapaForat posicions={pos} centreCamp={centreCamp} jo={jo} mesures={punts} etiquetes={etiquetes} ellipse={contorn} alt={alt}
+        <MapaForat campId={campId} posicions={pos} centreCamp={centreCamp} jo={jo} mesures={punts} etiquetes={etiquetes} ellipse={contorn} alt={alt}
           onToc={(p) => canvia(punts.length >= 2 ? [punts[0]!, p] : [...punts, p])} onMou={(i, p) => canvia(punts.map((q, k) => (k === i ? p : q)))} />
       </Suspense>
       {extra}

@@ -1,20 +1,23 @@
+import type { Vector3 } from 'three';
 import { useEffect, useRef, useState } from 'react';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { Perfil, Posicions } from '../tipus';
 import { dist } from '../lib/format';
 import { distancia } from '../lib/geo';
 import { carregaArbres, type Contorn, type Relleu } from '../lib/relleu';
+import { justet } from '../lib/retrats';
 import { tr } from '../lib/i18n';
-import { creaForat, type EscenaForat } from './escenaForat';
+import { creaForat, type EscenaForat, type Pla } from '../paisatge/forat';
 import { liniaJoc, Llegenda } from './Relleu';
 import { Icona } from './Icona';
 import { Estat } from './components';
 
-const SEGONS = (m: number) => Math.min(16, 7 + m / 55);
-/** Forat en 3D: es gira i s'amplia amb el dit, i es pot sobrevolar. */
-export default function Forat3D({ campId, relleu, contorns, pos, par, perfil, titol, alt = 'min(56dvh, 460px)', vola = false }: { campId: string; relleu: Relleu; contorns: Contorn[]; pos: Posicions; par: number; perfil: Perfil; titol: string; alt?: string; vola?: boolean }) {
-  const caixa = useRef<HTMLDivElement>(null), esc = useRef<EscenaForat | null>(null), ctl = useRef<OrbitControls | null>(null);
-  const [estat, setEstat] = useState<'carregant' | 'llest' | 'error'>('carregant');
+const SEGONS = (m: number) => Math.min(18, 8 + m / 50);
+const quiet = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Forat en 3D: quatre punts de vista, es gira i s'amplia amb el dit, i es pot sobrevolar. */
+export default function Forat3D({ campId, relleu, contorns, pos, par, perfil, titol, alt = 'min(64dvh, 540px)', vola = false }: { campId: string; relleu: Relleu; contorns: Contorn[]; pos: Posicions; par: number; perfil: Perfil; titol: string; alt?: string; vola?: boolean }) {
+  const caixa = useRef<HTMLDivElement>(null), esc = useRef<EscenaForat | null>(null), ctl = useRef<OrbitControls | null>(null), mou = useRef(0);
+  const [estat, setEstat] = useState<'carregant' | 'llest' | 'error'>('carregant'), [pla, setPla] = useState<Pla | null>('aeria');
   const [volant, setVolant] = useState(false), [x2, setX2] = useState(false), [pend, setPend] = useState(false), [on, setOn] = useState(0);
   const linia = liniaJoc(pos, contorns, par);
   useEffect(() => {
@@ -24,40 +27,54 @@ export default function Forat3D({ campId, relleu, contorns, pos, par, perfil, ti
     void carregaArbres(campId).then((arbres) => {
       if (mort) return;
       try {
-        const e = creaForat(cv, { relleu, contorns, arbres, pos, linia }, () => esc.current && !mort && esc.current.dibuixa());
-        esc.current = e; const k = new OrbitControls(e.cam, cv); ctl.current = k; k.maxPolarAngle = 1.48; k.minDistance = 25; k.maxDistance = 900; k.enablePan = true; k.target.copy(e.vista());
+        const e = creaForat(cv, { relleu, contorns, arbres, pos, linia }, () => esc.current && !mort && esc.current.dibuixa(), { lleuger: justet() });
+        esc.current = e; const k = new OrbitControls(e.cam, cv); ctl.current = k; k.maxPolarAngle = 1.5; k.minDistance = 8; k.maxDistance = 1100; k.enablePan = true; k.zoomToCursor = true;
         obs = new ResizeObserver(() => { e.mida(c.clientWidth, c.clientHeight); e.dibuixa(); }); obs.observe(c);
-        e.mida(c.clientWidth, c.clientHeight); k.update(); k.addEventListener('change', () => e.dibuixa()); e.dibuixa(); setEstat('llest'); if (vola) setVolant(true);
+        e.mida(c.clientWidth, c.clientHeight); k.target.copy(e.posaCam(e.vista('aeria'))); k.update();
+        k.addEventListener('start', () => { cancelAnimationFrame(mou.current); setPla(null); });
+        // La càmera no travessa mai el terreny
+        k.addEventListener('change', () => { e.cam.position.y = Math.max(e.cam.position.y, e.altCam(e.cam.position) + 1.6); e.dibuixa(); }); e.dibuixa(); setEstat('llest'); if (vola) setVolant(true);
+        void e.llest.then(() => !mort && e.dibuixa());
       } catch { setEstat('error'); }
     });
-    return () => { mort = true; obs?.disconnect(); ctl.current?.dispose(); esc.current?.llenca(); esc.current = null; };
+    return () => { mort = true; cancelAnimationFrame(mou.current); obs?.disconnect(); ctl.current?.dispose(); esc.current?.llenca(); esc.current = null; };
     // L'escena es crea un cop per forat
     // eslint-disable-next-line
   }, []);
   useEffect(() => { const e = esc.current; if (e && estat === 'llest') { e.exagera(x2 ? 2.5 : 1); e.ambPendents(pend); e.dibuixa(); } }, [x2, pend, estat]);
+  /** De la vista d'ara a una altra sense salts: la càmera hi va volant */
+  const vesA = (que: Pla) => {
+    const e = esc.current, k = ctl.current; if (!e || !k) return; setVolant(false); setPla(que); cancelAnimationFrame(mou.current);
+    const f = e.vista(que); if (quiet()) { k.target.copy(e.posaCam(f)); k.update(); return; }
+    const a = e.cam.position.clone(), b = k.target.clone(), t0 = performance.now(), D = 1100, puja = Math.min(60, a.distanceTo(f.ull) * 0.12), m = b.clone() as Vector3;
+    const pas = (t: number) => { const u = Math.min(1, (t - t0) / D), s = u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; e.cam.position.lerpVectors(a, f.ull, s); e.cam.position.y = Math.max(e.cam.position.y + Math.sin(s * Math.PI) * puja, e.altCam(e.cam.position) + 1.6); e.cam.lookAt(m.lerpVectors(b, f.mira, s)); e.temps.value = t / 1000; e.dibuixa(); if (u < 1) mou.current = requestAnimationFrame(pas); else { k.target.copy(f.mira); k.update(); caixa.current?.setAttribute('data-vista', que); } };
+    mou.current = requestAnimationFrame(pas);
+  };
   useEffect(() => {
     const e = esc.current, k = ctl.current; if (!volant || !e || !k) return;
-    k.enabled = false; caixa.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); let id = 0; const t0 = performance.now(), D = SEGONS(e.llarg) * 1000;
-    const pas = (t: number) => { const u = Math.min(1, (t - t0) / D); setOn(Math.round(e.vola(u) / 5) * 5); e.dibuixa(); if (u < 1) id = requestAnimationFrame(pas); else { setVolant(false); caixa.current?.setAttribute('data-vol', 'fet'); } };
+    setPla(null); k.enabled = false; caixa.current?.scrollIntoView({ block: 'center', behavior: quiet() ? 'auto' : 'smooth' }); let id = 0; const t0 = performance.now(), D = SEGONS(e.llarg) * 1000;
+    const pas = (t: number) => { const u = Math.min(1, (t - t0) / D); setOn(Math.round(e.vola(u) / 5) * 5); e.temps.value = t / 1000; e.dibuixa(); if (u < 1) id = requestAnimationFrame(pas); else { setVolant(false); caixa.current?.setAttribute('data-vol', 'fet'); } };
     id = requestAnimationFrame(pas);
-    return () => { cancelAnimationFrame(id); k.enabled = true; const f = pos.centre!; k.target.copy(e.cam.position).add(e.cam.getWorldDirection(k.target.clone()).multiplyScalar(40)); void f; k.update(); };
+    return () => { cancelAnimationFrame(id); k.enabled = true; k.target.copy(e.cam.position).add(e.cam.getWorldDirection(k.target.clone()).multiplyScalar(40)); k.update(); };
   }, [volant]);
   const d = pos.tee && pos.centre ? distancia(pos.tee, pos.centre) : 0;
   const prop = volant ? pos.obstacles.map((o) => ({ o, m: distancia(pos.tee!, o) })).filter((x) => x.m > on && x.m < on + 60).sort((a, b) => a.m - b.m)[0] : undefined;
   if (estat === 'error') return <Estat icona="cub" titol={tr`Vista 3D no disponible`} text={tr`Aquest telèfon no la pot dibuixar ara mateix. El perfil i les distàncies continuen funcionant.`} />;
+  const VISTES: [Pla, string][] = [['zenital', tr`Zenital`], ['aeria', tr`Aèria`], ['tee', tr`Tee`], ['green', tr`Green`]];
   return (
     <>
-      <div className="tres-d" style={{ height: alt }} ref={caixa}>
+      <div className={`tres-d ${estat === 'llest' ? 'llest' : ''}`} style={{ height: alt }} ref={caixa}>
         <canvas aria-label={tr`Vista 3D del forat. Gira amb un dit i amplia amb dos`} role="img" />
-        {volant && <div className="retol">{titol}<small>{tr`Al green en queden ${dist(Math.max(0, d - on), perfil.unitat)}`}{prop && ` · ${prop.o.tipus === 'aigua' ? tr`Aigua a ${dist(prop.m, perfil.unitat)} del tee` : tr`Búnquer a ${dist(prop.m, perfil.unitat)} del tee`}`}</small></div>}
-        <div className="peu3d"><button className="rodo ample" disabled={estat !== 'llest'} onClick={() => setVolant(!volant)}><Icona nom={volant ? 'x' : 'reprodueix'} mida={18} />{volant ? tr`Atura` : tr`Sobrevola'l`}</button><span className="credit"><a href="https://www.icgc.cat" target="_blank" rel="noreferrer">ICGC</a>, CC BY 4.0 · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a></span></div>
+        <div className="retol">{titol}<small>{volant ? <>{tr`Al green en queden ${dist(Math.max(0, d - on), perfil.unitat)}`}{prop && ` · ${prop.o.tipus === 'aigua' ? tr`Aigua a ${dist(prop.m, perfil.unitat)} del tee` : tr`Búnquer a ${dist(prop.m, perfil.unitat)} del tee`}`}</> : dist(d, perfil.unitat)}</small></div>
+        <button className="rodo ample vola" disabled={estat !== 'llest'} onClick={() => setVolant(!volant)}><Icona nom={volant ? 'x' : 'reprodueix'} mida={18} />{volant ? tr`Atura` : tr`Sobrevola'l`}</button>
+        <div className="peu3d"><div className="vistes3d" role="group" aria-label={tr`Punt de vista`}>{VISTES.map(([v, t]) => <button key={v} disabled={estat !== 'llest'} aria-pressed={pla === v} onClick={() => vesA(v)}>{t}</button>)}</div><span className="credit"><a href="https://www.icgc.cat" target="_blank" rel="noreferrer">ICGC</a>, CC BY 4.0 · © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a></span></div>
       </div>
       <div className="botons" style={{ margin: '10px 0' }}>
         <button className="boto petit suau" aria-pressed={x2} onClick={() => setX2(!x2)}>{x2 ? tr`Relleu real` : tr`Exagera el relleu`}</button>
         <button className="boto petit suau" aria-pressed={pend} onClick={() => setPend(!pend)}>{pend ? tr`Amaga els pendents` : tr`Pendents en color`}</button>
       </div>
       {pend && <Llegenda />}
-      <p className="nota" style={{ margin: '4px 4px 16px' }}>{tr`Terreny i arbres mesurats des de l'avió entre 2021 i 2023. Els arbres són una aproximació.`}</p>
+      <p className="nota" style={{ margin: '4px 4px 16px' }}>{tr`Terreny i arbres mesurats des de l'avió entre 2021 i 2023. L'espècie dels arbres i la textura de la gespa són una recreació.`}</p>
     </>
   );
 }

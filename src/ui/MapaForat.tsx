@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from 'react';
 import type { Posicions, Punt } from '../tipus';
 import { distancia, rumb } from '../lib/geo';
 import { Carregant, Estat } from './components';
-import { carregaGL, estil, localMapa } from './mapes';
+import { ControlsMapa } from './ControlsMapa';
+import { canviaCapa, carregaGL, contornsGeo, estil, localMapa, type Capa } from './mapes';
+import { carregaContorns } from '../lib/relleu';
 import { tr } from '../lib/i18n';
 
 export type CopDibuix = { inici: Punt; final: Punt; nom: string; text: string };
@@ -13,14 +15,15 @@ type Props = {
   /** Punts de mesura, arrossegables. Es toquen sobre el mapa */
   mesures?: Punt[]; onToc?: (p: Punt) => void; onMou?: (i: number, p: Punt) => void;
   etiquetes?: { punt: Punt; text: string }[]; ellipse?: Punt[] | null;
-  cops?: CopDibuix[]; animacio?: number; alt?: string;
+  cops?: CopDibuix[]; animacio?: number; alt?: string; /** Per pintar greens, carrers i búnquers */ campId?: string;
 };
 const VERD = '#d7f56c';
 const linia = (c: Punt[]) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'LineString' as const, coordinates: c.map((q) => [q.lng, q.lat]) } });
 const col = (features: unknown[]) => ({ type: 'FeatureCollection', features }) as Parameters<GeoJSONSource['setData']>[0];
 
 /** Forat sobre l'ortofoto, amb el tee a baix. En mode edició, la creu del centre marca la posició. */
-export default function MapaForat({ posicions: p, centreCamp, jo, editable = false, onCentre, mesures, onToc, onMou, etiquetes, ellipse, cops, animacio, alt }: Props) {
+export default function MapaForat({ posicions: p, centreCamp, jo, editable = false, onCentre, mesures, onToc, onMou, etiquetes, ellipse, cops, animacio, alt, campId }: Props) {
+  const [capa, setCapa] = useState<Capa>('satellit'), [tresD, set3D] = useState(false);
   const caixa = useRef<HTMLDivElement>(null);
   const mapa = useRef<{ m: MapaGL; gl: Awaited<ReturnType<typeof carregaGL>> } | null>(null);
   const [estat, setEstat] = useState<'carregant' | 'llest' | 'error'>('carregant');
@@ -34,7 +37,7 @@ export default function MapaForat({ posicions: p, centreCamp, jo, editable = fal
       if (mort || !caixa.current) return;
       const c = p.centre ?? jo ?? cops?.[0]?.inici ?? centreCamp;
       const des = p.tee ?? cops?.[0]?.inici, fins = p.centre ?? cops?.at(-1)?.final;
-      m = new gl.Map({ container: caixa.current, style: estil('orto'), center: [c.lng, c.lat], zoom: p.centre ? 17 : 16, minZoom: 12, maxZoom: 20, bearing: des && fins ? rumb(des, fins) : 0, pitchWithRotate: false, touchPitch: false, locale: localMapa(), attributionControl: { compact: true } });
+      m = new gl.Map({ container: caixa.current, style: estil('satellit'), center: [c.lng, c.lat], zoom: p.centre ? 17 : 16, minZoom: 12, maxZoom: 20, bearing: des && fins ? rumb(des, fins) : 0, maxPitch: 75, locale: localMapa(), attributionControl: { compact: true } });
       const tots = [des, fins, ...(cops ?? []).flatMap((x) => [x.inici, x.final])].filter((q): q is Punt => !!q);
       if (des && fins && tots.length > 1) m.fitBounds([[Math.min(...tots.map((q) => q.lng)), Math.min(...tots.map((q) => q.lat))], [Math.max(...tots.map((q) => q.lng)), Math.max(...tots.map((q) => q.lat))]], { padding: 46, bearing: rumb(des, fins), animate: false, maxZoom: 19 });
       m.on('load', () => {
@@ -46,6 +49,7 @@ export default function MapaForat({ posicions: p, centreCamp, jo, editable = fal
         s('cops'); m!.addLayer({ id: 'cops-ombra', type: 'line', source: 'cops', layout: { 'line-cap': 'round' }, paint: { 'line-color': '#000', 'line-width': 7, 'line-opacity': 0.45 } });
         m!.addLayer({ id: 'cops', type: 'line', source: 'cops', layout: { 'line-cap': 'round' }, paint: { 'line-color': VERD, 'line-width': 4 } });
         mapa.current = { m: m!, gl };
+        if (campId) void carregaContorns(campId).then((c) => { if (!mort) void (m!.getSource('forats') as GeoJSONSource | undefined)?.setData(contornsGeo(c)); });
         setEstat('llest');
       });
       const avisa = () => { const q = m!.getCenter(); cb.current?.({ lat: q.lat, lng: q.lng }); };
@@ -134,6 +138,7 @@ export default function MapaForat({ posicions: p, centreCamp, jo, editable = fal
       <div ref={caixa} className="mapa" />
       {estat === 'carregant' && <Carregant text={tr`Carregant l'ortofoto…`} />}
       {estat === 'error' && <Estat icona="mapa" titol={tr`Sense mapa`} text={tr`La targeta i les distàncies continuen funcionant.`} />}
+      {estat === 'llest' && !editable && <ControlsMapa capa={capa} onCapa={(c) => { setCapa(c); canviaCapa(mapa.current!.m, c); }} tresD={tresD} on3D={(v) => { set3D(v); const { m } = mapa.current!; m.setTerrain(v ? { source: 'dem', exaggeration: 1 } : null); m.easeTo({ pitch: v ? 58 : 0, duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 700 }); }} />}
       {estat === 'llest' && editable && (
         <svg width="54" height="54" viewBox="0 0 54 54" style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', pointerEvents: 'none', zIndex: 2 }} aria-hidden="true">
           <path d="M27 2v18M27 34v18M2 27h18M34 27h18" stroke="#000" strokeWidth="5" opacity=".5" /><path d="M27 2v18M27 34v18M2 27h18M34 27h18" stroke="#fff" strokeWidth="2.5" />

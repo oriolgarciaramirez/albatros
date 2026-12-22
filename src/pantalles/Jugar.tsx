@@ -193,8 +193,10 @@ function Detalls({ camp, perfil, rondes, targeta }: { camp: Camp; perfil: Perfil
       </Grup>
       <ResumPrevi camp={camp} inici={inici} hores={jugats.length === 9 ? 2 : 4} rondes={rondes} posaPrevisio={setPrevisio} previsio={previsio} />
       <Grup peu={tr`Amaga la recomanació de pal, els consells i el vent. Consulta sempre les regles locals de la prova.`}><FilaInterruptor icona="trofeu" titol={tr`Mode competició`} valor={competicio} onCanvi={setCompeticio} /></Grup>
-      {error && <Avis to="mal">{error}</Avis>}
-      <button className="boto" onClick={comenca}><Icona nom="bandera" mida={20} />{tr`Començar ronda`}</button>
+      <div className="peu-fix">
+        {error && <Avis to="mal">{error}</Avis>}
+        <button className="boto dos-ratlles" onClick={comenca}><Icona nom="bandera" mida={20} /><span>{tr`Començar ronda`}<small>{[td(tee.nom), plural(jugats.length, tr`forat`, tr`forats`), nomModalitat(mod), tr`hàndicap ${handicapEnter(hj)}`].join(' · ')}</small></span></button>
+      </div>
     </>
   );
 }

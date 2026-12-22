@@ -12,12 +12,12 @@ import { tr } from '../lib/i18n';
 import { codiTemps, obtePrevisio, type Previsio } from '../lib/meteo';
 import { historialCamp } from '../lib/partida';
 import { diferencialRonda, totals } from '../lib/ronda';
-import { useRetrat } from '../lib/retrats';
 import { sessio } from '../lib/sessio';
 import { ves } from '../lib/encaminador';
 import { Avis, Carregant, Estat, Fila, Foto, Grup, Pantalla } from '../ui/components';
 import { Icona } from '../ui/Icona';
 import { usePartides } from '../ui/Partida';
+import { Dreceres, Portada } from '../ui/Portada';
 
 export const rondesAcabades = () => bd.rondes.where('estat').equals('acabada').toArray().then((r) => r.sort((a, b) => b.data.localeCompare(a.data)));
 export function estimacio(rs: Ronda[]) {
@@ -35,22 +35,12 @@ export function Inici({ perfil }: { perfil: Perfil }) {
   const rondes = useLiveQuery(rondesAcabades);
   const enCurs = usePartides()?.[0];
   const preferits = useLiveQuery(() => bd.preferits.toArray());
-  const { camps } = useCamps(), golfista = useRetrat('inici', perfil);
+  const { camps } = useCamps();
   const est = rondes ? estimacio(rondes) : null;
   const ub = ultimaUbicacio();
   const pref = camps && preferits ? camps.filter((c) => preferits.some((p) => p.campId === c.id)).sort((a, b) => (ub ? distancia(ub, a) - distancia(ub, b) : a.nom.localeCompare(b.nom))) : null;
   const TARGETES: Record<TargetaInici, () => React.ReactNode> = {
-    jugar: () => (
-      <section className="heroi amb-golfista" key="jugar">
-        <svg className="traç" viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <path d="M0 190C70 160 120 178 180 170S300 130 360 150V240H0z" fill="#14643a" /><path d="M0 214c80-22 170-6 230-14s90-22 130-16v56H0z" fill="#1d8049" />
-        </svg>
-        <button className="golfista" onClick={() => ves('/golfista')} aria-label={tr`El meu golfista`}>{golfista && <img src={golfista} alt="" />}</button>
-        <h2>{enCurs ? enCurs.copia.campNom : tr`Preparat per sortir?`}</h2>
-        <p>{enCurs ? tr`Ets al forat ${enCurs.foratActual}. Tot el que has apuntat està desat.` : tr`Tria camp i tee, i apunta cada par amb un sol toc.`}</p>
-        <button className="boto" onClick={() => ves(enCurs ? `/ronda/${enCurs.id}/joc` : '/jugar')}><Icona nom="bandera" mida={20} />{enCurs ? tr`Continuar ronda` : tr`Començar ronda`}</button>
-      </section>
-    ),
+    jugar: () => null,
     preferits: () => (
       <section className="grup" key="preferits"><h2>{tr`Camps preferits`}</h2>
         {!pref ? <div className="carta"><Carregant /></div> : pref.length ? (
@@ -80,7 +70,8 @@ export function Inici({ perfil }: { perfil: Perfil }) {
     ),
   };
   return (
-    <Pantalla titol={perfil.nom ? tr`Hola, ${perfil.nom}` : tr`Inici`} accions={<button className="rodo sencer" onClick={() => ves('/ajustos')} aria-label={tr`Ajustos i perfil`}>{perfil.foto ? <Foto foto={perfil.foto} nom={perfil.nom} /> : <Icona nom="ajustos" />}</button>}>
+    <Pantalla titol={perfil.nom ? tr`Hola, ${perfil.nom}` : tr`Inici`} portada={perfil.inici.includes('jugar') ? (h) => <Portada perfil={perfil} enCurs={enCurs} pref={pref} camps={camps} rondes={rondes ?? []} titol={h} /> : undefined} accions={<button className="rodo sencer" onClick={() => ves('/ajustos')} aria-label={tr`Ajustos i perfil`}>{perfil.foto ? <Foto foto={perfil.foto} nom={perfil.nom} /> : <Icona nom="ajustos" />}</button>}>
+      <Dreceres rondes={rondes?.length ?? 0} />
       <OfereixCompte teRondes={(rondes?.length ?? 0) > 0} />
       {!sessio && perfil.rondesDesDeCopia >= 5 && (
         <Avis icona="baixa"><b>{tr`Fes una còpia de seguretat.`}</b> {tr`Has acabat ${perfil.rondesDesDeCopia} rondes des de l'última.`} <a href="#/ajustos" onClick={(e) => { e.preventDefault(); ves('/ajustos'); }}>{tr`Obre Ajustos`}</a></Avis>

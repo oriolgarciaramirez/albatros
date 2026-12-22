@@ -3,35 +3,37 @@ import type { Map as MapaGL, Marker } from 'maplibre-gl';
 import { useEffect, useRef, useState } from 'react';
 import type { Fila as FilaCamp } from '../lib/camps';
 import type { Punt } from '../tipus';
+import { ves } from '../lib/encaminador';
 import { euros, km } from '../lib/format';
-import { Carregant, Estat, Fila } from './components';
-import { Icona } from './Icona';
-import { carregaGL, estil, localMapa, mostraCapa, type Capa } from './mapes';
+import { urlComArribarHi } from '../lib/geo';
 import { tr } from '../lib/i18n';
+import { Carregant, Estat } from './components';
+import { ControlsMapa } from './ControlsMapa';
+import { Icona } from './Icona';
+import { canviaCapa, carregaGL, estil, localMapa, posa3D, posaGolf, vigilaForats, type Capa } from './mapes';
 
-const RADI = 42;
+const RADI = 44, BANDERA = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 20V4l9 3.6L8 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const quiet = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; jo: Punt | null; onUbica: () => void }) {
   const caixa = useRef<HTMLDivElement>(null);
   const mapa = useRef<{ m: MapaGL; gl: Awaited<ReturnType<typeof carregaGL>> } | null>(null);
   const [estat, setEstat] = useState<'carregant' | 'llest' | 'error'>('carregant');
-  const [capa, setCapa] = useState<Capa>('topografic');
+  const [capa, setCapa] = useState<Capa>('mapa'), [tresD, set3D] = useState(false);
   const [triat, setTriat] = useState<string | null>(null);
 
   useEffect(() => {
     let mort = false, m: MapaGL | undefined;
     carregaGL().then((gl) => {
       if (mort || !caixa.current) return;
-      m = new gl.Map({ container: caixa.current, style: estil('topografic'), bounds: [[0.2, 40.55], [3.3, 42.75]], fitBoundsOptions: { padding: 14 }, minZoom: 5.5, maxZoom: 19, maxBounds: [[-1.4, 39.8], [4.9, 43.6]], dragRotate: false, pitchWithRotate: false, touchPitch: false, locale: localMapa(), attributionControl: { compact: false } });
-      m.touchZoomRotate.disableRotation();
+      m = new gl.Map({ container: caixa.current, style: estil('mapa'), bounds: [[0.2, 40.55], [3.3, 42.75]], fitBoundsOptions: { padding: 14 }, minZoom: 5.5, maxZoom: 19, maxPitch: 72, maxBounds: [[-1.4, 39.8], [4.9, 43.6]], locale: localMapa(), attributionControl: { compact: true } });
       m.on('click', () => setTriat(null));
-      m.on('load', () => { if (!mort) { mapa.current = { m: m!, gl }; setEstat('llest'); } });
+      m.on('load', () => { if (mort) return; mapa.current = { m: m!, gl }; setEstat('llest'); });
     }).catch(() => !mort && setEstat('error'));
     return () => { mort = true; mapa.current = null; m?.remove(); };
   }, []);
+  useEffect(() => { if (estat !== 'llest' || !mapa.current) return; const { m } = mapa.current, l = files.map((f) => f.camp); void posaGolf(m, l); const v = vigilaForats(m, l); return v.atura; }, [files, estat]);
 
-  useEffect(() => { if (estat === 'llest' && mapa.current) mostraCapa(mapa.current.m, capa); }, [capa, estat]);
-
-  // Agrupació per distància en píxels: amb menys de cent camps no cal cap servei de tipografies per als comptadors
+  // Agrupació per distància en píxels: amb menys de cent camps no cal cap servei extern per als comptadors
   useEffect(() => {
     if (estat !== 'llest' || !mapa.current) return;
     const { m, gl } = mapa.current;
@@ -39,31 +41,28 @@ export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; j
     const pinta = () => {
       marques.forEach((x) => x.remove());
       marques = [];
-      const grups: { x: number; y: number; fs: FilaCamp[] }[] = [];
-      const z = m.getZoom();
+      const grups: { x: number; y: number; fs: FilaCamp[] }[] = [], z = m.getZoom();
       for (const f of files) {
         const p = m.project([f.camp.lng, f.camp.lat]);
-        const g = z < 13 ? grups.find((q) => Math.hypot(q.x - p.x, q.y - p.y) < RADI) : undefined;
+        const g = z < 13 && f.camp.id !== triat ? grups.find((q) => Math.hypot(q.x - p.x, q.y - p.y) < RADI && q.fs[0]!.camp.id !== triat) : undefined;
         if (g) g.fs.push(f); else grups.push({ x: p.x, y: p.y, fs: [f] });
       }
       for (const g of grups) {
-        const un = g.fs.length === 1 ? g.fs[0]! : null;
-        const el = document.createElement('button');
+        const un = g.fs.length === 1 ? g.fs[0]! : null, el = document.createElement('button'), s = document.createElement('span');
         el.type = 'button';
-        el.className = `marca ${un ? (un.camp.tipus === 'golf' ? '' : 'pp') : 'grup-m'} ${un && un.camp.estat !== 'obert' ? 'no' : ''} ${un && un.camp.id === triat ? 'triada' : ''}`;
-        const s = document.createElement('span');
-        s.textContent = un ? (un.camp.tipus === 'golf' ? 'G' : 'P') : String(g.fs.length);
+        el.className = `marca ${un ? 'agulla' : 'grup-m'} ${un && un.camp.tipus !== 'golf' ? 'pp' : ''} ${un && un.camp.estat !== 'obert' ? 'no' : ''} ${un && un.camp.id === triat ? 'triada' : ''}`;
+        if (un) s.innerHTML = BANDERA; else { s.textContent = String(g.fs.length); s.style.setProperty('--golf', `${(g.fs.filter((f) => f.camp.tipus === 'golf').length / g.fs.length) * 100}%`); }
         el.append(s);
-        el.setAttribute('aria-label', un ? un.camp.nom : `${g.fs.length} camps. Amplia`);
+        el.setAttribute('aria-label', un ? un.camp.nom : tr`${g.fs.length} camps. Amplia`);
         const lng = g.fs.reduce((a, f) => a + f.camp.lng, 0) / g.fs.length, lat = g.fs.reduce((a, f) => a + f.camp.lat, 0) / g.fs.length;
         el.addEventListener('click', (e) => {
           e.stopPropagation();
-          if (un) { setTriat(un.camp.id); return; }
+          if (un) { setTriat(un.camp.id); m.easeTo({ center: [un.camp.lng, un.camp.lat], offset: [0, -50], duration: quiet() ? 0 : 500 }); return; }
           const b = new gl.LngLatBounds();
           g.fs.forEach((f) => b.extend([f.camp.lng, f.camp.lat]));
           m.fitBounds(b, { padding: 70, maxZoom: 14 });
         });
-        marques.push(new gl.Marker({ element: el }).setLngLat([lng, lat]).addTo(m));
+        marques.push(new gl.Marker({ element: el, anchor: un ? 'bottom' : 'center' }).setLngLat([lng, lat]).addTo(m));
       }
     };
     pinta();
@@ -73,27 +72,30 @@ export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; j
 
   useEffect(() => {
     if (estat !== 'llest' || !mapa.current || !jo) return;
-    const { m, gl } = mapa.current;
-    const el = document.createElement('div');
+    const { m, gl } = mapa.current, el = document.createElement('div');
     el.className = 'jo';
     const k = new gl.Marker({ element: el }).setLngLat([jo.lng, jo.lat]).addTo(m);
     m.easeTo({ center: [jo.lng, jo.lat], zoom: Math.max(m.getZoom(), 9) });
     return () => { k.remove(); };
   }, [jo, estat]);
 
-  const f = files.find((x) => x.camp.id === triat);
+  const f = files.find((x) => x.camp.id === triat), M = () => mapa.current?.m;
+  /** Vol fins al camp, amb el terreny aixecat */
+  const vola = (c: FilaCamp['camp']) => { const m = M(); if (!m) return; set3D(true); m.setTerrain({ source: 'dem', exaggeration: 1.25 }); if (capa === 'mapa') { setCapa('satellit'); canviaCapa(m, 'satellit'); } m.flyTo({ center: [c.lng, c.lat], zoom: 15.2, pitch: 62, bearing: -20, duration: quiet() ? 0 : 3200, essential: false, padding: { bottom: 90 } }); };
   return (
     <div className="mapa-caixa gran">
-      <div ref={caixa} className="mapa" />
+      <div ref={caixa} className="mapa" data-capa={capa} />
       {estat === 'carregant' && <Carregant text={tr`Carregant el mapa…`} />}
       {estat === 'error' && <Estat icona="mapa" titol={tr`No s'ha pogut obrir el mapa`} text={tr`La llista funciona igualment, també sense connexió.`} />}
       {estat === 'llest' && (
-        <div className="mapa-botons">
-          <button type="button" className="rodo" onClick={() => setCapa(capa === 'orto' ? 'topografic' : 'orto')} aria-pressed={capa === 'orto'} aria-label={tr`Ortofoto`}><Icona nom="capes" /></button>
-          <button type="button" className="rodo" onClick={onUbica} aria-label={tr`La meva ubicació`}><Icona nom="mira" /></button>
-        </div>
+        <ControlsMapa capa={capa} onCapa={(c) => { setCapa(c); canviaCapa(M()!, c); }} tresD={tresD} on3D={(v) => { set3D(v); posa3D(M()!, v); }}>
+          <button type="button" onClick={onUbica} aria-label={tr`La meva ubicació`}><Icona nom="mira" /></button>
+        </ControlsMapa>
       )}
-      {f && <div className="fitxa-mapa"><Fila a={`/camps/${f.camp.id}`} titol={f.camp.nom} detall={[f.camp.municipi, f.metres !== null && km(f.metres), f.preu !== null && `des de ${euros(f.preu)}`].filter(Boolean).join(' · ')} /></div>}
+      {f && <div className="fitxa-mapa" key={f.camp.id}>
+        <button className="cos" onClick={() => ves(`/camps/${f.camp.id}`)}><span><b>{f.camp.nom}</b><small>{[f.camp.municipi, f.metres !== null && km(f.metres), f.preu !== null && tr`des de ${euros(f.preu)}`].filter(Boolean).join(' · ')}</small></span><Icona nom="cap" mida={18} /></button>
+        <div className="botons"><button className="boto petit suau" onClick={() => vola(f.camp)}><Icona nom="muntanya" mida={18} />{tr`Vola-hi`}</button><a className="boto petit suau" href={urlComArribarHi(f.camp)} target="_blank" rel="noreferrer"><Icona nom="ruta" mida={18} />{tr`Arribar-hi`}</a></div>
+      </div>}
     </div>
   );
 }

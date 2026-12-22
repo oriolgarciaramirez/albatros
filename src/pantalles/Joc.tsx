@@ -108,7 +108,13 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
   const rebuts = copsRebuts(jo.handicapJoc, f.index, fs.length);
   const pos: Posicions = f.forat.posicions ?? BUIDES;
   const vesForat = (k: number) => { const g = fs[k]; if (g) { desa({ ...actual.current, foratActual: g.numero }, true); scrollTo(0, 0); } };
-  const apunta = (jid: string, c: Partial<ResultatForat>) => { desa(ambResultat(actual.current, jid, f.numero, c)); vibraSiPot(); };
+  const avanca = perfil.avancaSol ?? perfil.detall === 'rapid', relleu = useRef(0);
+  useEffect(() => () => clearTimeout(relleu.current), []);
+  const apunta = (jid: string, c: Partial<ResultatForat>) => {
+    const abans = troba(actual.current, jid, f.numero), nova = ambResultat(actual.current, jid, f.numero, c); desa(nova); vibraSiPot(); clearTimeout(relleu.current);
+    // Només quan el toc acaba el forat: corregir-lo després no fa saltar res
+    if (avanca && inicial.estat !== 'acabada' && i < fs.length - 1 && !jugat(abans) && nova.jugadors.every((j) => jugat(troba(nova, j.id, f.numero)))) relleu.current = window.setTimeout(() => vesForat(i + 1), 1100);
+  };
 
   // Lliscar per canviar de forat
   const toc = useRef<{ x: number; y: number } | null>(null);
@@ -184,7 +190,7 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
   const nomBoto = (c: number) => NOM_RESULTAT(c - f.par, c);
   const chips = [f.par - 2, f.par - 1, f.par, f.par + 1, f.par + 2].filter((c) => c >= 1);
   return (
-    <main className="joc" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+    <main className="joc" onPointerDown={() => clearTimeout(relleu.current)} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <h1 className="nomes-lector">{tr`Forat ${f.numero}, par ${f.par}`}. {r.copia.campNom}</h1>
       <div className="joc-cap">
         <button className="rodo" onClick={surt} aria-label={corregint ? tr`Torna a la ronda. Els canvis ja estan desats` : tr`Surt a l'inici. La ronda queda desada`}><Icona nom="enrere" /></button>
@@ -265,7 +271,7 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
       {full === 'opcions' && (
         <Full titol={tr`Opcions`} tanca={() => setFull(null)}>
           {!corregint && <AccionsPartida r={r} dins acaba={() => setFull('final')} tanca={() => setFull(null)} />}
-          <Grup titol={tr`Què s'apunta a cada forat`}><div className="fila"><span className="fila-cos"><Segment etiqueta={tr`Què s'apunta a cada forat`} opcions={[{ v: 'rapid', t: tr`Ràpid` }, { v: 'normal', t: tr`Normal` }, { v: 'detallat', t: tr`Detallat` }]} valor={perfil.detall} onCanvi={(detall) => void canviaPerfil({ detall })} /></span></div></Grup>
+          <Grup titol={tr`Què s'apunta a cada forat`}><div className="fila"><span className="fila-cos"><Segment etiqueta={tr`Què s'apunta a cada forat`} opcions={[{ v: 'rapid', t: tr`Ràpid` }, { v: 'normal', t: tr`Normal` }, { v: 'detallat', t: tr`Detallat` }]} valor={perfil.detall} onCanvi={(detall) => void canviaPerfil({ detall })} /></span></div><FilaInterruptor titol={tr`Passa sol al forat següent`} detall={tr`Quan tothom té resultat. Toca la pantalla per quedar-t'hi`} valor={avanca} onCanvi={(avancaSol) => void canviaPerfil({ avancaSol })} /></Grup>
           <Grup peu={llum === 'no_disponible' ? tr`Aquest navegador no permet mantenir la pantalla encesa.` : llum === 'actiu' ? tr`La pantalla es manté encesa mentre jugues.` : tr`El telèfon es bloquejarà com sempre.`}>
             <FilaInterruptor icona="sol" titol={tr`Pantalla encesa`} valor={perfil.pantallaEncesa} onCanvi={(v) => void canviaPerfil({ pantallaEncesa: v })} />
             <FilaInterruptor icona="mira" titol={tr`GPS`} detall={tr`Només funciona amb l'app oberta`} valor={gpsActiu} onCanvi={() => void activaGps()} />

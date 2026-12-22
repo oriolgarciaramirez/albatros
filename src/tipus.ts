@@ -195,6 +195,8 @@ export type Perfil = {
   accent: Accent;
   /** Targetes d'Inici en l'ordre triat. Les que no hi surten estan amagades */
   inici: TargetaInici[];
+  /** Passa sol al forat següent quan tothom té resultat. Sense triar: només en mode ràpid */
+  avancaSol?: boolean;
   /** Blocs d'Estadístiques amagats */
   statsAmagades: string[];
   detall: 'rapid' | 'normal' | 'detallat';
