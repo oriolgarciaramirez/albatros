@@ -1,7 +1,9 @@
-import { bd } from './bd';
+import { bd, oblidaPendent } from './bd';
 
 /** Taules que entren a la còpia. La meteorologia és memòria cau i no s'exporta. */
-export const TAULES = ['perfil', 'pals', 'material', 'rondes', 'campsManuals', 'preferits', 'posicions', 'preus'] as const;
+export const TAULES = ['perfil', 'pals', 'material', 'rondes', 'campsManuals', 'preferits', 'posicions', 'preus', 'targetes'] as const;
+/** Apartats afegits després de la primera versió: una còpia antiga no els porta i continua sent bona. */
+const NOUS: readonly string[] = ['targetes'];
 type Taula = (typeof TAULES)[number];
 export type Copia = { app: 'albatros'; versio: 1; creada: string; dades: Record<Taula, any[]> };
 
@@ -13,7 +15,7 @@ export async function exporta(): Promise<Copia> {
   return { app: 'albatros', versio: 1, creada: new Date().toISOString(), dades };
 }
 
-const CLAU: Record<Taula, string> = { perfil: 'id', pals: 'id', material: 'id', rondes: 'id', campsManuals: 'id', preferits: 'campId', posicions: 'clau', preus: 'id' };
+const CLAU: Record<Taula, string> = { perfil: 'id', pals: 'id', material: 'id', rondes: 'id', campsManuals: 'id', preferits: 'campId', posicions: 'clau', preus: 'id', targetes: 'campId' };
 const obj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const num = (x: unknown) => typeof x === 'number' && Number.isFinite(x);
 const numONull = (x: unknown) => x === null || num(x);
@@ -26,6 +28,7 @@ export function validaCopia(text: string): Copia {
   if (j.versio !== 1) throw new Error("La còpia és d'una versió més nova. Actualitza l'app i torna-ho a provar.");
   if (!obj(j.dades)) throw new Error('La còpia no conté dades.');
   for (const t of TAULES) {
+    if (NOUS.includes(t) && j.dades[t] === undefined) j.dades[t] = [];
     const files = j.dades[t];
     if (!Array.isArray(files)) throw new Error(`La còpia està incompleta: falta l'apartat «${t}».`);
     const vistes = new Set<string>();
@@ -52,15 +55,20 @@ export function validaCopia(text: string): Copia {
   d.campsManuals.forEach((c, i) => {
     if (!(num(c.lat) && num(c.lng) && typeof c.nom === 'string' && Array.isArray(c.recorreguts))) throw new Error(`El camp propi ${i + 1} de la còpia està malmès.`);
   });
+  d.targetes.forEach((c, i) => {
+    if (!(Array.isArray(c.pars) && (c.pars.length === 9 || c.pars.length === 18) && c.pars.every(num) && Array.isArray(c.hcps) && c.hcps.length === c.pars.length && c.hcps.every(numONull))) throw new Error(`La targeta pròpia ${i + 1} de la còpia està malmesa.`);
+  });
   return j as Copia;
 }
 
 /** Substitueix totes les dades en una sola transacció: o entra tot, o no canvia res. */
 export async function importa(c: Copia) {
+  oblidaPendent();
   await bd.transaction('rw', TAULES.map((t) => bd.table(t)), async () => {
     for (const t of TAULES) { await bd.table(t).clear(); await bd.table(t).bulkAdd(c.dades[t]); }
   });
 }
 export async function esborraTot() {
+  oblidaPendent();
   await bd.transaction('rw', bd.tables, async () => { for (const t of bd.tables) await t.clear(); });
 }

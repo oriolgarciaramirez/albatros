@@ -94,6 +94,15 @@ export function resum(rs: Ronda[]): Resum {
   };
 }
 
+export type PuntEvolucio = { id: string; data: string; camp: string; valor: number; forats: number };
+/** Resultat respecte al par de cada ronda, portat a 18 forats perquè les de 9 es puguin comparar. Calen 9 forats amb cops. */
+export function evolucio(rs: Ronda[], maxim = 20): PuntEvolucio[] {
+  return [...rs].sort((a, b) => a.data.localeCompare(b.data)).flatMap((r) => {
+    const s = resum([r]).respecte18;
+    return s.valor === null || s.mostra < 9 ? [] : [{ id: r.id, data: r.data, camp: r.copia.campNom, valor: s.valor, forats: s.mostra }];
+  }).slice(-maxim);
+}
+
 export type EstadisticaPal = { cops: number; mitjana: number | null; dispersio: number | null; min: number | null; max: number | null };
 /** Distàncies mesurades amb GPS. La mitjana només surt a partir de 5 cops. */
 export function estadisticaPal(rs: Ronda[], palId: string): EstadisticaPal {

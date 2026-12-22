@@ -59,5 +59,6 @@
   "preus": false,
   "horaris": false,
   "posicions": false
- }
+ },
+ "puntCoordenades": "centre"
 }

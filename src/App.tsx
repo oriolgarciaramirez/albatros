@@ -7,6 +7,7 @@ import { nouId } from './lib/format';
 import { usePerfil } from './lib/ganxos';
 import { Avis, Carregant, Estat, Pantalla, ProveidorAvisos } from './ui/components';
 import { Icona, type NomIcona } from './ui/Icona';
+import { Xarxa } from './ui/Xarxa';
 import { Ajustos, Fonts } from './pantalles/Ajustos';
 import { Bossa } from './pantalles/Bossa';
 import { CampNou } from './pantalles/CampNou';
@@ -81,7 +82,7 @@ export function App() {
   const activa = PARE[arrel(ruta)] ?? arrel(ruta);
   return (
     <ProveidorAvisos>
-      <div key={ruta.split('?')[0]}>{cos()}</div>
+      <div key={ruta.split('?')[0]}><Xarxa clau={ruta}>{cos()}</Xarxa></div>
       {!jugant && (
         <nav className="pestanyes" aria-label="Seccions">
           {PESTANYES.map((p) => <a key={p.r} href={'#' + p.r} aria-current={activa === p.r ? 'page' : undefined} onClick={(e) => { e.preventDefault(); if (ruta === p.r) scrollTo({ top: 0, behavior: 'smooth' }); else ves(p.r); }}><Icona nom={p.i} mida={25} /><span>{p.t}</span></a>)}

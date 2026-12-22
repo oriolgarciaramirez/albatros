@@ -1452,5 +1452,6 @@
   "preus": true,
   "horaris": true,
   "posicions": true
- }
+ },
+ "puntCoordenades": "club"
 }

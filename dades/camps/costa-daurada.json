@@ -20,7 +20,7 @@
    "forats": 18,
    "dia": "laborable",
    "temporada": null,
-   "importEur": 63,
+   "importEur": 66,
    "nota": null,
    "font": "https://golfcostadaurada.com/tarifas-golf/",
    "verificat": "2026-12-22",
@@ -32,7 +32,7 @@
    "forats": 18,
    "dia": "laborable",
    "temporada": null,
-   "importEur": 73,
+   "importEur": 76,
    "nota": null,
    "font": "https://golfcostadaurada.com/tarifas-golf/",
    "verificat": "2026-12-22",
@@ -56,8 +56,8 @@
    "forats": 18,
    "dia": "tots",
    "temporada": null,
-   "importEur": 65,
-   "nota": "Dimarts, dimecres, divendres, dissabte i diumenge",
+   "importEur": 68,
+   "nota": "Dimarts, dimecres, divendres, dissabte i diumenge. El web indica «12.30h/14h»",
    "font": "https://golfcostadaurada.com/tarifas-golf/",
    "verificat": "2026-12-22",
    "id": "costa-daurada-3"
@@ -68,7 +68,7 @@
    "forats": 18,
    "dia": "laborable",
    "temporada": null,
-   "importEur": 58,
+   "importEur": 60,
    "nota": null,
    "font": "https://golfcostadaurada.com/tarifas-golf/",
    "verificat": "2026-12-22",
@@ -569,5 +569,6 @@
   "preus": true,
   "horaris": false,
   "posicions": true
- }
+ },
+ "puntCoordenades": "club"
 }

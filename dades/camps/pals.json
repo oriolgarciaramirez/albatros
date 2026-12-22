@@ -11,9 +11,190 @@
  "telefon": "972 667 739",
  "correu": "info@golfdepals.com",
  "web": "https://golfdepals.com",
- "enllacReserva": null,
+ "enllacReserva": "https://open.teeone.golf/es/platjadepals",
  "horaris": null,
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Preus 2026",
+   "importEur": 116,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes.html",
+   "verificat": "2026-12-22",
+   "id": "pals-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Preus 2026",
+   "importEur": 69,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes.html",
+   "verificat": "2026-12-22",
+   "id": "pals-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat català",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Preus 2026",
+   "importEur": 89,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes.html",
+   "verificat": "2026-12-22",
+   "id": "pals-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Federat català",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Preus 2026",
+   "importEur": 57,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes.html",
+   "verificat": "2026-12-22",
+   "id": "pals-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Preus 2026",
+   "importEur": 62,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes.html",
+   "verificat": "2026-12-22",
+   "id": "pals-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Preus 2026",
+   "importEur": 46.5,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes.html",
+   "verificat": "2026-12-22",
+   "id": "pals-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 49,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes/lloguer-material-golf.html",
+   "verificat": "2026-12-22",
+   "id": "pals-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 34,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes/lloguer-material-golf.html",
+   "verificat": "2026-12-22",
+   "id": "pals-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 30,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes/lloguer-material-golf.html",
+   "verificat": "2026-12-22",
+   "id": "pals-8"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 22,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes/lloguer-material-golf.html",
+   "verificat": "2026-12-22",
+   "id": "pals-9"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 17,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes/lloguer-material-golf.html",
+   "verificat": "2026-12-22",
+   "id": "pals-10"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 12,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes/lloguer-material-golf.html",
+   "verificat": "2026-12-22",
+   "id": "pals-11"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 7,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes/lloguer-material-golf.html",
+   "verificat": "2026-12-22",
+   "id": "pals-12"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Bossa de pals",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 42,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes/lloguer-material-golf.html",
+   "verificat": "2026-12-22",
+   "id": "pals-13"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Bossa de pals",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 32,
+   "nota": null,
+   "font": "https://golfdepals.com/ca/tarifes/lloguer-material-golf.html",
+   "verificat": "2026-12-22",
+   "id": "pals-14"
+  }
+ ],
  "serveis": [
   "Pitching green",
   "Putting green",
@@ -64,6 +245,8 @@
  },
  "verificat": "2026-12-22",
  "fonts": [
+  "https://golfdepals.com/ca/tarifes.html",
+  "https://golfdepals.com/ca/tarifes/lloguer-material-golf.html",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/golf-playa-de-pals",
   "https://www.catgolf.com/ca/camps/pals-golf-de"
@@ -837,8 +1020,9 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
+  "preus": true,
   "horaris": false,
   "posicions": false
- }
+ },
+ "puntCoordenades": "club"
 }

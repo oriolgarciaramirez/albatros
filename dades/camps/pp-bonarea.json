@@ -12,8 +12,37 @@
  "correu": "clubesportiu@bonarea.com",
  "web": "https://www.bonarea-sport.com",
  "enllacReserva": null,
- "horaris": null,
- "preus": [],
+ "horaris": {
+  "text": "De dilluns a diumenge de 8:00 a 22:00. El 24 i el 31 de desembre tanca a les 17:00. Tancat el 25 de desembre.",
+  "font": "https://www.bonarea-sport.com/ca/public/Prices",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, amb esmorzar o dinar",
+   "forats": null,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 15,
+   "nota": "Cal reserva prèvia",
+   "font": "https://www.bonarea-sport.com/ca/public/Prices",
+   "verificat": "2026-12-22",
+   "id": "pp-bonarea-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, amb esmorzar o dinar",
+   "forats": null,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 20,
+   "nota": "Cap de setmana. Cal reserva prèvia",
+   "font": "https://www.bonarea-sport.com/ca/public/Prices",
+   "verificat": "2026-12-22",
+   "id": "pp-bonarea-1"
+  }
+ ],
  "serveis": [],
  "fotos": [],
  "reglesLocals": null,
@@ -45,6 +74,7 @@
  "verificat": "2026-12-22",
  "fonts": [
   "https://nominatim.openstreetmap.org/",
+  "https://www.bonarea-sport.com/ca/public/Prices",
   "https://www.openstreetmap.org/way/231355342",
   "https://www.pitch.cat/camps/index.php#193"
  ],
@@ -52,8 +82,9 @@
  "completesa": {
   "contacte": true,
   "tecnica": false,
-  "preus": false,
-  "horaris": false,
+  "preus": true,
+  "horaris": true,
   "posicions": false
- }
+ },
+ "puntCoordenades": "centre"
 }

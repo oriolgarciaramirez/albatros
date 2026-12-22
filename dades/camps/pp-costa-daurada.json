@@ -56,7 +56,7 @@
    "forats": null,
    "dia": "tots",
    "temporada": null,
-   "importEur": 15,
+   "importEur": 16,
    "nota": null,
    "font": "https://golfcostadaurada.com/tarifas-pitch-putt/",
    "verificat": "2026-12-22",
@@ -128,5 +128,6 @@
   "preus": true,
   "horaris": false,
   "posicions": false
- }
+ },
+ "puntCoordenades": "club"
 }

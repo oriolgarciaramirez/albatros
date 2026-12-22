@@ -11,9 +11,178 @@
  "telefon": "938 444 886",
  "correu": "hola@larocagolf.com",
  "web": "https://larocagolf.com",
- "enllacReserva": null,
+ "enllacReserva": "https://open.teeone.golf/es/roca",
  "horaris": null,
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Tarifes des de l'1/1/2026",
+   "importEur": 74,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Tarifes des de l'1/1/2026",
+   "importEur": 94,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "laborable",
+   "temporada": "Tarifes des de l'1/1/2026",
+   "importEur": 48,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee",
+   "forats": 9,
+   "dia": "festiu",
+   "temporada": "Tarifes des de l'1/1/2026",
+   "importEur": 59,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Twilight",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Tarifes des de l'1/1/2026",
+   "importEur": 59,
+   "nota": "El club comunica a partir de quina hora s'aplica",
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior federat",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Tarifes des de l'1/1/2026",
+   "importEur": 59,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-5"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Sènior federat",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Tarifes des de l'1/1/2026",
+   "importEur": 71,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-6"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Menors de 22 anys",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": "Tarifes des de l'1/1/2026",
+   "importEur": 48,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-7"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Menors de 22 anys",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": "Tarifes des de l'1/1/2026",
+   "importEur": 59,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-8"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 46,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-9"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Moto",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 25,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-10"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 16,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-11"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 5,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-12"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Joc de pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 40,
+   "nota": null,
+   "font": "https://larocagolf.com/servicios-y-tarifas/",
+   "verificat": "2026-12-22",
+   "id": "la-roca-13"
+  }
+ ],
  "serveis": [
   "Pitching green",
   "Putting green",
@@ -61,6 +230,7 @@
  },
  "verificat": "2026-12-22",
  "fonts": [
+  "https://larocagolf.com/servicios-y-tarifas/",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/la-roca-golf",
   "https://www.catgolf.com/ca/camps/la-roca-golf",
@@ -1426,8 +1596,9 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
+  "preus": true,
   "horaris": false,
   "posicions": true
- }
+ },
+ "puntCoordenades": "club"
 }

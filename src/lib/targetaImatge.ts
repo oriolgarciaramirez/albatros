@@ -1,7 +1,7 @@
 import type { Ronda } from '../tipus';
 import { data, handicapEnter, respectePar } from './format';
 import { copsRebuts, puntsStableford } from './handicap';
-import { foratsDeRonda, jugat, totals, troba } from './ronda';
+import { foratsDeRonda, indexForat, jugat, totals, troba } from './ronda';
 
 /** Dibuixa la targeta en un PNG de 1080 px d'ample, sense dependències. */
 export async function imatgeTargeta(r: Ronda): Promise<Blob> {
@@ -37,7 +37,7 @@ export async function imatgeTargeta(r: Ronda): Promise<Blob> {
   voltes.forEach((l, k) => {
     for (const f of l) {
       t(String(f.numero), M + 40, y, 30, 700, '#111713', 'center'); t(String(f.par), 220, y, 28, 400, '#525c55', 'center');
-      t(String(r.copia.tee.handicapPerForat?.[f.numero - 1] ?? f.forat.handicap ?? '–'), 330, y, 28, 400, '#525c55', 'center');
+      t(String(indexForat(f.forat, r.copia.tee) ?? '–'), 330, y, 28, 400, '#525c55', 'center');
       r.jugadors.forEach((j, i) => {
         const q = troba(r, j.id, f.numero), cx = col(i);
         const d = q?.aixecada ? 2 : q?.cops == null ? 0 : Math.max(-2, Math.min(2, q.cops - f.par));

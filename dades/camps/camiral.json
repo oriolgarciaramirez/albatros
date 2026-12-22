@@ -11,7 +11,7 @@
  "telefon": "972 472 577",
  "correu": "reservations@camiral.com",
  "web": "https://camiral.com/ca/",
- "enllacReserva": null,
+ "enllacReserva": "https://golf.camiral.com/camiral/consumer/book?area=1&lang=ca",
  "horaris": null,
  "preus": [],
  "serveis": [
@@ -2242,5 +2242,6 @@
   "preus": false,
   "horaris": false,
   "posicions": true
- }
+ },
+ "puntCoordenades": "club"
 }

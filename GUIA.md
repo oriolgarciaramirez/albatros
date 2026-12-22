@@ -21,10 +21,12 @@ Obre-la un cop amb connexió abans d'anar al camp. A partir d'aquí funciona sen
 1. Prem **Jugar** i tria camp i tee.
 2. Mira l'hàndicap de joc proposat. Si no és el que toca, canvia'l amb els botons.
 3. Prem **Començar ronda**.
-4. A cada forat, prem el número gran si has fet el par. Si no, prem el teu resultat. Per a xifres més altes, **Altres cops**. Si no has acabat el forat, **Bola aixecada**.
+4. A cada forat, prem el número gran si has fet el par. Si no, prem el teu resultat. Per a xifres més altes, **Altres cops**. Si no has acabat el forat, **Bola aixecada**. Per treure un resultat, **Altres cops** i **Esborra el resultat**.
 5. Passa al forat següent amb la fletxa o lliscant el dit cap a l'esquerra.
 6. Si t'equivoques, prem la fletxa de desfer o torna al forat.
 7. Al 18, prem **Acaba**, revisa la targeta i confirma.
+
+Si el camp no té targeta, copia els pars de la del club. Només ho has de fer la primera vegada. Si hi poses també l'hàndicap de cada forat, l'app reparteix bé els cops.
 
 Tot es desa a l'instant. Si tanques l'app o et quedes sense bateria, en tornar trobaràs **Continuar ronda** a l'inici.
 
@@ -37,6 +39,8 @@ Tot es desa a l'instant. Si tanques l'app o et quedes sense bateria, en tornar t
 Només funciona amb l'app oberta i la pantalla encesa, i gasta bateria. Si surt l'avís de precisió, espera uns segons a cel obert.
 
 Per mesurar un cop, prem **Mesura cop** on tens la bola, camina fins on ha anat, prem **Final** i tria el pal. Amb 5 cops d'un mateix pal, l'app ja et dona la teva mitjana.
+
+Per saber la distància fins a un punt qualsevol, per exemple on vols deixar la bola, prem **Mapa** i toca'l. Veuràs els metres fins allà i els que quedaran fins al green.
 
 Molts camps encara no tenen els greens situats. Pots marcar-los tu al mapa del forat, amb **Corregeix**. Queden desats per a la propera vegada.
 

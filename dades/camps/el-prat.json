@@ -11,7 +11,7 @@
  "telefon": "937 281 000",
  "correu": "recepcion@rcgep.com",
  "web": "https://realclubdegolfelprat.com",
- "enllacReserva": null,
+ "enllacReserva": "https://open.teeone.golf/es/prat/disponibilidad",
  "horaris": null,
  "preus": [],
  "serveis": [
@@ -2268,5 +2268,6 @@
   "preus": false,
   "horaris": false,
   "posicions": false
- }
+ },
+ "puntCoordenades": "club"
 }

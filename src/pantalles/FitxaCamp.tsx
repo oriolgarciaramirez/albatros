@@ -11,6 +11,7 @@ import { Avis, Carregant, Estat, Fila, FilaText, FilaTria, Full, Grup, Pantalla,
 import { Icona } from '../ui/Icona';
 import { Ortofoto } from '../ui/Ortofoto';
 import { FilaRonda, rondesAcabades } from './Inici';
+import { FullTargeta, recorregutPropi } from './Jugar';
 import { MeteoCamp } from './Meteo';
 
 const domini = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return u; } };
@@ -33,7 +34,10 @@ function Fitxa({ camp: c, perfil }: { camp: Camp; perfil: Perfil }) {
   const { pregunta, torrada } = useAvisos();
   const [recId, setRecId] = useState(c.recorreguts[0]?.id ?? '');
   const recs = useMemo(() => c.recorreguts.map((r) => aplicaCorreccions(r, corr)), [c, corr]);
-  const rec = recs.find((r) => r.id === recId) ?? recs[0];
+  const targeta = useLiveQuery(async () => (await bd.targetes.get(c.id)) ?? null, [c.id]) ?? null;
+  const [edita, setEdita] = useState(false);
+  const propia = useMemo(() => (c.recorreguts.length || !targeta ? undefined : aplicaCorreccions(recorregutPropi(c.id, c.tipus, targeta.pars, targeta.hcps), corr)), [c, targeta, corr]);
+  const rec = recs.find((r) => r.id === recId) ?? recs[0] ?? propia;
   const vell = !c.manual && mesosDes(c.verificat) >= 6;
   return (
     <Pantalla titol={c.nom} enrereA="/camps" subtitol={`${c.municipi}${c.provincia ? `, ${c.provincia}` : ''}`}
@@ -54,6 +58,7 @@ function Fitxa({ camp: c, perfil }: { camp: Camp; perfil: Perfil }) {
         {c.web && <a href={c.web} target="_blank" rel="noreferrer"><Icona nom="web" />Web</a>}
         {c.enllacReserva && <a href={c.enllacReserva} target="_blank" rel="noreferrer"><Icona nom="calendari" />Reserva</a>}
       </div>
+      {c.puntCoordenades === 'centre' && <p className="nota" style={{ margin: '0 4px 14px' }}>Com arribar-hi porta al centre del camp: no tenim situada l'entrada. {c.adreca ? `Adreça: ${c.adreca}.` : 'Comprova la ruta abans de sortir.'}</p>}
       {c.estat !== 'tancat' && <button className="boto" style={{ marginBottom: 24 }} onClick={() => ves(`/jugar?camp=${encodeURIComponent(c.id)}`)}><Icona nom="bandera" mida={20} />Jugar aquí</button>}
 
       <MeteoCamp camp={c} recorregut={rec} perfil={perfil} />
@@ -64,7 +69,9 @@ function Fitxa({ camp: c, perfil }: { camp: Camp; perfil: Perfil }) {
       <section className="grup">
         <h2>Dades tècniques</h2>
         {recs.length > 1 && <div className="carta" style={{ marginBottom: 10 }}><FilaTria titol="Recorregut" valor={rec!.id} onCanvi={setRecId} opcions={recs.map((r) => ({ v: r.id, t: r.nom }))} /></div>}
-        {rec ? <Tecnica r={rec} perfil={perfil} /> : <div className="carta farcit">Par, longituds i valoració: {ND.toLowerCase()}. Pots jugar-hi igualment: en començar la ronda podràs escriure el par de cada forat.</div>}
+        {rec ? <Tecnica r={rec} perfil={perfil} /> : <div className="carta farcit">Par, longituds i valoració: {ND.toLowerCase()}. Pots jugar-hi igualment si copies la targeta del club.</div>}
+        {!c.recorreguts.length && <div className="carta" style={{ marginTop: 10 }}><Fila icona="llapis" titol={propia ? 'Edita la teva targeta' : 'Escriu la targeta'} detall={propia ? `Desada el ${data(targeta!.quan)}, només al telèfon` : 'Par i hàndicap de cada forat. Es queda al telèfon'} onClick={() => setEdita(true)} /></div>}
+        {edita && <FullTargeta camp={c} targeta={targeta} tanca={() => setEdita(false)} />}
         <div className="carta" style={{ marginTop: 10 }}>
           <Fila titol="Gespa" valor={c.gespa ?? ND} /><Fila titol="Greens" valor={c.greens ?? ND} />
           {c.reglesLocals ? <Fila titol="Regles locals" href={c.reglesLocals.url} valor="Al web del club" cap /> : <Fila titol="Regles locals" valor={ND} />}
@@ -119,14 +126,16 @@ function Preus({ camp: c }: { camp: Camp }) {
   );
 }
 function NouPreu({ campId, tanca }: { campId: string; tanca: () => void }) {
+  const [tipus, setTipus] = useState<'greenfee' | 'altres'>('greenfee');
   const [concepte, setC] = useState('Green fee 18 forats');
   const [i, setI] = useState('');
   const v = llegeixNombre(i);
   const be = v !== null && !Number.isNaN(v) && v >= 0 && v < 2000 && concepte.trim();
   return (
     <Full titol="Apunta un preu" tanca={tanca}>
-      <Grup><FilaText titol="Concepte" valor={concepte} onCanvi={setC} /><FilaText titol="Import en euros" valor={i} onCanvi={setI} mode="decimal" lloc="0,00" error={i && !be ? 'Escriu un import vàlid.' : null} /></Grup>
-      <button className="boto" disabled={!be} onClick={async () => { await bd.preus.add({ id: nouId(), campId, concepte: concepte.trim(), importEur: v!, quan: avuiISO() }); tanca(); }}>Desa el preu</button>
+      <Segment bloc etiqueta="Tipus de preu" opcions={[{ v: 'greenfee', t: 'Green fee' }, { v: 'altres', t: 'Lloguer o altres' }]} valor={tipus} onCanvi={(t) => { setTipus(t); setC(t === 'greenfee' ? 'Green fee 18 forats' : ''); }} />
+      <Grup peu={tipus === 'greenfee' ? 'És el preu que es farà servir per filtrar i ordenar els camps.' : undefined}><FilaText titol="Concepte" valor={concepte} onCanvi={setC} /><FilaText titol="Import en euros" valor={i} onCanvi={setI} mode="decimal" lloc="0,00" error={i && !be ? 'Escriu un import vàlid.' : null} /></Grup>
+      <button className="boto" disabled={!be} onClick={async () => { await bd.preus.add({ id: nouId(), campId, tipus, concepte: concepte.trim(), importEur: v!, quan: avuiISO() }); tanca(); }}>Desa el preu</button>
     </Full>
   );
 }
@@ -158,7 +167,7 @@ function Tecnica({ r, perfil }: { r: Recorregut; perfil: Perfil }) {
       </details>
       <p className="nota" style={{ margin: '8px 4px 0' }}>
         {r.dobleVolta && 'Camp de 9 forats: la segona volta repeteix els mateixos. '}
-        {r.tees.every((t) => t.courseRating === null) && "Sense course rating ni slope publicats: no s'hi pot estimar el hàndicap. "}
+        {r.tees.every((t) => t.courseRating === null) && "Sense course rating ni slope publicats: no s'hi pot estimar l'hàndicap. "}
         {cartografiats ? `Distàncies al green per GPS en ${cartografiats} de ${r.forats.length} forats. ` : 'Cap green cartografiat: el pots marcar tu durant la ronda. '}
         {r.font && <Font p={r} />}
       </p>

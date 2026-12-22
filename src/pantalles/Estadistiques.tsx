@@ -2,10 +2,11 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { useState } from 'react';
 import type { Perfil, TipusCamp } from '../tipus';
 import { bd } from '../lib/bd';
-import { consells, estadisticaPal, filtraRondes, MIN_COPS_MITJANA, MIN_RONDES_CONSELLS, resum, type Filtre, type Indicador } from '../lib/estadistiques';
+import { consells, estadisticaPal, evolucio, filtraRondes, MIN_COPS_MITJANA, MIN_RONDES_CONSELLS, resum, type Filtre, type Indicador } from '../lib/estadistiques';
 import { dist, nombre, plural } from '../lib/format';
 import { ves } from '../lib/encaminador';
 import { Carregant, Estat, Fila, FilaTria, Grup, Pantalla, Segment } from '../ui/components';
+import { Evolucio } from '../ui/Evolucio';
 import { rondesAcabades } from './Inici';
 
 const mostra = (i: Indicador) => (i.unitat === 'rondes' ? plural(i.mostra, 'ronda', 'rondes') : plural(i.mostra, 'forat', 'forats'));
@@ -44,6 +45,7 @@ export function Estadistiques({ perfil }: { perfil: Perfil }) {
               <Dada nom="Respecte al par" i={s.respecte18} f={sig} nota="Cada 18 forats" />
               <Dada nom="Punts Stableford" i={s.punts18} f={(x) => nombre(x, 1)} nota="Cada 18 forats" />
             </div></section>
+          <Evolucio punts={evolucio(rs)} />
           <Grup titol="Distribució" farcit peu={`Sobre ${plural(tot, 'forat', 'forats')}. Les boles aixecades compten com a doble o pitjor.`}>
             <div className="barres">{s.distribucio.map((d, i) => <div className="barra" key={d.nom}><span>{d.nom}</span><i className={i < 2 ? '' : i === 2 ? 'neutre' : 'sobre'} style={{ width: `${(d.n / max) * 100}%` }} /><span>{d.n} · {nombre(tot ? (d.n / tot) * 100 : 0)} %</span></div>)}</div>
           </Grup>
@@ -57,6 +59,8 @@ export function Estadistiques({ perfil }: { perfil: Perfil }) {
               <Dada nom="Scrambling" i={s.scrambling} f={pc} nota={s.scrambling.valor === null ? undefined : 'Par o millor sense GIR'} />
               <Dada nom="Putts per ronda" i={s.puttsRonda} f={(x) => nombre(x, 1)} nota={s.puttsRonda.valor === null ? 'Calen 18 forats amb putts' : undefined} />
               <Dada nom="Putts per GIR" i={s.puttsGir} f={(x) => nombre(x, 2)} />
+              <Dada nom="Tres putts" i={s.tresPutts} f={pc} nota={s.tresPutts.valor === null ? undefined : 'Tres o més'} />
+              <Dada nom="Par des del búnquer" i={s.bunkerSalvat} f={pc} />
               <Dada nom="Penalitats" i={s.penalitats} f={(x) => nombre(x, 1)} nota="Cada 18 forats" />
             </div></section>
           {!perfil.competicio && <Grup titol="Consells" peu="Regles fixes sobre les teves dades. No hi intervé cap servei extern.">

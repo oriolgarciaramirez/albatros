@@ -6,8 +6,8 @@
  "municipi": "Torre-serona",
  "provincia": "Lleida",
  "adreca": "Camí dels Fondos, 80-81, 25131 Torre-serona",
- "lat": 41.670452,
- "lng": 0.643569,
+ "lat": 41.672076,
+ "lng": 0.641811,
  "telefon": "666 002 433",
  "correu": "recepcio@pitchandputtlleida.com",
  "web": "http://www.pitchandputtlleida.com",
@@ -26,7 +26,7 @@
  ],
  "procedencia": {
   "coordenades": {
-   "font": "https://www.openstreetmap.org/way/1024910497",
+   "font": "https://www.openstreetmap.org/way/1435302138",
    "verificat": "2026-12-22"
   },
   "municipi": {
@@ -46,6 +46,7 @@
  "fonts": [
   "https://nominatim.openstreetmap.org/",
   "https://www.openstreetmap.org/way/1024910497",
+  "https://www.openstreetmap.org/way/1435302138",
   "https://www.pitch.cat/camps/index.php#166"
  ],
  "recorreguts": [
@@ -838,5 +839,6 @@
   "preus": false,
   "horaris": false,
   "posicions": true
- }
+ },
+ "puntCoordenades": "club"
 }

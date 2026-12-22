@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Camp, CorreccioPosicions, CorreccioPreu, Material, Pal, Perfil, Ronda } from '../tipus';
+import type { Camp, CorreccioPosicions, CorreccioPreu, Material, Pal, Perfil, Ronda, TargetaPropia } from '../tipus';
 import type { Previsio } from './meteo';
 
 export class Bd extends Dexie {
@@ -12,15 +12,17 @@ export class Bd extends Dexie {
   posicions!: EntityTable<CorreccioPosicions, 'clau'>;
   preus!: EntityTable<CorreccioPreu, 'id'>;
   meteo!: EntityTable<Previsio, 'clau'>;
+  targetes!: EntityTable<TargetaPropia, 'campId'>;
 
   constructor(nom = 'albatros') {
     super(nom);
-    // Per canviar l'esquema: afegeix version(3) amb el seu upgrade i no toquis les anteriors.
+    // Per canviar l'esquema: afegeix version(4) amb el seu upgrade i no toquis les anteriors.
     this.version(1).stores({
       perfil: 'id', pals: 'id, ordre', material: 'id, categoria', rondes: 'id, data, estat, campId',
       campsManuals: 'id', preferits: 'campId', posicions: 'clau, recorregutId', preus: 'id, campId',
     });
     this.version(2).stores({ meteo: 'clau' });
+    this.version(3).stores({ targetes: 'campId' });
   }
 }
 export const bd = new Bd();
@@ -63,13 +65,18 @@ export async function desaRonda(r: Ronda) {
   await bd.rondes.put(r);
   if (darrera === r) try { localStorage.removeItem(PENDENT); } catch { /* mode privat */ }
 }
+/** Abans de substituir o esborrar dades: un canvi pendent d'abans no s'ha de barrejar amb les noves. */
+export function oblidaPendent() { darrera = null; try { localStorage.removeItem(PENDENT); } catch { /* mode privat */ } }
 export async function recuperaRonda() {
   try {
     const t = localStorage.getItem(PENDENT);
     if (!t) return;
     const r = JSON.parse(t) as Ronda;
-    // Només si la ronda encara hi és i no s'ha acabat: no ha de ressuscitar res d'esborrat
-    await bd.transaction('rw', bd.rondes, async () => { if ((await bd.rondes.get(r.id))?.estat === 'en_curs') await bd.rondes.put(r); });
+    // Només si la ronda encara hi és: no ha de ressuscitar res d'esborrat. Tampoc ha de reobrir una ronda ja acabada
+    await bd.transaction('rw', bd.rondes, async () => {
+      const ara = await bd.rondes.get(r.id);
+      if (ara && (ara.estat === 'en_curs' || r.estat === 'acabada')) await bd.rondes.put(r);
+    });
     localStorage.removeItem(PENDENT);
   } catch { /* la ronda desada a IndexedDB continua sent bona */ }
 }

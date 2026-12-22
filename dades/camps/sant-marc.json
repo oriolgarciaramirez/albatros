@@ -11,7 +11,7 @@
  "telefon": "689 200 605",
  "correu": "info@golfsantmarc.com",
  "web": "https://golfsantmarc.com/",
- "enllacReserva": null,
+ "enllacReserva": "https://golfsantmarc.golfmanager.com/consumer/ebookings",
  "horaris": null,
  "preus": [],
  "serveis": [
@@ -320,5 +320,6 @@
   "preus": false,
   "horaris": false,
   "posicions": false
- }
+ },
+ "puntCoordenades": "club"
 }

@@ -309,3 +309,12 @@ details[open] > summary .cap { transform: rotate(90deg); }
 
 /* L'animació d'entrada surt 28 px per la dreta: sense això iOS deixaria arrossegar la pàgina de costat */
 #arrel { overflow-x: clip; }
+
+/* Evolució: una sèrie, tinta del text als números i color només a la marca */
+.evolucio { display: block; width: 100%; height: auto; touch-action: pan-y; cursor: pointer; }
+.evolucio text { font-size: 10px; fill: var(--text2); font-variant-numeric: tabular-nums; }
+.evolucio .reixa { stroke: var(--linia); stroke-width: 0.7; }
+.evolucio .mitjana { stroke: var(--text3); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.evolucio .cursor { stroke: var(--text3); stroke-width: 0.8; }
+.evolucio polyline { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.evolucio circle { fill: var(--accent); stroke: var(--carta); stroke-width: 2; }

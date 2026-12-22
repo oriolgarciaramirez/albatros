@@ -81,6 +81,8 @@ export type Camp = {
   verificat: string;
   fonts: string[];
   recorreguts: Recorregut[];
+  /** 'centre': el punt és el mig del camp, no l'entrada. Afecta Com arribar-hi */
+  puntCoordenades?: 'club' | 'centre';
   completesa?: { contacte: boolean; tecnica: boolean; preus: boolean; horaris: boolean; posicions: boolean };
   manual?: boolean;
 };
@@ -170,4 +172,6 @@ export type Perfil = {
   ultimaCopia: string | null;
 };
 export type CorreccioPosicions = { clau: string; recorregutId: string; numero: number; posicions: Partial<Posicions>; quan: string };
-export type CorreccioPreu = { id: string; campId: string; concepte: string; importEur: number; quan: string };
+/** Targeta que l'usuari ha copiat del club, quan no n'hi ha cap de publicada */
+export type TargetaPropia = { campId: string; pars: number[]; hcps: (number | null)[]; quan: string };
+export type CorreccioPreu = { tipus?: 'greenfee' | 'altres'; id: string; campId: string; concepte: string; importEur: number; quan: string };

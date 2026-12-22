@@ -1,22 +1,25 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { lazy, Suspense, useCallback, useEffect, useRef, useState, type TouchEvent } from 'react';
-import type { Cop, Jugador, Perfil, Posicions, Punt, ResultatForat, Ronda } from '../tipus';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type TouchEvent } from 'react';
+import type { Cop, Jugador, Pal, Perfil, Posicions, Punt, ResultatForat, Ronda } from '../tipus';
 import { bd, canviaPerfil, desaRonda } from '../lib/bd';
-import { BUIDES } from '../lib/camps';
+import { aplicaCorreccions, BUIDES } from '../lib/camps';
 import { recomanaPal } from '../lib/estadistiques';
 import { distancia, rumb, ventRelatiu } from '../lib/geo';
 import { dist, converteix, handicapEnter, nombre, nouId, plural, respectePar } from '../lib/format';
 import { textErrorUbicacio, useGps, usePantallaEncesa, type EstatUbicacio } from '../lib/ganxos';
 import { copsRebuts, puntsStableford } from '../lib/handicap';
 import { obtePrevisio, type HoraMeteo } from '../lib/meteo';
-import { ambResultat, foratsDeRonda, gir, jugat, NOM_RESULTAT, totals, troba, type ForatJugat } from '../lib/ronda';
-import { ves } from '../lib/encaminador';
+import { ambResultat, foratsDeRonda, gir, indexForat, jugat, NOM_RESULTAT, totals, troba, type ForatJugat } from '../lib/ronda';
+import { enrere, ves } from '../lib/encaminador';
 import { Avis, Carregant, Estat, Fila, FilaInterruptor, Full, Grup, Pantalla, Score, useAvisos } from '../ui/components';
 import { Icona } from '../ui/Icona';
 import { Targeta } from './Ronda';
 
 const MapaForat = lazy(() => import('../ui/MapaForat'));
 export const PRECISIO_MAX = 15;
+const CAP_PAL: Pal[] = [];
+/** Més enllà d'això, el telèfon no és en aquest forat */
+const LLUNY = 1500;
 type Mesura = { rondaId: string; forat: number; punt: Punt; precisio: number };
 const llegeixMesura = (id: string): Mesura | null => { try { const m = JSON.parse(localStorage.getItem('mesura') ?? 'null'); return m?.rondaId === id ? m : null; } catch { return null; } };
 const desaMesura = (m: Mesura | null) => { try { if (m) localStorage.setItem('mesura', JSON.stringify(m)); else localStorage.removeItem('mesura'); } catch { /* sense espai */ } };
@@ -93,7 +96,8 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
     const abans = await bd.posicions.get(clau);
     await bd.posicions.put({ clau, recorregutId: r.recorregutId, numero: f.numero, posicions: { ...abans?.posicions, ...p }, quan: new Date().toISOString() });
     const a = actual.current;
-    desa({ ...a, copia: { ...a.copia, recorregut: { ...a.copia.recorregut, forats: a.copia.recorregut.forats.map((x) => (x.numero === f.numero ? { ...x, posicions: { ...(x.posicions ?? BUIDES), ...p } } : x)) } } }, true);
+    const nova = { clau, recorregutId: r.recorregutId, numero: f.numero, posicions: p, quan: '' };
+    desa({ ...a, copia: { ...a.copia, recorregut: aplicaCorreccions(a.copia.recorregut, [nova]) } }, true);
     torrada('Posició desada al telèfon');
   };
   const acabaCop = (palId: string | null) => {
@@ -103,7 +107,8 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
     setCopPendent(null); setMesura(null); setFull(null);
     torrada(`Cop desat: ${dist(c.metres, perfil.unitat)}`);
   };
-  const surt = () => ves('/');
+  const corregint = inicial.estat === 'acabada';
+  const surt = () => (corregint ? enrere(`/ronda/${r.id}`) : ves('/'));
 
   const nomBoto = (c: number) => NOM_RESULTAT(c - f.par, c);
   const chips = [f.par - 2, f.par - 1, f.par, f.par + 1, f.par + 2].filter((c) => c >= 1);
@@ -111,8 +116,8 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
     <main className="joc" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
       <h1 className="nomes-lector">Forat {f.numero}, par {f.par}. {r.copia.campNom}</h1>
       <div className="joc-cap">
-        <button className="rodo" onClick={surt} aria-label="Surt a l'inici. La ronda queda desada"><Icona nom="enrere" /></button>
-        <button className="rodo ample" onClick={() => setFull('forats')} aria-label="Mostra tots els forats">Forat {i + 1} de {fs.length} <Icona nom="llista" mida={18} /></button>
+        <button className="rodo" onClick={surt} aria-label={corregint ? 'Torna a la ronda. Els canvis ja estan desats' : "Surt a l'inici. La ronda queda desada"}><Icona nom="enrere" /></button>
+        <button className="rodo ample" onClick={() => setFull('forats')} >Forat {i + 1} de {fs.length} <span className="nomes-lector">. Mostra tots els forats</span><Icona nom="llista" mida={18} /></button>
         <div style={{ display: 'flex', gap: 6 }}>
           <button className="rodo" onClick={desfes} disabled={!nHist} aria-label="Desfés"><Icona nom="desfes" /></button>
           <button className="rodo" onClick={() => setFull('opcions')} aria-label="Opcions de la ronda"><Icona nom="ajustos" /></button>
@@ -124,7 +129,7 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
         <div className="forat-dades">
           <div><span>Par</span><br /><b>{f.par}</b></div>
           <div><span>{perfil.unitat === 'm' ? 'Metres' : 'Iardes'}</span><br /><b>{f.metres ? nombre(Math.round(converteix(f.metres, perfil.unitat))) : '–'}</b></div>
-          <div><span>Hàndicap</span><br /><b>{f.forat.handicap === null ? '–' : (r.copia.tee.handicapPerForat?.[f.numero - 1] ?? f.forat.handicap)}</b></div>
+          <div><span>Hàndicap</span><br /><b>{indexForat(f.forat, r.copia.tee) ?? '–'}</b></div>
           <span className="rebuts">{f.index === null ? "Falta l'hàndicap del forat: no reps cops" : rebuts > 0 ? `Reps ${plural(rebuts, 'cop', 'cops')}` : rebuts < 0 ? `Dones ${plural(-rebuts, 'cop', 'cops')}` : 'No hi reps cops'}</span>
         </div>
       </section>
@@ -141,7 +146,7 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
 
       <section aria-label={`Els teus cops al forat ${f.numero}`}>
         <div className="resultats">
-          {chips.map((c) => <button key={c} className={c === f.par ? 'par' : ''} aria-pressed={res?.cops === c && !res.aixecada} onClick={() => apunta(jo.id, { cops: c, aixecada: false })} aria-label={`${nomBoto(c)}, ${plural(c, 'cop', 'cops')}`}><b>{c}</b>{c === 1 ? 'En un' : nomBoto(c).replace('Doble bogey', 'Doble')}</button>)}
+          {chips.map((c) => <button key={c} className={c === f.par ? 'par' : ''} aria-pressed={res?.cops === c && !res.aixecada} onClick={() => apunta(jo.id, { cops: c, aixecada: false })}><b>{c}</b> {c === 1 ? 'En un' : nomBoto(c).replace('Doble bogey', 'Doble')}</button>)}
         </div>
         <div className="sota-resultats" style={{ gridTemplateColumns: '1fr 1fr' }}>
           <button aria-pressed={!!res && res.cops !== null && !res.aixecada && !chips.includes(res.cops)} onClick={() => setAltresPer(jo.id)}>{res && res.cops !== null && !res.aixecada && !chips.includes(res.cops) ? `${res.cops} cops` : 'Altres cops'}</button>
@@ -159,14 +164,15 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
 
       <div className="joc-peu">
         <button className="seg" disabled={i === 0} onClick={() => vesForat(i - 1)} aria-label="Forat anterior"><Icona nom="enrere" /></button>
-        <button className="totals" onClick={() => setFull('forats')} aria-label={`Total ${t.cops}, ${respectePar(t.respecte)}, ${t.punts} punts. Mostra la targeta`}>
-          <span><span>Total</span><b>{t.cops || '–'}</b></span>
-          <span><span>Al par</span><b>{t.jugats > t.aixecades ? respectePar(t.respecte) : '–'}</b></span>
-          <span><span>Punts</span><b>{t.punts}</b></span>
+        <button className="totals" onClick={() => setFull('forats')}>
+          <span><span>Total</span> <b>{t.cops || '–'}</b></span>
+          <span><span>Al par</span> <b>{t.jugats > t.aixecades ? respectePar(t.respecte) : '–'}</b></span>
+          <span><span>Punts</span> <b>{t.punts}</b></span>
+          <span className="nomes-lector">. Mostra la targeta</span>
         </button>
         {i < fs.length - 1
           ? <button className={`seg ${jugat(res) ? 'fet' : ''}`} onClick={() => vesForat(i + 1)} aria-label="Forat següent"><Icona nom="cap" /></button>
-          : <button className={`seg ample ${jugat(res) ? 'fet' : ''}`} onClick={() => setFull('final')}>Acaba</button>}
+          : <button className={`seg ample ${jugat(res) ? 'fet' : ''}`} onClick={() => (corregint ? surt() : setFull('final'))}>{corregint ? 'Fet' : 'Acaba'}</button>}
       </div>
 
       {altresPer && (
@@ -174,15 +180,16 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
           <div className="graella-forats">
             {Array.from({ length: 18 }, (_, k) => k + 1).map((c) => <button key={c} style={{ fontSize: '1.3rem', fontWeight: 650, color: 'var(--text)' }} aria-label={plural(c, 'cop', 'cops')} onClick={() => { apunta(altresPer, { cops: c, aixecada: false }); setAltresPer(null); }}>{c}</button>)}
           </div>
+          {jugat(troba(r, altresPer, f.numero)) && <button className="boto suau" style={{ marginTop: 16 }} onClick={() => { apunta(altresPer, { cops: null, aixecada: false, putts: null }); setAltresPer(null); torrada(`Forat ${f.numero} sense resultat`); }}>Esborra el resultat</button>}
         </Full>
       )}
       {full === 'forats' && (
         <Full titol="Targeta" tanca={() => setFull(null)} alt>
           <div className="graella-forats" style={{ marginBottom: 20 }}>
-            {fs.map((g, k) => { const x = troba(r, jo.id, g.numero); return <button key={g.numero} className={k === i ? 'actual' : ''} onClick={() => { vesForat(k); setFull(null); }} aria-label={`Ves al forat ${g.numero}`}>{g.numero}<Score cops={x?.cops ?? null} par={g.par} aixecada={x?.aixecada} /></button>; })}
+            {fs.map((g, k) => { const x = troba(r, jo.id, g.numero); return <button key={g.numero} className={k === i ? 'actual' : ''} onClick={() => { vesForat(k); setFull(null); }}><span className="nomes-lector">Forat </span>{g.numero} <Score cops={x?.cops ?? null} par={g.par} aixecada={x?.aixecada} /></button>; })}
           </div>
           <Targeta r={r} />
-          <button className="boto" style={{ marginTop: 18 }} onClick={() => setFull('final')}>Acaba la ronda</button>
+          {!corregint && <button className="boto" style={{ marginTop: 18 }} onClick={() => setFull('final')}>Acaba la ronda</button>}
         </Full>
       )}
       {full === 'opcions' && (
@@ -194,15 +201,15 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
           <Grup peu="Amaga la recomanació de pal, els consells i el vent. Consulta les regles locals de la prova.">
             <FilaInterruptor icona="trofeu" titol="Mode competició" valor={r.competicio} onCanvi={(v) => desa({ ...actual.current, competicio: v }, true)} />
           </Grup>
-          <Grup titol="Notes" farcit><textarea aria-label="Notes de la ronda" defaultValue={r.notes} onBlur={(e) => desa({ ...actual.current, notes: e.target.value }, true)} placeholder="Estat del camp, sensacions…" style={{ width: '100%', minHeight: 90, border: 0, background: 'none', fontSize: 'max(16px,1rem)', outline: 'none' }} /></Grup>
+          <Grup titol="Notes" farcit><textarea aria-label="Notes de la ronda" value={r.notes} onChange={(e) => desa({ ...actual.current, notes: e.target.value }, true)} placeholder="Estat del camp, sensacions…" style={{ width: '100%', minHeight: 90, border: 0, background: 'none', fontSize: 'max(16px,1rem)', outline: 'none' }} /></Grup>
           {r.cops.length > 0 && <CopsMesurats r={r} perfil={perfil} esborra={(cid) => desa({ ...actual.current, cops: actual.current.cops.filter((c) => c.id !== cid) })} />}
-          <button className="boto" onClick={() => setFull('final')}>Acaba la ronda</button>
+          {!corregint && <button className="boto" onClick={() => setFull('final')}>Acaba la ronda</button>}
         </Full>
       )}
       {full === 'mapa' && <FullMapa f={f} pos={pos} gps={gps} centreCamp={r.copia} perfil={perfil} desa={desaPosicions} tanca={() => setFull(null)} />}
       {full === 'pal' && copPendent && <TriaPal metres={distancia(copPendent.inici.punt, copPendent.final)} precisio={Math.max(copPendent.inici.precisio, copPendent.precisio)} perfil={perfil} tria={acabaCop} tanca={() => { setCopPendent(null); setFull(null); }} />}
       {full === 'final' && <Final r={r} jo={jo} tanca={() => setFull(null)} acaba={async () => {
-        const fi = { ...actual.current, estat: 'acabada' as const, acabada: new Date().toISOString() };
+        const fi = { ...actual.current, estat: 'acabada' as const, acabada: actual.current.acabada ?? new Date().toISOString() };
         await bd.transaction('rw', bd.rondes, bd.perfil, async () => {
           await bd.rondes.put(fi);
           const p = await bd.perfil.get('jo');
@@ -216,15 +223,20 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
 }
 
 function Gps({ r, pos, gps, actiu, activa, perfil, mesura, obreMapa, marca, cancella }: { r: Ronda; pos: Posicions; gps: EstatUbicacio; actiu: boolean; activa: () => void; perfil: Perfil; mesura: Mesura | null; obreMapa: () => void; marca: () => void; cancella: () => void }) {
-  const pals = useLiveQuery(() => bd.pals.toArray()) ?? [];
-  const rondes = useLiveQuery(() => bd.rondes.toArray()) ?? [];
+  const pals = useLiveQuery(() => bd.pals.toArray()) ?? CAP_PAL;
+  // Només les acabades: així apuntar un cop no obliga a rellegir tot l'historial
+  const acabades = useLiveQuery(() => bd.rondes.where('estat').equals('acabada').toArray());
   const p = gps.punt;
-  const lluny = p && pos.centre ? distancia(p, pos.centre) > 1500 : false;
+  const [ara, setAra] = useState(Date.now);
+  useEffect(() => { if (!actiu) return; const id = setInterval(() => setAra(Date.now()), 5000); return () => clearInterval(id); }, [actiu]);
+  const antic = p ? Math.round((ara - p.quan) / 1000) : 0;
+  const lluny = p && pos.centre ? distancia(p, pos.centre) > LLUNY : false;
   const des: Punt | null = p && !lluny ? p : pos.tee;
   const dc = des && pos.centre ? distancia(des, pos.centre) : null;
   const u = (x: number | null) => (x === null ? '–' : nombre(Math.round(converteix(x, perfil.unitat))));
   const obs = des && pos.centre ? pos.obstacles.map((o) => ({ ...o, d: distancia(des, o) })).filter((o) => o.d > 8 && distancia(o, pos.centre!) < dc! + 25).sort((a, b) => a.d - b.d) : [];
-  const rec = !r.competicio && dc !== null && dc > 15 ? recomanaPal(dc, pals, rondes) : null;
+  const dcm = dc === null ? null : Math.round(dc);
+  const rec = useMemo(() => (!r.competicio && dcm !== null && dcm > 15 && acabades ? recomanaPal(dcm, pals, [...acabades.filter((x) => x.id !== r.id), r]) : null), [r.competicio, dcm, pals, acabades, r.cops]);
   const vent = useVent(r, !r.competicio);
   const rel = vent && des && pos.centre ? ventRelatiu(vent.direccio, rumb(des, pos.centre)) : null;
   if (!pos.centre && !actiu) return (
@@ -247,7 +259,8 @@ function Gps({ r, pos, gps, actiu, activa, perfil, mesura, obreMapa, marca, canc
       </div>
       {actiu && gps.error && <div style={{ marginTop: 10 }}><Avis>{textErrorUbicacio(gps.error)}</Avis></div>}
       {actiu && p && p.precisio > PRECISIO_MAX && <div style={{ marginTop: 10 }}><Avis>El GPS és poc precís ara mateix (±{nombre(Math.round(p.precisio))} m). Espera uns segons a cel obert abans de fiar-te'n.</Avis></div>}
-      {obs.length > 0 && <div className="obstacles" aria-label="Obstacles">{obs.map((o, k) => <span className="etiqueta" key={k}><Icona nom={o.tipus === 'aigua' ? 'gota' : 'bola'} mida={14} />{o.tipus === 'aigua' ? 'Aigua' : 'Búnquer'} {u(o.d)}</span>)}</div>}
+      {actiu && p && !gps.error && antic > 20 && <div style={{ marginTop: 10 }}><Avis>L'última lectura del GPS és de fa {antic} s. Si t'has mogut, espera que s'actualitzi.</Avis></div>}
+      {obs.length > 0 && <div className="obstacles" role="group" tabIndex={0} aria-label="Obstacles">{obs.map((o, k) => <span className="etiqueta" key={k}><Icona nom={o.tipus === 'aigua' ? 'gota' : 'bola'} mida={14} />{o.tipus === 'aigua' ? 'Aigua' : 'Búnquer'} {u(o.d)}</span>)}</div>}
       {rel && vent && <p style={{ marginTop: 10, fontSize: '.9rem' }}><Icona nom="vent" mida={18} /> <span style={{ verticalAlign: 4 }}>Vent de {nombre(vent.vent)} km/h {rel.tipus === 'lateral' ? `lateral, per la ${rel.costat}` : rel.tipus}, segons la previsió</span></p>}
       {rec && (
         <details style={{ marginTop: 8 }}>
@@ -314,7 +327,7 @@ function Acompanyant({ j, f, n, r, apunta, altres }: { j: Jugador; f: ForatJugat
       <span className="fila-cos"><b>{j.nom}</b><small>{t.jugats ? `${t.cops ? respectePar(t.respecte) + ' · ' : ''}${t.punts} pts` : (j.hi === null ? 'Sense hàndicap' : `Hàndicap de joc ${handicapEnter(j.handicapJoc)}`)}{pts !== null ? ` · ${pts} aquí` : ''}</small></span>
       <div className="pas" role="group" aria-label={`Cops de ${j.nom}`}>
         <button disabled={!x || (x.cops ?? 0) <= 1} onClick={() => apunta(j.id, { cops: x!.cops! - 1, aixecada: false })} aria-label={`Un cop menys per a ${j.nom}`}><Icona nom="menys" mida={20} /></button>
-        <button className={`valor ${jugat(x) ? 'ple' : ''}`} style={jugat(x) ? undefined : { color: 'var(--text3)' }} onClick={() => (jugat(x) ? altres() : apunta(j.id, { cops: f.par, aixecada: false }))} aria-label={jugat(x) ? `${j.nom}: ${x.aixecada ? 'bola aixecada' : x.cops}. Canvia-ho` : `Apunta el par a ${j.nom}`}>{x?.aixecada ? '–' : x?.cops ?? f.par}</button>
+        <button className={`valor ${jugat(x) ? 'ple' : ''}`} style={jugat(x) ? undefined : { color: 'var(--text3)' }} onClick={() => (jugat(x) ? altres() : apunta(j.id, { cops: f.par, aixecada: false }))} aria-label={jugat(x) ? `${x.aixecada ? '–, bola aixecada' : x.cops}, cops de ${j.nom}. Canvia-ho` : `${f.par}, apunta el par a ${j.nom}`}>{x?.aixecada ? '–' : x?.cops ?? f.par}</button>
         <button disabled={!jugat(x)} onClick={() => apunta(j.id, { cops: (x!.cops ?? f.par) + 1, aixecada: false })} aria-label={`Un cop més per a ${j.nom}`}><Icona nom="mes" mida={20} /></button>
         <button aria-pressed={!!x?.aixecada} onClick={() => apunta(j.id, x?.aixecada ? { aixecada: false } : { aixecada: true, cops: null })} aria-label={`Bola aixecada de ${j.nom}`} style={x?.aixecada ? { background: 'var(--accent-fons)', color: 'var(--sobre-accent)' } : undefined}><Icona nom="x" mida={18} /></button>
       </div>
@@ -329,11 +342,14 @@ function FullMapa({ f, pos, gps, centreCamp, perfil, desa, tanca }: { f: ForatJu
   type Clau = keyof typeof NOMS;
   const [que, setQue] = useState<Clau>(!pos.centre ? 'centre' : 'tee');
   const g = gps.punt;
+  const [toc, setToc] = useState<Punt | null>(null);
+  const aprop = g && distancia(g, pos.centre ?? centreCamp) < LLUNY ? g : null;
+  const des = aprop ?? pos.tee;
   const posa = (p: Punt | null) => { if (p) void desa({ [que]: { lat: p.lat, lng: p.lng } }); };
   const obstacle = (tipus: 'bunker' | 'aigua') => { const p = centre.current; if (p) void desa({ obstacles: [...pos.obstacles, { ...p, tipus }] }); };
   return (
     <Full titol={`Mapa del forat ${f.numero}`} tanca={tanca} accio={<button className="rodo" aria-pressed={edita} onClick={() => setEdita(!edita)}>{edita ? 'Fet' : 'Corregeix'}</button>}>
-      <Suspense fallback={<Carregant text="Carregant l'ortofoto…" />}><MapaForat posicions={pos} centreCamp={centreCamp} jo={g} editable={edita} onCentre={(p) => { centre.current = p; }} /></Suspense>
+      <Suspense fallback={<Carregant text="Carregant l'ortofoto…" />}><MapaForat posicions={pos} centreCamp={centreCamp} jo={aprop} editable={edita} onCentre={(p) => { centre.current = p; }} toc={edita ? null : toc} onToc={setToc} /></Suspense>
       {edita ? (
         <div style={{ marginTop: 14 }}>
           <Segment4 valor={que} onCanvi={setQue} noms={NOMS} pos={pos} />
@@ -346,7 +362,13 @@ function FullMapa({ f, pos, gps, centreCamp, perfil, desa, tanca }: { f: ForatJu
           <p className="nota" style={{ marginTop: 10 }}>Les correccions es queden al telèfon i les actualitzacions no les esborren.</p>
         </div>
       ) : (
-        <p className="nota" style={{ marginTop: 12 }}>{pos.tee && pos.centre ? `De tee a centre de green, en línia recta: ${dist(distancia(pos.tee, pos.centre), perfil.unitat)}. ` : ''}Punt vermell: centre del green. Verds: entrada i fons. Negre: tee. Petits: búnquers i aigua.</p>
+        <>
+        <div className="parell" aria-live="polite" style={{ marginTop: 12 }}>
+          <div className="dada"><span>{aprop ? "D'on ets al punt" : 'Del tee al punt'}</span><b className={toc && des ? '' : 'buit'}>{toc && des ? dist(distancia(des, toc), perfil.unitat) : '–'}</b></div>
+          <div className="dada"><span>Del punt al green</span><b className={toc && pos.centre ? '' : 'buit'}>{toc && pos.centre ? dist(distancia(toc, pos.centre), perfil.unitat) : '–'}</b></div>
+        </div>
+        <p className="nota" style={{ marginTop: 12 }}>{toc ? '' : 'Toca el mapa per mesurar fins a qualsevol punt. '}{pos.tee && pos.centre ? `De tee a centre de green, en línia recta: ${dist(distancia(pos.tee, pos.centre), perfil.unitat)}. ` : ''}Punt vermell: centre del green. Verds: entrada i fons. Negre: tee. Petits: búnquers i aigua.</p>
+        </>
       )}
     </Full>
   );

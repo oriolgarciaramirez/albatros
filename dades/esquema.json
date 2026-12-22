@@ -38,9 +38,10 @@
   },
   "type": "object",
   "additionalProperties": false,
-  "required": ["id", "nom", "tipus", "nombreForats", "municipi", "provincia", "lat", "lng", "telefon", "correu", "web", "enllacReserva", "horaris", "preus", "serveis", "fotos", "reglesLocals", "gespa", "greens", "estat", "procedencia", "verificat", "fonts", "recorreguts"],
+  "required": ["id", "nom", "tipus", "nombreForats", "municipi", "provincia", "lat", "lng", "telefon", "correu", "web", "enllacReserva", "horaris", "preus", "serveis", "fotos", "reglesLocals", "gespa", "greens", "estat", "procedencia", "verificat", "fonts", "recorreguts", "puntCoordenades"],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "puntCoordenades": { "enum": ["club", "centre"] },
     "nom": { "type": "string", "minLength": 3 },
     "tipus": { "enum": ["golf", "pitch_and_putt"] },
     "nombreForats": { "enum": [9, 18, 27, 36, 45, 54, null] },

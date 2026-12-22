@@ -11,8 +11,12 @@
  "telefon": "937 728 800",
  "correu": "info@golfbarcelona.com",
  "web": "https://golfbarcelona.com/",
- "enllacReserva": null,
- "horaris": null,
+ "enllacReserva": "https://eu.golfmanager.com/golfbarcelona",
+ "horaris": {
+  "text": "Club: de 7:45 a 21:00, de dilluns a diumenge.",
+  "font": "https://golfbarcelona.com/instalaciones-y-servicios/",
+  "verificat": "2026-12-22"
+ },
  "preus": [],
  "serveis": [
   "Camp de pràctiques",
@@ -64,6 +68,7 @@
  },
  "verificat": "2026-12-22",
  "fonts": [
+  "https://golfbarcelona.com/instalaciones-y-servicios/",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/club-de-golf-de-barcelona",
   "https://www.catgolf.com/ca/camps/barcelona-club-de-golf"
@@ -1080,7 +1085,8 @@
   "contacte": true,
   "tecnica": true,
   "preus": false,
-  "horaris": false,
+  "horaris": true,
   "posicions": false
- }
+ },
+ "puntCoordenades": "club"
 }

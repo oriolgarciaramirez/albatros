@@ -418,5 +418,6 @@
   "preus": false,
   "horaris": false,
   "posicions": true
- }
+ },
+ "puntCoordenades": "centre"
 }

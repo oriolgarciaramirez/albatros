@@ -11,9 +11,106 @@
  "telefon": "935 729 064",
  "correu": "recepcio@golfvallromanes.com",
  "web": "https://golfvallromanes.com",
- "enllacReserva": null,
+ "enllacReserva": "https://open.teeone.golf/es/vallromanes/disponibilidad",
  "horaris": null,
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, tarifa oficial",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 132,
+   "nota": null,
+   "font": "https://www.clubdegolfvallromanes.com/tarifas-2/",
+   "verificat": "2026-12-22",
+   "id": "vallromanes-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, tarifa oficial",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 162,
+   "nota": "També divendres a partir de les 12 h",
+   "font": "https://www.clubdegolfvallromanes.com/tarifas-2/",
+   "verificat": "2026-12-22",
+   "id": "vallromanes-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior i infantil",
+   "forats": 18,
+   "dia": "laborable",
+   "temporada": null,
+   "importEur": 66,
+   "nota": null,
+   "font": "https://www.clubdegolfvallromanes.com/tarifas-2/",
+   "verificat": "2026-12-22",
+   "id": "vallromanes-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior i infantil",
+   "forats": 18,
+   "dia": "festiu",
+   "temporada": null,
+   "importEur": 81,
+   "nota": null,
+   "font": "https://www.clubdegolfvallromanes.com/tarifas-2/",
+   "verificat": "2026-12-22",
+   "id": "vallromanes-3"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Cotxe elèctric",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 52,
+   "nota": null,
+   "font": "https://www.clubdegolfvallromanes.com/tarifas-2/",
+   "verificat": "2026-12-22",
+   "id": "vallromanes-4"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 15.5,
+   "nota": null,
+   "font": "https://www.clubdegolfvallromanes.com/tarifas-2/",
+   "verificat": "2026-12-22",
+   "id": "vallromanes-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 5,
+   "nota": null,
+   "font": "https://www.clubdegolfvallromanes.com/tarifas-2/",
+   "verificat": "2026-12-22",
+   "id": "vallromanes-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Joc de pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 55,
+   "nota": null,
+   "font": "https://www.clubdegolfvallromanes.com/tarifas-2/",
+   "verificat": "2026-12-22",
+   "id": "vallromanes-7"
+  }
+ ],
  "serveis": [
   "Camp de pràctiques",
   "Restaurant",
@@ -67,6 +164,7 @@
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/club-de-golf-vallromanes",
   "https://www.catgolf.com/ca/camps/vallromanes-club-de-golf",
+  "https://www.clubdegolfvallromanes.com/tarifas-2/",
   "https://www.openstreetmap.org/relation/14613034"
  ],
  "recorreguts": [
@@ -979,8 +1077,9 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
+  "preus": true,
   "horaris": false,
   "posicions": true
- }
+ },
+ "puntCoordenades": "club"
 }

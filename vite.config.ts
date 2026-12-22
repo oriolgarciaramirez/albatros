@@ -14,6 +14,13 @@ const arrencada = (): Plugin => ({
   transformIndexHtml: (html) => html.replace('<!--ARRENCADA-->', IPHONES.map(([w, h, d]) => `<link rel="apple-touch-startup-image" media="screen and (device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${d}) and (orientation: portrait)" href="${base}arrencada/${w * d}x${h * d}.png" />`).join('\n    ')),
 });
 
+/** Només en construir: el servidor de desenvolupament necessita scripts en línia. */
+const CSP = ["default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https://geoserveis.icgc.cat", "connect-src 'self' https://geoserveis.icgc.cat https://api.open-meteo.com", "worker-src 'self' blob:", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ');
+const seguretat = (): Plugin => ({
+  name: 'seguretat', apply: 'build',
+  transformIndexHtml: (html) => html.replace('<meta charset', `<meta http-equiv="Content-Security-Policy" content="${CSP}" />\n    <meta charset`),
+});
+
 export default defineConfig({
   base,
   define: { __VERSIO__: JSON.stringify(version) },
@@ -22,6 +29,7 @@ export default defineConfig({
   plugins: [
     react(),
     arrencada(),
+    seguretat(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: null,

@@ -12,7 +12,11 @@
  "correu": "info@golfurgellpitchandputt.com",
  "web": "https://golfurgellpitchandputt.com/ca/",
  "enllacReserva": null,
- "horaris": null,
+ "horaris": {
+  "text": "Novembre a març: de 8:00 a 17:30. Abril a octubre: de 8:00 a 18:30. És l'hora de l'última sortida.",
+  "font": "https://golfurgellpitchandputt.com/ca/p/nosaltres-6",
+  "verificat": "2026-12-22"
+ },
  "preus": [],
  "serveis": [],
  "fotos": [],
@@ -44,6 +48,7 @@
  },
  "verificat": "2026-12-22",
  "fonts": [
+  "https://golfurgellpitchandputt.com/ca/p/nosaltres-6",
   "https://nominatim.openstreetmap.org/",
   "https://www.pitch.cat/camps/index.php#163"
  ],
@@ -52,7 +57,8 @@
   "contacte": true,
   "tecnica": false,
   "preus": false,
-  "horaris": false,
+  "horaris": true,
   "posicions": false
- }
+ },
+ "puntCoordenades": "club"
 }

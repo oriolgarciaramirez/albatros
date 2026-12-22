@@ -1,4 +1,4 @@
-import type { Camp, CorreccioPosicions, Posicions, Preu, Recorregut } from '../tipus';
+import type { Camp, CorreccioPosicions, CorreccioPreu, Posicions, Preu, Recorregut } from '../tipus';
 
 let cau: Camp[] | null = null;
 /** Les fitxes viatgen amb l'app i queden a la memòria cau del service worker. */
@@ -10,14 +10,24 @@ export async function carregaCamps(): Promise<Camp[]> {
 export function aplicaCorreccions(r: Recorregut, cs: CorreccioPosicions[]): Recorregut {
   const m = new Map(cs.filter((c) => c.recorregutId === r.id).map((c) => [c.numero, c.posicions]));
   if (!m.size) return r;
-  return { ...r, forats: r.forats.map((f) => (m.has(f.numero) ? { ...f, posicions: { ...(f.posicions ?? BUIDES), ...m.get(f.numero) } } : f)) };
+  return { ...r, forats: r.forats.map((f) => {
+    // Camp de 9 forats jugat dues vegades: el green del 12 és el del 3. El tee pot ser un altre
+    const b = r.dobleVolta ? m.get(f.numero > 9 ? f.numero - 9 : f.numero + 9) : undefined;
+    const { tee: _tee, ...green } = b ?? {};
+    const propi = m.get(f.numero);
+    if (!propi && !Object.keys(green).length) return f;
+    return { ...f, posicions: { ...(f.posicions ?? BUIDES), ...green, ...propi } };
+  }) };
 }
 export const BUIDES: Posicions = { tee: null, entrada: null, centre: null, fons: null, obstacles: [] };
 
 const REDUIT = /^(federat|sènior|majors|júnior|menors|infantil|twilight|early|all you|dia del|dilluns)|tard|a partir|jugador/i;
+export const esGreenFee = (p: Pick<CorreccioPreu, 'tipus' | 'concepte'>) => (p.tipus ? p.tipus === 'greenfee' : /green\s*-?fee/i.test(p.concepte));
 /** Green fee general més barat publicat (18 forats si n'hi ha). null si no hi ha cap preu: mai zero. */
-export function preuReferencia(c: Camp, propis: { importEur: number }[] = []): number | null {
-  if (propis.length) return Math.min(...propis.map((p) => p.importEur));
+export function preuReferencia(c: Camp, propis: Pick<CorreccioPreu, 'importEur' | 'tipus' | 'concepte'>[] = []): number | null {
+  // Un buggy o una tarifa de júnior apuntats per l'usuari no són el preu de jugar
+  const gf = propis.filter(esGreenFee);
+  if (gf.length) return Math.min(...gf.map((p) => p.importEur));
   const g = c.preus.filter((p) => p.categoria === 'greenfee' && !REDUIT.test(p.concepte));
   const de18 = g.filter((p) => p.forats === 18);
   const l: Preu[] = de18.length ? de18 : g;

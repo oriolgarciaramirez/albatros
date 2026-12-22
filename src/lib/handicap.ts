@@ -17,7 +17,7 @@ export function handicapDeCamp(hi: number | null, slope: number | null, courseRa
   return hi * (slope / 113) + (courseRating - par);
 }
 
-/** Regla 6.2a. El percentatge s'aplica al hàndicap de camp sense arrodonir. */
+/** Regla 6.2a. El percentatge s'aplica a l'hàndicap de camp sense arrodonir. */
 export function handicapDeJoc(handicapCamp: number | null, percentatge = 100): number | null {
   if (handicapCamp === null) return null;
   return arrodoneix(handicapCamp * (percentatge / 100));

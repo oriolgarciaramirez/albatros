@@ -7,11 +7,12 @@ import { comparteixFitxer, instalada } from '../lib/ganxos';
 import { Avis, Fila, FilaInterruptor, FilaText, FilaTria, Grup, Pantalla, Segment, useAvisos } from '../ui/components';
 import { COLORS_TEE } from './PrimerUs';
 
+const textHandicap = (h: number | null) => (h === null ? '' : (h < 0 ? '+' : '') + String(Math.abs(h)).replace('.', ','));
 export function Ajustos({ perfil }: { perfil: Perfil }) {
   const { pregunta, torrada } = useAvisos();
   const fitxer = useRef<HTMLInputElement>(null);
   const [nom, setNom] = useState(perfil.nom);
-  const [hi, setHi] = useState(perfil.hi === null ? '' : (perfil.hi < 0 ? '+' : '') + String(Math.abs(perfil.hi)).replace('.', ','));
+  const [hi, setHi] = useState(() => textHandicap(perfil.hi));
   const [err, setErr] = useState('');
   const [persistent, setPersistent] = useState<boolean | null>(null);
   const h = llegeixHandicap(hi);
@@ -21,7 +22,7 @@ export function Ajustos({ perfil }: { perfil: Perfil }) {
     setErr('');
     try {
       const c = await exporta();
-      const r = await comparteixFitxer(new File([JSON.stringify(c)], `albatros-${avuiISO()}.json`, { type: 'application/json' }), "Còpia d'Albatros");
+      const r = await comparteixFitxer(new File([JSON.stringify(c)], `albatros-${avuiISO()}.json`, { type: 'application/json' }), "Còpia d'Albatros", () => pregunta({ titol: 'La còpia és a punt', accepta: 'Comparteix' }));
       if (r === 'cancel·lat') return;
       await canviaPerfil({ rondesDesDeCopia: 0, ultimaCopia: new Date().toISOString() });
       torrada('Còpia feta');
@@ -36,6 +37,7 @@ export function Ajustos({ perfil }: { perfil: Perfil }) {
       await importa(c);
       torrada('Dades recuperades');
       setNom(d.perfil[0].nom);
+      setHi(textHandicap(d.perfil[0].hi));
     } catch (e) { setErr((e as Error).message); }
   };
   return (
@@ -92,7 +94,7 @@ export function Fonts() {
         {f('Institut Cartogràfic i Geològic de Catalunya', 'Mapa topogràfic i ortofoto, CC BY 4.0', 'https://www.icgc.cat')}
       </Grup>
       <Grup titol="Temps">{f('Open-Meteo', 'Previsió meteorològica, CC BY 4.0', 'https://open-meteo.com/')}</Grup>
-      <Grup titol="Càlculs" peu="Sempre són una estimació no oficial. L'hàndicap oficial només el dona la federació.">{f('Regles del Sistema de Hàndicaps', 'World Handicap System, edició 2024 de la RFEG', 'https://media.rfegolf.es/ArticulosDocumentos/REGLAS/Reglas%202024/2024%20Reglas%20del%20Sistema%20de%20HANDICAPS.pdf')}</Grup>
+      <Grup titol="Càlculs" peu="Sempre són una estimació no oficial. L'hàndicap oficial només el dona la federació.">{f("Regles del Sistema d'Hàndicap", 'World Handicap System, edició 2024 de la RFEG', 'https://media.rfegolf.es/ArticulosDocumentos/REGLAS/Reglas%202024/2024%20Reglas%20del%20Sistema%20de%20HANDICAPS.pdf')}</Grup>
       <Grup titol="Programari lliure">{f('React', 'Llicència MIT', 'https://react.dev')}{f('Dexie', 'Llicència Apache 2.0', 'https://dexie.org')}{f('MapLibre GL JS', 'Llicència BSD de 3 clàusules', 'https://maplibre.org')}{f('Workbox', 'Llicència MIT', 'https://developer.chrome.com/docs/workbox')}</Grup>
     </Pantalla>
   );

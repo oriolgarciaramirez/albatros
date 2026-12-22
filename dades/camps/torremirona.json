@@ -11,8 +11,12 @@
  "telefon": "972 553 737",
  "correu": "info@golftorremirona.com",
  "web": "https://golftorremirona.com",
- "enllacReserva": null,
- "horaris": null,
+ "enllacReserva": "https://eu.golfmanager.com/golftorremirona",
+ "horaris": {
+  "text": "Estiu: de 8:00 a 20:00. Hivern: de 8:00 a 18:00.",
+  "font": "https://golftorremirona.com/contacto/",
+  "verificat": "2026-12-22"
+ },
  "preus": [
   {
    "categoria": "lloguer",
@@ -126,6 +130,7 @@
  },
  "verificat": "2026-12-22",
  "fonts": [
+  "https://golftorremirona.com/contacto/",
   "https://golftorremirona.com/tarifas/alquileres-y-servicios/",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/torremirona-golf-club",
@@ -519,7 +524,8 @@
   "contacte": true,
   "tecnica": true,
   "preus": false,
-  "horaris": false,
+  "horaris": true,
   "posicions": false
- }
+ },
+ "puntCoordenades": "club"
 }

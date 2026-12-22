@@ -11,7 +11,7 @@
  "telefon": "972 538 287",
  "correu": "casa.club@golfperalada.com",
  "web": "https://golfperalada.com",
- "enllacReserva": null,
+ "enllacReserva": "https://open.teeone.golf/en/peralada",
  "horaris": null,
  "preus": [],
  "serveis": [],
@@ -948,5 +948,6 @@
   "preus": false,
   "horaris": false,
   "posicions": true
- }
+ },
+ "puntCoordenades": "club"
 }

@@ -1,8 +1,25 @@
-import type { Forat, Jugador, ResultatForat, Ronda, Tee } from '../tipus';
+import type { Forat, Jugador, Recorregut, ResultatForat, Ronda, Tee } from '../tipus';
 import { arrodoneix, copsRebuts, diferencial, indexosRelatius, puntsStableford, resultatAjustat } from './handicap';
 
 export const parForat = (f: Forat, tee: Tee) => tee.parPerForat?.[f.numero - 1] ?? f.par;
 export const indexForat = (f: Forat, tee: Tee) => tee.handicapPerForat?.[f.numero - 1] ?? f.handicap;
+
+/** Hàndicaps de forat: tots buits, o de l'1 a n sense repetir. Torna null si estan bé. */
+export function errorHandicaps(h: (number | null)[]): string | null {
+  const plens = h.filter((x) => x !== null).length;
+  if (!plens) return null;
+  if (plens === h.length && new Set(h).size === h.length && h.every((x) => x! >= 1 && x! <= h.length)) return null;
+  return `Els hàndicaps dels forats han d'anar de l'1 al ${h.length} sense repetir-se. També els pots deixar tots buits.`;
+}
+/**
+ * Un recorregut de 9 forats jugat dues vegades. El forat amb hàndicap h passa a 2h − 1 a la primera volta i 2h a la segona,
+ * que és com es numeren les targetes de 18 dels camps de 9 (senars i parells). No té valoració de 18.
+ */
+export function doblaRecorregut(r: Recorregut): Recorregut {
+  if (r.forats.length !== 9) return r;
+  const volta = (k: 0 | 1) => r.forats.map((f) => ({ ...f, numero: f.numero + 9 * k, handicap: f.handicap === null ? null : f.handicap * 2 - 1 + k }));
+  return { ...r, dobleVolta: true, forats: [...volta(0), ...volta(1)], tees: r.tees.map((t) => ({ ...t, courseRating: null, slope: null, par: t.par * 2, metres: t.metres === null ? null : t.metres * 2 })) };
+}
 
 export type ForatJugat = { forat: Forat; numero: number; par: number; index: number | null; metres: number | null };
 
@@ -111,7 +128,7 @@ export const csvRonda = (r: Ronda): string => {
   const siNo = (b: boolean | null) => (b === null ? '' : b ? 'sí' : 'no');
   for (const j of r.jugadors) for (const f of fs) {
     const x = troba(r, j.id, f.numero);
-    L.push([j.nom, f.numero, f.par, f.forat.handicap, f.metres, x?.cops ?? null, siNo(x?.aixecada ?? false),
+    L.push([j.nom, f.numero, f.par, indexForat(f.forat, r.copia.tee), f.metres, x?.cops ?? null, siNo(x?.aixecada ?? false),
       jugat(x) ? puntsStableford(x.cops, x.aixecada, f.par, copsRebuts(j.handicapJoc, f.index, fs.length)) : null,
       x?.putts ?? null, x?.carrer ?? null, siNo(gir(x, f.par)), siNo(x?.bunker ?? null), x?.penalitats ?? null, x?.palSortida ?? null].map(esc).join(';'));
   }

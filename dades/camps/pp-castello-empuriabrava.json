@@ -6,14 +6,127 @@
  "municipi": "Castelló d'Empúries",
  "provincia": "Girona",
  "adreca": "La Closa dels Frares, s/n, 17486 Castelló d'Empúries",
- "lat": 42.249403,
- "lng": 3.07155,
+ "lat": 42.25042,
+ "lng": 3.073343,
  "telefon": "972 15 62 10",
  "correu": "golfcastello@gmail.com",
  "web": "https://golfcastello.com/",
  "enllacReserva": null,
- "horaris": null,
- "preus": [],
+ "horaris": {
+  "text": "Gener: dilluns a dissabte de 9:00 a 17:30, diumenge fins a les 15:00. Febrer: de 9:00 a 18:00, diumenge fins a les 17:00. Març: de 9:00 a 19:00, diumenge fins a les 18:00. Abril i maig: de 9:00 a 20:00, diumenge fins a les 19:00. Juny a agost: de 8:30 a 20:30, diumenge fins a les 19:30. Setembre: de 9:00 a 20:00 fins al dia 15 i a 19:30 després, diumenge una hora menys. Octubre: de 9:00 a 19:00, diumenge fins a les 18:00. Novembre i desembre: de 9:00 a 17:30, diumenge fins a les 16:00. Tancat l'1 i el 6 de gener i el 25 i el 26 de desembre.",
+  "font": "https://golfcastello.com/horario/",
+  "verificat": "2026-12-22"
+ },
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, de 16 a 55 anys",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Tarifes 2026",
+   "importEur": 23,
+   "nota": null,
+   "font": "https://golfcastello.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-castello-empuriabrava-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, de 16 a 55 anys",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Tarifes 2026",
+   "importEur": 19,
+   "nota": null,
+   "font": "https://golfcastello.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-castello-empuriabrava-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Majors de 55 anys",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Tarifes 2026",
+   "importEur": 20,
+   "nota": null,
+   "font": "https://golfcastello.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-castello-empuriabrava-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Majors de 55 anys",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Tarifes 2026",
+   "importEur": 16,
+   "nota": null,
+   "font": "https://golfcastello.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-castello-empuriabrava-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Menors de 15 anys",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": "Tarifes 2026",
+   "importEur": 13,
+   "nota": null,
+   "font": "https://golfcastello.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-castello-empuriabrava-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Menors de 15 anys",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": "Tarifes 2026",
+   "importEur": 13,
+   "nota": null,
+   "font": "https://golfcastello.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-castello-empuriabrava-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Bossa amb pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 4.5,
+   "nota": null,
+   "font": "https://golfcastello.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-castello-empuriabrava-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Pal individual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 2,
+   "nota": null,
+   "font": "https://golfcastello.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-castello-empuriabrava-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 3,
+   "nota": null,
+   "font": "https://golfcastello.com/tarifas/",
+   "verificat": "2026-12-22",
+   "id": "pp-castello-empuriabrava-8"
+  }
+ ],
  "serveis": [],
  "fotos": [],
  "reglesLocals": null,
@@ -26,7 +139,7 @@
  ],
  "procedencia": {
   "coordenades": {
-   "font": "https://www.openstreetmap.org/way/103119593",
+   "font": "https://www.openstreetmap.org/way/938080729",
    "verificat": "2026-12-22"
   },
   "municipi": {
@@ -44,16 +157,19 @@
  },
  "verificat": "2026-12-22",
  "fonts": [
+  "https://golfcastello.com/horario/",
+  "https://golfcastello.com/tarifas/",
   "https://nominatim.openstreetmap.org/",
-  "https://www.openstreetmap.org/way/103119593",
+  "https://www.openstreetmap.org/way/938080729",
   "https://www.pitch.cat/camps/index.php#171"
  ],
  "recorreguts": [],
  "completesa": {
   "contacte": true,
   "tecnica": false,
-  "preus": false,
-  "horaris": false,
+  "preus": true,
+  "horaris": true,
   "posicions": false
- }
+ },
+ "puntCoordenades": "club"
 }

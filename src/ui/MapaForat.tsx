@@ -6,14 +6,16 @@ import { rumb } from '../lib/geo';
 import { Carregant, Estat } from './components';
 import { carregaGL, estil, LOCAL } from './mapes';
 
-type Props = { posicions: Posicions; centreCamp: Punt; jo: Punt | null; editable: boolean; onCentre: (p: Punt) => void };
+type Props = { posicions: Posicions; centreCamp: Punt; jo: Punt | null; editable: boolean; onCentre: (p: Punt) => void; toc: Punt | null; onToc: (p: Punt) => void };
 /** Forat sobre l'ortofoto, amb el tee a baix. En mode edició, la creu del centre marca la posició. */
-export default function MapaForat({ posicions: p, centreCamp, jo, editable, onCentre }: Props) {
+export default function MapaForat({ posicions: p, centreCamp, jo, editable, onCentre, toc, onToc }: Props) {
   const caixa = useRef<HTMLDivElement>(null);
   const mapa = useRef<{ m: MapaGL; gl: Awaited<ReturnType<typeof carregaGL>> } | null>(null);
   const [estat, setEstat] = useState<'carregant' | 'llest' | 'error'>('carregant');
   const cb = useRef(onCentre);
   cb.current = onCentre;
+  const cbToc = useRef<((p: Punt) => void) | null>(null);
+  cbToc.current = editable ? null : onToc;
 
   useEffect(() => {
     let mort = false, m: MapaGL | undefined;
@@ -31,6 +33,7 @@ export default function MapaForat({ posicions: p, centreCamp, jo, editable, onCe
       });
       const avisa = () => { const q = m!.getCenter(); cb.current({ lat: q.lat, lng: q.lng }); };
       m.on('moveend', avisa);
+      m.on('click', (e) => cbToc.current?.({ lat: e.lngLat.lat, lng: e.lngLat.lng }));
       avisa();
     }).catch(() => !mort && setEstat('error'));
     return () => { mort = true; mapa.current = null; m?.remove(); };
@@ -55,10 +58,12 @@ export default function MapaForat({ posicions: p, centreCamp, jo, editable, onCe
     posa(p.fons, '#d7f56c', 12, 'Fons del green', '#10281a');
     posa(p.centre, '#d92d20', 16, 'Centre del green');
     if (jo) { const el = document.createElement('div'); el.className = 'jo'; ks.push(new gl.Marker({ element: el }).setLngLat([jo.lng, jo.lat]).addTo(m)); }
+    posa(toc, '#fff', 18, 'Punt mesurat', '#111');
     const des = jo ?? p.tee;
-    (m.getSource('linia') as GeoJSONSource).setData({ type: 'FeatureCollection', features: des && p.centre ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: [[des.lng, des.lat], [p.centre.lng, p.centre.lat]] } }] : [] });
+    const linia = [des, toc, p.centre].filter((q): q is Punt => !!q).map((q) => [q.lng, q.lat]);
+    (m.getSource('linia') as GeoJSONSource).setData({ type: 'FeatureCollection', features: linia.length > 1 ? [{ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: linia } }] : [] });
     return () => ks.forEach((k) => k.remove());
-  }, [p, jo, estat]);
+  }, [p, jo, estat, toc]);
 
   return (
     <div className="mapa-caixa" style={{ height: 'min(52dvh, 440px)' }}>

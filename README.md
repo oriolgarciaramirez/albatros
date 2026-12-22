@@ -33,6 +33,7 @@ No cal registrar-lo enlloc: la construcció llegeix tota la carpeta.
 | --- | --- |
 | `tipus` | `golf` o `pitch_and_putt` |
 | `estat` | `obert`, `tancat` o `no_verificat`, amb el motiu a `estatNota` |
+| `puntCoordenades` | `club` si el punt és l'entrada o la casa club, `centre` si és el mig del camp |
 | `preus` | Una entrada per tarifa, en euros |
 | `recorreguts` | Un per volta de 9 o 18 forats, amb els tees i els forats |
 | `forats[].posicions` | Tee, entrada, centre i fons del green, i obstacles, en latitud i longitud |

@@ -9,7 +9,7 @@ import { handicapEstimat } from '../lib/handicap';
 import { codiTemps, obtePrevisio, type Previsio } from '../lib/meteo';
 import { diferencialRonda, totals } from '../lib/ronda';
 import { ves } from '../lib/encaminador';
-import { Avis, Estat, Fila, Grup, Pantalla } from '../ui/components';
+import { Avis, Carregant, Estat, Fila, Grup, Pantalla } from '../ui/components';
 import { Icona } from '../ui/Icona';
 
 export const rondesAcabades = () => bd.rondes.where('estat').equals('acabada').toArray().then((r) => r.sort((a, b) => b.data.localeCompare(a.data)));
@@ -55,7 +55,7 @@ export function Inici({ perfil }: { perfil: Perfil }) {
       <TempsAvui camp={camp} hiHaPreferits={pref.length > 0} />
       <Grup titol="Últimes rondes">
         {rondes?.length ? rondes.slice(0, 3).map((r) => <FilaRonda r={r} key={r.id} />)
-          : <Estat icona="trofeu" titol="Encara no hi ha rondes" text="Quan n'acabis una, la trobaràs aquí amb la targeta sencera." />}
+          : !rondes ? <Carregant /> : <Estat icona="trofeu" titol="Encara no hi ha rondes" text="Quan n'acabis una, la trobaràs aquí amb la targeta sencera." />}
         {rondes && rondes.length > 3 && <Fila a="/rondes" titol="Totes les rondes" valor={nombre(rondes.length)} />}
       </Grup>
     </Pantalla>
@@ -87,5 +87,5 @@ function TempsAvui({ camp, hiHaPreferits }: { camp: Camp | undefined; hiHaPrefer
 }
 export function Rondes() {
   const rondes = useLiveQuery(rondesAcabades);
-  return <Pantalla titol="Rondes" enrereA="/"><Grup>{rondes?.length ? rondes.map((r) => <FilaRonda r={r} key={r.id} />) : <Estat icona="trofeu" titol="Encara no hi ha rondes" />}</Grup></Pantalla>;
+  return <Pantalla titol="Rondes" enrereA="/"><Grup>{!rondes ? <Carregant /> : rondes.length ? rondes.map((r) => <FilaRonda r={r} key={r.id} />) : <Estat icona="trofeu" titol="Encara no hi ha rondes" />}</Grup></Pantalla>;
 }

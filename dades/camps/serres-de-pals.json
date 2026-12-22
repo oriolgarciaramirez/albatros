@@ -12,7 +12,11 @@
  "correu": "info@serresdepals.com",
  "web": "https://serresdepals.com",
  "enllacReserva": null,
- "horaris": null,
+ "horaris": {
+  "text": "De dimecres a diumenge de 9:00 a 17:30. Dilluns i dimarts tancat. El web no indica de quina temporada és l'horari.",
+  "font": "https://serresdepals.com/contactar/",
+  "verificat": "2026-12-22"
+ },
  "preus": [],
  "serveis": [
   "Pitching green",
@@ -66,6 +70,7 @@
  "fonts": [
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/golf-playa-de-pals",
+  "https://serresdepals.com/contactar/",
   "https://www.catgolf.com/ca/camps/serres-de-pals"
  ],
  "recorreguts": [
@@ -726,7 +731,8 @@
   "contacte": true,
   "tecnica": true,
   "preus": false,
-  "horaris": false,
+  "horaris": true,
   "posicions": false
- }
+ },
+ "puntCoordenades": "club"
 }

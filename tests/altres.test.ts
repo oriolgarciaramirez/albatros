@@ -1,13 +1,15 @@
 import 'fake-indexeddb/auto';
 import { beforeEach, describe, expect, it } from 'vitest';
 import camps from '../src/lib/camps-dades';
-import { bd, desaRonda, inicialitza } from '../src/lib/bd';
+import Dexie from 'dexie';
+import { Bd, bd, desaRonda, inicialitza } from '../src/lib/bd';
 import { aplicaCorreccions, FILTRE_BUIT, filtraCamps, preuReferencia } from '../src/lib/camps';
 import { esborraTot, exporta, importa, validaCopia } from '../src/lib/copia';
 import { distancia, rumb, urlComArribarHi, ventRelatiu } from '../src/lib/geo';
 import { data, euros, handicap, llegeixHandicap, llegeixNombre, mesosDes, nombre, respectePar } from '../src/lib/format';
 import { codiTemps, llegeixResposta, puntCardinal, resumJoc } from '../src/lib/meteo';
-import { ambResultat } from '../src/lib/ronda';
+import { evolucio } from '../src/lib/estadistiques';
+import { ambResultat, doblaRecorregut, errorHandicaps } from '../src/lib/ronda';
 import { jugaTot, ronda } from './ajuda';
 
 describe('geografia', () => {
@@ -144,4 +146,74 @@ describe('tancament sobtat de l\'app', () => {
     m.set('ronda-pendent', '{trencat');
     await inicialitza(() => 'x');
   });
+});
+
+describe('millores de l\'auditoria', () => {
+  it('un preu de lloguer apuntat per l\'usuari no és el preu de jugar', () => {
+    const c = camps.find((x) => x.id === 'terramar')!;
+    expect(preuReferencia(c, [{ importEur: 30, concepte: 'Buggy' }])).toBe(140);
+    expect(preuReferencia(c, [{ importEur: 30, concepte: 'Buggy', tipus: 'altres' }, { importEur: 99, concepte: 'Oferta', tipus: 'greenfee' }])).toBe(99);
+    expect(preuReferencia(c, [{ importEur: 120, concepte: 'Green fee 18 forats' }])).toBe(120);
+  });
+  it('un green marcat val per a les dues voltes, però el tee no', () => {
+    const r = { ...ronda().copia.recorregut, dobleVolta: true };
+    const n = aplicaCorreccions(r, [{ clau: 'rec:3', recorregutId: 'rec', numero: 3, posicions: { centre: { lat: 41, lng: 2 }, tee: { lat: 41.1, lng: 2 } }, quan: '' }]);
+    expect(n.forats[2]!.posicions!.tee).not.toBeNull();
+    expect(n.forats[11]!.posicions!.centre).toEqual({ lat: 41, lng: 2 });
+    expect(n.forats[11]!.posicions!.tee).toBeNull();
+    expect(aplicaCorreccions({ ...r, dobleVolta: false }, [{ clau: 'rec:3', recorregutId: 'rec', numero: 3, posicions: { centre: { lat: 41, lng: 2 } }, quan: '' }]).forats[11]!.posicions).toBeNull();
+  });
+  it('9 forats a dues voltes: 18 hàndicaps sense repetir i sense valoració inventada', () => {
+    const r9 = { ...ronda().copia.recorregut, forats: ronda().copia.recorregut.forats.slice(0, 9), tees: [{ ...ronda().copia.tee, par: 36 }] };
+    const d = doblaRecorregut(r9);
+    expect(d.forats.map((f) => f.numero)).toEqual(Array.from({ length: 18 }, (_, i) => i + 1));
+    expect(new Set(d.forats.map((f) => f.handicap)).size).toBe(18);
+    expect(d.forats[0]!.handicap).toBe(1); expect(d.forats[9]!.handicap).toBe(2);
+    expect(d.tees[0]).toMatchObject({ par: 72, courseRating: null, slope: null });
+  });
+  it('hàndicaps de forat: tots o cap', () => {
+    expect(errorHandicaps([null, null])).toBeNull();
+    expect(errorHandicaps([2, 1])).toBeNull();
+    for (const h of [[1, null], [1, 1], [0, 1], [1, 3]]) expect(errorHandicaps(h)).toMatch(/de l'1 al 2/);
+  });
+  it('evolució: ordre cronològic, 9 forats portats a 18 i màxim de rondes', () => {
+    const a = { ...jugaTot(ronda(), 1), id: 'a', data: '2026-02-01T10:00:00Z' };
+    const b = { ...jugaTot({ ...ronda(), foratsJugats: [1, 2, 3, 4, 5, 6, 7, 8, 9] }, 1), id: 'b', data: '2026-01-01T10:00:00Z' };
+    const curta = { ...jugaTot({ ...ronda(), foratsJugats: [1, 2, 3] }, 1), id: 'c' };
+    expect(evolucio([a, b, curta]).map((p) => [p.id, p.valor, p.forats])).toEqual([['b', 18, 9], ['a', 18, 18]]);
+    expect(evolucio([a, b], 1).map((p) => p.id)).toEqual(['a']);
+  });
+  it('una còpia de la versió anterior, sense targetes pròpies, continua servint', async () => {
+    await esborraTot(); await inicialitza(() => String(Math.random()));
+    await bd.targetes.put({ campId: 'x', pars: Array(9).fill(3), hcps: Array(9).fill(null), quan: '2026-12-22' });
+    const c: any = await exporta();
+    expect(validaCopia(JSON.stringify(c)).dades.targetes).toHaveLength(1);
+    delete c.dades.targetes;
+    await importa(validaCopia(JSON.stringify(c)));
+    expect(await bd.targetes.count()).toBe(0);
+    expect(() => validaCopia(JSON.stringify({ ...c, dades: { ...c.dades, targetes: [{ campId: 'x', pars: [3], hcps: [] }] } }))).toThrow(/targeta pròpia/);
+  });
+  it('una correcció d\'una ronda acabada també es recupera, i la d\'una ronda en curs no la reobre', async () => {
+    await esborraTot(); await inicialitza(() => String(Math.random()));
+    await bd.rondes.add(ronda({ id: 'f', estat: 'acabada' }));
+    localStorage.setItem('ronda-pendent', JSON.stringify({ ...ronda({ id: 'f', estat: 'acabada' }), notes: 'corregida' }));
+    await inicialitza(() => String(Math.random()));
+    expect((await bd.rondes.get('f'))!.notes).toBe('corregida');
+    localStorage.setItem('ronda-pendent', JSON.stringify(ronda({ id: 'f', estat: 'en_curs' })));
+    await esborraTot();
+    expect(localStorage.getItem('ronda-pendent')).toBeNull();
+  });
+});
+
+it('una base de dades de la versió 1.0 s\'obre amb la nova sense perdre res', async () => {
+  const nom = 'vella';
+  const v = new Dexie(nom);
+  v.version(1).stores({ perfil: 'id', pals: 'id, ordre', material: 'id, categoria', rondes: 'id, data, estat, campId', campsManuals: 'id', preferits: 'campId', posicions: 'clau, recorregutId', preus: 'id, campId' });
+  v.version(2).stores({ meteo: 'clau' });
+  await v.table('rondes').add(ronda({ id: 'antiga' }));
+  v.close();
+  const n = new Bd(nom);
+  expect(await n.rondes.get('antiga')).toEqual(ronda({ id: 'antiga' }));
+  expect(await n.targetes.count()).toBe(0);
+  n.close();
 });

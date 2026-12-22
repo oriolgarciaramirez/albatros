@@ -16,7 +16,7 @@ test('primer ús: explica la instal·lació abans de desar res', async ({ page }
 test('un par és un sol toc, i qualsevol altre resultat dos com a màxim', async ({ page }) => {
   await configura(page);
   await comencaRonda(page, 'terramar');
-  await page.getByRole('button', { name: /^Par, 4 cops/ }).tap();
+  await page.getByRole('button', { name: '4 Par' }).tap();
   await expect(page.locator('.joc-peu .totals')).toContainText('4');
   await page.getByRole('button', { name: 'Forat següent' }).tap();
   await expect(page.locator('.forat-num')).toHaveText('2');
@@ -175,10 +175,105 @@ test('mode competició amaga recomanacions i vent', async ({ page }) => {
   await expect(page.locator('.gps-tres .mig b')).toHaveText('374');
 });
 
+test('targeta pròpia: es recorda, reparteix els cops i es pot jugar a dues voltes', async ({ page }) => {
+  await configura(page);
+  await page.goto('./#/jugar?camp=pp-fornells');
+  await expect(page.getByText('Copia-la de la targeta del club')).toBeVisible();
+  const nou = page.getByRole('radio', { name: '9 forats', exact: true });
+  if (await nou.count()) await nou.first().click();
+  const n = await page.getByLabel(/^Hàndicap del forat/).count();
+  await page.getByLabel('Hàndicap del forat 1', { exact: true }).fill('1');
+  await page.getByRole('button', { name: 'Començar ronda' }).click();
+  await expect(page.getByText(/han d'anar de l'1 al/).first()).toBeVisible();
+  for (let i = 1; i <= n; i++) await page.getByLabel(`Hàndicap del forat ${i}`, { exact: true }).fill(String(i));
+  await page.getByRole('button', { name: 'Més: par del forat 1', exact: true }).click();
+  await page.getByRole('button', { name: 'Afegeix un acompanyant' }).click();
+  await page.getByLabel('Nom 1').fill('Marta');
+  if (n === 9) await page.getByRole('radio', { name: '18, dues voltes' }).click();
+  await page.getByRole('button', { name: 'Començar ronda' }).click();
+  await expect(page.getByRole('button', { name: /Mostra tots els forats/ })).toContainText('Forat 1 de 18');
+  await page.getByRole('button', { name: "Surt a l'inici. La ronda queda desada" }).click();
+  await page.goto('./#/jugar');
+  await page.getByRole('button', { name: 'Descarta-la i comença de nou' }).click();
+  await page.getByRole('button', { name: 'Descarta', exact: true }).click();
+  await page.goto('./#/camps/pp-fornells');
+  await expect(page.getByText('Edita la teva targeta')).toBeVisible();
+  await page.getByRole('button', { name: 'Jugar aquí' }).click();
+  await expect(page.getByText('La teva targeta')).toBeVisible();
+});
+
+test('esborrar un resultat, corregir una ronda acabada i tornar-hi', async ({ page }) => {
+  await configura(page);
+  await comencaRonda(page, 'terramar');
+  await page.locator('.resultats .par').tap();
+  await page.getByRole('button', { name: 'Altres cops' }).tap();
+  await page.getByRole('button', { name: 'Esborra el resultat' }).tap();
+  await expect(page.locator('.joc-peu .totals')).toContainText('–');
+  await page.locator('.resultats .par').tap();
+  await page.getByRole('button', { name: 'Opcions de la ronda' }).tap();
+  await page.getByLabel('Notes de la ronda').fill('Greens ràpids');
+  await page.getByRole('button', { name: 'Acaba la ronda' }).tap();
+  await page.getByRole('button', { name: 'Confirma i acaba' }).tap();
+  await expect(page.getByText('Greens ràpids')).toBeVisible();
+  await page.getByRole('button', { name: 'Corregeix la targeta' }).click();
+  await page.getByRole('button', { name: '5 Bogey' }).tap();
+  await page.getByRole('button', { name: /^Torna a la ronda/ }).tap();
+  await expect(page.locator('.dada', { hasText: 'Cops' }).first()).toContainText('5');
+});
+
+test('mapa del forat: tocar un punt en diu les distàncies', async ({ page }) => {
+  await configura(page);
+  await comencaRonda(page, 'terramar');
+  await page.getByRole('button', { name: 'Mapa' }).tap();
+  await expect(page.locator('.maplibregl-canvas')).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Centre del green' })).toBeVisible();
+  const b = (await page.locator('.maplibregl-canvas').boundingBox())!;
+  await page.waitForTimeout(500);
+  await page.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2);
+  await expect(page.locator('.dada', { hasText: 'Del tee al punt' })).toContainText(/\d+.m/);
+  await expect(page.locator('.dada', { hasText: 'Del punt al green' })).toContainText(/\d+.m/);
+});
+
+test('GPS: en tornar a l\'app no ensenya una posició antiga', async ({ page, context }) => {
+  await context.grantPermissions(['geolocation']);
+  await context.setGeolocation({ latitude: 41.2272, longitude: 1.7832, accuracy: 6 });
+  await configura(page);
+  await comencaRonda(page, 'terramar');
+  await page.getByRole('button', { name: 'Activa GPS' }).tap();
+  await page.getByRole('button', { name: 'Activa', exact: true }).tap();
+  await expect(page.locator('.gps-tres .mig b')).toHaveText('186');
+  await page.evaluate(() => {
+    const posa = (h: boolean) => { Object.defineProperty(document, 'hidden', { value: h, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); };
+    (window as any).posa = posa;
+    navigator.geolocation.watchPosition = () => 1; // encara no hi ha cap lectura nova
+    posa(true);
+    const ara = Date.now; Date.now = () => ara() + 60_000;
+  });
+  await page.waitForTimeout(100);
+  await page.evaluate(() => (window as any).posa(false));
+  await expect(page.getByText('Buscant senyal GPS…')).toBeVisible();
+  await expect(page.locator('.gps-tres .mig b')).toHaveText('374');
+});
+
+test('una pantalla que falla no deixa l\'app en blanc', async ({ page }) => {
+  await configura(page);
+  await page.evaluate(async () => {
+    const db: IDBDatabase = await new Promise((ok) => { const r = indexedDB.open('albatros'); r.onsuccess = () => ok(r.result); });
+    const t = db.transaction('rondes', 'readwrite'); t.objectStore('rondes').put({ id: 'dolenta', estat: 'acabada', data: '2026-01-01T00:00:00Z', jugadors: [] });
+    await new Promise((ok) => { t.oncomplete = ok; }); db.close();
+  });
+  await page.goto('./#/rondes');
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Aquesta pantalla ha fallat' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Exporta les dades' })).toBeVisible();
+  await page.getByRole('link', { name: 'Camps' }).click();
+  await expect(page.getByRole('heading', { name: 'Camps' })).toBeVisible();
+});
+
 test('camp sense targeta i camp manual', async ({ page }) => {
   await configura(page);
   await page.goto('./#/jugar?camp=pp-barcelona-teia');
-  await expect(page.getByText('Par de cada forat')).toBeVisible();
+  await expect(page.getByText('Copia-la de la targeta del club')).toBeVisible();
   await page.goto('./#/camp-nou');
   await page.getByLabel('Nom').fill('Camp de prova');
   await page.getByLabel('Latitud').fill('41,5');

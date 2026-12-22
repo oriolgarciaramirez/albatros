@@ -5,7 +5,7 @@ import { bd } from '../lib/bd';
 import { data, dist, handicap, handicapEnter, nombre, plural, respectePar } from '../lib/format';
 import { comparteixFitxer } from '../lib/ganxos';
 import { copsRebuts, puntsStableford } from '../lib/handicap';
-import { csvRonda, diferencialRonda, foratsDeRonda, jugat, TEXT_MOTIU, totals, troba, type ForatJugat } from '../lib/ronda';
+import { csvRonda, diferencialRonda, foratsDeRonda, indexForat, jugat, TEXT_MOTIU, totals, troba, type ForatJugat } from '../lib/ronda';
 import { imatgeTargeta } from '../lib/targetaImatge';
 import { ves } from '../lib/encaminador';
 import { Carregant, Estat, Fila, Grup, Pantalla, PuntTee, Score, useAvisos } from '../ui/components';
@@ -20,7 +20,7 @@ export function Targeta({ r }: { r: TipusRonda }) {
     return { c, p };
   };
   const files = (l: ForatJugat[]) => l.map((f) => (
-    <tr key={f.numero}><th scope="row">{f.numero}</th><td className="gris">{f.par}</td><td className="gris">{r.copia.tee.handicapPerForat?.[f.numero - 1] ?? f.forat.handicap ?? '–'}</td>
+    <tr key={f.numero}><th scope="row">{f.numero}</th><td className="gris">{f.par}</td><td className="gris">{indexForat(f.forat, r.copia.tee) ?? '–'}</td>
       {r.jugadors.map((j) => {
         const x = troba(r, j.id, f.numero);
         const pts = jugat(x) ? puntsStableford(x.cops, x.aixecada, f.par, copsRebuts(j.handicapJoc, f.index, fs.length)) : null;
@@ -56,7 +56,7 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
   const nomFitxer = `targeta-${r.data.slice(0, 10)}`;
   const envia = async (f: () => Promise<File>) => {
     setFent(true);
-    try { const x = await comparteixFitxer(await f(), `Targeta de ${r.copia.campNom}`); if (x === 'baixat') torrada('Fitxer baixat'); }
+    try { const x = await comparteixFitxer(await f(), `Targeta de ${r.copia.campNom}`, () => pregunta({ titol: 'La targeta és a punt', accepta: 'Comparteix' })); if (x === 'baixat') torrada('Fitxer baixat'); }
     catch { torrada("No s'ha pogut crear el fitxer"); }
     finally { setFent(false); }
   };

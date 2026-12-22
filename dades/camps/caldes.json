@@ -601,5 +601,6 @@
   "preus": true,
   "horaris": false,
   "posicions": false
- }
+ },
+ "puntCoordenades": "club"
 }

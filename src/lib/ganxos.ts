@@ -18,6 +18,7 @@ export function useCamps(): { camps: Camp[] | null; error: boolean; reintenta: (
 
 export type EstatUbicacio = { punt: (Punt & { precisio: number; quan: number }) | null; error: 'denegat' | 'no_disponible' | null; buscant: boolean };
 const BUIT: EstatUbicacio = { punt: null, error: null, buscant: false };
+export const CADUCA_GPS = 10_000;
 /** GPS en viu. S'atura quan `actiu` és fals i quan l'app deixa de ser visible. */
 export function useGps(actiu: boolean): EstatUbicacio {
   const [e, setE] = useState<EstatUbicacio>(BUIT);
@@ -27,9 +28,10 @@ export function useGps(actiu: boolean): EstatUbicacio {
     if (!actiu) { setE(BUIT); return; }
     if (!visible) return;
     if (!('geolocation' in navigator)) { setE({ ...BUIT, error: 'no_disponible' }); return; }
-    setE((x) => ({ ...x, buscant: true, error: null }));
+    // En tornar a l'app, la posició d'abans ja no val: millor cap distància que una d'equivocada
+    setE((x) => ({ punt: x.punt && Date.now() - x.punt.quan < CADUCA_GPS ? x.punt : null, buscant: true, error: null }));
     const id = navigator.geolocation.watchPosition(
-      (p) => setE({ punt: { lat: p.coords.latitude, lng: p.coords.longitude, precisio: p.coords.accuracy, quan: p.timestamp }, error: null, buscant: false }),
+      (p) => setE({ punt: { lat: p.coords.latitude, lng: p.coords.longitude, precisio: p.coords.accuracy, quan: Date.now() }, error: null, buscant: false }),
       (err) => setE((x) => ({ punt: err.code === 1 ? null : x.punt, error: err.code === 1 ? 'denegat' : 'no_disponible', buscant: err.code !== 1 })),
       { enableHighAccuracy: true, maximumAge: 2000, timeout: 20000 },
     );
@@ -38,12 +40,14 @@ export function useGps(actiu: boolean): EstatUbicacio {
   return e;
 }
 
-let ultima: Punt | null = null;
+// Es desa al telèfon perquè Inici sàpiga quin camp preferit és més a prop sense demanar res
+const llegeixUltima = (): Punt | null => { try { const p = JSON.parse(localStorage.getItem('ultima-ubicacio') ?? 'null'); return typeof p?.lat === 'number' && typeof p?.lng === 'number' ? p : null; } catch { return null; } };
+let ultima: Punt | null = llegeixUltima();
 export const ultimaUbicacio = () => ultima;
 export function ubicacioPuntual(): Promise<Punt> {
   return new Promise((ok, no) => {
     if (!('geolocation' in navigator)) { no(new Error('no_disponible')); return; }
-    navigator.geolocation.getCurrentPosition((p) => ok((ultima = { lat: p.coords.latitude, lng: p.coords.longitude })), (e) => no(new Error(e.code === 1 ? 'denegat' : 'no_disponible')), { enableHighAccuracy: false, maximumAge: 300000, timeout: 15000 });
+    navigator.geolocation.getCurrentPosition((p) => { ultima = { lat: p.coords.latitude, lng: p.coords.longitude }; try { localStorage.setItem('ultima-ubicacio', JSON.stringify(ultima)); } catch { /* mode privat */ } ok(ultima); }, (e) => no(new Error(e.code === 1 ? 'denegat' : 'no_disponible')), { enableHighAccuracy: false, maximumAge: 300000, timeout: 15000 });
   });
 }
 export const textErrorUbicacio = (e: string) => e === 'denegat'
@@ -82,10 +86,18 @@ export function useConnexio() {
 export const instalada = () => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
 export const esIos = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-export async function comparteixFitxer(fitxer: File, titol: string): Promise<'compartit' | 'baixat' | 'cancel·lat'> {
+/** `torna`: si iOS ja no accepta el toc original perquè preparar el fitxer ha trigat, en demana un de nou. */
+export async function comparteixFitxer(fitxer: File, titol: string, torna?: () => Promise<boolean>): Promise<'compartit' | 'baixat' | 'cancel·lat'> {
   if (navigator.canShare?.({ files: [fitxer] })) {
-    try { await navigator.share({ files: [fitxer], title: titol }); return 'compartit'; }
-    catch (e) { if ((e as DOMException).name === 'AbortError') return 'cancel·lat'; }
+    for (let k = 0; k < 2; k++) {
+      try { await navigator.share({ files: [fitxer], title: titol }); return 'compartit'; }
+      catch (e) {
+        const n = (e as DOMException).name;
+        if (n === 'AbortError') return 'cancel·lat';
+        if (n !== 'NotAllowedError' || k || !torna) break;
+        if (!(await torna())) return 'cancel·lat';
+      }
+    }
   }
   const u = URL.createObjectURL(fitxer);
   const a = Object.assign(document.createElement('a'), { href: u, download: fitxer.name });

@@ -54,5 +54,6 @@
   "preus": false,
   "horaris": false,
   "posicions": false
- }
+ },
+ "puntCoordenades": "club"
 }

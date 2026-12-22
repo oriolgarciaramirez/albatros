@@ -11,9 +11,142 @@
  "telefon": "938 840 170",
  "correu": "info@golfmontanya.com",
  "web": "https://golfmontanya.com",
- "enllacReserva": null,
+ "enllacReserva": "https://open.teeone.golf/en/montanya/disponibilidad",
  "horaris": null,
- "preus": [],
+ "preus": [
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, bloc de 100 €",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 100,
+   "nota": "El web publica dos blocs de preus, 100 € i 130 €, tots dos titulats «weekends». Confirma amb el club quin és el de laborables",
+   "font": "https://golfmontanya.com/en/fees.html",
+   "verificat": "2026-12-22",
+   "id": "montanya-0"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, bloc de 130 €",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 130,
+   "nota": "El web publica dos blocs de preus, 100 € i 130 €, tots dos titulats «weekends». Confirma amb el club quin és el de laborables",
+   "font": "https://golfmontanya.com/en/fees.html",
+   "verificat": "2026-12-22",
+   "id": "montanya-1"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, bloc de 100 €",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 57,
+   "nota": null,
+   "font": "https://golfmontanya.com/en/fees.html",
+   "verificat": "2026-12-22",
+   "id": "montanya-2"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Green fee, bloc de 130 €",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 72,
+   "nota": null,
+   "font": "https://golfmontanya.com/en/fees.html",
+   "verificat": "2026-12-22",
+   "id": "montanya-3"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, bloc de 100 €",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 60,
+   "nota": null,
+   "font": "https://golfmontanya.com/en/fees.html",
+   "verificat": "2026-12-22",
+   "id": "montanya-4"
+  },
+  {
+   "categoria": "greenfee",
+   "concepte": "Júnior, bloc de 130 €",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 75,
+   "nota": null,
+   "font": "https://golfmontanya.com/en/fees.html",
+   "verificat": "2026-12-22",
+   "id": "montanya-5"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": 18,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 48,
+   "nota": null,
+   "font": "https://golfmontanya.com/en/fees.html",
+   "verificat": "2026-12-22",
+   "id": "montanya-6"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Buggy",
+   "forats": 9,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 33,
+   "nota": null,
+   "font": "https://golfmontanya.com/en/fees.html",
+   "verificat": "2026-12-22",
+   "id": "montanya-7"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret elèctric",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 17,
+   "nota": null,
+   "font": "https://golfmontanya.com/en/fees.html",
+   "verificat": "2026-12-22",
+   "id": "montanya-8"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Carret manual",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 5,
+   "nota": null,
+   "font": "https://golfmontanya.com/en/fees.html",
+   "verificat": "2026-12-22",
+   "id": "montanya-9"
+  },
+  {
+   "categoria": "lloguer",
+   "concepte": "Joc de pals",
+   "forats": null,
+   "dia": "tots",
+   "temporada": null,
+   "importEur": 38,
+   "nota": null,
+   "font": "https://golfmontanya.com/en/fees.html",
+   "verificat": "2026-12-22",
+   "id": "montanya-10"
+  }
+ ],
  "serveis": [
   "Putting green",
   "Camp de pràctiques",
@@ -54,6 +187,7 @@
  },
  "verificat": "2026-12-22",
  "fonts": [
+  "https://golfmontanya.com/en/fees.html",
   "https://nominatim.openstreetmap.org/",
   "https://rfegolf.es/club/golf-montanya",
   "https://www.catgolf.com/ca/camps/montanya-golf",
@@ -558,8 +692,9 @@
  "completesa": {
   "contacte": true,
   "tecnica": true,
-  "preus": false,
+  "preus": true,
   "horaris": false,
   "posicions": false
- }
+ },
+ "puntCoordenades": "centre"
 }
