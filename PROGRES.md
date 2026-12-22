@@ -1,6 +1,6 @@
 # Estat dels requisits
 
-Versió 2.0.1, actualitzat el 22/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
+Versió 2.5.0, actualitzat el 22/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
 
 | Requisit | Estat | Notes |
 | --- | --- | --- |
@@ -20,11 +20,19 @@ Versió 2.0.1, actualitzat el 22/12/2026. **Fet** vol dir construït i executat 
 | Estadístiques: on perdo cops i què practico | Fet | |
 | Resum, temps i targeta per compartir | Fet | |
 | Mode competició | Fet | |
+| Marcar i encadenar cops, mesura lliure, traça, dispersió | Parcial | Fet i provat amb ubicació simulada. Falta el camp |
+| Relleu, perfil, 3D, vol, caigudes del green, distància ajustada | Fet | Validat amb punts coneguts |
+| Coach: vídeo, anàlisi, comparació, pla, escalfament, rutina, metrònom, jocs | Parcial | Provat amb vídeos sintètics i càmera simulada. Falta un swing de veritat i l'iPhone |
+| Vídeo de la ronda | Parcial | MP4 de 22 s creat amb Chromium. Falta crear-ne un a l'iPhone |
+| Rècords i reptes | Fet | |
+| Catàleg de material | Parcial | 86 pals, 7 boles i 2 guants. Cap accessori. 15 pals amb lofts |
+| Bossa 3D i plana, colors, coach de material | Fet | |
+| Avatar | **Pendent de triar** | Dos estils ensenyats en captures |
 | Fotos amb llicència | Pendent | Cap foto comprovada. Es mostra l'ortofoto |
 | GPS i mesura de cops | Parcial | Provat amb ubicació simulada. Falta el camp |
 | Pantalla encesa | Parcial | Falta provar-ho a l'iPhone (iOS 18.4 o posterior) |
 
-Proves: 92 unitàries, 5 de regles, 27 fluxos i 6 de comptes per motor.
+Proves: 151 unitàries, 5 de regles i 84 fluxos entre els dos motors, comptes inclosos.
 
 ## Dades
 
@@ -62,9 +70,12 @@ Proves: 92 unitàries, 5 de regles, 27 fluxos i 6 de comptes per motor.
 2. Instal·la l'app des de Safari i comprova que s'obre a pantalla completa, amb la icona i sense la barra del navegador.
 3. Posa el mode avió, apunta 18 forats, tanca l'app del tot, reobre-la i mira que hi sigui tot.
 4. Al tee, activa el GPS i compara la distància al centre del green amb un telèmetre o les marques del camp, en tres forats.
-5. Mesura un cop de llargada coneguda.
-6. Deixa la pantalla quieta tres minuts durant una ronda. No s'ha d'apagar.
-7. Llegeix la targeta a ple sol, en mode clar i en mode fosc.
-8. Comparteix la targeta d'una ronda i obre Com arribar-hi en dos camps.
-9. Exporta una còpia a Fitxers i importa-la.
-10. Amb els comptes activats: crea'n un, entra en un segon aparell i mira que hi surti una ronda nova.
+5. Marca un cop de llargada coneguda, i dos més seguits. Mira la traça.
+6. Grava un swing de cara i un des de darrere amb l'app Càmera a 60 fotogrames, i analitza'ls. Apunta quant triga.
+7. Crea el vídeo d'una ronda i envia'l per WhatsApp.
+8. Mira quina bateria gasta una volta de 18 amb el GPS encès.
+9. Deixa la pantalla quieta tres minuts durant una ronda. No s'ha d'apagar.
+10. Llegeix la targeta a ple sol, en mode clar i en mode fosc.
+11. Comparteix la targeta d'una ronda i obre Com arribar-hi en dos camps.
+12. Exporta una còpia a Fitxers i importa-la.
+13. Amb els comptes activats: crea'n un, entra en un segon aparell i mira que hi surti una ronda nova.

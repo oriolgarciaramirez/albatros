@@ -69,11 +69,21 @@ A la mateixa barra surten els avisos de tempesta, pluja, vent, posta de sol i fo
 
 Només funciona amb l'app oberta i la pantalla encesa, i gasta bateria. Si surt l'avís de precisió, espera uns segons a cel obert.
 
-Per mesurar un cop, prem **Mesura cop** on tens la bola, camina fins on ha anat, prem **Final** i tria el pal. Amb 5 cops d'un mateix pal, l'app ja et dona la teva mitjana.
+Per mesurar un cop:
 
-Per saber la distància fins a un punt qualsevol, prem **Mapa** i toca'l. Veuràs els metres fins allà i els que quedaran fins al green.
+1. Prem **Pico aquí** on tens la bola.
+2. Camina fins on ha anat i prem **La bola és aquí**.
+3. Tria el pal amb un toc. Si l'has mesurat amb un làser, escriu abans la distància.
+
+El cop següent ja surt d'aquell punt. Sempre hi ha la precisió al costat (±m): és GPS, no un làser. Quiet uns segons, la lectura millora.
+
+Per saber la distància fins a un punt qualsevol, prem **Mapa** i toca'n un o dos. Veuràs els metres, els obstacles i els layups.
 
 Molts camps encara no tenen els greens situats. Pots marcar-los tu al mapa del forat, amb **Corregeix**. Queden desats per a la propera vegada.
+
+## Relleu, vista 3D i vol
+
+Al mapa del forat hi ha quatre vistes: **Mapa**, **Perfil**, **3D** i **Green**. **Sobrevola el forat** t'hi porta volant del tee al green. El perfil diu el desnivell i la distància ajustada, amb el càlcul explicat. Les fletxes del green només surten on les dades són prou bones. En mode competició tot això s'amaga.
 
 ## Camps
 
@@ -82,6 +92,25 @@ Molts camps encara no tenen els greens situats. Pots marcar-los tu al mapa del f
 - **El meu joc**: les teves rondes, el millor resultat, la mitjana, l'evolució i els forats on perds més cops.
 
 L'estrella el posa a preferits i a l'inici. Un preu amb **≈** surt d'una guia de golf, no del club: confirma'l. **No disponible** vol dir que no hem trobat la dada publicada. Si te la diuen al club, prem **Apunta un preu**.
+
+## Bossa
+
+- Toca un pal i surt de la bossa amb la marca, el model, el loft, la vara i la teva distància. **Plana** ensenya el mateix sense 3D i gasta menys.
+- Per posar-hi un model, obre el pal i prem **Busca'l al catàleg**. Si no hi és, escriu-lo a mà. Tot es pot canviar: és el teu pal.
+- **Distàncies de la bossa** explica els buits i els solapaments.
+
+## Coach
+
+És a Estadístiques i a l'inici. És un programa amb regles fixes, no un professor.
+
+- **Vídeo del swing**: de cara o des de darrere. Tria'n un de l'app Càmera (60 fotogrames per segon, velocitat normal) o grava'l allà mateix amb la silueta de guia. L'anàlisi es fa al telèfon. La primera vegada baixa uns 24 MB. Els vídeos no surten del telèfon ni entren a la còpia.
+- **Compara dos vídeos**: costat a costat, a càmera lenta, i amb línies dibuixades.
+- **Pla de la setmana, escalfament, rutina, metrònom i jocs** de putt i approach.
+
+## Vídeo de la ronda, rècords i reptes
+
+- Al resum d'una ronda, **Vídeo de la ronda** i **Crea el vídeo**. Triga el mateix que dura: no surtis de l'app.
+- A Estadístiques, **Rècords i reptes**. Per reptar un amic, envia-li l'enllaç. Si ell ja té l'app instal·lada, ha de copiar l'enllaç i enganxar-lo a **Tens un repte?**, perquè l'iPhone obre els enllaços a Safari i no a l'app.
 
 ## Personalitzar
 

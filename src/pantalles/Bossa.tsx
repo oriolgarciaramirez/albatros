@@ -7,6 +7,11 @@ import { MIN_COPS_MITJANA } from '../lib/estadistiques';
 import { Descartats, Escala, Nuvol } from '../ui/Distancies';
 import { aMetres, converteix, dist, llegeixNombre, nombre, nouId, plural } from '../lib/format';
 import { Avis, Carregant, Estat, Fila, FilaInterruptor, FilaText, FilaTria, Full, Grup, Pantalla, Pas, useAvisos } from '../ui/components';
+import { BossaVista } from '../ui/BossaVista';
+import { CercaMaterial, CercaPal, useCataleg } from '../ui/Cataleg';
+import { Mostres } from '../ui/Mostres';
+import { loftDe, troba, type ModelPal } from '../lib/cataleg';
+import { COLORS_PAL } from '../lib/colorsPal';
 import { Icona } from '../ui/Icona';
 import { tr } from '../lib/i18n';
 
@@ -29,6 +34,7 @@ export function Bossa({ perfil }: { perfil: Perfil }) {
   return (
     <Pantalla titol={tr`Bossa`} accions={<button className="rodo" onClick={() => setObert('nou')} aria-label={tr`Afegeix un pal`}><Icona nom="mes" /></button>}>
       {actius.length > MAX && <Avis>{tr`Tens ${actius.length} pals actius. Les Regles de Golf en permeten ${MAX} com a màxim: treu-ne ${actius.length - MAX}.`}</Avis>}
+      <BossaVista pals={pals} rondes={rondes} perfil={perfil} edita={setObert} />
       <Grup titol={tr`Pals actius: ${actius.length} de ${MAX}`} peu={tr`La distància és la típica (la mediana) dels teus cops mesurats, a partir de ${MIN_COPS_MITJANA} cops bons.`}>
         {actius.length ? actius.map(fila) : <Estat icona="bossa" titol={tr`La bossa és buida`}><button className="boto petit" onClick={() => setObert('nou')}>{tr`Afegeix un pal`}</button></Estat>}
       </Grup>
@@ -46,13 +52,17 @@ export function Bossa({ perfil }: { perfil: Perfil }) {
 
 function EditaPal({ pal, perfil, ordre, e, actius, tanca }: { pal: Pal | null; perfil: Perfil; ordre: number; e: DadesPal | null; actius: number; tanca: () => void }) {
   const n = (x: number | null, d = 1) => (x === null ? '' : String(Math.round(x * 10 ** d) / 10 ** d).replace('.', ','));
-  const [v, setV] = useState({ tipus: pal?.tipus ?? ('ferro' as TipusPal), nom: pal?.nom ?? '', marca: pal?.marca ?? '', model: pal?.model ?? '', loft: n(pal?.loft ?? null), vara: pal?.vara ?? '', flexibilitat: pal?.flexibilitat ?? '', any: n(pal?.any ?? null, 0), dist: pal?.distanciaDeclarada == null ? '' : n(converteix(pal.distanciaDeclarada, perfil.unitat), 0), actiu: pal?.actiu ?? actius < MAX, notes: pal?.notes ?? '' });
+  const [v, setV] = useState({ tipus: pal?.tipus ?? ('ferro' as TipusPal), nom: pal?.nom ?? '', marca: pal?.marca ?? '', model: pal?.model ?? '', loft: n(pal?.loft ?? null), vara: pal?.vara ?? '', flexibilitat: pal?.flexibilitat ?? '', any: n(pal?.any ?? null, 0), dist: pal?.distanciaDeclarada == null ? '' : n(converteix(pal.distanciaDeclarada, perfil.unitat), 0), actiu: pal?.actiu ?? actius < MAX, notes: pal?.notes ?? '', colors: pal?.colors ?? {} });
+  const [cercant, setCercant] = useState(false), [pinta, setPinta] = useState(false), cat0 = useCataleg(), cat1 = cat0 === 'error' ? null : cat0, model = troba(cat1, v);
+  // Omple només el que el catàleg sap. El que ja hi havia escrit i no surt al catàleg es queda
+  const omple = (m: ModelPal) => { const l = loftDe(m, v.nom || nomTipusPal(v.tipus)); setV({ ...v, tipus: m.tipus, marca: m.marca, model: m.nom, any: m.any ? String(m.any) : v.marca === m.marca && v.model === m.nom ? v.any : '', loft: l === null ? v.loft : n(l) }); setCercant(false); };
+  const lofts = Array.isArray(model?.lofts) ? model.lofts : [], propi = model ? loftDe(model, v.nom) : null;
   const c = (k: keyof typeof v) => (x: string) => setV({ ...v, [k]: x });
   const { pregunta, torrada } = useAvisos();
   const loft = llegeixNombre(v.loft), any = llegeixNombre(v.any), d = llegeixNombre(v.dist);
   const eLoft = loft !== null && !(loft >= 0 && loft <= 80), eAny = any !== null && !(any >= 1950 && any <= new Date().getFullYear() + 1), eD = d !== null && !(d > 0 && d <= 400);
   const desa = async () => {
-    const p: Pal = { id: pal?.id ?? nouId(), ordre: pal?.ordre ?? ordre, tipus: v.tipus, nom: v.nom.trim() || nomTipusPal(v.tipus), marca: v.marca.trim(), model: v.model.trim(), loft, vara: v.vara.trim(), flexibilitat: v.flexibilitat, any, distanciaDeclarada: d === null ? null : aMetres(d, perfil.unitat), actiu: v.actiu, notes: v.notes.trim() };
+    const p: Pal = { id: pal?.id ?? nouId(), ordre: pal?.ordre ?? ordre, tipus: v.tipus, nom: v.nom.trim() || nomTipusPal(v.tipus), marca: v.marca.trim(), model: v.model.trim(), loft, vara: v.vara.trim(), flexibilitat: v.flexibilitat, any, distanciaDeclarada: d === null ? null : aMetres(d, perfil.unitat), actiu: v.actiu, notes: v.notes.trim(), ...(Object.keys(v.colors).length ? { colors: v.colors } : {}) };
     await bd.pals.put(p);
     tanca();
     if (p.actiu && !pal?.actiu && actius >= MAX) torrada(tr`Tens més de ${MAX} pals actius`);
@@ -71,34 +81,41 @@ function EditaPal({ pal, perfil, ordre, e, actius, tanca }: { pal: Pal | null; p
       <Grup>
         <FilaTria titol={tr`Tipus`} valor={v.tipus} onCanvi={c('tipus')} opcions={TIPUS_PAL.map((v) => ({ v, t: nomTipusPal(v) }))} />
         <FilaText titol={tr`Nom`} valor={v.nom} onCanvi={c('nom')} lloc={nomTipusPal(v.tipus)} />
-        <FilaText titol={tr`Marca`} valor={v.marca} onCanvi={c('marca')} lloc={tr`Opcional`} />
+        <Fila icona="cerca" titol={tr`Busca'l al catàleg`} detall={tr`Marca, model i especificacions del fabricant`} onClick={() => setCercant(true)} cap />
+        <FilaText titol={tr`Marca`} valor={v.marca} onCanvi={c('marca')} lloc={tr`Opcional`} llista={cat1?.marques.pals} />
         <FilaText titol={tr`Model`} valor={v.model} onCanvi={c('model')} lloc={tr`Opcional`} />
         <FilaText titol={tr`Any`} valor={v.any} onCanvi={c('any')} mode="numeric" lloc={tr`Opcional`} error={eAny ? tr`Escriu un any vàlid, per exemple 2023.` : null} />
       </Grup>
       <Grup>
         <FilaText titol={tr`Loft en graus`} valor={v.loft} onCanvi={c('loft')} mode="decimal" lloc={tr`Opcional`} error={eLoft ? tr`Escriu un angle de 0 a 80.` : null} />
-        <FilaText titol={tr`Vara`} valor={v.vara} onCanvi={c('vara')} lloc={tr`Acer, grafit…`} />
+        {lofts.length > 1 && <div className="fila"><div className="opcions" role="group" aria-label={tr`Lofts que es venen`}>{lofts.map((x) => <button key={x} type="button" aria-pressed={loft === x} onClick={() => setV({ ...v, loft: n(x) })}>{nombre(x, Number.isInteger(x) ? 0 : 1)}°</button>)}</div></div>}
+        {propi !== null && loft !== null && Math.abs(propi - loft) > 0.05 && <p className="nota" style={{ margin: 0, padding: '8px 16px' }}>{tr`El de sèrie fa ${nombre(propi, 1)}°. Es desa el teu.`}</p>}
+        <FilaText titol={tr`Vara`} valor={v.vara} onCanvi={c('vara')} lloc={tr`Acer, grafit…`} llista={model?.vares} />
         <FilaTria titol={tr`Flexibilitat`} valor={v.flexibilitat} onCanvi={c('flexibilitat')} opcions={[['', tr`Sense indicar`], ['L', tr`L (dona)`], ['A', tr`A (sènior)`], ['R', tr`R (regular)`], ['S', tr`S (rígida)`], ['X', tr`X (extrarígida)`]].map(([a, b]) => ({ v: a!, t: b! }))} />
         <FilaText titol={tr`Distància declarada (${perfil.unitat})`} valor={v.dist} onCanvi={c('dist')} mode="numeric" lloc={tr`Opcional`} error={eD ? tr`Escriu una distància vàlida.` : null} />
       </Grup>
+      <Grup><Fila icona="gota" titol={tr`Colors del dibuix`} detall={tr`Cap, vara i grip`} onClick={() => setPinta(true)} cap /></Grup>
+      {pinta && <Full titol={tr`Colors del dibuix`} tanca={() => setPinta(false)}><Grup farcit>{(['cap', 'vara', 'grip'] as const).map((k) => <Mostres key={k} titol={{ cap: tr`Cap del pal`, vara: tr`Vara`, grip: tr`Grip` }[k]} valor={v.colors[k] ?? COLORS_PAL[v.tipus][k]} onCanvi={(x) => setV({ ...v, colors: { ...v.colors, [k]: x } })} />)}</Grup></Full>}
       <Grup><FilaInterruptor titol={tr`A la bossa`} valor={v.actiu} onCanvi={(x) => setV({ ...v, actiu: x })} /></Grup>
       <Grup titol={tr`Notes`} farcit><textarea aria-label={tr`Notes`} value={v.notes} onChange={(x) => c('notes')(x.target.value)} style={{ width: '100%', minHeight: 80, border: 0, background: 'none', fontSize: 'max(16px,1rem)', outline: 'none' }} placeholder={tr`Opcional`} /></Grup>
       {pal && <button className="boto perill" onClick={async () => { if (await pregunta({ titol: tr`Esborrar ${pal.nom}?`, text: tr`Els cops mesurats es conserven a les rondes, però sense pal. Si només no el portes, treu-lo de la bossa.`, accepta: tr`Esborra`, perill: true })) { await bd.pals.delete(pal.id); tanca(); } }}>{tr`Esborra el pal`}</button>}
+      {cercant && <CercaPal tipus={v.tipus} tria={omple} aMa={(t) => { setV({ ...v, model: t }); setCercant(false); }} tanca={() => setCercant(false)} />}
     </Full>
   );
 }
 function EditaMaterial({ m, tanca }: { m: Material | null; tanca: () => void }) {
   const [triada, setCat] = useState<Material['categoria']>(m?.categoria ?? 'boles');
   const [nom, setNom] = useState(m?.nom ?? '');
-  const [q, setQ] = useState(m?.quantitat ?? 1);
+  const [q, setQ] = useState(m?.quantitat ?? 1), [cercant, setCercant] = useState(false);
   return (
     <Full titol={m ? tr`Edita el material` : tr`Material nou`} tanca={tanca}>
-      <Grup><FilaTria titol={tr`Categoria`} valor={triada} onCanvi={(v) => setCat(v as Material['categoria'])} opcions={CATS.map((v) => ({ v, t: cat(v) }))} /><FilaText titol={tr`Nom`} valor={nom} onCanvi={setNom} lloc={tr`Marca i model`} />
+      <Grup><FilaTria titol={tr`Categoria`} valor={triada} onCanvi={(v) => setCat(v as Material['categoria'])} opcions={CATS.map((v) => ({ v, t: cat(v) }))} /><Fila icona="cerca" titol={tr`Busca'l al catàleg`} onClick={() => setCercant(true)} cap /><FilaText titol={tr`Nom`} valor={nom} onCanvi={setNom} lloc={tr`Marca i model`} />
         <div className="fila"><span className="fila-cos"><b>{tr`Quantitat`}</b></span><Pas etiqueta={tr`quantitat`} valor={q} min={0} max={999} onCanvi={setQ} /></div></Grup>
       <div className="apila">
         <button className="boto" disabled={!nom.trim()} onClick={async () => { await bd.material.put({ id: m?.id ?? nouId(), categoria: triada, nom: nom.trim(), quantitat: q }); tanca(); }}>{tr`Desa`}</button>
         {m && <button className="boto perill" onClick={async () => { await bd.material.delete(m.id); tanca(); }}>{tr`Esborra`}</button>}
       </div>
+      {cercant && <CercaMaterial categoria={triada} tria={(x) => { setNom(`${x.marca} ${x.nom}`); setCercant(false); }} aMa={(t) => { setNom(t); setCercant(false); }} tanca={() => setCercant(false)} />}
     </Full>
   );
 }

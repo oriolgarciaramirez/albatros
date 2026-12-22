@@ -20,6 +20,20 @@ La base de dades de posicions és una obra derivada d'OpenStreetMap i es distrib
 
 Institut Cartogràfic i Geològic de Catalunya, servei WMTS Mapa Base (`https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts`), capes `topografic` i `orto`, llicència CC BY 4.0. Les capes i els nivells de zoom surten del document de capacitats del mateix servei. El mapa mostra l'atribució, i no es fan descàrregues massives.
 
+Models d'elevacions del mateix servei (LiDAR 2021-2023, CC BY 4.0), alçada de la vegetació i contorns d'OpenStreetMap (ODbL 1.0), preprocessats amb `eines/relleu.py`, `eines/arbres.py` i `eines/contorns.py`. Les alçades es calibren amb els valors exactes del servei. La validació és a [DECISIONS.md](DECISIONS.md).
+
+## Material
+
+`public/cataleg.json`, a partir de pàgines oficials consultades el 22/12/2026: Titleist, PING, TaylorMade, Cobra, Srixon, FootJoy, i la nota de premsa oficial de Callaway. La resta del web de Callaway no es va poder llegir, perquè demana una verificació del navegador. El de Mizuno no va respondre.
+
+## Anàlisi del swing
+
+[MediaPipe Pose Landmarker](https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker), model «full» de Google, Apache 2.0. Va dins de l'app. La política de seguretat bloqueja l'enviament d'estadístiques d'ús que la llibreria intenta fer.
+
+## Figura 3D
+
+Malla, variacions i pesos de [MakeHuman](http://www.makehumancommunity.org/), CC0. La bossa, els pals i la roba són propis.
+
 ## Temps
 
 [Open-Meteo](https://open-meteo.com/), dades amb CC BY 4.0. Gratuït per a ús no comercial i menys de 10.000 consultes al dia, sense clau. Si l'app passés a ser comercial, caldria contractar-lo.
@@ -44,4 +58,4 @@ Institut Cartogràfic i Geològic de Catalunya, servei WMTS Mapa Base (`https://
 
 ## Programari
 
-React, Workbox i vite-plugin-pwa (MIT), Dexie i Firebase (Apache 2.0) i MapLibre GL JS (BSD de 3 clàusules).
+React, Three.js, Workbox i vite-plugin-pwa (MIT), Dexie, Firebase i MediaPipe (Apache 2.0) i MapLibre GL JS (BSD de 3 clàusules).

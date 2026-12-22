@@ -61,6 +61,19 @@ No cal registrar-lo enlloc: la construcció llegeix tota la carpeta.
 
 La definició exacta és a `dades/esquema.json`. El validador comprova també la coherència: hàndicaps de forat repetits, sumes de par, coordenades fora de Catalunya, dates i preus.
 
+## Actualitzar el catàleg de pals, boles i guants
+
+Tot és a `public/cataleg.json`, un model per línia. Es pot editar des de la web de GitHub, com una fitxa de camp.
+
+1. Obre `public/cataleg.json` i prem el llapis.
+2. Copia la línia d'un model semblant i canvia'n les dades.
+3. A `font`, posa-hi l'adreça de la pàgina **oficial del fabricant**. A `verificat`, la data d'avui.
+4. Si la pàgina no diu l'any, els lofts o les vares, esborra aquell camp. No en posis cap d'aproximat.
+5. Canvia la `data` del principi del fitxer.
+6. Prem **Commit changes**. Si hi ha algun error, els tests ho aturen i no es publica.
+
+`tipus` pot ser `driver`, `fusta`, `hibrid`, `ferro`, `wedge` o `putter`. `lofts` és una llista (`[9, 10.5, 12]`) o, per als ferros, un loft per número (`{"7": 32, "PW": 44}`). Una marca sense cap model comprovat pot sortir a `marques`: només serveix per escriure-la més de pressa.
+
 ## Canviar un text o afegir una traducció
 
 El text en català s'escriu directament al codi, dins de tr`…`. Les traduccions són a `src/textos/es.ts` i `src/textos/en.ts`, amb el text català com a clau. `npm run textos` diu quins falten, i el desplegament s'atura si en falta algun.
@@ -99,8 +112,13 @@ La ruta base surt del nom del repositori. Si canvies el nom, l'adreça canvia, i
 
 ```
 dades/camps/      una fitxa per camp
+public/cataleg.json   models de pals, boles i guants, amb la font oficial
+public/relleu/    alçades de cada camp, fetes amb eines/relleu.py
+public/contorns/  carrers, greens, búnquers i aigua d'OpenStreetMap
+public/models/    model que troba el cos al vídeo (MediaPipe)
 firestore.rules   qui pot llegir i escriure al núvol
 src/lib/          càlculs purs, base de dades, sincronització, còpies, GPS, temps
+src/avatar/       figura, bossa i pals en 3D
 src/pantalles/    una pantalla per fitxer
 src/textos/       traduccions
 src/ui/           components, partida en curs, icones i mapes

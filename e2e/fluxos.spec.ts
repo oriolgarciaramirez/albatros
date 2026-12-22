@@ -604,3 +604,44 @@ test('vídeo de la ronda i rècords', async ({ page, browserName }) => {
     expect(readFileSync(await d.path()).length).toBeGreaterThan(50_000);
   } else await expect(crea.or(page.getByText('Aquest navegador pot ensenyar el resum'))).toBeVisible();
 });
+
+test('bossa: es tria un pal, s\'omple des del catàleg i es pot personalitzar sense perdre res', async ({ page }) => {
+  await configura(page);
+  await page.goto('./#/bossa');
+  await page.getByRole('radio', { name: 'Plana' }).tap();
+  const pal = page.locator('.bossa-plana [role=button]').filter({ has: page.locator('path') }).nth(6);
+  await pal.focus(); await page.keyboard.press('Enter');
+  await expect(page.locator('.fitxa-pal')).toContainText('Ferro 7');
+  await page.locator('.fitxa-pal').tap();
+  await page.getByLabel('Vara', { exact: true }).fill('Meva, a mida');
+  await page.getByRole('button', { name: /Busca'l al catàleg/ }).tap();
+  await page.getByLabel('Cerca marca o model').fill('t150');
+  await page.getByRole('button', { name: /Titleist T150/ }).tap();
+  await expect(page.getByLabel('Loft en graus')).toHaveValue('32');
+  await expect(page.getByLabel('Vara', { exact: true })).toHaveValue('Meva, a mida');
+  await page.getByLabel('Loft en graus').fill('31');
+  await expect(page.getByText('El de sèrie fa 32,0°')).toBeVisible();
+  await page.getByRole('button', { name: 'Desa', exact: true }).tap();
+  await page.reload();
+  await expect(page.locator('.fila', { hasText: 'Ferro 7' })).toContainText('Titleist · T150 · 31°');
+  // Un model que no hi és
+  await page.locator('.fila', { hasText: 'Putter' }).tap();
+  await page.getByRole('button', { name: /Busca'l al catàleg/ }).tap();
+  await page.getByLabel('Cerca marca o model').fill('El meu putter artesà');
+  await expect(page.getByText('No és al catàleg')).toBeVisible();
+  await page.getByRole('button', { name: /a mà/ }).last().tap();
+  await expect(page.getByLabel('Model', { exact: true })).toHaveValue('El meu putter artesà');
+});
+
+test('bossa 3D: es dibuixa, es toca un pal i surt', async ({ page }) => {
+  await configura(page);
+  await page.goto('./#/bossa');
+  await page.getByRole('radio', { name: '3D' }).tap();
+  const c = page.locator('.bossa-3d canvas'), fora = page.getByText('no pot dibuixar la bossa en 3D');
+  await expect(page.locator('.bossa-3d[data-llest]').or(fora)).toBeVisible({ timeout: 20_000 });
+  if (await fora.isVisible()) return; // sense WebGL queda la vista plana
+  await page.waitForTimeout(800); await page.evaluate(() => scrollTo(0, 0));
+  const q = (await c.boundingBox())!;
+  for (const x of [0.5, 0.45, 0.55, 0.6]) { await page.touchscreen.tap(q.x + q.width * x, q.y + q.height * 0.22); await page.waitForTimeout(500); if (await page.locator('.fitxa-pal').isVisible()) break; }
+  await expect(page.locator('.fitxa-pal')).toBeVisible();
+});

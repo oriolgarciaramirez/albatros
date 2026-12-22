@@ -1,14 +1,10 @@
 import * as T from 'three';
 import type { TipusPal } from '../tipus';
+import { COLORS_PAL, type ColorsPal } from '../lib/colorsPal';
 
-export type ColorsPal = { cap: string; vara: string; grip: string };
 /** Llargades habituals, en dm. Només serveixen per dibuixar */
 export const LLARG: Record<TipusPal, number> = { driver: 11.4, fusta: 10.8, hibrid: 10.1, ferro: 9.4, wedge: 8.9, putter: 8.7 };
 export const LIE: Record<TipusPal, number> = { driver: 57, fusta: 57.5, hibrid: 59, ferro: 61.5, wedge: 64, putter: 70 };
-export const COLORS_PAL: Record<TipusPal, ColorsPal> = {
-  driver: { cap: '#16191c', vara: '#1c1f22', grip: '#1a1a1a' }, fusta: { cap: '#16191c', vara: '#1c1f22', grip: '#1a1a1a' }, hibrid: { cap: '#23282c', vara: '#1c1f22', grip: '#1a1a1a' },
-  ferro: { cap: '#c4c9cd', vara: '#c2c6ca', grip: '#1a1a1a' }, wedge: { cap: '#a9afb4', vara: '#c2c6ca', grip: '#1a1a1a' }, putter: { cap: '#8f979d', vara: '#c2c6ca', grip: '#2a2a2a' },
-};
 const cau = new Map<string, T.BufferGeometry>();
 const geo = (k: string, f: () => T.BufferGeometry) => { let g = cau.get(k); if (!g) { g = f(); cau.set(k, g); } return g; };
 

@@ -173,6 +173,8 @@ export type Pal = {
   distanciaDeclarada: number | null;
   actiu: boolean;
   notes: string;
+  /** Colors del dibuix. Sense valor, els de sèrie del tipus */
+  colors?: { cap?: string; vara?: string; grip?: string };
 };
 export type Material = { id: string; categoria: 'boles' | 'guants' | 'accessoris'; nom: string; quantitat: number };
 export type Unitat = 'm' | 'yd';
@@ -203,6 +205,8 @@ export type Perfil = {
   rutina?: string[];
   /** Repartiment del metrònom, en segons */
   tempo?: { pujada: number; baixada: number };
+  /** Colors de la bossa dibuixada, i si es veu en 3D o plana */
+  bossa?: { c1: string; c2: string; vista?: '3d' | '2d' };
 };
 export type Accent = 'verd' | 'blau' | 'marina' | 'lila' | 'magenta' | 'taronja';
 export type TargetaInici = 'jugar' | 'preferits' | 'temps' | 'handicap' | 'rondes' | 'coach';

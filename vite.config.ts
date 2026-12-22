@@ -57,7 +57,7 @@ export default defineConfig({
       },
       workbox: {
         globIgnores: ['models/**'],
-        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'cataleg.json', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,

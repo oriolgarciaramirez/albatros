@@ -85,14 +85,15 @@ export function FilaInterruptor({ titol, detall, valor, onCanvi, icona }: { tito
     </div>
   );
 }
-export function FilaText({ titol, valor, onCanvi, mode = 'text', lloc, error, tipus }: { titol: string; valor: string; onCanvi: (v: string) => void; mode?: 'text' | 'decimal' | 'numeric'; lloc?: string; error?: string | null; tipus?: string }) {
+export function FilaText({ titol, valor, onCanvi, mode = 'text', lloc, error, tipus, llista }: { titol: string; valor: string; onCanvi: (v: string) => void; mode?: 'text' | 'decimal' | 'numeric'; lloc?: string; error?: string | null; tipus?: string; llista?: string[] }) {
   const id = useId();
   return (
     <>
       <div className="fila">
         <label htmlFor={id}>{titol}</label>
         <input id={id} type="text" inputMode={mode} value={valor} placeholder={lloc} onChange={(e) => onCanvi(e.target.value)} autoComplete="off" enterKeyHint="done" name={tipus} aria-invalid={!!error} aria-describedby={error ? id + 'e' : undefined}
-          onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+          list={llista?.length ? id + 'l' : undefined} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+        {!!llista?.length && <datalist id={id + 'l'}>{llista.map((x) => <option key={x} value={x} />)}</datalist>}
       </div>
       {error && <p className="error-camp" id={id + 'e'} role="alert">{error}</p>}
     </>

@@ -1,10 +1,20 @@
 import type { Perfil, Pal, Ronda } from '../tipus';
 import { nomPal } from '../lib/bd';
 import { escala, MIN_COPS_ELLIPSE, type DadesPal } from '../lib/cops';
-import { converteix, dist, nombre } from '../lib/format';
+import { converteix, dist, fins1, nombre } from '../lib/format';
 import { tr } from '../lib/i18n';
 import { textDescart } from './Cops';
 import { Avis, Fila, Grup } from './components';
+
+const loft = (x: number) => `${fins1(x)}°`;
+/** Si se saben els dos lofts, una frase que ajuda a entendre el buit o el solapament. Entre pals seguits n'hi sol haver 3 o 4 graus. */
+function perLoft(a: Pal, b: Pal, buit: boolean): string {
+  if (a.loft === null || b.loft === null) return '';
+  const d = b.loft - a.loft, base = tr`Els lofts són ${loft(a.loft)} i ${loft(b.loft)}.`;
+  if (d <= 0) return ` ${base} ${tr`El que hauria de ser més curt té el mateix loft o menys: comprova'ls.`}`;
+  if (buit) return ` ${base} ${d > 6 ? tr`Hi ha ${loft(d)} de diferència, i això ja explica bona part del buit.` : tr`Els lofts s'assemblen: el buit deu venir del contacte o de la velocitat, i val la pena tornar-ho a mesurar.`}`;
+  return ` ${base} ${d >= 3 ? tr`Els lofts són prou diferents: si et fan el mateix, potser el llarg no el piques prou net o prou ràpid.` : tr`Són gairebé el mateix loft, i per això se solapen.`}`;
+}
 
 /** Escala de distàncies de la bossa, amb els buits i els solapaments entre pals. */
 export function Escala({ pals, rondes, perfil }: { pals: Pal[]; rondes: Ronda[]; perfil: Perfil }) {
@@ -25,8 +35,8 @@ export function Escala({ pals, rondes, perfil }: { pals: Pal[]; rondes: Ronda[];
         })}
       </div>
       {/* Els altres ja es veuen a l'escala: aquí només s'explica el més gran de cada mena */}
-      {buits.slice(0, 1).map((s) => <Avis key={s.curt.pal.id}>{tr`Entre ${nomPal(s.llarg.pal)} i ${nomPal(s.curt.pal)} hi ha ${dist(s.metres, u)}. Per a les distàncies del mig, fes un cop suau amb el llarg o entrena un tres quarts.`}</Avis>)}
-      {sols.slice(0, 1).map((s) => <Avis to="info" key={s.curt.pal.id}>{tr`${nomPal(s.llarg.pal)} i ${nomPal(s.curt.pal)} et fan gairebé el mateix. Si has de treure un pal, un dels dos és candidat, llevat que el facis servir per a un altre tipus de cop.`}</Avis>)}
+      {buits.slice(0, 1).map((s) => <Avis key={s.curt.pal.id}>{tr`Entre ${nomPal(s.llarg.pal)} i ${nomPal(s.curt.pal)} hi ha ${dist(s.metres, u)}. Per a les distàncies del mig, fes un cop suau amb el llarg o entrena un tres quarts.`}{perLoft(s.llarg.pal, s.curt.pal, true)}</Avis>)}
+      {sols.slice(0, 1).map((s) => <Avis to="info" key={s.curt.pal.id}>{tr`${nomPal(s.llarg.pal)} i ${nomPal(s.curt.pal)} et fan gairebé el mateix. Si has de treure un pal, un dels dos és candidat, llevat que el facis servir per a un altre tipus de cop.`}{perLoft(s.llarg.pal, s.curt.pal, false)}</Avis>)}
       {!buits.length && !sols.length && <p className="nota" style={{ marginTop: 10 }}>{tr`Cap buit ni solapament entre els pals amb distància.`}</p>}
     </Grup>
   );

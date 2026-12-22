@@ -66,6 +66,34 @@ La referència és la versió de 2024 de les Regles del Sistema d'Hàndicap publ
 - Un hàndicap plus torna cops començant pel forat d'hàndicap 18.
 - Una bola aixecada dona 0 punts i compta com a doble bogey net en el resultat ajustat. No suma al total de cops, i la pantalla ho indica.
 
+### Distàncies i relleu
+
+- Les distàncies fan servir els radis de l'el·lipsoide GRS80. Comparades amb la geodèsica exacta, l'error és de menys d'1 cm a l'escala d'un camp.
+- La mitjana del GPS no promet mai més precisió que les lectures: els seus errors s'assemblen entre ells durant minuts.
+- No compta un cop amb més de 15 m d'imprecisió, impossible, o molt lluny de la resta del pal. El típic és la mediana, a partir de 5 cops. L'el·lipse, a partir de 8, i inclou uns tres de cada quatre.
+- Alçades: contra 136 punts exactes de l'ICGC, el desnivell de tee a green té un error típic (mediana) de menys de 15 cm i un màxim d'1 m.
+- Pendents del green: es van comparar dos vols LiDAR independents en 36 greens. Amb finestres de 2 m de radi difereixen menys de 0,5 punts en 9 de cada 10 casos. Si un green té massa soroll, no s'hi dibuixa res.
+- «Juga com a»: metres, més desnivell segons l'angle de caiguda habitual, més vent (0,62 % per km/h en contra i 0,31 % a favor). És orientatiu.
+
+### Coach
+
+- Es va provar amb vídeos de la figura 3D, on se sap la veritat (3,1 a 1). L'anàlisi va donar entre 2,6 i 3 a 1. Per això el tempo té confiança mitjana.
+- El desplaçament de malucs i la rotació vistos de cara es desvien massa: surten amb confiança baixa, sense jutjar-los.
+- No es diu res de la velocitat de la bola, la cara del pal ni la trajectòria.
+- El pla reparteix el temps segons els cops que es perden a cada lloc, amb un mínim del 10 % per a cadascun.
+
+### Reptes i vídeo
+
+- El repte sencer va dins de l'enllaç. Sense servidor no es pot comprovar si algú menteix, i la pantalla ho diu.
+- La marca pròpia surt de les rondes i els jocs apuntats després d'acceptar. No s'escriu a mà.
+- El vídeo es grava en temps real des del dibuix. Al mapa, la línia contínua són cops marcats, i la de punts, el recorregut del forat.
+
+### Bossa
+
+- El catàleg només diu el que deia la pàgina oficial. Les vares són les que ofereix el fabricant, perquè gairebé cap no diu quina és la de sèrie.
+- El coach de material explica buits i solapaments i no recomana mai cap model.
+- L'avatar no s'ha posat a l'app: falta que l'usuari triï l'estil.
+
 ## Dades
 
 - Quan la coordenada de la federació cau fora del camp cartografiat a OpenStreetMap (13 casos, de 142 m a 5,7 km), es fa servir el centre del camp a OpenStreetMap.
