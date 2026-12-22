@@ -21,7 +21,7 @@ const COLOR: Record<Contorn['t'], string> = { c: '#2f8f4e', g: '#7ed28a', b: '#e
  * Resum de la ronda com una pel·lícula: una funció que pinta l'instant t. Així la vista prèvia, la gravació i les proves
  * dibuixen exactament el mateix. El recorregut surt de les posicions dels forats i dels cops marcats: si no n'hi ha, es pinta la targeta.
  */
-export function pellicula(r: Ronda, pals: Pal[], contorns: Contorn[], nous: RecordPersonal[], unitat: Unitat): Pellicula {
+export function pellicula(r: Ronda, pals: Pal[], contorns: Contorn[], nous: RecordPersonal[], unitat: Unitat, golfista: { width: number; height: number } & CanvasImageSource | null = null): Pellicula {
   const jo = r.jugadors.find((j) => j.jo)!, fs = foratsDeRonda(r), tot = totals(r, jo), R = r.copia.recorregut;
   const pos = (n: number) => R.forats.find((f) => f.numero === n)?.posicions ?? (R.dobleVolta ? R.forats.find((f) => f.numero === n - 9)?.posicions : null) ?? null;
   const forats = fs.map((f) => { const q = troba(r, jo.id, f.numero), p = pos(f.numero); return { n: f.numero, par: f.par, q, d: q?.cops != null ? q.cops - f.par : q?.aixecada ? 2 : null, tee: p?.tee ?? null, green: p?.centre ?? null, linia: p ? liniaJoc(p, contorns, f.par) : [] }; }).filter((f) => jugat(f.q));
@@ -69,6 +69,7 @@ export function pellicula(r: Ronda, pals: Pal[], contorns: Contorn[], nous: Reco
   const escena1 = (x: CanvasRenderingContext2D, t: number) => {
     const a = surt(t / 0.7), b = surt((t - 0.35) / 0.7); x.globalAlpha = a; txt(x, "Riu's Golf", VW / 2, 330 - 30 * (1 - a), 34, 700, '#d7f56c'); txt(x, r.copia.campNom, VW / 2, 540 + 40 * (1 - a), 84, 800, '#fff'); x.globalAlpha = b;
     txt(x, data(r.data), VW / 2, 640, 38, 500, '#cfe6d6'); txt(x, [td(R.nom), td(r.copia.tee.nom)].filter(Boolean).join(' · '), VW / 2, 694, 30, 500, '#a9cdb8');
+    if (golfista) { const z = salt((t - 0.35) / 0.8), h = 500, w = h * (golfista.width / golfista.height); x.save(); x.globalAlpha = lim((t - 0.3) / 0.3); x.translate(VW / 2, 1262); x.scale(0.9 + 0.1 * z, 0.9 + 0.1 * z); x.drawImage(golfista, -w / 2, -h, w, h); x.restore(); x.globalAlpha = 1; return; }
     const u = suau((t - 0.5) / 1.5), A = { x: 120, y: 900 }, B = { x: 600, y: 900 }, q = (v: number): P2 => ({ x: A.x + (B.x - A.x) * v, y: A.y - 300 * 4 * v * (1 - v) * 0.55 }); x.strokeStyle = '#d7f56c'; x.lineWidth = 5; x.lineCap = 'round'; x.setLineDash([2, 14]); ruta(x, Array.from({ length: 41 }, (_, i) => q((i / 40) * u))); x.stroke(); x.setLineDash([]);
     x.strokeStyle = '#fff'; x.lineWidth = 5; x.beginPath(); x.moveTo(B.x, B.y); x.lineTo(B.x, B.y - 130); x.stroke(); x.fillStyle = '#ff6a4d'; x.beginPath(); x.moveTo(B.x, B.y - 130); x.lineTo(B.x + 62, B.y - 108); x.lineTo(B.x, B.y - 86); x.fill(); bola(x, q(u), 13); x.globalAlpha = 1;
   };

@@ -84,6 +84,26 @@ class Malla:
         s.p.append(np.asarray(P,float)); s.w.append(np.asarray(W,float)); s.f+=[[i+s.n for i in f] for f in F]; s.n+=len(P)
     def fi(s):
         P=np.concatenate(s.p); W=np.concatenate(s.w); T=[t for f in s.f for t in ([f[0],f[1],f[2]],[f[0],f[2],f[3]])[:len(f)-2]]; return P,W,np.array(T)
+def subdivideix(P,W,T):
+    "Un nivell de subdivisió que arrodoneix amb les normals. Les vores queden on són, perquè no s'hi obrin escletxes"
+    N=normals(P,T.tolist()); E={}; m=[]
+    for a,b in np.concatenate([T[:,[0,1]],T[:,[1,2]],T[:,[2,0]]]): k=(min(a,b),max(a,b)); E[k]=E.get(k,0)+1
+    # punts repetits al mateix lloc: normal comuna
+    _,inv=np.unique(np.round(P,4),axis=0,return_inverse=True); inv=inv.ravel(); S=np.zeros((inv.max()+1,3)); np.add.at(S,inv,N)
+    ks=list(E); I=np.array(ks); a,b=P[I[:,0]],P[I[:,1]]; na,nb=N[I[:,0]],N[I[:,1]]; dins=np.array([E[k]>1 for k in ks])[:,None]
+    q=(a+b)/2-(((b-a)*na).sum(1)[:,None]*na+((a-b)*nb).sum(1)[:,None]*nb)/8*dins; ix={k:len(P)+i for i,k in enumerate(ks)}
+    # Vores: corba de quatre punts, igual per als dos trossos que comparteixen la vora
+    vb={}
+    for k in ks:
+        if E[k]==1: vb.setdefault(k[0],[]).append(k[1]); vb.setdefault(k[1],[]).append(k[0])
+    for i,(x,y) in enumerate(ks):
+        if E[(x,y)]==1 and len(vb[x])==2 and len(vb[y])==2:
+            p_=[z for z in vb[x] if z!=y]; n_=[z for z in vb[y] if z!=x]
+            if len(p_)==1 and len(n_)==1: q[i]=(9*(P[x]+P[y])-P[p_[0]]-P[n_[0]])/16
+    g=lambda x,y:ix[(min(x,y),max(x,y))]
+    F2=[]
+    for x,y,z in T: u,v,w=g(x,y),g(y,z),g(z,x); F2+=[[x,u,w],[u,y,v],[w,v,z],[u,v,w]]
+    return np.r_[P,q],np.r_[W,(W[I[:,0]]+W[I[:,1]])/2],np.array(F2)
 def tros(P,W,fs):
     u=np.unique(np.array(fs)); m={v:i for i,v in enumerate(u)}; return P[u],W[u],[[m[x] for x in f] for f in fs]
 def gruix(M,P,Wt,fs,N,g):
@@ -113,10 +133,43 @@ def caricatura(V,Js):
     k=(capw+.45*collw)[:,None]; c=Jn['coll']+[0,.15,0]; P=P*(1-k)+(c+(P-c)*1.56)*k; Jn['cap']=c+(Jn['cap']-c)*1.56
     # els ajudants de cabell i ulls no tenen pes propi exacte: van amb el cap
     return P,Jn
+def coll_drapat(R,cl,cz):
+    "Coll que segueix la superfície del polo i del clatell: es busca el perfil per a cada angle i s'hi estén l'ala a sobre"
+    P1,_,T1=R['polo']; P2,_,T2=R['pell']; tri_=np.concatenate([P1[T1],P2[T2]]); c_=tri_.mean(1); tri_=tri_[(c_[:,1]>cl-1.7)&(c_[:,1]<cl+1.1)&(np.hypot(c_[:,0],c_[:,2]-cz)<3)]
+    K=72; NY=54; g0=np.radians(3.5); th=np.linspace(np.pi/2+g0,np.pi/2+2*np.pi-g0,K); ys=np.linspace(cl+.75,cl-1.35,NY)
+    a,e1,e2=tri_[:,0],tri_[:,1]-tri_[:,0],tri_[:,2]-tri_[:,0]; Rd=np.zeros((K,NY))
+    for i,t_ in enumerate(th):
+        d=np.array([np.cos(t_),0,np.sin(t_)]); h=np.cross(np.broadcast_to(d,e2.shape),e2); de=(e1*h).sum(1); ok=abs(de)>1e-9; f=np.where(ok,1/np.where(ok,de,1),0)
+        for j,y_ in enumerate(ys):
+            s=np.array([0,y_,cz])-a; u=f*(s*h).sum(1); q=np.cross(s,e1); v=f*(q@d); w=f*(e2*q).sum(1); m=ok&(u>=-1e-4)&(v>=-1e-4)&(u+v<=1.0002)&(w>.1)&(w<3); Rd[i,j]=w[m].max() if m.any() else np.nan
+        x=np.isnan(Rd[i]); Rd[i,x]=np.interp(np.where(x)[0],np.where(~x)[0],Rd[i,~x])
+    for _ in range(4): Rd[1:-1]=(Rd[:-2]+2*Rd[1:-1]+Rd[2:])/4; Rd[:,1:-1]=(Rd[:,:-2]+2*Rd[:,1:-1]+Rd[:,2:])/4
+    an=np.degrees(th)-90; dv=np.minimum(an,360-an) # 0 al davant, 180 al clatell
+    dalt=cl+np.interp(dv,[0,25,60,110,180],[-.02,.06,.24,.36,.40]); L_=.50+.40*np.exp(-(dv/30)**2); Q=[]
+    for s_,of,pu in ((-.10,.02,0),(-.02,.03,0),(0,.07,.035),(.06,.13,.02),(.30,.15,0),(.65,.13,0),(1,.10,0),(1,.03,0),(.5,.03,0)):
+        for i in range(K):
+            r_=Rd[i]; y0=dalt[i]; yy=np.linspace(y0,ys[-1],90); rr_=np.interp(-yy,-ys,r_); se=np.r_[0,np.cumsum(np.hypot(np.diff(yy),np.diff(rr_)))]
+            s=max(s_,0)*L_[i]; y_=np.interp(s,se,yy); q_=np.interp(s,se,rr_); k=min(88,max(1,int(np.searchsorted(se,s)))); tx,ty=rr_[k+1]-rr_[k-1],yy[k+1]-yy[k-1]; l=np.hypot(tx,ty); nx,ny_=-ty/l,tx/l
+            if s_<0: y_=y0+s_*3; q_=np.interp(-y_,-ys,r_); nx,ny_=1,0
+            # les puntes s'obren cap als costats
+            ob=np.radians(13)*max(s_,0)*np.exp(-(dv[i]/16)**2)*(1 if an[i]<180 else -1); t_=th[i]+ob; q_+=nx*of; Q.append([np.cos(t_)*q_,y_+ny_*of+pu,cz+np.sin(t_)*q_])
+    n_=9; return np.array(Q),[[a_*K+i+1,a_*K+i,(a_+1)*K+i,(a_+1)*K+i+1] for a_ in range(n_-1) for i in range(K-1)]
 def figura(sexe,mus='avg',pes='avg',estil='B',extra=()):
     V=cos(sexe,mus,pes,extra=extra); V=dits(V)
     Js={b:joint(V,J[b]) for b in B}
-    if estil=='A': V,Js=caricatura(V,Js)
+    if estil=='A':
+        V,Js=caricatura(V,Js)
+        # Cara de figura: sense plecs ni bosses. Es respecten les parpelles, les orelles i una mica els llavis
+        fc=sel('cara',lambda:[f for f in body if all(capw[f]>.75)]); idc=np.unique(np.array(fc)); eu=[]
+        for s in 'lr':
+            e=np.unique(np.array(quads(f'helper-{s}-eye'))); c=(V[e].max(0)+V[e].min(0))/2; eu.append((c,(V[e].max(0)-V[e].min(0))[1]/2))
+        ub=(V[idc,1].max()-eu[0][0][1]); boca=(joint(V,'oris01____tail')+joint(V,'oris05____tail'))/2; dv_=V[idc,2]>eu[0][0][2]-1.0*ub
+        x_=abs(V[idc,0])/ub; y_=(V[idc,1]-eu[0][0][1])/ub; q_=np.min([np.hypot((V[idc,0]-c[0])/(rr_*1.40),(V[idc,1]-c[1])/(rr_*1.02)) for c,rr_ in eu],0)
+        lb=np.hypot((V[idc,0]-boca[0])/(.27*ub),(V[idc,1]-boca[1])/(.10*ub)); by=(boca[1]-eu[0][0][1])/ub
+        galta=ss(.98,1.10,q_)*ss(.10,.02,y_)*ss(by-.30,by-.12,y_)*ss(.15,.24,x_)*ss(.78,.64,x_)*ss(.95,1.35,lb)*dv_
+        S_=V
+        for _ in range(14): S_=suavitza(S_,veins(fc),1,.6); S_=suavitza(S_,veins(fc),1,-.62)
+        V=V.copy(); V[idc]=V[idc]*(1-galta[:,None])+S_[idc]*galta[:,None]
     R={}
     def t_bra(P): # posició al llarg del braç, 0 a l'espatlla i 1 al colze
         o=np.zeros(len(P))
@@ -150,10 +203,10 @@ def figura(sexe,mus='avg',pes='avg',estil='B',extra=()):
     # Coll del polo, a partir de la secció del coll del cos
     bn=sel('bn',lambda:np.unique(np.array([f for f in body if all(~bw[f])]))); K=60; th=np.linspace(0,2*np.pi,K+1)[:-1]+np.pi/2+np.pi/K
     def sec(y0,h=.16):
-        q=V[bn[abs(V[bn,1]-y0)<h]]; c=np.array([0,(q[:,2].max()+q[:,2].min())/2]); a=np.arctan2(q[:,2]-c[1],q[:,0]); d=np.hypot(q[:,0],q[:,2]-c[1]); rr=np.array([np.max(np.r_[d[abs((a-x+np.pi)%(2*np.pi)-np.pi)<.16],.3]) for x in th])
+        q=V[[v for v in bn[abs(V[bn,1]-y0)<h] if estil=='B' or capw[v]<.25]]; c=np.array([0,(q[:,2].max()+q[:,2].min())/2]); a=np.arctan2(q[:,2]-c[1],q[:,0]); d=np.hypot(q[:,0],q[:,2]-c[1]); rr=np.array([np.max(np.r_[d[abs((a-x+np.pi)%(2*np.pi)-np.pi)<.16],.3]) for x in th])
         for _ in range(5): rr=(np.roll(rr,1)+2*rr+np.roll(rr,-1))/4
         return c,rr
-    c,rr=sec(cl+.42); fr=np.sin(th); f0=ss(.2,1,fr); y0=cl+.36-.40*f0-.10*ss(.0,-1,fr); cz=c[1]+.12*f0
+    c,rr=sec(cl+(.42 if estil=='B' else .22)); fr=np.sin(th); f0=ss(.2,1,fr); y0=cl+.36-.40*f0-.10*ss(.0,-1,fr); cz=c[1]+.12*f0
     def an(dr,dy,fdy=0,fdz=0): e=rr*(1-.30*f0)+dr*(1-.35*f0); return np.c_[np.cos(th)*e,y0+dy+fdy*f0,cz+np.sin(th)*e+fdz*f0]
     anells=[an(.10,-.45,.0,.10),an(.07,-.05,0,.02),an(.09,.06,0,.02),an(.17,.04,0,.05),an(.27,-.12,-.02,.10),an(.36,-.30,-.16,.16),an(.33,-.31,-.16,.14)]
     Q=np.concatenate(anells); F2=[[a*K+(i+1)%K,a*K+i,(a+1)*K+i,(a+1)*K+(i+1)%K] for a in range(len(anells)-1) for i in range(K) if i!=K-1]
@@ -162,6 +215,7 @@ def figura(sexe,mus='avg',pes='avg',estil='B',extra=()):
         for i in range(K):
             g=min(i+.5,K-i-.5); k_=np.exp(-(g/2.2)**2)*(1 if a<3 else 1.5+.4*(a-3)); Q[a*K+i,0]+=np.sign(np.cos(th[i]))*.11*k_; 
             if a>=4: Q[a*K+i,1]-=.16*np.exp(-(g/3.5)**2)
+    if estil=='A': Q,F2=coll_drapat(R,cl,cz.mean() if np.ndim(cz) else cz)
     Lw=np.zeros((len(Q),len(B))); Lw[:,B.index('col3')]=.75; Lw[:,B.index('coll')]=.25
     M=Malla(); M.posa(Q,Lw,F2); R['coll']=M.fi()
     # Tapeta amb botons
@@ -205,15 +259,18 @@ def figura(sexe,mus='avg',pes='avg',estil='B',extra=()):
     X,Y,Z=V[:,0]/u,(V[:,1]-ulls[1])/u,(V[:,2]-ulls[2])/u
     orel=[f for f in body if 1]
     # línia del cabell segons com d'endavant és el punt
-    linia=np.interp(Z,[-1.8,-1.3,-1.0,-.80,-.66,-.5,-.36,-.2,0,.2,.45],[-.50,-.46,-.34,-.02,.12,.08,-.16,.20,.42,.54,.58])+.12*np.clip(1-abs(X)/.35,0,1)*(Z>-.1)-.05*np.clip(1-abs(abs(X)-.45)/.2,0,1)*(Z>-.1)
+    linia=np.interp(Z,[-1.8,-1.3,-1.0,-.80,-.66,-.5,-.36,-.2,0,.2,.45],[-.50,-.46,-.34,-.02,.12,.08,-.16,.20,.42,.54,.58] if estil=='B' else [-.36,-.33,-.24,.04,.16,.14,.10,.24,.42,.54,.58])+.12*np.clip(1-abs(X)/.35,0,1)*(Z>-.1)-.05*np.clip(1-abs(abs(X)-.45)/.2,0,1)*(Z>-.1)
     orella=ss(.60,.66,abs(X))*ss(.16,.10,Y)*ss(-.60,-.52,Y)*ss(-1.06,-1.0,Z)*ss(-.56,-.62,Z)
     masc=(Y-linia)-2*orella
+    if estil=='A':
+        orella=ss(.52,.68,abs(X))*ss(.20,.04,Y)*ss(-.66,-.46,Y)*ss(-1.12,-.96,Z)*ss(-.50,-.66,Z); masc=(Y-linia)-1.4*orella
+        ms=np.c_[masc,masc*0,masc*0]; masc=suavitza(ms,veins([f for f in body if all(capw[f]>.6)]),3,.6)[:,0]
     cab=sel('cab',lambda:[f for f in body if all(capw[f]>.6) and np.max(masc[f])>-.12])
     Nh=normals(V,body); Ns=suavitza(Nh,veins(cab),6,.6); Ns/=np.maximum(np.linalg.norm(Ns,axis=1),1e-6)[:,None]
     R['_cap']=dict(ulls=ulls.tolist(),u=float(u),alt=float(alt),darrere=float(darr),davant=float(dav),amp=float(abs(dt[:,0]).max()))
     puja=ss(0,.35,masc)
-    def cabell(nom,g):
-        e=np.where(masc>0,np.minimum(g,.012+masc*.75),-.05*ss(0,-.1,masc)-.01); P=V+Ns*(e*u)[:,None]; P2=suavitza(P,veins(cab),3,.4); k=ss(.05,.25,masc)[:,None]; P=P*(1-k)+P2*k; M=Malla(); M.posa(*tros(P,W,cab)); R[nom]=M.fi()
+    def cabell(nom,g,vegades=3):
+        e=np.where(masc>0,np.minimum(g,.012+masc*.75),-.05*ss(0,-.1,masc)-.01); P=V+Ns*(e*u)[:,None]; P2=suavitza(P,veins(cab),vegades,.4); k=ss(.05,.25,masc)[:,None]; P=P*(1-k)+P2*k; M=Malla(); M.posa(*tros(P,W,cab)); R[nom]=M.fi()
     top=ss(.35,.9,Y)
     cabell('cab_rapat',.012+.02*puja)
     cabell('cab_curt',.03+.075*puja+.05*top)
@@ -222,7 +279,10 @@ def figura(sexe,mus='avg',pes='avg',estil='B',extra=()):
     rng=np.random.default_rng(3); ce=rng.normal(size=(170,3)); 
     ph=np.c_[X,Y,Z]; bo=np.zeros(n)
     for a in ce*[.8,.6,.8]+[0,.35,-.55]: bo=np.maximum(bo,np.exp(-((ph-a)**2).sum(1)/.012))
-    cabell('cab_arrissat',.05+.13*puja+.06*top+.07*bo*puja)
+    if estil=='A':
+        rg=np.random.default_rng(5); ce=rg.normal(size=(420,3)); ce/=np.linalg.norm(ce,axis=1)[:,None]; di=np.c_[X,Y-.1,Z+.35]; di/=np.maximum(np.linalg.norm(di,axis=1),1e-6)[:,None]
+        dd,_=cKDTree(ce).query(di); bo=np.sqrt(np.clip(1-(dd/.16)**2,0,1)); cabell('cab_arrissat',.05+.12*puja+.07*top+.085*bo*puja,1)
+    else: cabell('cab_arrissat',.05+.13*puja+.06*top+.07*bo*puja)
     # Cabell llarg i cua: base curta més una peça pròpia que cau per darrere
     base_=np.where(masc>0,np.minimum(.05+.06*puja+.05*top,.012+masc*.75),-.05*ss(0,-.1,masc)-.01); Pb=V+Ns*(base_*u)[:,None]; Pb2=suavitza(Pb,veins(cab),3,.4); kk=ss(.05,.25,masc)[:,None]; Pb=Pb*(1-kk)+Pb2*kk
     cz_=(dav+darr)/2-.05*u; rz_=(dav-darr)/2+.02*u; rx_=.74*u; nu,nv=40,22; Q=[]
@@ -241,19 +301,19 @@ def figura(sexe,mus='avg',pes='avg',estil='B',extra=()):
     for b_ in range(nv):
         for a_ in (0,nu): p_=b_*(nu+1)+a_; q_=[p_,p_+nu+1,p_+nu+1+k1,p_+k1]; F2.append(q_ if a_ else q_[::-1])
     Wh=np.zeros((len(Q),len(B))); q=ss(cl+.7,cl-.6,Q[:,1])*.6; Wh[:,B.index('cap')]=1-q; Wh[:,B.index('col3')]=q
-    M=Malla(); M.posa(*tros(Pb,W,cab)); M.posa(Q,Wh,F2); R['cab_llarg']=M.fi()
+    M=Malla(); M.posa(*tros(Pb,W,cab)); R['cab_base']=M.fi(); M=Malla(); M.posa(Q,Wh,F2); R['cab_llarg']=M.fi()
     Q=[]; F2=[]; o_=np.array([0,ulls[1]+.22*u,darr+.02*u]); nv=18; nu=14
     for b_ in range(nv+1):
         v_=b_/nv; c_=o_+np.array([0,.10*u*np.sin(v_*np.pi*.5)*(1-v_)*2-1.75*u*v_**1.5,-u*(.42*np.sin(min(1,v_*1.6)*np.pi/2)-.12*v_)]); r_=u*np.interp(v_,[0,.05,.12,.35,.7,1],[.10,.13,.17,.21,.15,.01])
         for a_ in range(nu): t_=a_/nu*2*np.pi; Q.append(c_+[np.cos(t_)*r_*1.05,np.sin(t_)*r_*.5,np.sin(t_)*r_*.9])
     for b_ in range(nv):
         for a_ in range(nu): F2.append([b_*nu+a_,b_*nu+(a_+1)%nu,(b_+1)*nu+(a_+1)%nu,(b_+1)*nu+a_])
-    Q=np.array(Q); Wh=np.zeros((len(Q),len(B))); Wh[:,B.index('cap')]=1; M=Malla(); M.posa(*tros(Pb,W,cab)); M.posa(Q,Wh,F2); R['cab_cua']=M.fi()
+    Q=np.array(Q); Wh=np.zeros((len(Q),len(B))); Wh[:,B.index('cap')]=1; M=Malla(); M.posa(Q,Wh,F2); R['cab_cua']=M.fi()
     # Barba: closca que s'enfonsa a la pell fora de la màscara, i així la vora surt neta
     oris=joint(V,'oris05____tail') if 'oris05____tail' in SK['joints'] else joint(V,'jaw____tail')
     bo_=(joint(V,'oris01____tail')+joint(V,'oris05____tail'))/2; my=(bo_[1]-ulls[1])/u; ax=abs(X)
     llavi=ss(1,.55,np.hypot(X/.27,(Y-my)/(.125-.05*np.clip(ax/.27,0,1))))*(Z>-.3)
-    galta=np.interp(ax,[0,.25,.45,.62,.80],[my+.20,my+.10,my+.12,my+.42,my+1.0])
+    galta=np.interp(ax,[0,.25,.45,.62,.80],[my+.20,my+.10,my+.12,my+.42,my+(1.0 if estil=='B' else .62)])
     mb=np.minimum(galta-Y,np.minimum(Y-(my-1.0),(.74+Z)+.12*(Y-my)))
     boca_=np.hypot(X/.30,(Y-my)/np.where(Y>my,.095,.15))
     mbig=.075-np.hypot(np.maximum(ax-.20,0)*1.0,(Y-(my+.135-.45*np.clip(ax-.10,0,1)))*1.15)

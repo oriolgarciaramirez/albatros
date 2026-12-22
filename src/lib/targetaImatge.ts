@@ -5,8 +5,11 @@ import { foratsDeRonda, indexForat, jugat, totals, troba } from './ronda';
 import { textPartida } from './partida';
 import { td, tr } from './i18n';
 
+/** null si la imatge no es pot llegir: es dibuixa la resta igualment */
+export const carregaImatge = async (dades: string): Promise<HTMLImageElement | null> => { const i = new Image(); i.src = dades; try { await i.decode(); return i; } catch { return null; } };
+
 /** Dibuixa la targeta en un PNG de 1080 px d'ample, sense dependències. */
-export async function imatgeTargeta(r: Ronda): Promise<Blob> {
+export async function imatgeTargeta(r: Ronda, golfista: string | null = null): Promise<Blob> {
   const fs = foratsDeRonda(r), W = 1080, M = 56, alt = 64, cap = 330;
   const voltes = fs.length === 18 ? [fs.slice(0, 9), fs.slice(9)] : [fs];
   const files = fs.length + voltes.length + (voltes.length > 1 ? 1 : 0) + 1;
@@ -19,9 +22,10 @@ export async function imatgeTargeta(r: Ronda): Promise<Blob> {
   const t = (s: string, px: number, py: number, mida: number, pes = 400, color = '#111713', al: CanvasTextAlign = 'left', max?: number) => { x.font = `${pes} ${mida}px ${F}`; x.fillStyle = color; x.textAlign = al; x.textBaseline = 'middle'; x.fillText(s, px, py, max); };
   x.fillStyle = '#f1f3ef'; x.fillRect(0, 0, W, H);
   x.fillStyle = '#0b3d25'; x.fillRect(0, 0, W, 250);
+  const g = golfista ? await carregaImatge(golfista) : null, ampleG = g ? 236 * (g.width / g.height) : 0; if (g) x.drawImage(g, W - 40 - ampleG, 14, ampleG, 236);
   const jo = r.jugadors.find((j) => j.jo)!, tot = totals(r, jo);
-  t(r.copia.campNom, M, 72, 50, 700, '#ffffff', 'left', W - 2 * M);
-  t(`${data(r.data)}  ·  ${td(r.copia.recorregut.nom)}  ·  ${td(r.copia.tee.nom)}`, M, 124, 30, 400, '#cfe6d6', 'left', W - 2 * M);
+  t(r.copia.campNom, M, 72, 50, 700, '#ffffff', 'left', W - 2 * M - ampleG);
+  t(`${data(r.data)}  ·  ${td(r.copia.recorregut.nom)}  ·  ${td(r.copia.tee.nom)}`, M, 124, 30, 400, '#cfe6d6', 'left', W - 2 * M - ampleG);
   t(`${tot.cops || '–'}`, M, 196, 68, 700, '#d7f56c');
   const w = (x.font = `700 68px ${F}`, x.measureText(String(tot.cops || '–')).width);
   t(`${tot.jugats > tot.aixecades ? respectePar(tot.respecte) : ''}   ${tr`${tot.punts} punts`}`, M + w + 24, 202, 36, 600, '#ffffff');

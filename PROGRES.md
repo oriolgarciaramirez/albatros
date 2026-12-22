@@ -1,6 +1,6 @@
 # Estat dels requisits
 
-Versió 2.5.0, actualitzat el 22/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
+Versió 2.6.0, actualitzat el 22/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
 
 | Requisit | Estat | Notes |
 | --- | --- | --- |
@@ -27,12 +27,13 @@ Versió 2.5.0, actualitzat el 22/12/2026. **Fet** vol dir construït i executat 
 | Rècords i reptes | Fet | |
 | Catàleg de material | Parcial | 86 pals, 7 boles i 2 guants. Cap accessori. 15 pals amb lofts |
 | Bossa 3D i plana, colors, coach de material | Fet | |
-| Avatar | **Pendent de triar** | Dos estils ensenyats en captures |
+| Golfista: figura, personalització, swing i celebració | Fet | Estil 2. Falta veure com va de fluid a l'iPhone |
+| Golfista a l'inici, perfil, resum, targeta i vídeo, amb la bossa | Fet | Mai a la pantalla de forat, comprovat amb un test |
 | Fotos amb llicència | Pendent | Cap foto comprovada. Es mostra l'ortofoto |
 | GPS i mesura de cops | Parcial | Provat amb ubicació simulada. Falta el camp |
 | Pantalla encesa | Parcial | Falta provar-ho a l'iPhone (iOS 18.4 o posterior) |
 
-Proves: 151 unitàries, 5 de regles i 84 fluxos entre els dos motors, comptes inclosos.
+Proves: 155 unitàries, 5 de regles i 86 fluxos entre els dos motors, comptes inclosos.
 
 ## Dades
 
@@ -74,8 +75,9 @@ Proves: 151 unitàries, 5 de regles i 84 fluxos entre els dos motors, comptes in
 6. Grava un swing de cara i un des de darrere amb l'app Càmera a 60 fotogrames, i analitza'ls. Apunta quant triga.
 7. Crea el vídeo d'una ronda i envia'l per WhatsApp.
 8. Mira quina bateria gasta una volta de 18 amb el GPS encès.
-9. Deixa la pantalla quieta tres minuts durant una ronda. No s'ha d'apagar.
-10. Llegeix la targeta a ple sol, en mode clar i en mode fosc.
-11. Comparteix la targeta d'una ronda i obre Com arribar-hi en dos camps.
-12. Exporta una còpia a Fitxers i importa-la.
-13. Amb els comptes activats: crea'n un, entra en un segon aparell i mira que hi surti una ronda nova.
+9. Obre El meu golfista, gira'l i prem Swing. Mira si va fluid.
+10. Deixa la pantalla quieta tres minuts durant una ronda. No s'ha d'apagar.
+11. Llegeix la targeta a ple sol, en mode clar i en mode fosc.
+12. Comparteix la targeta d'una ronda i obre Com arribar-hi en dos camps.
+13. Exporta una còpia a Fitxers i importa-la.
+14. Amb els comptes activats: crea'n un, entra en un segon aparell i mira que hi surti una ronda nova.

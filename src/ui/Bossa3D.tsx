@@ -2,11 +2,11 @@ import { useEffect, useRef } from 'react';
 import * as T from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import type { Pal } from '../tipus';
-import { creaBossa } from '../avatar/bossa3d';
+import { creaBossa, llocVentall } from '../avatar/bossa3d';
 import { creaEscena } from '../avatar/escena';
 import { creaPal } from '../avatar/pals3d';
 import { tr } from '../lib/i18n';
-import { ordenaBossa } from './BossaPlana';
+import { ordenaBossa } from '../lib/ordreBossa';
 
 /**
  * La bossa amb els pals de l'usuari. Es gira i s'amplia amb el dit; en tocar un pal, surt.
@@ -22,10 +22,7 @@ export default function Bossa3D({ pals, triat, tria, colors, llest, error, lent 
     try { e = creaEscena(canvas, false); } catch { fn.current.error(); return; }
     const { r, s, c } = e, bossa = creaBossa(colors.c1, colors.c2), l = ordenaBossa(pals);
     r.setPixelRatio(Math.min(devicePixelRatio, 2)); s.add(bossa.grup); bossa.grup.rotation.x = -0.1;
-    // Els pals surten en ventall: el grip creua cap al costat contrari i el cap queda obert, perquè es vegin i es puguin tocar tots
-    const files = [Math.min(4, l.length), Math.min(4, Math.max(0, l.length - 4)), Math.min(3, Math.max(0, l.length - 8)), Math.max(0, l.length - 11)];
-    const lloc = (i: number) => { let f = 0, k = i; while (f < 3 && k >= files[f]!) k -= files[f++]!; const n = files[f]!, sx = n > 1 ? (k / (n - 1)) * 2 - 1 : 0, sz = f / 1.5 - 1, a = new T.Vector3(-0.55 * sx, 1.35, -0.3 * sz), b = new T.Vector3((f === 1 ? 0.86 : 1) * 1.0 * sx + (f === 1 ? 0.1 : 0), 8.4, 0.8 * sz), y = a.clone().sub(b).normalize(), x = new T.Vector3(1, 0, 0).addScaledVector(y, -y.x).normalize(); return { p: a, q: new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, x.clone().cross(y))) }; };
-    const cs = l.map((p, i) => { const x = creaPal(p.tipus, p.loft, p.colors ?? {}), q = lloc(i); x.grup.position.copy(q.p); x.grup.quaternion.copy(q.q); bossa.grup.add(x.grup); return { id: p.id, x, p0: q.p.clone(), q0: q.q.clone(), u: 0 }; });
+    const cs = l.map((p, i) => { const x = creaPal(p.tipus, p.loft, p.colors ?? {}), q = llocVentall(i, l.length); x.grup.position.copy(q.p); x.grup.quaternion.copy(q.q); bossa.grup.add(x.grup); return { id: p.id, x, p0: q.p.clone(), q0: q.q.clone(), u: 0 }; });
     const k = new OrbitControls(c, canvas); k.enablePan = false; k.minDistance = 14; k.maxDistance = 48; k.minPolarAngle = 0.5; k.maxPolarAngle = 1.62; k.enableDamping = true; k.dampingFactor = 0.12; k.target.set(0, 7.6, 0); c.position.set(9, 14, 27);
     const amunt = new T.Vector3(), gir = new T.Quaternion(), obj = new T.Vector3();
     let id = 0, viu = 0, t0 = 0, mort = false, lents = 0, mesurats = 0, avisat = false;

@@ -4,16 +4,17 @@ import { comparteixFitxer } from '../lib/ganxos';
 import { tr } from '../lib/i18n';
 import type { RecordPersonal } from '../lib/records';
 import { carregaContorns, type Contorn } from '../lib/relleu';
+import { carregaImatge } from '../lib/targetaImatge';
 import { gravaPellicula, pellicula, potGravar, VH, VW } from '../lib/videoRonda';
 import { Avis, Carregant, Full, useAvisos } from './components';
 import { Icona } from './Icona';
 
 /** Vista prèvia en bucle del resum, i el fitxer de vídeo quan es demana. */
-export default function VideoRonda({ r, pals, nous, perfil, tanca }: { r: Ronda; pals: Pal[]; nous: RecordPersonal[]; perfil: Perfil; tanca: () => void }) {
-  const cv = useRef<HTMLCanvasElement>(null), aturat = useRef(false), [cs, setCs] = useState<Contorn[] | null>(null), [grava, setGrava] = useState<number | null>(null), [fitxer, setFitxer] = useState<File | null>(null), [err, setErr] = useState<string | null>(null);
+export default function VideoRonda({ r, pals, nous, perfil, golfista, tanca }: { r: Ronda; pals: Pal[]; nous: RecordPersonal[]; perfil: Perfil; golfista: string | null; tanca: () => void }) {
+  const cv = useRef<HTMLCanvasElement>(null), aturat = useRef(false), [cs, setCs] = useState<Contorn[] | null>(null), [img, setImg] = useState<HTMLImageElement | null>(null), [grava, setGrava] = useState<number | null>(null), [fitxer, setFitxer] = useState<File | null>(null), [err, setErr] = useState<string | null>(null);
   const { torrada, pregunta } = useAvisos(), pot = potGravar();
-  useEffect(() => { let mort = false; aturat.current = false; void carregaContorns(r.campId).then((c) => { if (!mort) setCs(c); }); return () => { mort = true; aturat.current = true; }; }, [r.campId]);
-  const p = useMemo(() => (cs ? pellicula(r, pals, cs, nous, perfil.unitat) : null), [cs, r, pals, nous, perfil.unitat]);
+  useEffect(() => { let mort = false; aturat.current = false; void Promise.all([carregaContorns(r.campId), golfista ? carregaImatge(golfista) : null]).then(([c, i]) => { if (!mort) { setImg(i); setCs(c); } }); return () => { mort = true; aturat.current = true; }; }, [r.campId, golfista]);
+  const p = useMemo(() => (cs ? pellicula(r, pals, cs, nous, perfil.unitat, img) : null), [cs, img, r, pals, nous, perfil.unitat]);
   useEffect(() => {
     const x = cv.current?.getContext('2d'); if (!p || !x || grava !== null) return;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) { p.dibuixa(x, p.durada - 0.4); return; }

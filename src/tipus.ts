@@ -207,6 +207,14 @@ export type Perfil = {
   tempo?: { pujada: number; baixada: number };
   /** Colors de la bossa dibuixada, i si es veu en 3D o plana */
   bossa?: { c1: string; c2: string; vista?: '3d' | '2d' };
+  /** El golfista. Sense valor, el de sortida */
+  avatar?: Avatar;
+};
+export type Avatar = {
+  sexe: 'h' | 'd'; /** -1 prim, 1 robust */ pes: number; /** 0 a 1 */ muscul: number;
+  pell: string; ulls: string; cabell: 'cap' | 'rapat' | 'curt' | 'pentinat' | 'arrissat' | 'llarg' | 'cua'; colorCabell: string; barba: 'cap' | 'ombra' | 'curta' | 'plena' | 'bigoti' | 'perilla';
+  ulleres: 'cap' | 'vista' | 'sol'; barret: 'cap' | 'gorra' | 'visera'; guant: boolean;
+  colors: { polo: string; coll: string; pantalo: string; sabata: string; sola: string; barret: string; guant: string; cinturo: string };
 };
 export type Accent = 'verd' | 'blau' | 'marina' | 'lila' | 'magenta' | 'taronja';
 export type TargetaInici = 'jugar' | 'preferits' | 'temps' | 'handicap' | 'rondes' | 'coach';

@@ -1,6 +1,12 @@
 import * as T from 'three';
 
-export type Bossa3D = { grup: T.Group; /** On va el grip de cada pal, i cap on surt */ llocs: { p: T.Vector3; q: T.Quaternion }[]; llenca: () => void };
+/** Els pals surten en ventall: el grip creua cap al costat contrari i el cap queda obert, perquè es vegin i es puguin tocar tots. Els llargs, al darrere. */
+export function llocVentall(i: number, total: number): { p: T.Vector3; q: T.Quaternion } {
+  const files = [Math.min(4, total), Math.min(4, Math.max(0, total - 4)), Math.min(3, Math.max(0, total - 8)), Math.max(0, total - 11)]; let f = 0, k = i; while (f < 3 && k >= files[f]!) k -= files[f++]!;
+  const n = files[f]!, sx = n > 1 ? (k / (n - 1)) * 2 - 1 : 0, sz = f / 1.5 - 1, a = new T.Vector3(-0.55 * sx, 1.35, -0.3 * sz), b = new T.Vector3((f === 1 ? 0.86 : 1) * sx + (f === 1 ? 0.1 : 0), 8.4, 0.8 * sz), y = a.clone().sub(b).normalize(), x = new T.Vector3(1, 0, 0).addScaledVector(y, -y.x).normalize();
+  return { p: a, q: new T.Quaternion().setFromRotationMatrix(new T.Matrix4().makeBasis(x, y, x.clone().cross(y))) };
+}
+export type Bossa3D = { grup: T.Group; llenca: () => void };
 const RX = 1.3, RZ = 1.08, H = 8.4;
 const contorn = (t: number, k = 1, e = 0.72): [number, number] => [Math.sign(Math.cos(t)) * Math.abs(Math.cos(t)) ** e * RX * k, Math.sign(Math.sin(t)) * Math.abs(Math.sin(t)) ** e * RZ * k];
 function tub(perfil: [number, number][], n = 56): T.BufferGeometry {
@@ -36,6 +42,5 @@ export function creaBossa(c1: string, c2: string, vinil = false): Bossa3D {
   posa(new T.TubeGeometry(new T.CatmullRomCurve3([[0.35, H - 0.1, 1.1], [0.35, H + 0.16, 1.45], [-0.35, H + 0.16, 1.45], [-0.35, H - 0.1, 1.1]].map((p) => new T.Vector3(...(p as [number, number, number])))), 24, 0.07, 8), pell);
   // Potes, plegades enrere
   for (const s of [1, -1]) { const p = posa(new T.CylinderGeometry(0.055, 0.055, 7.6, 10), acer); p.position.set(s * 1.15, 4.0, -2.0); p.rotation.set(0.33, 0, s * 0.13); const t = posa(new T.SphereGeometry(0.12, 12, 8), negre); t.position.set(s * 1.64, 0.36, -3.23); }
-  const llocs = Array.from({ length: 14 }, (_, i) => { const fila = i < 4 ? 0 : i < 8 ? 1 : i < 11 ? 2 : 3, col = i < 4 ? i - 1.5 : i < 8 ? i - 5.5 : i < 11 ? i - 9 : i - 12; const x = col * (fila < 2 ? 0.55 : 0.68), z = -0.68 + fila * 0.45; return { p: new T.Vector3(x * 0.72, 0.45, z * 0.75), q: new T.Quaternion().setFromEuler(new T.Euler(Math.PI + z * 0.05, 0, x * 0.05, 'XYZ')) }; });
-  return { grup: g, llocs, llenca: () => D.forEach((x) => x.dispose()) };
+  return { grup: g, llenca: () => D.forEach((x) => x.dispose()) };
 }

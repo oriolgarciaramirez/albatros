@@ -6,6 +6,7 @@ import { esborraTot, exporta, importa, validaCopia } from '../lib/copia';
 import { avuiISO, dataHora, llegeixHandicap, nombre, plural } from '../lib/format';
 import { comparteixFitxer, instalada } from '../lib/ganxos';
 import { carregaIdioma, idioma, IDIOMES, tr, type Idioma } from '../lib/i18n';
+import { useRetrat } from '../lib/retrats';
 import { sessio } from '../lib/sessio';
 import { Avis, Fila, FilaInterruptor, FilaText, FilaTria, Foto, Grup, Pantalla, Segment, useAvisos } from '../ui/components';
 import { COLORS_TEE } from './PrimerUs';
@@ -25,6 +26,7 @@ async function redueix(f: File): Promise<string> {
 export function Ajustos({ perfil }: { perfil: Perfil }) {
   const { pregunta, torrada } = useAvisos();
   const fitxer = useRef<HTMLInputElement>(null), foto = useRef<HTMLInputElement>(null);
+  const cara = useRetrat('cara', perfil), img = perfil.foto ?? cara;
   const [nom, setNom] = useState(perfil.nom);
   const [hi, setHi] = useState(() => textHandicap(perfil.hi));
   const [err, setErr] = useState('');
@@ -57,13 +59,14 @@ export function Ajustos({ perfil }: { perfil: Perfil }) {
   return (
     <Pantalla titol={tr`Ajustos`} enrereA="/">
       <Grup>
-        <Fila inici={<Foto foto={perfil.foto} nom={perfil.nom} />} titol={sessio ? sessio.correu : tr`Convidat`} detall={sessio ? TEXT_ESTAT(sinc.e) : comptesActius ? tr`Crea un compte o entra` : tr`Les dades només són en aquest telèfon.`} a="/ajustos/compte" />
+        <Fila inici={<Foto foto={img} nom={perfil.nom} />} titol={sessio ? sessio.correu : tr`Convidat`} detall={sessio ? TEXT_ESTAT(sinc.e) : comptesActius ? tr`Crea un compte o entra` : tr`Les dades només són en aquest telèfon.`} a="/ajustos/compte" />
       </Grup>
       <Grup titol={tr`Perfil`}>
-        <div className="fila"><Foto foto={perfil.foto} nom={perfil.nom} gran /><span className="fila-cos" style={{ display: 'grid', gap: 4 }}>
+        <div className="fila"><Foto foto={img} nom={perfil.nom} gran /><span className="fila-cos" style={{ display: 'grid', gap: 4 }}>
           <button className="boto petit suau" onClick={() => foto.current?.click()}>{perfil.foto ? tr`Canvia la foto` : tr`Tria una foto`}</button>
           {perfil.foto && <button className="boto petit enllac" onClick={() => void canviaPerfil({ foto: null })}>{tr`Treu-la`}</button>}
         </span></div>
+        <Fila icona="persona" titol={tr`El meu golfista`} detall={tr`Cara, cabell, roba i figura`} a="/golfista" />
         <FilaText titol={tr`Nom`} valor={nom} onCanvi={(v) => { setNom(v); void canviaPerfil({ nom: v.trim() }); }} lloc={tr`El teu nom`} />
         <FilaText titol={tr`Hàndicap index`} valor={hi} onCanvi={(v) => { setHi(v); const x = llegeixHandicap(v); if (!Number.isNaN(x)) void canviaPerfil({ hi: x }); }} lloc={tr`Opcional`} error={Number.isNaN(h) ? tr`Escriu un número entre +10 i 54.` : null} />
         <FilaTria titol={tr`Tee habitual`} valor={perfil.teeColor} onCanvi={(teeColor) => void canviaPerfil({ teeColor })} opcions={COLORS_TEE()} />

@@ -23,7 +23,8 @@ export async function configura(page: Page, hi = '18,4') {
   await page.getByRole('button', { name: 'Comença', exact: true }).click();
   await expect(page.getByRole('heading', { name: 'Hola, Pau' })).toBeVisible();
 }
-export const acaba = async (page: Page) => { await page.getByRole('button', { name: 'Desa i acaba', exact: true }).tap(); await expect(page.getByRole('heading', { name: 'Resum' })).toBeVisible(); };
+// El full puja amb una animació: el toc espera que s'aturi, com faria una persona
+export const acaba = async (page: Page) => { await page.getByRole('dialog').evaluate((d) => Promise.all(d.getAnimations({ subtree: true }).map((a) => a.finished))); await page.getByRole('button', { name: 'Desa i acaba', exact: true }).tap(); await expect(page.getByRole('heading', { name: 'Resum' })).toBeVisible(); };
 export const obreOpcions = (page: Page) => page.getByRole('button', { name: 'Opcions de la ronda' }).tap();
 export async function comencaRonda(page: Page, camp: string) {
   await page.goto(`./#/jugar?camp=${camp}`);

@@ -28,11 +28,12 @@ import { idioma, tr } from './lib/i18n';
 import { comptesActius, sincronitzaAra, vigilaCanvis } from './lib/compte';
 import { sessio } from './lib/sessio';
 
+const Golfista = lazy(() => import('./pantalles/Golfista'));
 const Coach = lazy(() => import('./pantalles/Coach'));
 const pestanyes = (): { r: string; t: string; i: NomIcona }[] => [
   { r: '/', t: tr`Inici`, i: 'casa' }, { r: '/camps', t: tr`Camps`, i: 'mapa' }, { r: '/jugar', t: tr`Jugar`, i: 'bandera' }, { r: '/estadistiques', t: tr`Estadístiques`, i: 'grafic' }, { r: '/bossa', t: tr`Bossa`, i: 'bossa' },
 ];
-const PARE: Record<string, string> = { '/camp-nou': '/camps', '/ronda': '/', '/rondes': '/', '/ajustos': '/', '/jugadors': '/', '/privacitat': '/', '/coach': '/estadistiques', '/reptes': '/estadistiques', '/repte': '/estadistiques' };
+const PARE: Record<string, string> = { '/camp-nou': '/camps', '/ronda': '/', '/rondes': '/', '/ajustos': '/', '/jugadors': '/', '/golfista': '/', '/privacitat': '/', '/coach': '/estadistiques', '/reptes': '/estadistiques', '/repte': '/estadistiques' };
 
 function Actualitzacio({ jugant }: { jugant: boolean }) {
   const { needRefresh: [cal], updateServiceWorker } = useRegisterSW({ onRegisteredSW: (_u, r) => { if (r) setInterval(() => { if (navigator.onLine && !document.hidden) void r.update().catch(() => {}); }, 60 * 60 * 1000); } });
@@ -111,6 +112,7 @@ export function App() {
       case 'coach': return <Suspense fallback={<main className="pantalla"><Carregant /></main>}><Coach perfil={perfil} parts={parts.slice(1)} consulta={consulta} /></Suspense>;
       case 'reptes': return <Reptes perfil={perfil} />;
       case 'repte': return <RepteRebut consulta={consulta} perfil={perfil} />;
+      case 'golfista': return <Suspense fallback={<main className="pantalla"><Carregant /></main>}><Golfista perfil={perfil} /></Suspense>;
       case 'jugadors': return <Jugadors />;
       case 'privacitat': return <Privacitat />;
     }

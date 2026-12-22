@@ -12,6 +12,7 @@ import { tr } from '../lib/i18n';
 import { codiTemps, obtePrevisio, type Previsio } from '../lib/meteo';
 import { historialCamp } from '../lib/partida';
 import { diferencialRonda, totals } from '../lib/ronda';
+import { useRetrat } from '../lib/retrats';
 import { sessio } from '../lib/sessio';
 import { ves } from '../lib/encaminador';
 import { Avis, Carregant, Estat, Fila, Foto, Grup, Pantalla } from '../ui/components';
@@ -34,18 +35,17 @@ export function Inici({ perfil }: { perfil: Perfil }) {
   const rondes = useLiveQuery(rondesAcabades);
   const enCurs = usePartides()?.[0];
   const preferits = useLiveQuery(() => bd.preferits.toArray());
-  const { camps } = useCamps();
+  const { camps } = useCamps(), golfista = useRetrat('inici', perfil);
   const est = rondes ? estimacio(rondes) : null;
   const ub = ultimaUbicacio();
   const pref = camps && preferits ? camps.filter((c) => preferits.some((p) => p.campId === c.id)).sort((a, b) => (ub ? distancia(ub, a) - distancia(ub, b) : a.nom.localeCompare(b.nom))) : null;
   const TARGETES: Record<TargetaInici, () => React.ReactNode> = {
     jugar: () => (
-      <section className="heroi" key="jugar">
+      <section className="heroi amb-golfista" key="jugar">
         <svg className="traç" viewBox="0 0 360 240" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
           <path d="M0 190C70 160 120 178 180 170S300 130 360 150V240H0z" fill="#14643a" /><path d="M0 214c80-22 170-6 230-14s90-22 130-16v56H0z" fill="#1d8049" />
-          <ellipse cx="286" cy="176" rx="46" ry="9" fill="#58b368" /><path d="M292 176V104" stroke="#f3fbf5" strokeWidth="2.5" /><path d="M292 104l30 10-30 11z" fill="#ff6a4d" />
-          <path d="M22 196C90 100 200 84 284 172" fill="none" stroke="#d7f56c" strokeWidth="2" strokeDasharray="2 7" strokeLinecap="round" /><circle cx="147" cy="115" r="4.5" fill="#fff" />
         </svg>
+        <button className="golfista" onClick={() => ves('/golfista')} aria-label={tr`El meu golfista`}>{golfista && <img src={golfista} alt="" />}</button>
         <h2>{enCurs ? enCurs.copia.campNom : tr`Preparat per sortir?`}</h2>
         <p>{enCurs ? tr`Ets al forat ${enCurs.foratActual}. Tot el que has apuntat està desat.` : tr`Tria camp i tee, i apunta cada par amb un sol toc.`}</p>
         <button className="boto" onClick={() => ves(enCurs ? `/ronda/${enCurs.id}/joc` : '/jugar')}><Icona nom="bandera" mida={20} />{enCurs ? tr`Continuar ronda` : tr`Començar ronda`}</button>

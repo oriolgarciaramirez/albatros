@@ -99,6 +99,15 @@ L'estrella el posa a preferits i a l'inici. Un preu amb **≈** surt d'una guia 
 - Per posar-hi un model, obre el pal i prem **Busca'l al catàleg**. Si no hi és, escriu-lo a mà. Tot es pot canviar: és el teu pal.
 - **Distàncies de la bossa** explica els buits i els solapaments.
 
+## El meu golfista
+
+Toca la figura de l'inici, o entra per Ajustos. Hi pots canviar la cara, el cabell, la barba, les ulleres, la gorra, la roba, la complexió i el guant, i dir si jugues amb l'esquerra. Es desa sol.
+
+- Gira'l amb el dit i amplia'l amb dos dits. **Swing** i **Birdie!** el fan moure.
+- Porta la teva bossa, amb els teus pals i els seus colors.
+- Surt a l'inici, al perfil si no hi tens foto, al resum de la ronda, a la targeta per compartir i al vídeo. A la pantalla de forat no hi és mai.
+- Si el telèfon va just, es veu com una imatge. **Veure'l en 3D** el posa en moviment.
+
 ## Coach
 
 És a Estadístiques i a l'inici. És un programa amb regles fixes, no un professor.

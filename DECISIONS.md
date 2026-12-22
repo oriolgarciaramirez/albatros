@@ -92,7 +92,14 @@ La referència és la versió de 2024 de les Regles del Sistema d'Hàndicap publ
 
 - El catàleg només diu el que deia la pàgina oficial. Les vares són les que ofereix el fabricant, perquè gairebé cap no diu quina és la de sèrie.
 - El coach de material explica buits i solapaments i no recomana mai cap model.
-- L'avatar no s'ha posat a l'app: falta que l'usuari triï l'estil.
+
+### Golfista
+
+- L'usuari ha triat l'estil 2, el de col·lecció: cap gran i acabat brillant.
+- El 3D en viu només és a la pantalla del golfista. A la resta hi ha un retrat que es dibuixa un sol cop i es desa al telèfon, i es refà quan canvia la figura o la bossa. Estalvia bateria i memòria.
+- Els retrats no es pugen al núvol ni entren a la còpia, perquè es poden tornar a fer. El que l'usuari ha triat sí que hi va, amb el perfil.
+- Esquerrà o dretà és una sola dada, compartida amb el Coach.
+- Els noms dels colors i les formes són genèrics. No hi ha cap marca ni logotip a la roba.
 
 ## Dades
 

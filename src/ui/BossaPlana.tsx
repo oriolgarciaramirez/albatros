@@ -2,13 +2,10 @@ import type { MouseEvent } from 'react';
 import type { Pal, TipusPal } from '../tipus';
 import { nomPal } from '../lib/bd';
 import { tr } from '../lib/i18n';
+import { ordenaBossa } from '../lib/ordreBossa';
 import { COLORS_PAL } from '../lib/colorsPal';
 
 const LLARG: Record<TipusPal, number> = { driver: 108, fusta: 96, hibrid: 84, ferro: 70, wedge: 58, putter: 52 };
-const ORDRE: TipusPal[] = ['driver', 'fusta', 'hibrid', 'ferro', 'wedge', 'putter'];
-/** Mateix ordre a la vista plana i a la 3D: els llargs al darrere. */
-export const ordenaBossa = (pals: Pal[]) => [...pals].filter((p) => p.actiu).sort((a, b) => ORDRE.indexOf(a.tipus) - ORDRE.indexOf(b.tipus) || a.ordre - b.ordre).slice(0, 14);
-
 function Cap({ t, c }: { t: TipusPal; c: string }) {
   if (t === 'driver' || t === 'fusta' || t === 'hibrid') { const k = { driver: 1, fusta: 0.8, hibrid: 0.65 }[t]; return <g transform={`scale(${k})`}><path d="M-4 0C-4-9 3-17 14-17S30-9 30-1 20 9 9 8-4 6-4 0z" fill={c} /><path d="M0-3C3-11 10-14 17-13" stroke="#fff" strokeOpacity=".45" strokeWidth="2" fill="none" strokeLinecap="round" /></g>; }
   if (t === 'putter') return <g><rect x="-4" y="-9" width="26" height="11" rx="4" fill={c} /><path d="M9-9V2" stroke="#fff" strokeWidth="1.6" /></g>;

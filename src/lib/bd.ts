@@ -24,10 +24,12 @@ export class Bd extends Dexie {
   reptes!: EntityTable<Repte, 'id'>;
   /** Només en aquest telèfon: no se sincronitza ni entra a la còpia */
   videos!: EntityTable<VideoSwing, 'id'>;
+  /** Retrats del golfista. Es refan sols: ni se sincronitzen ni entren a la còpia */
+  retrats!: EntityTable<{ clau: string; signatura: string; dades: string }, 'clau'>;
 
   constructor(nom = nomBd(sessio?.uid ?? null)) {
     super(nom);
-    // Per canviar l'esquema: afegeix version(6) amb el seu upgrade i no toquis les anteriors.
+    // Per canviar l'esquema: afegeix version(7) amb el seu upgrade i no toquis les anteriors.
     this.version(1).stores({
       perfil: 'id', pals: 'id, ordre', material: 'id, categoria', rondes: 'id, data, estat, campId',
       campsManuals: 'id', preferits: 'campId', posicions: 'clau, recorregutId', preus: 'id, campId',
@@ -36,6 +38,7 @@ export class Bd extends Dexie {
     this.version(3).stores({ targetes: 'campId' });
     this.version(4).stores({ jugadors: 'id', notes: 'id, campId', sinc: 'clau' });
     this.version(5).stores({ practiques: 'id, joc', reptes: 'id', videos: 'id, quan' });
+    this.version(6).stores({ retrats: 'clau' });
   }
 }
 export const bd = new Bd();

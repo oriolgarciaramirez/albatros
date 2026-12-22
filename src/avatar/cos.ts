@@ -1,6 +1,6 @@
 import * as T from 'three';
 import { carregaFigura, type Figura } from './dades';
-import type { Avatar } from './tipus';
+import type { Avatar } from '../tipus';
 
 export type Cos = { grup: T.Group; ossos: Record<string, T.Bone>; repos: Record<string, T.Vector3>; f: Figura; llenca: () => void };
 
@@ -17,10 +17,11 @@ function trama(tipus: 'pique' | 'sarja' | 'metxes'): T.CanvasTexture {
 
 export async function creaCos(a: Avatar): Promise<Cos> {
   const amb = a.barret !== 'cap';
-  const cabell = a.cabell === 'cap' ? null : amb && !['llarg', 'cua', 'rapat'].includes(a.cabell) ? 'cab_rapat' : `cab_${a.cabell}`;
+  // Sota la gorra el cabell va rapat; els llargs hi afegeixen la part que penja
+  const penja = a.cabell === 'llarg' || a.cabell === 'cua', cabell = new Set(a.cabell === 'cap' ? [] : [amb ? 'cab_rapat' : penja ? 'cab_base' : `cab_${a.cabell}`, ...(penja ? [`cab_${a.cabell}`] : [])]);
   const fora = new Set(['guantL', 'guantR']);
-  const f = await carregaFigura(`${a.estil}-${a.sexe}`, a.pes, a.muscul, (n) => (n.startsWith('cab_') ? n === cabell : n.startsWith('barba_') ? n === `barba_${a.barba}` : fora.has(n) ? n === 'guantL' && a.guant : true));
-  const vinil = a.estil === 'A', grup = new T.Group(), llença: { dispose(): void }[] = [];
+  const f = await carregaFigura(a.sexe, a.pes, a.muscul, (n) => (n.startsWith('cab_') ? cabell.has(n) : n.startsWith('barba_') ? n === `barba_${a.barba}` : fora.has(n) ? n === 'guantL' && a.guant : true));
+  const vinil = true, grup = new T.Group(), llença: { dispose(): void }[] = [];
   const reg = <X extends { dispose(): void }>(x: X) => { llença.push(x); return x; };
   const os: T.Bone[] = f.ossos.map((n, i) => { const b = new T.Bone(); b.name = n; const p = f.meta.j[i]!, q = f.pare[i]! < 0 ? [0, 0, 0] : f.meta.j[f.pare[i]!]!; b.position.set(p[0] - q[0]!, p[1] - q[1]!, p[2] - q[2]!); return b; });
   os.forEach((b, i) => { const p = f.pare[i]!; if (p >= 0) os[p]!.add(b); });
@@ -35,7 +36,7 @@ export async function creaCos(a: Avatar): Promise<Cos> {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 tint; varying vec3 vTint;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvTint = tint;');
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vTint; uniform vec3 uBarba; uniform float uOmbra;')
       .replace('#include <color_fragment>', `#include <color_fragment>
-        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.88, 0.56, 0.54), vTint.r * ${a.sexe === 'd' ? '1.0' : '0.75'});
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(0.88, 0.56, 0.54), vTint.r * ${a.sexe === 'd' ? '0.95' : '0.55'});
         diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.02, 0.80, 0.76), vTint.g * 0.45);
         diffuseColor.rgb = mix(diffuseColor.rgb, mix(diffuseColor.rgb, uBarba, 0.75), vTint.b * uOmbra);`);
   };

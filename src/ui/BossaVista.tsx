@@ -5,15 +5,13 @@ import { COLORS_BOSSA } from '../lib/colorsPal';
 import { dadesPal } from '../lib/cops';
 import { dist, fins1 } from '../lib/format';
 import { tr } from '../lib/i18n';
+import { justet } from '../lib/retrats';
 import { BossaPlana } from './BossaPlana';
 import { Mostres } from './Mostres';
 import { Full, Grup, Segment } from './components';
 import { Icona } from './Icona';
 
 const Bossa3D = lazy(() => import('./Bossa3D'));
-/** Mòbils amb poca memòria comencen amb la vista plana. L'usuari sempre pot canviar-ho. */
-const justet = () => ((navigator as { deviceMemory?: number }).deviceMemory ?? 8) <= 2 || (navigator.hardwareConcurrency ?? 8) <= 2;
-
 export function BossaVista({ pals, rondes, perfil, edita }: { pals: Pal[]; rondes: Ronda[]; perfil: Perfil; edita: (p: Pal) => void }) {
   const [triat, setTriat] = useState<string | null>(null), [llest, setLlest] = useState(false), [falla, setFalla] = useState(false), [lent, setLent] = useState(false), [pinta, setPinta] = useState(false);
   const col = { ...COLORS_BOSSA, ...perfil.bossa }, vista = falla ? '2d' : perfil.bossa?.vista ?? (justet() ? '2d' : '3d'), p = pals.find((x) => x.id === triat && x.actiu), e = p ? dadesPal(rondes, p) : null;
