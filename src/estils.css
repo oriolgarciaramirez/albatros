@@ -42,7 +42,7 @@ img { display: block; }
 .pantalla.torna { animation: torna 0.26s cubic-bezier(0.2, 0.8, 0.2, 1); }
 @keyframes entra { from { transform: translateX(28px); opacity: 0; } }
 @keyframes torna { from { transform: translateX(-20px); opacity: 0; } }
-.nav { position: sticky; top: 0; z-index: 20; margin: 0 calc(var(--marge) * -1); padding: calc(var(--sat) + 4px) 8px 4px; min-height: calc(var(--sat) + 52px); display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 4px; background: linear-gradient(var(--fons) 62%, transparent); }
+.nav { position: sticky; top: 0; z-index: 20; margin: 0 calc(var(--marge) * -1); padding: calc(var(--sat) + 4px) 8px 4px; min-height: calc(var(--sat) + 52px); display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 4px; background: linear-gradient(var(--fons) calc(100% - 10px), transparent); }
 .nav-titol { font-weight: 600; text-align: center; opacity: 0; transition: opacity 0.18s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nav.fix .nav-titol, .nav-titol.sempre { opacity: 1; }
 .nav-dreta { justify-self: end; display: flex; gap: 6px; }
