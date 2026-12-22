@@ -9,7 +9,7 @@
     "build": "npm run valida && tsc --noEmit && vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "valida": "node eines/valida-camps.mjs",
-    "test": "vitest run",
+    "test": "vitest run --dir tests",
     "e2e": "playwright test"
   },
   "dependencies": {
