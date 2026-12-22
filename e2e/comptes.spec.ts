@@ -122,3 +122,20 @@ test('contrasenya equivocada, recuperació i esborrar el compte amb tot', async 
   await page.getByRole('button', { name: 'He oblidat la contrasenya' }).click();
   await expect(page.getByText(/Si hi ha un compte amb aquest correu/)).toBeVisible();
 });
+
+test('tancar la sessió no queda encallat si el servidor no respon, i no es perd res', async ({ page }) => {
+  const a = correu('h');
+  await primerCop(page, 'Crea un compte', a, 'Pau');
+  await page.route(/:8085\//, () => { /* no respon mai */ });
+  await comencaRonda(page, 'terramar');
+  await page.locator('.resultats .par').tap();
+  await page.goto('./#/ajustos/compte');
+  await page.getByRole('button', { name: 'Tanca la sessió' }).click();
+  const d = page.getByRole('alertdialog');
+  await expect(d).toContainText('es quedaran en aquest telèfon', { timeout: 12_000 });
+  await d.getByRole('button', { name: 'Tanca la sessió' }).click();
+  await expect(page.getByRole('heading', { name: /Posa Riu's Golf|Benvingut/ })).toBeVisible({ timeout: 20_000 });
+  await page.unroute(/:8085\//);
+  await primerCop(page, 'Ja en tinc', a);
+  await expect(page.locator('.partida')).toContainText('Terramar');
+});

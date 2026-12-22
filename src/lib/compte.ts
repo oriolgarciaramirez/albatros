@@ -93,15 +93,17 @@ async function preparaCompte(u: Sessio, ambDades: boolean, nou: boolean) {
 }
 const recarrega = () => { location.hash = '#/'; location.reload(); };
 
-/** Tanca la sessió. Si queda res per pujar, `forca` decideix si es conserva al telèfon per quan hi torni. */
+/** Quants canvis queden per pujar; -1 si no s'ha pogut comprovar. */
 export async function canvisSensePujar(): Promise<number> {
-  await sincronitzaAra();
-  return (await pendents(bd)).length;
+  return amb(8000, sincronitzaAra().then(() => pendents(bd)).then((p) => p.length), -1);
 }
+/** Tancar la sessió no pot quedar mai esperant la xarxa o la base de dades. */
+const amb = <T,>(ms: number, p: Promise<T>, siNo: T): Promise<T> => Promise.race([p.catch(() => siNo), new Promise<T>((r) => setTimeout(() => r(siNo), ms))]);
 export async function tancaCompte() {
-  const queden = (await pendents(bd)).length > 0;
-  await nuvol().then((n) => n.surt()).catch(() => {});
-  if (!queden) await esborraLocal();
+  // Si no es pot comprovar, les dades es queden al telèfon: mai s'esborra res que podria no haver pujat
+  const queden = await amb(5000, pendents(bd).then((p) => p.length > 0), true);
+  await amb(5000, nuvol().then((n) => n.surt()), undefined);
+  if (!queden) await amb(5000, esborraLocal(), undefined);
   desaSessio(null);
   recarrega();
 }

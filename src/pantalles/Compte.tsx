@@ -54,6 +54,7 @@ export function Compte() {
   const e = useEstatSinc();
   const { pregunta } = useAvisos();
   const tancant = useRef(false);
+  const [mirant, setMirant] = useState(false);
   const [full, setFull] = useState<null | 'esborra' | 'torna'>(null);
   if (!comptesActius) return <Pantalla titol={tr`Compte`} enrereA="/ajustos"><Avis to="info">{tr`Els comptes encara no estan activats en aquesta versió. Les dades es desen al telèfon.`}</Avis></Pantalla>;
   if (!sessio) return (
@@ -64,10 +65,13 @@ export function Compte() {
   const tanca = async (canvia: boolean) => {
     if (tancant.current) return;
     tancant.current = true;
-    const n = await canvisSensePujar();
-    const text = n ? tr`Hi ha ${plural(n, tr`canvi`, tr`canvis`)} sense pujar. Es quedaran en aquest telèfon i es pujaran quan tornis a entrar amb aquest compte.` : tr`Tot és al núvol. Les teves dades s'esborraran d'aquest telèfon i les tornaràs a tenir quan entris.`;
-    if (await pregunta({ titol: canvia ? tr`Canviar d'usuari?` : tr`Tancar la sessió?`, text, accepta: canvia ? tr`Canvia d'usuari` : tr`Tanca la sessió` })) await tancaCompte();
-    tancant.current = false;
+    setMirant(true);
+    try {
+      const n = await canvisSensePujar();
+      setMirant(false);
+      const text = n < 0 ? tr`No s'ha pogut comprovar si tot és al núvol. Les teves dades es quedaran en aquest telèfon i es pujaran quan tornis a entrar amb aquest compte.` : n ? tr`Hi ha ${plural(n, tr`canvi`, tr`canvis`)} sense pujar. Es quedaran en aquest telèfon i es pujaran quan tornis a entrar amb aquest compte.` : tr`Tot és al núvol. Les teves dades s'esborraran d'aquest telèfon i les tornaràs a tenir quan entris.`;
+      if (await pregunta({ titol: canvia ? tr`Canviar d'usuari?` : tr`Tancar la sessió?`, text, accepta: canvia ? tr`Canvia d'usuari` : tr`Tanca la sessió` })) await tancaCompte();
+    } finally { tancant.current = false; setMirant(false); }
   };
   return (
     <Pantalla titol={tr`Compte`} enrereA="/ajustos">
@@ -79,7 +83,7 @@ export function Compte() {
       </Grup>
       <Grup>
         <Fila icona="persones" titol={tr`Canvia d'usuari`} onClick={() => void tanca(true)} />
-        <Fila icona="enrere" titol={tr`Tanca la sessió`} onClick={() => void tanca(false)} />
+        <Fila icona="enrere" titol={tr`Tanca la sessió`} detall={mirant ? tr`Un moment…` : undefined} onClick={() => void tanca(false)} />
       </Grup>
       <button className="boto perill" onClick={() => setFull('esborra')}>{tr`Esborra el compte`}</button>
       {full && <DemanaClau esborra={full === 'esborra'} tanca={() => setFull(null)} />}

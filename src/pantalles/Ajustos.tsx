@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Perfil } from '../tipus';
 import { canviaPerfil } from '../lib/bd';
-import { TEXT_ESTAT, useEstatSinc } from '../lib/compte';
+import { comptesActius, TEXT_ESTAT, useEstatSinc } from '../lib/compte';
 import { esborraTot, exporta, importa, validaCopia } from '../lib/copia';
 import { avuiISO, dataHora, llegeixHandicap, nombre, plural } from '../lib/format';
 import { comparteixFitxer, instalada } from '../lib/ganxos';
@@ -57,7 +57,7 @@ export function Ajustos({ perfil }: { perfil: Perfil }) {
   return (
     <Pantalla titol={tr`Ajustos`} enrereA="/">
       <Grup>
-        <Fila inici={<Foto foto={perfil.foto} nom={perfil.nom} />} titol={sessio ? sessio.correu : tr`Convidat`} detall={sessio ? TEXT_ESTAT(sinc.e) : tr`Crea un compte o entra`} a="/ajustos/compte" />
+        <Fila inici={<Foto foto={perfil.foto} nom={perfil.nom} />} titol={sessio ? sessio.correu : tr`Convidat`} detall={sessio ? TEXT_ESTAT(sinc.e) : comptesActius ? tr`Crea un compte o entra` : tr`Les dades només són en aquest telèfon.`} a="/ajustos/compte" />
       </Grup>
       <Grup titol={tr`Perfil`}>
         <div className="fila"><Foto foto={perfil.foto} nom={perfil.nom} gran /><span className="fila-cos" style={{ display: 'grid', gap: 4 }}>

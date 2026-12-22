@@ -327,6 +327,7 @@ const UI: Record<string, string> = {
   "Rondes, bossa, preferits i camps que ja tens aquí.": "Rondas, bolsa, favoritos y campos que ya tienes aquí.",
   "S'afegeixen al compte. El que ja hi ha al compte no canvia.": "Se añaden a la cuenta. Lo que ya hay en la cuenta no cambia.",
   "Puja les dades d'aquest telèfon": "Sube los datos de este teléfono",
+  "No s'ha pogut comprovar si tot és al núvol. Les teves dades es quedaran en aquest telèfon i es pujaran quan tornis a entrar amb aquest compte.": "No se ha podido comprobar si todo está en la nube. Tus datos se quedarán en este teléfono y se subirán cuando vuelvas a entrar con esta cuenta.",
   "Un moment…": "Un momento…",
   "Crea el compte": "Crea la cuenta",
   "Entra": "Entra",

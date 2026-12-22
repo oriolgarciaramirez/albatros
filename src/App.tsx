@@ -34,7 +34,7 @@ const PARE: Record<string, string> = { '/camp-nou': '/camps', '/ronda': '/', '/r
 
 function Actualitzacio({ jugant }: { jugant: boolean }) {
   const { needRefresh: [cal], updateServiceWorker } = useRegisterSW({ onRegisteredSW: (_u, r) => { if (r) setInterval(() => { if (navigator.onLine && !document.hidden) void r.update().catch(() => {}); }, 60 * 60 * 1000); } });
-  const enCurs = useLiveQuery(() => bd.rondes.where('estat').equals('en_curs').count());
+  const obertes = useLiveQuery(() => bd.rondes.where('estat').equals('en_curs').toArray());
   const [fent, setFent] = useState(false);
   const actualitza = async () => {
     setFent(true);
@@ -44,10 +44,10 @@ function Actualitzacio({ jugant }: { jugant: boolean }) {
     const inici = Date.now();
     const id = setInterval(() => { if ((reg && !reg.waiting && reg.active?.state === 'activated') || Date.now() - inici > 5000) { clearInterval(id); location.reload(); } }, 250);
   };
-  // Mai a mitja ronda: la versió nova s'espera fins que s'acabi
-  if (!cal || jugant || enCurs === undefined || enCurs > 0) return null;
+  // Mai a mitja ronda. Una partida deixada en pausa fa dies no ha de bloquejar les actualitzacions
+  if (!cal || jugant || !obertes || obertes.some((r) => Date.now() - Date.parse(r.data) < 12 * 36e5)) return null;
   return (
-    <div style={{ position: 'fixed', zIndex: 40, left: 12, right: 12, bottom: 'calc(var(--barra) + var(--sab) + 22px)', maxWidth: 440, margin: '0 auto' }}>
+    <div style={{ position: 'fixed', zIndex: 40, left: 12, right: 12, bottom: `calc(var(--barra) + var(--sab) + ${obertes.length ? 88 : 22}px)`, maxWidth: 440, margin: '0 auto' }}>
       <div className="carta" style={{ boxShadow: 'var(--ombra)', display: 'flex', alignItems: 'center', gap: 12, padding: '10px 10px 10px 16px' }}>
         <span style={{ flex: 1 }}><b style={{ fontWeight: 600 }}>{tr`Hi ha una versió nova`}</b><br /><small style={{ color: 'var(--text2)' }}>{tr`Les teves dades es conserven.`}</small></span>
         <button className="boto petit" disabled={fent} onClick={actualitza}>{fent ? tr`Actualitzant…` : tr`Actualitza`}</button>
