@@ -408,3 +408,14 @@ for (const [codi, nom, titol, camps] of [['es', 'Castellano', '¿Quién juega?',
     await page.reload();
     await expect(page.locator('html')).toHaveAttribute('lang', codi);
   });
+
+test('amb la xarxa lenta, mana l\'últim idioma triat', async ({ page }) => {
+  await simulaXarxa(page);
+  await page.route(/assets\/en-.*\.js/, async (r) => { await new Promise((ok) => setTimeout(ok, 1500)); await r.continue(); });
+  await page.goto('./');
+  await page.getByRole('radio', { name: 'English' }).click();
+  await page.getByRole('radio', { name: 'Castellano' }).click();
+  await expect(page.locator('h1').first()).toContainText('Pon Riu');
+  await page.waitForTimeout(2000);
+  await expect(page.locator('h1').first()).toContainText('Pon Riu');
+});

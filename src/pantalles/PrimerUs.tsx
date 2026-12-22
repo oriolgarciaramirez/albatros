@@ -1,9 +1,9 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { canviaPerfil } from '../lib/bd';
 import { comptesActius } from '../lib/compte';
 import { llegeixHandicap, nombre } from '../lib/format';
 import { esIos, instalada } from '../lib/ganxos';
-import { carregaIdioma, idioma, IDIOMES, tr, type Idioma } from '../lib/i18n';
+import { carregaIdioma, idioma, IDIOMES, preparaIdiomes, tr, type Idioma } from '../lib/i18n';
 import { sessio } from '../lib/sessio';
 import type { Perfil } from '../tipus';
 import { Avis, FilaText, FilaTria, Grup, Segment } from '../ui/components';
@@ -12,7 +12,10 @@ import { PassosInstalacio } from './Textos';
 
 export const COLORS_TEE = () => [['negre', tr`Negres`], ['blanc', tr`Blanques`], ['groc', tr`Grogues`], ['blau', tr`Blaves`], ['vermell', tr`Vermelles`], ['rosa', tr`Roses`], ['taronja', tr`Taronges`], ['verd', tr`Verdes`]].map(([v, t]) => ({ v: v!, t: t! }));
 export async function triaIdioma(i: Idioma) { await carregaIdioma(i); dispatchEvent(new Event('idioma')); }
-export const TriaIdioma = () => <Segment bloc etiqueta={tr`Idioma`} opcions={IDIOMES} valor={idioma()} onCanvi={(i) => void triaIdioma(i)} />;
+export function TriaIdioma() {
+  useEffect(preparaIdiomes, []);
+  return <Segment bloc etiqueta={tr`Idioma`} opcions={IDIOMES} valor={idioma()} onCanvi={(i) => void triaIdioma(i).catch(() => {})} />;
+}
 
 type Pas = 'instala' | 'compte' | 'dades';
 // Sobreviu al canvi d'idioma, que torna a muntar la pantalla

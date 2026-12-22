@@ -1,6 +1,6 @@
 # Estat dels requisits
 
-Versió 2.0.0, actualitzat el 22/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
+Versió 2.0.1, actualitzat el 22/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
 
 | Requisit | Estat | Notes |
 | --- | --- | --- |
@@ -24,7 +24,7 @@ Versió 2.0.0, actualitzat el 22/12/2026. **Fet** vol dir construït i executat 
 | GPS i mesura de cops | Parcial | Provat amb ubicació simulada. Falta el camp |
 | Pantalla encesa | Parcial | Falta provar-ho a l'iPhone (iOS 18.4 o posterior) |
 
-Proves: 92 unitàries, 5 de regles, 26 fluxos i 6 de comptes per motor.
+Proves: 92 unitàries, 5 de regles, 27 fluxos i 6 de comptes per motor.
 
 ## Dades
 

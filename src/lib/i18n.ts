@@ -20,12 +20,19 @@ export function idiomaDesat(): Idioma {
   try { const v = localStorage.getItem(CLAU); if (v === 'es' || v === 'en' || v === 'ca') return v; } catch { /* mode privat */ }
   return 'ca';
 }
+let demanat = 0;
+/** Amb mala cobertura, un idioma pot arribar després d'haver-ne triat un altre: sempre mana l'últim toc. */
 export async function carregaIdioma(i: Idioma) {
-  if (i === 'ca') { dic = {}; dades = {}; } else { const m = await CARREGA[i](); dic = m.default; dades = m.DADES; }
+  const torn = ++demanat;
+  const m = i === 'ca' ? { default: {}, DADES: {} } : await CARREGA[i]();
+  if (torn !== demanat) return;
+  dic = m.default; dades = m.DADES;
   actual = i;
   try { localStorage.setItem(CLAU, i); } catch { /* mode privat */ }
   document.documentElement.lang = i;
 }
+/** Els baixa abans que es demanin, perquè el canvi sigui immediat. */
+export const preparaIdiomes = () => { for (const f of Object.values(CARREGA)) f().catch(() => {}); };
 function busca(d: Dic, k: string): string {
   if (actual === 'ca') return k;
   const v = d[k];
