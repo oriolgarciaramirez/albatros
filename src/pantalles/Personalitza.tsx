@@ -6,8 +6,8 @@ import { Icona } from '../ui/Icona';
 
 const ACCENTS: { v: Accent; c: string }[] = [{ v: 'verd', c: '#0a6b3b' }, { v: 'blau', c: '#0b5cad' }, { v: 'marina', c: '#0b6470' }, { v: 'lila', c: '#5b3fb0' }, { v: 'magenta', c: '#a3195b' }, { v: 'taronja', c: '#9a4100' }];
 const nomAccent = (a: Accent): string => ({ verd: tr`Verd`, blau: tr`Blau`, marina: tr`Marina`, lila: tr`Lila`, magenta: tr`Magenta`, taronja: tr`Taronja` })[a];
-const TOTES: TargetaInici[] = ['jugar', 'preferits', 'temps', 'handicap', 'rondes'];
-const nomTargeta = (t: TargetaInici): string => ({ jugar: tr`Començar o continuar`, preferits: tr`Camps preferits`, temps: tr`El temps avui`, handicap: tr`Hàndicap i rondes`, rondes: tr`Últimes rondes` })[t];
+const TOTES: TargetaInici[] = ['jugar', 'preferits', 'temps', 'handicap', 'coach', 'rondes'];
+const nomTargeta = (t: TargetaInici): string => ({ jugar: tr`Començar o continuar`, preferits: tr`Camps preferits`, temps: tr`El temps avui`, handicap: tr`Hàndicap i rondes`, rondes: tr`Últimes rondes`, coach: tr`Coach` })[t];
 export const BLOCS_STATS = ['perdues', 'evolucio', 'resultat', 'distribucio', 'pars', 'joc', 'pals'] as const;
 export const nomBloc = (b: (typeof BLOCS_STATS)[number]): string => ({ perdues: tr`On perdo cops`, evolucio: tr`Evolució`, resultat: tr`Resultat`, distribucio: tr`Distribució`, pars: tr`Par 3, 4 i 5`, joc: tr`Carrers, GIR i putts`, pals: tr`Distància per pal` })[b];
 

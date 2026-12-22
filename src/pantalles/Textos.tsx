@@ -57,12 +57,12 @@ export function Credits() {
   return (
     <Pantalla titol={tr`Crèdits`} enrereA="/ajustos">
       <Grup titol={tr`Mapes`} peu={tr`Les posicions de tees, greens, búnquers i aigua deriven d'OpenStreetMap i es distribueixen amb la mateixa llicència.`}>
-        {f(tr`Institut Cartogràfic i Geològic de Catalunya`, tr`Mapa topogràfic i ortofoto, CC BY 4.0`, 'https://www.icgc.cat')}
+        {f(tr`Institut Cartogràfic i Geològic de Catalunya`, tr`Mapa topogràfic, ortofoto, elevacions i alçada de la vegetació, CC BY 4.0`, 'https://www.icgc.cat')}
         {f('© OpenStreetMap', tr`Dades sota llicència ODbL 1.0`, 'https://www.openstreetmap.org/copyright')}
       </Grup>
       <Grup titol={tr`Temps`}>{f('Open-Meteo', tr`Previsió meteorològica, CC BY 4.0`, 'https://open-meteo.com/')}</Grup>
       <Grup titol={tr`Càlculs`} peu={tr`Sempre són una estimació no oficial. L'hàndicap oficial només el dona la federació.`}>{f('World Handicap System', tr`Regles del Sistema d'Hàndicap, edició 2024`, 'https://media.rfegolf.es/ArticulosDocumentos/REGLAS/Reglas%202024/2024%20Reglas%20del%20Sistema%20de%20HANDICAPS.pdf')}</Grup>
-      <Grup titol={tr`Programari lliure`}>{([['React', 'MIT', 'https://react.dev'], ['Dexie', 'Apache 2.0', 'https://dexie.org'], ['MapLibre GL JS', 'BSD-3-Clause', 'https://maplibre.org'], ['Firebase JS SDK', 'Apache 2.0', 'https://firebase.google.com'], ['Workbox', 'MIT', 'https://developer.chrome.com/docs/workbox']] as const).map(([n, l, u]) => <Fila key={n} titol={n} detall={tr`Llicència ${l}`} href={u} cap />)}</Grup>
+      <Grup titol={tr`Programari lliure`}>{([['React', 'MIT', 'https://react.dev'], ['Dexie', 'Apache 2.0', 'https://dexie.org'], ['MapLibre GL JS', 'BSD-3-Clause', 'https://maplibre.org'], ['Firebase JS SDK', 'Apache 2.0', 'https://firebase.google.com'], ['Three.js', 'MIT', 'https://threejs.org'], ['MediaPipe', 'Apache 2.0', 'https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker'], ['Workbox', 'MIT', 'https://developer.chrome.com/docs/workbox']] as const).map(([n, l, u]) => <Fila key={n} titol={n} detall={tr`Llicència ${l}`} href={u} cap />)}</Grup>
       <p className="nota" style={{ margin: '0 4px' }}>{tr`Riu's Golf no té cap relació amb els clubs ni amb les federacions. Preus i horaris poden canviar: confirma'ls amb el club.`}</p>
     </Pantalla>
   );

@@ -17,8 +17,15 @@ const arrencada = (): Plugin => ({
 /** El relleu dels camps amb forats situats va amb l'app. El dels altres es desa la primera vegada que s'obre el camp */
 const AMB_FORATS = readdirSync('public/contorns').map((f) => f.replace('.json', ''));
 
+/** El motor de MediaPipe surt del paquet instal·lat, sense copiar-lo al repositori */
+const mediapipe = (): Plugin => ({
+  name: 'mediapipe',
+  configureServer: (s) => { s.middlewares.use((q, r, n) => { const m = q.url?.match(/models\/pose-1\/(vision_wasm_internal\.(?:js|wasm))/); if (!m) return n(); r.setHeader('content-type', m[1]!.endsWith('js') ? 'text/javascript' : 'application/wasm'); r.end(readFileSync(`node_modules/@mediapipe/tasks-vision/wasm/${m[1]}`)); }); },
+  generateBundle() { for (const f of ['vision_wasm_internal.js', 'vision_wasm_internal.wasm']) this.emitFile({ type: 'asset', fileName: `models/pose-1/${f}`, source: readFileSync(`node_modules/@mediapipe/tasks-vision/wasm/${f}`) }); },
+});
+
 /** Només en construir: el servidor de desenvolupament necessita scripts en línia. */
-const CSP = ["default-src 'self'", "script-src 'self'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https://geoserveis.icgc.cat", `connect-src 'self' https://geoserveis.icgc.cat https://api.open-meteo.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com${process.env.PROVES === '1' ? ' http://127.0.0.1:9099 http://127.0.0.1:8085' : ''}`, "worker-src 'self' blob:", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ');
+const CSP = ["default-src 'self'", "script-src 'self' 'wasm-unsafe-eval'", "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob: https://geoserveis.icgc.cat", "media-src 'self' blob:", `connect-src 'self' https://geoserveis.icgc.cat https://api.open-meteo.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com${process.env.PROVES === '1' ? ' http://127.0.0.1:9099 http://127.0.0.1:8085' : ''}`, "worker-src 'self' blob:", "manifest-src 'self'", "object-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ');
 const seguretat = (): Plugin => ({
   name: 'seguretat', apply: 'build',
   transformIndexHtml: (html) => html.replace('<meta charset', `<meta http-equiv="Content-Security-Policy" content="${CSP}" />\n    <meta charset`),
@@ -33,6 +40,7 @@ export default defineConfig({
     react(),
     arrencada(),
     seguretat(),
+    mediapipe(),
     VitePWA({
       registerType: 'prompt',
       injectRegister: null,
@@ -48,12 +56,18 @@ export default defineConfig({
         ],
       },
       workbox: {
+        globIgnores: ['models/**'],
         globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         cleanupOutdatedCaches: true,
         runtimeCaching: [{
-          urlPattern: /\/(relleu|contorns|arbres|avatar|models)\/[^/]+$/,
+          // Model del cos: es baixa un sol cop, quan es fa servir l'anàlisi
+          urlPattern: /\/models\/pose-1\/[^/]+$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'model-cos', expiration: { maxEntries: 6 }, cacheableResponse: { statuses: [200] } },
+        }, {
+          urlPattern: /\/(relleu|contorns|arbres|avatar)\/[^/]+$/,
           handler: 'StaleWhileRevalidate',
           options: { cacheName: 'dades-camps', expiration: { maxEntries: 120, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
         }, {

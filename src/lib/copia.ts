@@ -3,9 +3,9 @@ import { tr } from './i18n';
 import { sessio } from './sessio';
 
 /** Taules que entren a la còpia. La meteorologia és memòria cau i no s'exporta. */
-export const TAULES = ['perfil', 'pals', 'material', 'rondes', 'campsManuals', 'preferits', 'posicions', 'preus', 'targetes', 'jugadors', 'notes'] as const;
+export const TAULES = ['perfil', 'pals', 'material', 'rondes', 'campsManuals', 'preferits', 'posicions', 'preus', 'targetes', 'jugadors', 'notes', 'practiques', 'reptes'] as const;
 /** Apartats afegits després de la primera versió: una còpia antiga no els porta i continua sent bona. */
-const NOUS: readonly string[] = ['targetes', 'jugadors', 'notes'];
+const NOUS: readonly string[] = ['targetes', 'jugadors', 'notes', 'practiques', 'reptes'];
 export type Taula = (typeof TAULES)[number];
 export type Copia = { app: 'albatros'; versio: 1; creada: string; dades: Record<Taula, any[]> };
 
@@ -17,7 +17,7 @@ export async function exporta(): Promise<Copia> {
   return { app: 'albatros', versio: 1, creada: new Date().toISOString(), dades };
 }
 
-export const CLAU: Record<Taula, string> = { perfil: 'id', pals: 'id', material: 'id', rondes: 'id', campsManuals: 'id', preferits: 'campId', posicions: 'clau', preus: 'id', targetes: 'campId', jugadors: 'id', notes: 'id' };
+export const CLAU: Record<Taula, string> = { perfil: 'id', pals: 'id', material: 'id', rondes: 'id', campsManuals: 'id', preferits: 'campId', posicions: 'clau', preus: 'id', targetes: 'campId', jugadors: 'id', notes: 'id', practiques: 'id', reptes: 'id' };
 const obj = (x: unknown): x is Record<string, unknown> => typeof x === 'object' && x !== null && !Array.isArray(x);
 const num = (x: unknown) => typeof x === 'number' && Number.isFinite(x);
 const numONull = (x: unknown) => x === null || num(x);

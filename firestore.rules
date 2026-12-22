@@ -13,7 +13,7 @@ service cloud.firestore {
       let r = request.resource.data;
       return r.keys().hasOnly(['t', 'i', 'd', 'e', 'v', 'm'])
         && r.keys().hasAll(['t', 'i', 'd', 'e', 'v', 'm'])
-        && r.t in ['perfil', 'pals', 'material', 'rondes', 'campsManuals', 'preferits', 'posicions', 'preus', 'targetes', 'jugadors', 'notes']
+        && r.t in ['perfil', 'pals', 'material', 'rondes', 'campsManuals', 'preferits', 'posicions', 'preus', 'targetes', 'jugadors', 'notes', 'practiques', 'reptes']
         && r.i is string && id == r.t + '__' + r.i
         && r.d is string && r.d.size() <= 900000
         && r.e is bool

@@ -68,6 +68,7 @@ export function Ajustos({ perfil }: { perfil: Perfil }) {
         <FilaText titol={tr`Hàndicap index`} valor={hi} onCanvi={(v) => { setHi(v); const x = llegeixHandicap(v); if (!Number.isNaN(x)) void canviaPerfil({ hi: x }); }} lloc={tr`Opcional`} error={Number.isNaN(h) ? tr`Escriu un número entre +10 i 54.` : null} />
         <FilaTria titol={tr`Tee habitual`} valor={perfil.teeColor} onCanvi={(teeColor) => void canviaPerfil({ teeColor })} opcions={COLORS_TEE()} />
         <div className="fila"><span className="fila-cos"><Segment etiqueta={tr`Valoració del tee`} opcions={[{ v: 'home', t: tr`Homes` }, { v: 'dona', t: tr`Dones` }]} valor={perfil.genere} onCanvi={(genere) => void canviaPerfil({ genere })} /></span></div>
+        <div className="fila"><span className="fila-cos"><Segment etiqueta={tr`Costat de joc`} opcions={[{ v: 'dreta', t: tr`Dretà` }, { v: 'esquerra', t: tr`Esquerrà` }]} valor={perfil.esquerra ? 'esquerra' : 'dreta'} onCanvi={(v) => void canviaPerfil({ esquerra: v === 'esquerra' })} /></span></div>
       </Grup>
       <input ref={foto} type="file" accept="image/*" hidden data-testid="foto" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) redueix(f).then((x) => canviaPerfil({ foto: x }), () => setErr(tr`No s'ha pogut llegir aquesta imatge.`)); }} />
       <Grup titol={tr`App`}>

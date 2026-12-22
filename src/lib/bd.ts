@@ -1,5 +1,5 @@
 import Dexie, { type EntityTable } from 'dexie';
-import type { Camp, CorreccioPosicions, CorreccioPreu, Habitual, Material, Nota, Pal, Perfil, Ronda, TargetaPropia } from '../tipus';
+import type { Camp, CorreccioPosicions, CorreccioPreu, Habitual, Material, Nota, Pal, Perfil, Practica, Repte, Ronda, TargetaPropia, VideoSwing } from '../tipus';
 export { nomPal, nomPalDe, nomTipusPal, TIPUS_PAL } from './pals';
 import { clauUsuari, nomBd, sessio } from './sessio';
 import type { Previsio } from './meteo';
@@ -20,10 +20,14 @@ export class Bd extends Dexie {
   jugadors!: EntityTable<Habitual, 'id'>;
   notes!: EntityTable<Nota, 'id'>;
   sinc!: EntityTable<Sinc, 'clau'>;
+  practiques!: EntityTable<Practica, 'id'>;
+  reptes!: EntityTable<Repte, 'id'>;
+  /** Només en aquest telèfon: no se sincronitza ni entra a la còpia */
+  videos!: EntityTable<VideoSwing, 'id'>;
 
   constructor(nom = nomBd(sessio?.uid ?? null)) {
     super(nom);
-    // Per canviar l'esquema: afegeix version(5) amb el seu upgrade i no toquis les anteriors.
+    // Per canviar l'esquema: afegeix version(6) amb el seu upgrade i no toquis les anteriors.
     this.version(1).stores({
       perfil: 'id', pals: 'id, ordre', material: 'id, categoria', rondes: 'id, data, estat, campId',
       campsManuals: 'id', preferits: 'campId', posicions: 'clau, recorregutId', preus: 'id, campId',
@@ -31,6 +35,7 @@ export class Bd extends Dexie {
     this.version(2).stores({ meteo: 'clau' });
     this.version(3).stores({ targetes: 'campId' });
     this.version(4).stores({ jugadors: 'id', notes: 'id, campId', sinc: 'clau' });
+    this.version(5).stores({ practiques: 'id, joc', reptes: 'id', videos: 'id, quan' });
   }
 }
 export const bd = new Bd();
@@ -38,7 +43,7 @@ export const bd = new Bd();
 export const PERFIL_INICIAL: Perfil = {
   id: 'jo', nom: '', hi: null, teeColor: 'groc', genere: 'home', unitat: 'm', tema: 'auto',
   competicio: false, pantallaEncesa: true, configurat: false, rondesDesDeCopia: 0, ultimaCopia: null,
-  foto: null, accent: 'verd', inici: ['jugar', 'preferits', 'temps', 'handicap', 'rondes'], statsAmagades: [], detall: 'normal' as const, avisos: true,
+  foto: null, accent: 'verd', inici: ['jugar', 'preferits', 'temps', 'handicap', 'coach', 'rondes'], statsAmagades: [], detall: 'normal' as const, avisos: true,
 };
 /** Els perfils de versions anteriors no tenen els camps nous. */
 export const completaPerfil = (p: Partial<Perfil>): Perfil => ({ ...PERFIL_INICIAL, ...p });
@@ -93,3 +98,9 @@ export async function recuperaRonda() {
   } catch { /* la ronda desada a IndexedDB continua sent bona */ }
 }
 export const canviaPerfil = (c: Partial<Perfil>) => bd.perfil.update('jo', c);
+
+/** Safari de vegades es nega a desar un Blob a la base de dades (sempre en navegació privada). Llavors es desen els bytes. */
+export async function desaVideo(d: Bd, x: Omit<VideoSwing, 'blob'>, blob: Blob) {
+  try { await d.videos.put({ ...x, blob }); }
+  catch (e) { if ((e as Error).name === 'QuotaExceededError') throw e; await d.videos.put({ ...x, blob: { dades: await blob.arrayBuffer(), tipus: blob.type } }); }
+}

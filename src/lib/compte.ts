@@ -1,7 +1,7 @@
 import Dexie from 'dexie';
 import { useSyncExternalStore } from 'react';
 import { CONFIG } from '../firebase.config';
-import { Bd, bd } from './bd';
+import { Bd, bd, desaVideo } from './bd';
 import { tr } from './i18n';
 import { BD_CONVIDAT, clauUsuari, desaSessio, nomBd, sessio, type Sessio } from './sessio';
 import { passaDades, pendents, sincronitza, teDades } from './sincro';
@@ -82,9 +82,11 @@ async function preparaCompte(u: Sessio, ambDades: boolean, nou: boolean) {
       const g = new Bd(BD_CONVIDAT);
       try {
         await passaDades(g, seva);
+        let videosBe = true; // si no hi caben, el convidat no es buida
+        for (const v of await g.videos.toArray()) await (v.blob instanceof Blob ? desaVideo(seva, v, v.blob) : seva.videos.put(v)).catch(() => { videosBe = false; });
         const x = await sincronitza(seva, r).then(() => pendents(seva)).catch(() => null);
         // El convidat només es buida quan tot és al núvol
-        if (x && !x.length) { await g.transaction('rw', g.tables, async () => { for (const t of g.tables) await t.clear(); }); localStorage.removeItem('ronda-pendent'); }
+        if (x && !x.length && videosBe) { await g.transaction('rw', g.tables, async () => { for (const t of g.tables) await t.clear(); }); localStorage.removeItem('ronda-pendent'); }
       } finally { g.close(); }
     }
   } finally { seva.close(); }
@@ -107,10 +109,11 @@ export async function tancaCompte() {
   desaSessio(null);
   recarrega();
 }
-async function esborraLocal() {
+async function esborraLocal(ambVideos = false) {
   const nom = bd.name;
-  bd.close();
-  await Dexie.delete(nom);
+  // Els vídeos del coach no són al núvol: en tancar la sessió es queden a la base de dades d'aquest usuari, que ningú més no obre
+  if (!ambVideos && (await bd.videos.count())) { await bd.transaction('rw', bd.tables, async () => { for (const t of bd.tables) if (t.name !== 'videos') await t.clear(); }); bd.close(); }
+  else { bd.close(); await Dexie.delete(nom); }
   for (const k of ['ronda-pendent', 'mesura', 'ultima-ubicacio', 'sinc-completa']) localStorage.removeItem(clauUsuari(k));
 }
 export async function tornaAEntrar(clau: string) {
@@ -120,7 +123,7 @@ export async function tornaAEntrar(clau: string) {
 }
 export async function esborraCompte(clau: string) {
   await (await nuvol()).esborraCompte(clau);
-  await esborraLocal();
+  await esborraLocal(true);
   desaSessio(null);
   recarrega();
 }

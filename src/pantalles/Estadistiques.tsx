@@ -38,6 +38,7 @@ export function Estadistiques({ perfil }: { perfil: Perfil }) {
   const maxPal = Math.max(1, ...distPals.map((x) => x.e.mitjana ?? 0));
   return (
     <Pantalla titol={tr`Estadístiques`} accions={<button className="rodo" onClick={() => ves('/ajustos/personalitza')} aria-label={tr`Tria quines estadístiques vols veure`}><Icona nom="ajustos" /></button>}>
+      <Grup><Fila icona="video" titol={tr`Coach`} detall={tr`Vídeo del swing, pla d'entrenament i jocs de pràctica`} a="/coach" /></Grup>
       <Segment bloc etiqueta={tr`Tipus de camp`} opcions={[{ v: 'golf', t: tr`Golf` }, { v: 'pitch_and_putt', t: tr`Pitch and putt` }]} valor={f.tipus} onCanvi={(tipus: TipusCamp) => setF({ ...f, tipus, campId: 'tots' })} />
       <Grup>
         <FilaTria titol={tr`Període`} valor={f.periode} onCanvi={(v) => setF({ ...f, periode: v as Filtre['periode'] })} opcions={[{ v: 'tot', t: tr`Sempre` }, { v: 'any', t: tr`Aquest any` }, { v: '90', t: tr`Últims 90 dies` }, { v: '30', t: tr`Últims 30 dies` }]} />

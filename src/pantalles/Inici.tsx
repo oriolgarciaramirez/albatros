@@ -68,6 +68,9 @@ export function Inici({ perfil }: { perfil: Perfil }) {
         <div className="dada"><span>{tr`Rondes acabades`}</span><b>{nombre(rondes?.length ?? 0)}</b><small>{perfil.hi !== null ? tr`Index al perfil: ${handicap(perfil.hi)}` : tr`Sense index al perfil`}</small></div>
       </div>
     ),
+    coach: () => (
+      <Grup key="coach"><Fila icona="video" titol={tr`Coach`} detall={tr`Vídeo del swing, pla d'entrenament i jocs de pràctica`} a="/coach" /><Fila icona="rellotge" titol={tr`Escalfament abans de jugar`} a="/coach/escalfament" /></Grup>
+    ),
     rondes: () => (
       <Grup titol={tr`Últimes rondes`} key="rondes">
         {rondes?.length ? rondes.slice(0, 3).map((r) => <FilaRonda r={r} key={r.id} />)

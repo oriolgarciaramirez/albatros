@@ -347,7 +347,7 @@ test('camp sense targeta i camp manual', async ({ page }) => {
 for (const w of [375, 430]) test(`cap pantalla surt d'amplada i els botons fan 44 punts, a ${w}`, async ({ page }) => {
   await page.setViewportSize({ width: w, height: 812 });
   await configura(page);
-  for (const r of ['', 'camps', 'camps/terramar', 'camps/cerdanya', 'camps/pp-can-pascual', 'jugar', 'jugar?camp=cerdanya', 'estadistiques', 'bossa', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'no-existeix']) {
+  for (const r of ['', 'camps', 'camps/terramar', 'camps/cerdanya', 'camps/pp-can-pascual', 'jugar', 'jugar?camp=cerdanya', 'estadistiques', 'bossa', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'coach', 'coach/nou', 'coach/pla', 'coach/escalfament', 'coach/rutina', 'coach/metronom', 'coach/compara', 'coach/joc/par18', 'no-existeix']) {
     await page.goto(`./#/${r}`);
     await page.waitForTimeout(350);
     expect(await sensePerdua(page), r).toBeLessThanOrEqual(0);
@@ -436,7 +436,7 @@ for (const [codi, nom, titol, camps] of [['es', 'Castellano', '¿Quién juega?',
     await page.locator('input').first().fill('Pau');
     await page.locator('main .boto').last().click();
     await expect(page.getByRole('link', { name: camps })).toBeVisible();
-    for (const r of ['camps', 'camps/terramar', 'camps/cerdanya', 'camps/ribera-salada', 'camps/pp-can-pascual', 'jugar?camp=terramar', 'jugar?camp=pp-fornells', 'estadistiques', 'bossa', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'no-existeix']) {
+    for (const r of ['camps', 'camps/terramar', 'camps/cerdanya', 'camps/ribera-salada', 'camps/pp-can-pascual', 'jugar?camp=terramar', 'jugar?camp=pp-fornells', 'estadistiques', 'bossa', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'coach', 'coach/nou', 'coach/pla', 'coach/escalfament', 'coach/rutina', 'coach/metronom', 'coach/compara', 'coach/joc/par18', 'no-existeix']) {
       await page.goto(`./#/${r}`); await page.waitForTimeout(200);
       for (const b of await page.locator('.segment.bloc button').all()) { await b.click(); await page.waitForTimeout(80); if (await page.getByRole('alertdialog').count()) await page.keyboard.press('Escape'); }
     }
@@ -489,4 +489,74 @@ test('relleu: perfil, vista 3D amb vol i caigudes del green, també en el mode c
   await page.getByRole('button', { name: 'Mapa' }).tap();
   await expect(page.getByRole('radio', { name: '3D' })).toHaveCount(0);
   expect(errors).toEqual([]);
+});
+
+test('coach: joc de putt amb puntuació, pla i sessió feta', async ({ page }) => {
+  await configura(page);
+  await page.goto('./#/estadistiques');
+  await page.locator('a[href="#/coach"]').first().tap();
+  await page.getByText('Escala d\'1, 2 i 3 metres').tap();
+  for (let i = 0; i < 15; i++) await page.getByRole('button', { name: i % 5 < 3 ? 'Dins' : 'Fora', exact: true }).tap();
+  await expect(page.locator('.temporitzador b').first()).toContainText('18 de 30');
+  await expect(page.locator('.fila', { hasText: 'Millor' })).toContainText('18');
+  await page.goto('./#/coach/pla');
+  await expect(page.getByText('Encara no hi ha prou dades teves')).toBeVisible();
+  await page.getByRole('button', { name: 'Marca-la com a feta' }).first().tap();
+  await page.reload();
+  await expect(page.getByRole('button', { name: 'Sessió feta' })).toHaveCount(1);
+});
+
+test('coach: metrònom i rutina', async ({ page }) => {
+  await configura(page);
+  await page.goto('./#/coach/metronom');
+  await expect(page.getByText('Pujada de 0,80 s i baixada de 0,27 s')).toBeVisible();
+  await page.getByRole('button', { name: 'Fes-lo sonar' }).tap();
+  await expect(page.getByRole('button', { name: 'Atura' })).toBeVisible();
+  await page.getByRole('button', { name: 'Atura' }).tap();
+  await page.goto('./#/coach/rutina');
+  await page.getByLabel('Pas 1', { exact: true }).fill('El meu primer pas');
+  await page.getByLabel('Pas 2', { exact: true }).focus();
+  await page.waitForTimeout(300); await page.reload();
+  await expect(page.getByLabel('Pas 1', { exact: true })).toHaveValue('El meu primer pas');
+});
+
+test('coach: dos vídeos es desen al telèfon, es dibuixen, es comparen i no surten a la còpia', async ({ page }) => {
+  await configura(page);
+  const fora: string[] = []; page.on('request', (r) => { if (r.method() !== 'GET') fora.push(r.url()); });
+  for (const vista of ['De cara', 'Des de darrere']) {
+    await page.goto('./#/coach/nou');
+    await page.getByRole('radio', { name: vista, exact: true }).tap();
+    await page.locator('input[type=file][accept^="video"]').setInputFiles('e2e/swing.webm');
+    await expect(page.getByRole('heading', { name: vista, level: 1 })).toBeVisible({ timeout: 20_000 });
+  }
+  await expect.poll(() => page.evaluate(() => { const v = document.querySelector('video'); return v ? [v.readyState > 1, Math.round(v.duration * 10) / 10] : null; })).toEqual([true, 3.3]);
+  await page.getByRole('button', { name: 'Línia', exact: true }).tap();
+  await page.evaluate(() => scrollTo(0, 0));
+  const q = (await page.locator('.video-caixa').first().boundingBox())!;
+  await page.mouse.move(q.x + 40, q.y + 60); await page.mouse.down(); await page.mouse.move(q.x + 120, q.y + 200, { steps: 4 }); await page.mouse.up();
+  await expect(page.getByRole('button', { name: 'Esborra els dibuixos' })).toBeEnabled();
+  await page.goto('./#/coach/compara');
+  const o = await page.getByLabel('Vídeo A').locator('option').evaluateAll((l) => l.map((x) => (x as HTMLOptionElement).value).filter(Boolean));
+  expect(o).toHaveLength(2);
+  await page.getByLabel('Vídeo A').selectOption(o[0]!); await page.getByLabel('Vídeo B').selectOption(o[1]!);
+  await expect(page.locator('.costat video')).toHaveCount(2);
+  await page.getByLabel('Posició dels dos vídeos').fill('0.5');
+  await expect.poll(() => page.evaluate(() => [...document.querySelectorAll<HTMLVideoElement>('.costat video')].map((v) => Math.round(v.currentTime * 10) / 10))).toEqual([2.2, 2.2]);
+  await page.goto('./#/ajustos');
+  const [d] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Exporta totes les dades' }).click()]);
+  expect(readFileSync(await d.path(), 'utf8')).not.toContain('"videos"');
+  expect(fora).toEqual([]);
+});
+
+test('coach: analitza un vídeo sintètic amb tempo conegut @chromium', async ({ page }) => {
+  test.skip(!process.env.PROVES, 'triga: només a la versió de proves');
+  test.setTimeout(300_000);
+  await configura(page);
+  await page.goto('./#/coach/nou');
+  await page.locator('input[type=file][accept^="video"]').setInputFiles('e2e/swing.webm');
+  await page.getByRole('button', { name: 'Analitza el swing' }).tap();
+  const t = page.locator('.obs', { hasText: 'Tempo' });
+  await expect(t).toBeVisible({ timeout: 240_000 });
+  const r = parseFloat((await t.locator('strong').innerText()).replace(',', '.'));
+  expect(r).toBeGreaterThan(2.4); expect(r).toBeLessThan(3.8); // la veritat és 3,1
 });
