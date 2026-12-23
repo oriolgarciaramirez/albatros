@@ -1,4 +1,4 @@
-import type { Pal, Posicions, Punt, Ronda, Unitat } from '../tipus';
+import type { Pal, Posicions, Punt, Ronda, TipusPal, Unitat } from '../tipus';
 import { metresCop, triaCops } from './cops';
 import { data, dist, respectePar } from './format';
 import { distancia, pla } from './geo';
@@ -10,7 +10,7 @@ import { foratsDeRonda, jugat, NOM_RESULTAT, totals, troba } from './ronda';
 
 export const VW = 720, VH = 1280;
 type P2 = { x: number; y: number };
-type Moment = { numero: number; titol: string; detall: string; linies: Punt[][]; /** Cap cop marcat: es pinta la línia del forat, a traços */ traços: boolean; tee: Punt; green: Punt; noms: string[] };
+type Moment = { numero: number; titol: string; detall: string; linies: Punt[][]; /** Cap cop marcat: es pinta la línia del forat, a traços */ traços: boolean; tee: Punt; green: Punt; noms: string[]; pals: (TipusPal | null)[] };
 export type Pellicula = { durada: number; dibuixa: (x: CanvasRenderingContext2D, t: number) => void; ambMapa: boolean; moments: number };
 
 const F = "ui-rounded, 'SF Pro Rounded', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif";
@@ -25,16 +25,17 @@ export function dadesFilm(r: Ronda, pals: Pal[], contorns: Contorn[], unitat: Un
   const pos = (n: number) => R.forats.find((f) => f.numero === n)?.posicions ?? (R.dobleVolta ? R.forats.find((f) => f.numero === n - 9)?.posicions : null) ?? null;
   const forats = fs.map((f) => { const q = troba(r, jo.id, f.numero)!, p = pos(f.numero); return { n: f.numero, par: f.par, q, d: q?.cops != null ? q.cops - f.par : q?.aixecada ? 2 : null, tee: p?.tee ?? null, green: p?.centre ?? null, linia: p ? liniaJoc(p, contorns, f.par) : [], pos: p }; }).filter((f) => jugat(f.q));
   const moments: Moment[] = [];
-  const copsDe = (n: number) => { const c = r.cops.filter((k) => k.numeroForat === n); return { linies: c.map((k) => [k.inici, k.final]), noms: c.map((k) => (k.palId ? nomPalDe(pals, k.palId) : '')) }; };
+  const tipusDe = (id: string | null) => pals.find((p) => p.id === id)?.tipus ?? null;
+  const copsDe = (n: number) => { const c = r.cops.filter((k) => k.numeroForat === n); return { linies: c.map((k) => [k.inici, k.final]), noms: c.map((k) => (k.palId ? nomPalDe(pals, k.palId) : '')), pals: c.map((k) => tipusDe(k.palId)) }; };
   const llarg = triaCops(r.cops).filter((c) => !c.descart).sort((a, b) => b.metres - a.metres)[0];
   const nomCamp = (n: number) => tr`Forat ${n}`;
   for (const f of [...forats].filter((k) => k.d !== null && k.d <= 0 && k.q.cops !== null).sort((a, b) => a.d! - b.d! || a.q.cops! - b.q.cops! || b.par - a.par).slice(0, 2)) {
     if (!f.tee || !f.green) continue; const c = copsDe(f.n);
-    moments.push({ numero: f.n, titol: NOM_RESULTAT(f.d!, f.q.cops!), detall: `${nomCamp(f.n)} · ${tr`par ${f.par}`}`, tee: f.tee, green: f.green, linies: c.linies.length ? c.linies : [f.linia], traços: !c.linies.length, noms: c.noms });
+    moments.push({ numero: f.n, titol: NOM_RESULTAT(f.d!, f.q.cops!), detall: `${nomCamp(f.n)} · ${tr`par ${f.par}`}`, tee: f.tee, green: f.green, linies: c.linies.length ? c.linies : [f.linia], traços: !c.linies.length, noms: c.noms, pals: c.pals });
   }
   if (llarg && llarg.metres > 60) {
     const p = pos(llarg.cop.numeroForat), k = llarg.cop;
-    moments.push({ numero: k.numeroForat, titol: dist(metresCop(k), unitat), detall: `${k.palId ? nomPalDe(pals, k.palId) : tr`Cop més llarg`} · ${nomCamp(k.numeroForat)}`, tee: p?.tee ?? k.inici, green: p?.centre ?? k.final, linies: [[k.inici, k.final]], traços: false, noms: [] });
+    moments.push({ numero: k.numeroForat, titol: dist(metresCop(k), unitat), detall: `${k.palId ? nomPalDe(pals, k.palId) : tr`Cop més llarg`} · ${nomCamp(k.numeroForat)}`, tee: p?.tee ?? k.inici, green: p?.centre ?? k.final, linies: [[k.inici, k.final]], traços: false, noms: [], pals: [tipusDe(k.palId)] });
   }
   return { forats, situats: forats.filter((f) => f.tee && f.green), moments, llarg: llarg ? metresCop(llarg.cop) : null };
 }

@@ -35,7 +35,7 @@ export default function Compartir({ r, pals, perfil, rastre, alVideo, tanca }: {
         if (foto.current?.clau !== clau) {
           setEstat('fent'); let im: HTMLCanvasElement | null;
           if (aeria) { im = document.createElement('canvas'); im.width = W; im.height = H; await pintaAeria(im.getContext('2d')!, d.traçat!, format, (z, i, j) => urlTessela('orto', z, i, j)); }
-          else { const { fotoForat } = await import('../paisatge/cinema'), l = llumDe(new Date(r.data).getHours()); im = await fotoForat(r.campId, { pos: triat!.pos!, par: triat!.par }, r.cops.filter((k) => k.numeroForat === triat!.n).map((k) => [k.inici, k.final]), contorns, W, H, vista, { llum: l === 'vespre' ? 'tarda' : l, lleuger: justet() }); }
+          else { const { fotoForat } = await import('../paisatge/cinema'), l = llumDe(new Date(r.data).getHours()); im = await fotoForat(r.campId, { pos: triat!.pos!, par: triat!.par }, r.cops.filter((k) => k.numeroForat === triat!.n).map((k) => ({ inici: k.inici, final: k.final, pal: pals.find((q) => q.id === k.palId)?.tipus ?? null })), contorns, W, H, vista, { llum: l === 'vespre' ? 'tarda' : l, lleuger: justet() }); }
           if (!im) throw new Error('sense 3D'); if (vell()) return; foto.current = { clau, c: im };
         }
         x.drawImage(foto.current!.c, 0, 0);

@@ -1,15 +1,16 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { GeoJSONSource, Map as MapaGL, Marker } from 'maplibre-gl';
 import { useEffect, useRef, useState } from 'react';
-import type { Posicions, Punt } from '../tipus';
-import { distancia, rumb } from '../lib/geo';
+import type { Posicions, Punt, TipusPal } from '../tipus';
+import { pla, rumb } from '../lib/geo';
+import { avancVol, bolaA, reconstrueix } from '../lib/vol';
 import { Carregant, Estat } from './components';
 import { ControlsMapa } from './ControlsMapa';
 import { canviaCapa, carregaGL, contornsGeo, estil, localMapa, type Capa } from './mapes';
 import { carregaContorns } from '../lib/relleu';
 import { tr } from '../lib/i18n';
 
-export type CopDibuix = { inici: Punt; final: Punt; nom: string; text: string };
+export type CopDibuix = { inici: Punt; final: Punt; nom: string; text: string; pal?: TipusPal | null };
 type Props = {
   posicions: Posicions; centreCamp: Punt; jo: (Punt & { precisio?: number }) | null; editable?: boolean; onCentre?: (p: Punt) => void;
   /** Punts de mesura, arrossegables. Es toquen sobre el mapa */
@@ -102,7 +103,7 @@ export default function MapaForat({ posicions: p, centreCamp, jo, editable = fal
     return () => ks.forEach((k) => k.remove());
   }, [mesures, etiquetes, ellipse, p, jo?.lat, jo?.lng, estat, !!cops]);
 
-  // Traça: cada cop dura segons la distància. `animacio` canvia per tornar-la a passar
+  // Traça: cada cop avança al ritme del seu vol, el mateix que es veu en 3D, a doble velocitat. `animacio` canvia per tornar-la a passar
   useEffect(() => {
     if (estat !== 'llest' || !mapa.current || !cops) return;
     const { m, gl } = mapa.current, font = m.getSource('cops') as GeoJSONSource, ks: Marker[] = [];
@@ -110,7 +111,7 @@ export default function MapaForat({ posicions: p, centreCamp, jo, editable = fal
     const bola = document.createElement('div'); bola.className = 'bola-mapa';
     let mk: Marker | null = null, id = 0;
     const arrenca = performance.now() + 350;
-    const durades = cops.map((c) => 500 + distancia(c.inici, c.final) * 6);
+    const vols = cops.map((c) => { const q = pla(c.inici, c.final); return reconstrueix({ x: 0, z: 0 }, { x: q.e, z: -q.n }, c.pal); }), durades = vols.map((v) => Math.max(400, v.durada * 500));
     const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let fets = 0;
     const pas = (ara: number) => {
@@ -119,11 +120,11 @@ export default function MapaForat({ posicions: p, centreCamp, jo, editable = fal
       for (; fets < i; fets++) etiqueta(cops[fets]!);
       const f = cops.slice(0, i).map((c) => linia([c.inici, c.final])), c = cops[i];
       if (c) {
-        const x = Math.min(1, t / durades[i]!), k = 1 - (1 - x) ** 2, q = { lat: c.inici.lat + (c.final.lat - c.inici.lat) * k, lng: c.inici.lng + (c.final.lng - c.inici.lng) * k };
+        const x = Math.min(1, t / durades[i]!), v = vols[i]!, k = avancVol(v, x * v.durada), q = { lat: c.inici.lat + (c.final.lat - c.inici.lat) * k, lng: c.inici.lng + (c.final.lng - c.inici.lng) * k };
         f.push(linia([c.inici, q]));
         mk ??= new gl.Marker({ element: bola }).setLngLat([q.lng, q.lat]).addTo(m);
         mk.setLngLat([q.lng, q.lat]);
-        bola.style.setProperty('--alt', String(1 + Math.sin(x * Math.PI) * 0.9));
+        bola.style.setProperty('--alt', String(1 + Math.min(1, bolaA(v, x * v.durada).y / 28) * 0.9));
       }
       font.setData(col(f));
       if (c) id = requestAnimationFrame(pas); else caixa.current?.setAttribute('data-traca', 'fet');

@@ -307,7 +307,7 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
         </Full>
       )}
       {full === 'historial' && <Full titol={tr`Forat ${f.numero}`} tanca={() => setFull(null)}><HistorialForat campId={r.campId} r={r.copia.recorregut} numero={f.numero} rondes={acabades ?? []} tret={r.id} /></Full>}
-      {full === 'mapa' && <FullMapa campId={r.campId} clau={`${r.recorregutId}:${foratReal(r.copia.recorregut, f.numero)}`} f={f} pos={pos} gps={gps} centreCamp={r.copia} perfil={perfil} competicio={r.competicio} desa={desaPosicions} tanca={() => setFull(null)}
+      {full === 'mapa' && <FullMapa cops={r.cops.filter((c) => c.numeroForat === f.numero)} campId={r.campId} clau={`${r.recorregutId}:${foratReal(r.copia.recorregut, f.numero)}`} f={f} pos={pos} gps={gps} centreCamp={r.copia} perfil={perfil} competicio={r.competicio} desa={desaPosicions} tanca={() => setFull(null)}
         objectiu={(punt) => { objectiu.current = { forat: f.numero, punt }; if (aqui) setMesura({ ...aqui, objectiu: punt }); }} />}
       {full === 'cops' && <Traca r={r} perfil={perfil} inicial={f.numero} canvia={(cops) => { const abans = actual.current.cops; desa({ ...actual.current, cops }); setMesura(mesuraSenseCops(mesuraAra.current, abans, cops)); }} tanca={() => setFull(null)} />}
       {full === 'escriuLaser' && <FullLaser perfil={perfil} ara={laser?.forat === f.numero ? laser.metres : null} posa={(metres) => { setLaser(metres === null ? null : { forat: f.numero, metres, des: gps.punt }); setFull(null); }} tanca={() => setFull(null)} />}
@@ -468,7 +468,7 @@ function Acompanyant({ j, f, n, r, apunta, altres }: { j: Jugador; f: ForatJugat
   );
 }
 
-function FullMapa({ campId, clau, f, pos, gps, centreCamp, perfil, competicio, desa, objectiu, tanca }: { campId: string; clau: string; f: ForatJugat; pos: Posicions; gps: EstatUbicacio; centreCamp: Punt; perfil: Perfil; competicio: boolean; desa: (p: Partial<Posicions>) => Promise<void>; objectiu: (p: Punt | null) => void; tanca: () => void }) {
+function FullMapa({ cops, campId, clau, f, pos, gps, centreCamp, perfil, competicio, desa, objectiu, tanca }: { cops: Cop[]; campId: string; clau: string; f: ForatJugat; pos: Posicions; gps: EstatUbicacio; centreCamp: Punt; perfil: Perfil; competicio: boolean; desa: (p: Partial<Posicions>) => Promise<void>; objectiu: (p: Punt | null) => void; tanca: () => void }) {
   const [edita, setEdita] = useState(!pos.centre);
   const centre = useRef<Punt | null>(null);
   const NOMS = { tee: tr`Tee`, entrada: tr`Entrada`, centre: tr`Centre`, fons: tr`Fons` };
@@ -495,7 +495,7 @@ function FullMapa({ campId, clau, f, pos, gps, centreCamp, perfil, competicio, d
         </div>
       ) : (
         <>
-          <VistesForat campId={campId} clau={clau} titol={tr`Forat ${f.numero}, par ${f.par}`} par={f.par} pos={pos} centreCamp={centreCamp} jo={aprop} perfil={perfil} competicio={competicio} onObjectiu={objectiu} />
+          <VistesForat campId={campId} clau={clau} titol={tr`Forat ${f.numero}, par ${f.par}`} par={f.par} pos={pos} centreCamp={centreCamp} jo={aprop} perfil={perfil} competicio={competicio} onObjectiu={objectiu} cops={cops} />
           <p className="nota">{tr`Punt vermell: centre del green. Verds: entrada i fons. Negre: tee. Petits: búnquers i aigua.`} {tr`El punt 1 és també cap on apuntes: serveix per calcular la dispersió.`}</p>
         </>
       )}

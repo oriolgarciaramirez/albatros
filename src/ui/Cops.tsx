@@ -59,7 +59,7 @@ export function Traca({ r, perfil, inicial, canvia, tanca }: { r: Ronda; perfil:
   const [edita, setEdita] = useState<Cop | null>(null);
   const cops = r.cops.filter((c) => c.numeroForat === n);
   const signatura = JSON.stringify(cops) + pals.length;
-  const dibuix = useMemo(() => cops.map((c) => ({ inici: c.inici, final: c.final, nom: c.palId ? nomPalDe(pals, c.palId) : '', text: dist(metresCop(c), perfil.unitat) })), [signatura, perfil.unitat]);
+  const dibuix = useMemo(() => cops.map((c) => ({ inici: c.inici, final: c.final, nom: c.palId ? nomPalDe(pals, c.palId) : '', text: dist(metresCop(c), perfil.unitat), pal: pals.find((p) => p.id === c.palId)?.tipus ?? null })), [signatura, perfil.unitat]);
   const R = r.copia.recorregut, f = R.forats.find((x) => x.numero === n) ?? (R.dobleVolta ? R.forats.find((x) => x.numero === n - 9) : undefined);
   const estat = triaCops(cops);
   return (
@@ -67,7 +67,7 @@ export function Traca({ r, perfil, inicial, canvia, tanca }: { r: Ronda; perfil:
       {forats.length > 1 && <div className="forats-tira" role="group" aria-label={tr`Tria un forat`} style={{ marginBottom: 12 }}>{forats.map((k) => <button key={k} aria-pressed={k === n} aria-label={tr`Forat ${k}`} onClick={() => setN(k)}>{k}</button>)}</div>}
       {cops.length > 0 && <Suspense fallback={<Carregant text={tr`Carregant l'ortofoto…`} />}><MapaForat key={n} campId={r.campId} posicions={{ tee: f?.posicions?.tee ?? null, entrada: null, fons: null, centre: f?.posicions?.centre ?? null, obstacles: [] }} centreCamp={r.copia} jo={null} cops={dibuix} animacio={volta} /></Suspense>}
       <button className="boto suau" style={{ margin: '12px 0 20px' }} onClick={() => setVolta(volta + 1)}><Icona nom="torna" mida={20} />{tr`Torna a veure la traça`}</button>
-      <Grup titol={tr`Cops`} peu={tr`La línia uneix els punts marcats. No és el vol real de la bola.`}>{cops.map((c, i) => <Fila key={c.id} titol={`${i + 1}. ${c.palId ? nomPalDe(pals, c.palId) : tr`Sense pal`}`} detall={[c.metresLaser != null ? tr`Làser, escrit a mà` : `±${nombre(Math.round(c.precisio))} m`, estat[i]?.descart && tr`no compta: ${textDescart(estat[i]!.descart!)}`].filter(Boolean).join(' · ')} valor={<b className="xifra" style={{ color: 'var(--text)' }}>{dist(metresCop(c), perfil.unitat)}</b>} onClick={() => setEdita(c)} cap />)}</Grup>
+      <Grup titol={tr`Cops`} peu={tr`L'inici i el final són els que vas marcar. L'altura i la velocitat del vol són calculades.`}>{cops.map((c, i) => <Fila key={c.id} titol={`${i + 1}. ${c.palId ? nomPalDe(pals, c.palId) : tr`Sense pal`}`} detall={[c.metresLaser != null ? tr`Làser, escrit a mà` : `±${nombre(Math.round(c.precisio))} m`, estat[i]?.descart && tr`no compta: ${textDescart(estat[i]!.descart!)}`].filter(Boolean).join(' · ')} valor={<b className="xifra" style={{ color: 'var(--text)' }}>{dist(metresCop(c), perfil.unitat)}</b>} onClick={() => setEdita(c)} cap />)}</Grup>
       {edita && <EditaCop c={edita} perfil={perfil} desa={(x) => canvia(r.cops.map((c) => (c.id === x.id ? x : c)))} esborra={() => canvia(r.cops.filter((c) => c.id !== edita.id))} tanca={() => setEdita(null)} />}
     </Full>
   );

@@ -1026,7 +1026,6 @@ const UI: Record<string, string> = {
   "Compta per a la distància del pal": "Counts towards the club distance",
   "Cops del forat {0}": "Shots on hole {0}",
   "Torna a veure la traça": "Replay the trace",
-  "La línia uneix els punts marcats. No és el vol real de la bola.": "The line joins the marked points. It is not the real ball flight.",
   "Sense pal": "No club",
   "Làser, escrit a mà": "Laser, typed in",
   "no compta: {0}": "not counted: {0}",
@@ -2019,6 +2018,14 @@ const UI: Record<string, string> = {
   "Lob": "Lob",
   "Putt": "Putt",
   "Un model general del moviment, no una anàlisi del teu. Per al teu, grava't al Coach.": "A general model of the movement, not an analysis of yours. For yours, record yourself in the Coach.",
+  "L'inici i el final són els que vas marcar. L'altura i la velocitat del vol són calculades.": "The start and end are the ones you marked. The height and speed of the flight are calculated.",
+  "Amb el teu {0}, {1} en pla i sense vent: puja uns {2} i en deixa {3} al green. És una previsió calculada.": "With your {0}, {1} on flat ground and no wind: it climbs about {2} and leaves {3} to the green. It's a calculated forecast.",
+  "Línia plena: cops marcats. Se'n sap l'inici i el final; l'altura és calculada.": "Solid line: marked shots. The start and end are known; the height is calculated.",
+  "Vol previst des d'on ets": "Predicted flight from where you are",
+  "Vol previst des del tee": "Predicted flight from the tee",
+  "Torna a veure el vol": "Watch the flight again",
+  "Vertical, 9:16": "Portrait, 9:16",
+  "Apaïsat, 16:9": "Landscape, 16:9",
 };
 /** Textos de les fitxes dels camps */
 export const DADES: Record<string, string> = {

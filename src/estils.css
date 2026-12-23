@@ -588,3 +588,4 @@ input[type='date'], input[type='time'] { min-height: 44px; border: 0; background
 .xip.actiu { background: var(--accent-fons); color: var(--sobre-accent); }
 .plantilles { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 14px; padding: 0 16px; } .plantilles .xip { flex: none; }
 .compartir-accions { margin-bottom: 16px; }
+.pellicula-caixa.ampla { width: 100%; } .pellicula-caixa.ampla .pellicula { width: 100%; height: auto; aspect-ratio: 16/9; }
