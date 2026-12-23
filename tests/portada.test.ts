@@ -1,14 +1,13 @@
-import 'fake-indexeddb/auto';
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { llumAra, signaturaPaisatge, triaEscena } from '../src/lib/retrats';
-import type { Camp, Ronda } from '../src/tipus';
+import dades from '../dades/portades.json';
+import { triaPortada } from '../src/lib/portades';
+import type { Ronda } from '../src/tipus';
 
-const p = (x: number) => ({ tee: { lat: 41, lng: x }, centre: { lat: 41.003, lng: x }, entrada: null, fons: null, obstacles: [] });
-const camp = (id: string, amb: number[]) => ({ id, nom: id, recorreguts: [{ id: `${id}-1`, forats: [1, 2, 3].map((n) => ({ numero: n, par: 4, posicions: amb.includes(n) ? p(n) : null })) }] }) as unknown as Camp;
-
+const l = { a: [1, 3], x: [2], fontanals: [4, 7, 9] }, c = (id: string) => ({ id, nom: id.toUpperCase() });
 describe('portada', () => {
-  it('mana el forat que s\'està jugant', () => { const r = { campId: 'x', foratActual: 2, copia: { campNom: 'X', recorregut: { forats: camp('x', [1, 2]).recorreguts[0]!.forats } } } as unknown as Ronda; expect(triaEscena(r, [camp('a', [1])], [], 0)).toMatchObject({ campId: 'x', forat: 2, meu: true }); });
-  it('després, el primer preferit que té forats situats, un de diferent cada dia', () => { const l = [camp('buit', []), camp('a', [1, 3])]; expect(triaEscena(undefined, l, l, 0)).toMatchObject({ campId: 'a', forat: 1 }); expect(triaEscena(undefined, l, l, 1)).toMatchObject({ campId: 'a', forat: 3 }); });
-  it('sense preferits, el camp de mostra; i si no hi és, res', () => { expect(triaEscena(undefined, [], [camp('fontanals', [2])], 5)).toMatchObject({ campId: 'fontanals', meu: false }); expect(triaEscena(undefined, [], [camp('a', [1])], 0)).toBeNull(); });
-  it('la llum segueix l\'hora, i la signatura canvia amb ella', () => { expect([7, 12, 17, 22, 3].map(llumAra)).toEqual(['mati', 'dia', 'tarda', 'vespre', 'vespre']); const e = triaEscena(undefined, [], [camp('fontanals', [2])], 0)!; expect(signaturaPaisatge(e, 'dia')).not.toBe(signaturaPaisatge(e, 'tarda')); });
+  it('mana el camp on es juga', () => { expect(triaPortada({ campId: 'x', copia: { campNom: 'X' } } as Ronda, [c('a')], 5, l)).toMatchObject({ campId: 'x', camp: 'X', meu: true }); });
+  it('després, el primer preferit que en té, amb una imatge diferent cada dia', () => { const [u, d] = [0, 1].map((k) => triaPortada(undefined, [c('buit'), c('a')], k, l)!); expect(u!.campId).toBe('a'); expect(u!.url).toMatch(/portades\/a-1\.webp$/); expect(d!.url).toMatch(/a-2\.webp$/); });
+  it('sense preferits, un camp de mostra que no es fa passar per un de propi', () => { expect(triaPortada(undefined, [], 2, l)).toMatchObject({ campId: 'fontanals', meu: false }); expect(triaPortada(undefined, [], 2, {})).toBeNull(); });
+  it('totes les imatges de la llista existeixen', () => { for (const [id, f] of Object.entries(dades)) f.forEach((_, i) => expect(existsSync(`public/portades/${id}-${i + 1}.webp`), `${id}-${i + 1}`).toBe(true)); });
 });

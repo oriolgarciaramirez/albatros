@@ -16,6 +16,7 @@ import { ambResultat, foratsDeRonda, gir, indexForat, jugat, NOM_RESULTAT, total
 import { afegeixPas, desfaPas, posaAlDia } from '../lib/activitat';
 import { obreRonda } from '../lib/rondaViva';
 import { obreLaser } from '../lib/sensors';
+import { preparaCamp } from '../lib/relleu';
 import { informaPosicio, useViu } from '../lib/viu';
 import { Discrepancies, TiraViva } from '../ui/Directe';
 import { enrere, ves } from '../lib/encaminador';
@@ -72,6 +73,7 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
   // Recorregut caminat: es guarda en aquest telèfon i, si s'ha activat, la posició va a la partida
   const p0 = gps.punt; useEffect(() => { informaPosicio(p0); if (!p0 || inicial.estat === 'acabada') return; void bd.transaction('rw', bd.rastres, async () => { const n = afegeixPas((await bd.rastres.get(inicial.id)) ?? { rondaId: inicial.id, punts: [], metres: 0 }, p0); if (n) await bd.rastres.put(n); }).catch(() => {}); }, [p0?.quan]);
   useEffect(() => () => informaPosicio(null), []);
+  useEffect(() => preparaCamp(inicial.campId), []);
   const acabades = useLiveQuery(() => bd.rondes.where('estat').equals('acabada').toArray());
   const [vistos, setVistos] = useState<string[]>([]);
   const avisos = useAvisosPartida(r, perfil.avisos && inicial.estat !== 'acabada').filter((a) => !vistos.includes(a.id));

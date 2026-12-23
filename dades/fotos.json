@@ -1,0 +1,381 @@
+{
+ "comprovat": "2026-12-23",
+ "fotos": {
+  "barcelona": [
+   {
+    "fitxer": "barcelona-1.webp",
+    "w": 960,
+    "h": 638,
+    "peu": "Casa club",
+    "autor": "Simpleness",
+    "llicencia": "CC BY-SA 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Clubhouse_Club_de_Golf_de_Barcelona_-_entrance.JPG",
+    "any": "2011"
+   },
+   {
+    "fitxer": "barcelona-2.webp",
+    "w": 960,
+    "h": 638,
+    "peu": "Forat 1",
+    "autor": "Simpleness",
+    "llicencia": "CC BY-SA 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Club_de_Golf_de_Barcelona_-_Hole_1.JPG",
+    "any": "2011"
+   }
+  ],
+  "camiral": [
+   {
+    "fitxer": "camiral-1.webp",
+    "w": 960,
+    "h": 640,
+    "peu": "Green 3 i els llacs",
+    "autor": "Walter Schärer",
+    "llicencia": "CC BY-SA 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Green_3_und_umliegende_Seen_http-reisememo.ch-%5Ep%3D7993_-_panoramio.jpg",
+    "any": "2014"
+   },
+   {
+    "fitxer": "camiral-2.webp",
+    "w": 960,
+    "h": 640,
+    "peu": "Carrer i green 3 de l'Stadium",
+    "autor": "Walter Schärer",
+    "llicencia": "CC BY-SA 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Fairway_und_Green_3_des_Stadium_Courses_http-reisememo.ch-%5Ep%3D7993_-_panoramio.jpg",
+    "any": "2014"
+   },
+   {
+    "fitxer": "camiral-3.webp",
+    "w": 960,
+    "h": 540,
+    "peu": "El camp",
+    "autor": "Pere López Brosa",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Camp_de_golf_de_Caldes_de_Malavella_-_20260523_185249.jpg",
+    "any": "2026"
+   },
+   {
+    "fitxer": "camiral-4.webp",
+    "w": 960,
+    "h": 540,
+    "peu": "Un forat des del tee",
+    "autor": "Pere López Brosa",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Camp_de_golf_de_Caldes_de_Malavella_-_20260523_185754.jpg",
+    "any": "2026"
+   },
+   {
+    "fitxer": "camiral-5.webp",
+    "w": 960,
+    "h": 640,
+    "peu": "Entrada",
+    "autor": "Walter Schärer",
+    "llicencia": "CC BY-SA 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Klubhaus_des_PGA_Catalunya_Golfplatzes_http-reisememo.ch-%5Ep%3D7993_-_panoramio.jpg",
+    "any": "2014"
+   },
+   {
+    "fitxer": "camiral-6.webp",
+    "w": 960,
+    "h": 540,
+    "peu": "Escultura a l'entrada",
+    "autor": "Pere López Brosa",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Camp_de_golf_de_Caldes_de_Malavella_-_20260523_191214.jpg",
+    "any": "2026"
+   }
+  ],
+  "el-prat": [
+   {
+    "fitxer": "el-prat-1.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "El camp",
+    "autor": "Pere López Brosa",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Club_de_Golf_del_Prat_-_Terrassa_-_20240707_192324.jpg",
+    "any": "2024"
+   }
+  ],
+  "pp-can-cuyas-golf-i-pp": [
+   {
+    "fitxer": "pp-can-cuyas-golf-i-pp-1.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "El camp vist des de dalt",
+    "autor": "pere prlpz",
+    "llicencia": "CC BY-SA 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Golf_Can_Cui%C3%A0s_-_P1300635.jpg",
+    "any": "2021"
+   },
+   {
+    "fitxer": "pp-can-cuyas-golf-i-pp-2.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "El camp",
+    "autor": "pere prlpz",
+    "llicencia": "CC BY-SA 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Club_de_Golf_Can_Cui%C3%A0s_-_Sant_Feliu_de_Llobregat_-_(01).jpg",
+    "any": "2021"
+   }
+  ],
+  "pp-can-rafel": [
+   {
+    "fitxer": "pp-can-rafel-1.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "El camp",
+    "autor": "Pere López Brosa",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Golf_de_Can_Rafel_-_20221119_124110.jpg",
+    "any": "2022"
+   },
+   {
+    "fitxer": "pp-can-rafel-2.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "El camp",
+    "autor": "Pere López Brosa",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Golf_de_Can_Rafel_-_P1040742.jpg",
+    "any": "2022"
+   }
+  ],
+  "la-mola": [
+   {
+    "fitxer": "la-mola-1.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "Can Vinyers",
+    "autor": "Enric",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:249_Can_Vinyers_(Matadepera),_masia.jpg",
+    "any": "2023"
+   },
+   {
+    "fitxer": "la-mola-2.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "Entrada de Can Vinyers",
+    "autor": "Enric",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:260_Can_Vinyers_(Matadepera),_portal_principal,_al_carrer_del_Golf.jpg",
+    "any": "2023"
+   }
+  ],
+  "sant-cugat": [
+   {
+    "fitxer": "sant-cugat-1.webp",
+    "w": 960,
+    "h": 646,
+    "peu": "El camp",
+    "autor": "Enric",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:09_Club_de_Golf_Sant_Cugat_(Sant_Cugat_del_Vall%C3%A8s),_des_del_passeig_de_Can_M%C3%B3ra.jpg",
+    "any": "2023"
+   },
+   {
+    "fitxer": "sant-cugat-2.webp",
+    "w": 960,
+    "h": 657,
+    "peu": "Can Mora, la casa club",
+    "autor": "Enric",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:07_Can_M%C3%B3ra,_Club_de_Golf_Sant_Cugat,_fa%C3%A7ana_del_pg._de_Can_M%C3%B3ra_(Sant_Cugat_del_Vall%C3%A8s).jpg",
+    "any": "2023"
+   },
+   {
+    "fitxer": "sant-cugat-3.webp",
+    "w": 960,
+    "h": 640,
+    "peu": "El camp",
+    "autor": "2002gilbert",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Camp_de_golf_Sant_Cugat.jpg",
+    "any": "2016"
+   },
+   {
+    "fitxer": "sant-cugat-4.webp",
+    "w": 960,
+    "h": 655,
+    "peu": "Entrada",
+    "autor": "Enric",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:06_Can_M%C3%B3ra,_Club_de_Golf_Sant_Cugat,_fa%C3%A7ana_del_c._Vill%C3%A0_(Sant_Cugat_del_Vall%C3%A8s).jpg",
+    "any": "2023"
+   },
+   {
+    "fitxer": "sant-cugat-5.webp",
+    "w": 960,
+    "h": 640,
+    "peu": "Can Mora, la casa club",
+    "autor": "2002gilbert",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Masia_Can_Mora_golf.jpg",
+    "any": "2016"
+   }
+  ],
+  "fontanals": [
+   {
+    "fitxer": "fontanals-1.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "El camp vist des de dalt",
+    "autor": "Pere López Brosa",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Camp_de_Golf_de_Soriguerola_-_P1090159.jpg",
+    "any": "2023"
+   }
+  ],
+  "terramar": [
+   {
+    "fitxer": "terramar-1.webp",
+    "w": 960,
+    "h": 480,
+    "peu": "El camp",
+    "autor": "Jorge Franganillo",
+    "llicencia": "CC BY 2.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by/2.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Golf_(3626064963).jpg",
+    "any": "2009"
+   },
+   {
+    "fitxer": "terramar-2.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "El camp",
+    "autor": "Pere López Brosa",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Golf_Terramar_i_rodalies_-_P1040856.jpg",
+    "any": "2022"
+   }
+  ],
+  "pp-par3-pp-gualta": [
+   {
+    "fitxer": "pp-par3-pp-gualta-1.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "El camp",
+    "autor": "Gabriele Delhey",
+    "llicencia": "CC BY-SA 3.0",
+    "urlLlicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "font": "https://commons.wikimedia.org/wiki/File:Golf_Gualta.JPG",
+    "any": "2004"
+   },
+   {
+    "fitxer": "pp-par3-pp-gualta-2.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "Camp de pràctiques",
+    "autor": "Gabriele Delhey",
+    "llicencia": "CC BY-SA 3.0",
+    "urlLlicencia": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "font": "https://commons.wikimedia.org/wiki/File:Driving_Range.jpg",
+    "any": "2004"
+   }
+  ],
+  "pp-castell-godmar-pp-badalona": [
+   {
+    "fitxer": "pp-castell-godmar-pp-badalona-1.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "El camp",
+    "autor": "Enric",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:110_Pitch_%26_Putt_Badalona,_al_fons_Ca_l%27Arquer_i_Can_Miravitges_(Pomar_de_Dalt,_Badalona).jpg",
+    "any": "2020"
+   },
+   {
+    "fitxer": "pp-castell-godmar-pp-badalona-2.webp",
+    "w": 960,
+    "h": 720,
+    "peu": "El camp",
+    "autor": "Enric",
+    "llicencia": "CC BY-SA 4.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by-sa/4.0",
+    "font": "https://commons.wikimedia.org/wiki/File:102_Pitch_%26_Putt_Badalona,_als_terrenys_del_castell_de_Gotmar_(Pomar_de_Dalt,_Badalona).jpg",
+    "any": "2020"
+   }
+  ],
+  "pp-sant-cebria": [
+   {
+    "fitxer": "pp-sant-cebria-1.webp",
+    "w": 960,
+    "h": 540,
+    "peu": "Un green",
+    "autor": "Alberto-g-rovi",
+    "llicencia": "CC BY 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Pitch_%26_Putt_Sant_Cebri%C3%A0_(3).jpg",
+    "any": "2018"
+   },
+   {
+    "fitxer": "pp-sant-cebria-2.webp",
+    "w": 960,
+    "h": 540,
+    "peu": "Un green",
+    "autor": "Alberto-g-rovi",
+    "llicencia": "CC BY 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Pitch_%26_Putt_Sant_Cebri%C3%A0_(1).jpg",
+    "any": "2018"
+   },
+   {
+    "fitxer": "pp-sant-cebria-3.webp",
+    "w": 960,
+    "h": 540,
+    "peu": "El camp",
+    "autor": "Alberto-g-rovi",
+    "llicencia": "CC BY 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Pitch_%26_Putt_Sant_Cebri%C3%A0_(2).jpg",
+    "any": "2018"
+   },
+   {
+    "fitxer": "pp-sant-cebria-4.webp",
+    "w": 960,
+    "h": 540,
+    "peu": "El camp",
+    "autor": "Alberto-g-rovi",
+    "llicencia": "CC BY 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Pitch_%26_Putt_Sant_Cebri%C3%A0_(4).jpg",
+    "any": "2018"
+   },
+   {
+    "fitxer": "pp-sant-cebria-5.webp",
+    "w": 960,
+    "h": 638,
+    "peu": "El camp",
+    "autor": "Alberto-g-rovi",
+    "llicencia": "CC BY 3.0",
+    "urlLlicencia": "https://creativecommons.org/licenses/by/3.0",
+    "font": "https://commons.wikimedia.org/wiki/File:Golf_de_Sant_Cebria-2014.JPG",
+    "any": "2014"
+   }
+  ]
+ }
+}

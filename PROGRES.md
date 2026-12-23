@@ -1,6 +1,6 @@
 # Estat dels requisits
 
-Versió 2.12.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
+Versió 2.13.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
 
 | Requisit | Estat | Notes |
 | --- | --- | --- |
@@ -24,7 +24,8 @@ Versió 2.12.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat
 | Relleu, perfil, 3D, vol, caigudes del green, distància ajustada | Fet | Validat amb punts coneguts |
 | Làser: apuntar amb GPS i brúixola, i mesurar la bandera amb la càmera | Parcial | Provat amb càmera i sensors simulats, amb distàncies conegudes. Falta provar-lo al camp amb un iPhone |
 | Coach: vídeo, anàlisi, comparació, pla, escalfament, rutina, metrònom, jocs | Parcial | Provat amb vídeos sintètics i càmera simulada. Falta un swing de veritat i l'iPhone |
-| Vídeo de la ronda | Parcial | MP4 de 22 s creat amb Chromium. Falta crear-ne un a l'iPhone |
+| Vídeo de la ronda | Parcial | MP4 H.264 de 15 s, amb el forat real en 3D, el golfista i les xifres, creat amb Chromium. Falta crear-ne un a l'iPhone |
+| Fotos reals dels clubs, amb autor i llicència, i fotos pròpies | Parcial | 12 de 78 clubs tenen fotos lliures. Als altres se'n poden posar de pròpies |
 | Rècords i reptes | Fet | |
 | Catàleg de material | Parcial | 86 pals, 7 boles i 2 guants. Cap accessori. 15 pals amb lofts |
 | Bossa 3D amb teixits, cremalleres, corretges i potes; pals amb coll, cavitat i ranures | Fet | Disseny propi, sense cap marca |

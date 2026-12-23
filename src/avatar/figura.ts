@@ -67,6 +67,8 @@ export async function creaFigura(canvas: HTMLCanvasElement, o: Opcions): Promise
   };
   const centre = V(0, 7, 0);
   aplica(1);
+  // Els programes de la targeta gràfica es preparen sense aturar la pantalla
+  await e.r.compileAsync(e.s, e.c).catch(() => {});
   return {
     camera: e.c, centre,
     enquadra(p, aspecte) {
@@ -84,6 +86,7 @@ export async function creaFigura(canvas: HTMLCanvasElement, o: Opcions): Promise
       const torn = ++vestits, nou = await creaCos(n.avatar);
       // Si mentrestant s'ha triat una altra cosa, aquest vestit ja no compta
       if (torn !== vestits) { nou.llenca(); return; }
+      await e.r.compileAsync(nou.grup, e.c, e.s).catch(() => {}); if (torn !== vestits) { nou.llenca(); return; }
       const vell = cos; persona.remove(vell.grup); posaCos(nou, n.avatar); persona.add(nou.grup); midaPal(); abans = null; vell.llenca();
     },
     llenca() { vestits++; bosses.forEach((b) => b.llenca()); cos.llenca(); e.llenca(); },

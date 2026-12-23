@@ -142,3 +142,10 @@ export function liniaJoc(pos: Posicions, contorns: Contorn[], par: number): Punt
   o.push(pos.centre);
   return o;
 }
+
+/** Baixa el que cal per jugar en un camp encara que després no hi hagi cobertura. Es fa quan el telèfon està quiet. */
+export function preparaCamp(campId: string) { const f = () => { if (navigator.onLine) void Promise.all([carregaRelleu(campId), carregaContorns(campId), carregaArbres(campId)]); }; if ('requestIdleCallback' in window) requestIdleCallback(f, { timeout: 4000 }); else setTimeout(f, 1500); }
+
+/** Color de cada pendent, compartit pels plànols i el 3D */
+export const TRAMS: [number, string][] = [[3, '#ffe28c'], [6, '#ffb74a'], [10, '#ee6f2d'], [16, '#a81e1a']];
+export const colorPendent = (p: number): string | null => TRAMS.reduce<string | null>((c, [m, x]) => (p >= m ? x : c), null);

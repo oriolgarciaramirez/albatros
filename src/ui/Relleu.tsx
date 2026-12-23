@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { Perfil, Posicions, Punt } from '../tipus';
 import { dist, nombre } from '../lib/format';
 import { pla, rumb } from '../lib/geo';
-import { alcada, carregaContorns, carregaRelleu, dinsDe, distanciaAjustada, liniaJoc, pendentsGreen, perfil as perfilDe, type Contorn, type Relleu } from '../lib/relleu';
+import { alcada, carregaContorns, carregaRelleu, dinsDe, distanciaAjustada, liniaJoc, pendentsGreen, perfil as perfilDe, type Contorn, type Relleu, colorPendent, TRAMS } from '../lib/relleu';
 import { tr } from '../lib/i18n';
 import { Carregant, Fila, Grup } from './components';
 import { Icona } from './Icona';
@@ -17,8 +17,6 @@ export function useRelleu(campId: string | null): { relleu: Relleu | null | unde
 export const textDesnivell = (z: number) => `${z >= 0.5 ? '+' : z <= -0.5 ? '−' : ''}${nombre(Math.abs(Math.round(z)))}\u00a0m`;
 
 /** Colors dels pendents, del més suau al més fort. Els plans no es pinten. */
-export const TRAMS: [number, string][] = [[3, '#ffe28c'], [6, '#ffb74a'], [10, '#ee6f2d'], [16, '#a81e1a']];
-export const colorPendent = (p: number): string | null => TRAMS.reduce<string | null>((c, [m, x]) => (p >= m ? x : c), null);
 export function Llegenda() {
   return <p className="llegenda" aria-label={tr`Colors dels pendents`}>{TRAMS.map(([m, c], i) => <span key={m}><i style={{ background: c }} />{TRAMS[i + 1] ? `${m}–${TRAMS[i + 1]![0]} %` : `> ${m} %`}</span>)}</p>;
 }

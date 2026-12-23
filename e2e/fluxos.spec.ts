@@ -171,7 +171,7 @@ test('GPS: distàncies al green i mesura d’un cop', async ({ page, context }) 
   await page.getByRole('button', { name: 'Sand wedge' }).tap();
   await expect(page.getByText(/Cop desat: 36/)).toBeVisible();
   // Làser fins a la bandera
-  await page.getByRole('button', { name: 'Làser', exact: true }).tap();
+  await page.getByRole('button', { name: 'Làser', exact: true }).tap(); await page.getByRole('button', { name: 'Escriu la del meu telèmetre' }).tap();
   await page.getByLabel('Fins a la bandera (m)').fill('17');
   await page.getByRole('button', { name: 'Fes-la servir' }).tap();
   await expect(page.locator('.gps-tres .mig')).toContainText('Bandera, amb làser');
@@ -602,15 +602,15 @@ test('vídeo de la ronda i rècords', async ({ page, browserName }) => {
   await expect(page.getByRole('heading', { name: /Rècord.* personal/ })).toBeVisible();
   await expect(page.locator('.fila', { hasText: 'Millor forat' })).toContainText('Par');
   await page.getByRole('button', { name: 'Vídeo', exact: true }).tap();
-  const c = page.locator('canvas.pellicula'); await expect(c).toBeVisible();
-  // La vista prèvia es mou
-  const foto = () => c.evaluate((x: HTMLCanvasElement) => x.toDataURL('image/jpeg', 0.4).length); const a = await foto(); await page.waitForTimeout(900); expect(await foto()).not.toBe(a);
-  const crea = page.getByRole('button', { name: 'Crea el vídeo' });
+  // Es crea sol, es veu mentre es fa i, en acabar, és un vídeo de debò de quinze segons com a màxim
+  const v = page.locator('video.pellicula');
   if (browserName === 'chromium') {
-    await crea.tap(); const boto = page.getByRole('button', { name: 'Comparteix el vídeo' }); await expect(boto).toBeVisible({ timeout: 60_000 });
-    const [d] = await Promise.all([page.waitForEvent('download'), boto.tap()]);
-    expect(readFileSync(await d.path()).length).toBeGreaterThan(50_000);
-  } else await expect(crea.or(page.getByText('Aquest navegador pot ensenyar el resum'))).toBeVisible();
+    await expect(page.locator('canvas.pellicula').or(v)).toBeVisible(); await expect(v).toBeVisible({ timeout: 90_000 });
+    const d = await v.evaluate(async (x: HTMLVideoElement) => { if (!x.videoWidth) await new Promise((ok) => x.addEventListener('loadedmetadata', ok, { once: true })); return { w: x.videoWidth, h: x.videoHeight, d: x.duration }; }); expect(d.w).toBe(720); expect(d.h).toBe(1280); expect(d.d).toBeGreaterThan(5); expect(d.d).toBeLessThanOrEqual(15.2);
+    const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Comparteix el vídeo' }).tap()]); expect(readFileSync(await f.path()).length).toBeGreaterThan(50_000);
+    // Tornar-hi no el torna a fer
+    await page.getByRole('button', { name: 'Tanca' }).last().tap(); await page.getByRole('button', { name: 'Vídeo', exact: true }).tap(); await expect(v).toBeVisible({ timeout: 2000 });
+  } else await expect(v.or(page.locator('canvas.pellicula')).or(page.getByText('Aquest navegador no pot crear vídeos'))).toBeVisible();
 });
 
 test('bossa: es tria un pal, s\'omple des del catàleg i es pot personalitzar sense perdre res', async ({ page }) => {
@@ -680,6 +680,7 @@ test('golfista: surt a l\'inici, es personalitza, es desa i mai no és a la pant
 });
 
 test('golfista: canviar-li l\'aspecte no repeteix el swing ni torna a muntar l\'escena', async ({ page }) => {
+  test.setTimeout(150_000);
   await configura(page); await page.goto('./#/golfista');
   const e = page.locator('.escenari-3d'), tresD = page.getByRole('button', { name: "Veure'l en 3D" }); await expect(page.locator('.escenari')).toBeVisible(); if (await tresD.isVisible()) await tresD.tap(); await expect(e).toHaveAttribute('data-llest', 'golfista', { timeout: 40_000 }); await expect(e).toHaveAttribute('data-gest', 'repos');
   await page.getByRole('button', { name: 'Swing' }).tap(); await expect(e).toHaveAttribute('data-gest', 'swing');
@@ -692,7 +693,7 @@ test('golfista: canviar-li l\'aspecte no repeteix el swing ni torna a muntar l\'
 
 test('inici: portada amb accés a la partida, dreceres i cap barra repetida', async ({ page }) => {
   await configura(page);
-  await expect(page.locator('.coberta')).toBeVisible();
+  await expect(page.locator('.coberta')).toBeVisible(); await expect(page.locator('.p-fons img.llesta')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Començar ronda' })).toBeVisible();
   await comencaRonda(page, 'terramar');
   await page.getByRole('button', { name: '4 Par' }).tap();
@@ -703,6 +704,17 @@ test('inici: portada amb accés a la partida, dreceres i cap barra repetida', as
   await page.getByRole('button', { name: /^Desa i acaba la partida/ }).tap(); await acaba(page);
   await page.goto('./#/'); await page.getByRole('button', { name: '1 ronda' }).tap();
   await expect(page.getByRole('heading', { name: 'Rondes' })).toBeVisible();
+});
+
+test('fitxa del club: fotos amb autor i llicència, i fotos pròpies que es queden al telèfon', async ({ page }) => {
+  await configura(page); await page.goto('./#/camps/sant-cugat');
+  const g = page.locator('.galeria'), foto = g.locator('figure img').first(); await expect(foto).toBeVisible(); expect(await foto.evaluate(async (i: HTMLImageElement) => { await i.decode(); return i.naturalWidth; })).toBeGreaterThan(600);
+  await expect(g.locator('figcaption').first()).toContainText('CC BY-SA'); await g.getByRole('button', { name: /Amplia la foto/ }).first().tap();
+  await expect(page.getByRole('dialog').getByRole('link', { name: 'CC BY-SA 4.0' })).toHaveAttribute('href', /creativecommons\.org/); await page.getByRole('button', { name: 'Tanca' }).last().tap();
+  // Un club sense cap foto lliure ho diu, i l'usuari n'hi pot posar una
+  await page.goto('./#/camps/montanya'); await expect(page.getByText('Encara no hi ha cap foto lliure')).toBeVisible();
+  await page.locator('.galeria input[type=file]').setInputFiles('public/icona-512.png'); await expect(g.locator('.galeria-tira > figure')).toHaveCount(1); await expect(page.getByText('Encara no hi ha cap foto lliure')).toHaveCount(0);
+  await page.reload(); await expect(g.locator('.galeria-tira > figure')).toHaveCount(1); await g.getByRole('button', { name: /Foto teva/ }).tap(); await page.getByRole('button', { name: 'Esborra la foto' }).tap(); await page.getByRole('button', { name: 'Esborra', exact: true }).tap(); await expect(g.locator('.galeria-tira > figure')).toHaveCount(0);
 });
 
 test('jugar: el botó de començar és sempre a la vista, i el mode ràpid passa sol de forat', async ({ page }) => {

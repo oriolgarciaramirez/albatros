@@ -113,7 +113,7 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
       </Grup>
       <section className="grup"><h2>{tr`Targeta`}</h2><Targeta r={r} />
         <p className="nota" style={{ margin: '8px 4px 0' }}>{tr`Cercle: per sota del par. Quadrat: per sobre. Doble traç: dos cops o més.`} <PuntTee color={r.copia.tee.color} />{tr`Tee: ${td(r.copia.tee.nom)}`}</p></section>
-      {video && <Suspense fallback={null}><VideoRonda r={r} pals={pals} nous={nous} perfil={perfil} golfista={(bo ? festa : repos) ?? null} tanca={() => setVideo(false)} /></Suspense>}
+      {video && <Suspense fallback={null}><VideoRonda r={r} pals={pals} nous={nous} perfil={perfil} golfista={(bo ? festa : repos) ?? null} extres={{ metres: act.metres, minuts: ambTemps ? act.durada / 6e4 : null }} tanca={() => setVideo(false)} /></Suspense>}
       {r.notes && <Grup titol={tr`Notes`} farcit>{r.notes}</Grup>}
       {r.cops.length > 0 && <Grup titol={tr`Cops mesurats`}><Fila icona="diana" titol={tr`Traça de cada forat`} detall={llarg && tr`El més llarg: ${dist(metresCop(llarg), perfil.unitat)}${llarg.palId ? `, ${nomPalDe(pals, llarg.palId)}` : ''}, al forat ${llarg.numeroForat}`} valor={<span className="xifra">{r.cops.length}</span>} onClick={() => setTraca(true)} cap /></Grup>}
       {traca && <Traca r={r} perfil={perfil} canvia={(cops) => void bd.rondes.update(r.id, { cops })} tanca={() => setTraca(false)} />}

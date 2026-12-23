@@ -7,6 +7,7 @@ import { distancia } from '../lib/geo';
 import { carregaArbres, type Contorn, type Relleu } from '../lib/relleu';
 import { justet } from '../lib/retrats';
 import { tr } from '../lib/i18n';
+import { creaRitme } from '../lib/ritme';
 import { creaForat, type EscenaForat, type Pla } from '../paisatge/forat';
 import { liniaJoc, Llegenda } from './Relleu';
 import { Icona } from './Icona';
@@ -16,7 +17,7 @@ const SEGONS = (m: number) => Math.min(18, 8 + m / 50);
 const quiet = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 /** Forat en 3D: quatre punts de vista, es gira i s'amplia amb el dit, i es pot sobrevolar. */
 export default function Forat3D({ campId, relleu, contorns, pos, par, perfil, titol, alt = 'min(64dvh, 540px)', vola = false }: { campId: string; relleu: Relleu; contorns: Contorn[]; pos: Posicions; par: number; perfil: Perfil; titol: string; alt?: string; vola?: boolean }) {
-  const caixa = useRef<HTMLDivElement>(null), esc = useRef<EscenaForat | null>(null), ctl = useRef<OrbitControls | null>(null), mou = useRef(0);
+  const caixa = useRef<HTMLDivElement>(null), esc = useRef<EscenaForat | null>(null), ctl = useRef<OrbitControls | null>(null), ritme = useRef<ReturnType<typeof creaRitme> | null>(null), fets = useRef({ x2: false, pend: false }), mou = useRef(0);
   const [estat, setEstat] = useState<'carregant' | 'llest' | 'error'>('carregant'), [pla, setPla] = useState<Pla | null>('aeria');
   const [volant, setVolant] = useState(false), [x2, setX2] = useState(false), [pend, setPend] = useState(false), [on, setOn] = useState(0);
   const linia = liniaJoc(pos, contorns, par);
@@ -27,33 +28,35 @@ export default function Forat3D({ campId, relleu, contorns, pos, par, perfil, ti
     void carregaArbres(campId).then((arbres) => {
       if (mort) return;
       try {
-        const e = creaForat(cv, { relleu, contorns, arbres, pos, linia }, () => esc.current && !mort && esc.current.dibuixa(), { lleuger: justet() });
-        esc.current = e; const k = new OrbitControls(e.cam, cv); ctl.current = k; k.maxPolarAngle = 1.5; k.minDistance = 8; k.maxDistance = 1100; k.enablePan = true; k.zoomToCursor = true;
-        obs = new ResizeObserver(() => { e.mida(c.clientWidth, c.clientHeight); e.dibuixa(); }); obs.observe(c);
-        e.mida(c.clientWidth, c.clientHeight); k.target.copy(e.posaCam(e.vista('aeria'))); k.update();
+        const e = creaForat(cv, { relleu, contorns, arbres, pos, linia }, () => ritme.current?.demana(), { lleuger: justet() });
+        const rt = creaRitme(e.dibuixa, (dens) => e.mida(c.clientWidth, c.clientHeight, dens), Math.min(justet() ? 1.25 : 2, devicePixelRatio)); ritme.current = rt; esc.current = e; const k = new OrbitControls(e.cam, cv); ctl.current = k; k.maxPolarAngle = 1.5; k.minDistance = 8; k.maxDistance = 1100; k.enablePan = true; k.zoomToCursor = true;
+        obs = new ResizeObserver(() => { rt.refes(); rt.demana(); }); obs.observe(c);
+        rt.refes(); k.target.copy(e.posaCam(e.vista('aeria'))); k.update();
         k.addEventListener('start', () => { cancelAnimationFrame(mou.current); setPla(null); });
         // La càmera no travessa mai el terreny
-        k.addEventListener('change', () => { e.cam.position.y = Math.max(e.cam.position.y, e.altCam(e.cam.position) + 1.6); e.dibuixa(); }); e.dibuixa(); setEstat('llest'); if (vola) setVolant(true);
-        void e.llest.then(() => !mort && e.dibuixa());
+        k.addEventListener('change', () => { e.cam.position.y = Math.max(e.cam.position.y, e.altCam(e.cam.position) + 1.6); rt.demana(); });
+        // Primer es preparen els programes gràfics, sense aturar la pantalla; el vol espera que hi hagi terreny per ensenyar
+        void e.r.compileAsync(e.s, e.cam).catch(() => {}).then(() => { if (mort) return; e.dibuixa(); setEstat('llest'); });
+        void Promise.race([e.llest, new Promise((ok) => setTimeout(ok, 2500))]).then(() => { if (!mort && vola) setVolant(true); }); void e.llest.then(() => rt.demana());
       } catch { setEstat('error'); }
     });
-    return () => { mort = true; cancelAnimationFrame(mou.current); obs?.disconnect(); ctl.current?.dispose(); esc.current?.llenca(); esc.current = null; };
+    return () => { mort = true; cancelAnimationFrame(mou.current); ritme.current?.atura(); obs?.disconnect(); ctl.current?.dispose(); esc.current?.llenca(); esc.current = null; };
     // L'escena es crea un cop per forat
     // eslint-disable-next-line
   }, []);
-  useEffect(() => { const e = esc.current; if (e && estat === 'llest') { e.exagera(x2 ? 2.5 : 1); e.ambPendents(pend); e.dibuixa(); } }, [x2, pend, estat]);
+  useEffect(() => { const e = esc.current; const f = fets.current; if (!e || estat !== 'llest' || (f.x2 === x2 && f.pend === pend)) return; if (f.x2 !== x2) e.exagera(x2 ? 2.5 : 1); if (f.pend !== pend) e.ambPendents(pend); fets.current = { x2, pend }; ritme.current?.demana(); }, [x2, pend, estat]);
   /** De la vista d'ara a una altra sense salts: la càmera hi va volant */
   const vesA = (que: Pla) => {
     const e = esc.current, k = ctl.current; if (!e || !k) return; setVolant(false); setPla(que); cancelAnimationFrame(mou.current);
     const f = e.vista(que); if (quiet()) { k.target.copy(e.posaCam(f)); k.update(); return; }
     const a = e.cam.position.clone(), b = k.target.clone(), t0 = performance.now(), D = 1100, puja = Math.min(60, a.distanceTo(f.ull) * 0.12), m = b.clone() as Vector3;
-    const pas = (t: number) => { const u = Math.min(1, (t - t0) / D), s = u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; e.cam.position.lerpVectors(a, f.ull, s); e.cam.position.y = Math.max(e.cam.position.y + Math.sin(s * Math.PI) * puja, e.altCam(e.cam.position) + 1.6); e.cam.lookAt(m.lerpVectors(b, f.mira, s)); e.temps.value = t / 1000; e.dibuixa(); if (u < 1) mou.current = requestAnimationFrame(pas); else { k.target.copy(f.mira); k.update(); caixa.current?.setAttribute('data-vista', que); } };
+    const pas = (t: number) => { const u = Math.min(1, (t - t0) / D), s = u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; e.cam.position.lerpVectors(a, f.ull, s); e.cam.position.y = Math.max(e.cam.position.y + Math.sin(s * Math.PI) * puja, e.altCam(e.cam.position) + 1.6); e.cam.lookAt(m.lerpVectors(b, f.mira, s)); e.temps.value = t / 1000; ritme.current?.pinta(t); if (u < 1) mou.current = requestAnimationFrame(pas); else { k.target.copy(f.mira); k.update(); caixa.current?.setAttribute('data-vista', que); } };
     mou.current = requestAnimationFrame(pas);
   };
   useEffect(() => {
     const e = esc.current, k = ctl.current; if (!volant || !e || !k) return;
     setPla(null); k.enabled = false; caixa.current?.scrollIntoView({ block: 'center', behavior: quiet() ? 'auto' : 'smooth' }); let id = 0; const t0 = performance.now(), D = SEGONS(e.llarg) * 1000;
-    const pas = (t: number) => { const u = Math.min(1, (t - t0) / D); setOn(Math.round(e.vola(u) / 5) * 5); e.temps.value = t / 1000; e.dibuixa(); if (u < 1) id = requestAnimationFrame(pas); else { setVolant(false); caixa.current?.setAttribute('data-vol', 'fet'); } };
+    const pas = (t: number) => { const u = Math.min(1, (t - t0) / D); setOn(Math.round(e.vola(u) / 5) * 5); e.temps.value = t / 1000; ritme.current?.pinta(t); if (u < 1) id = requestAnimationFrame(pas); else { setVolant(false); caixa.current?.setAttribute('data-vol', 'fet'); } };
     id = requestAnimationFrame(pas);
     return () => { cancelAnimationFrame(id); k.enabled = true; k.target.copy(e.cam.position).add(e.cam.getWorldDirection(k.target.clone()).multiplyScalar(40)); k.update(); };
   }, [volant]);

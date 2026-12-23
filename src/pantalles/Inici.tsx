@@ -70,7 +70,7 @@ export function Inici({ perfil }: { perfil: Perfil }) {
     ),
   };
   return (
-    <Pantalla titol={perfil.nom ? tr`Hola, ${perfil.nom}` : tr`Inici`} portada={perfil.inici.includes('jugar') ? (h) => <Portada perfil={perfil} enCurs={enCurs} pref={pref} camps={camps} rondes={rondes ?? []} titol={h} /> : undefined} accions={<button className="rodo sencer" onClick={() => ves('/ajustos')} aria-label={tr`Ajustos i perfil`}>{perfil.foto ? <Foto foto={perfil.foto} nom={perfil.nom} /> : <Icona nom="ajustos" />}</button>}>
+    <Pantalla titol={perfil.nom ? tr`Hola, ${perfil.nom}` : tr`Inici`} portada={perfil.inici.includes('jugar') ? (h) => <Portada perfil={perfil} enCurs={enCurs} pref={pref} rondes={rondes ?? []} titol={h} /> : undefined} accions={<button className="rodo sencer" onClick={() => ves('/ajustos')} aria-label={tr`Ajustos i perfil`}>{perfil.foto ? <Foto foto={perfil.foto} nom={perfil.nom} /> : <Icona nom="ajustos" />}</button>}>
       <Dreceres rondes={rondes?.length ?? 0} />
       <OfereixCompte teRondes={(rondes?.length ?? 0) > 0} />
       {!sessio && perfil.rondesDesDeCopia >= 5 && (

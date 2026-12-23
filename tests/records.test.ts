@@ -3,7 +3,10 @@ import type { Cop, Pal, Ronda } from '../src/tipus';
 import { ambResultat } from '../src/lib/ronda';
 import { records, recordsNous } from '../src/lib/records';
 import { codiRepte, lamevaMarca, llegeixRepte, superat } from '../src/lib/reptes';
-import { pellicula } from '../src/lib/videoRonda';
+import { AVATAR_INICIAL } from '../src/avatar/tipus';
+import { duradaActes } from '../src/lib/gravaVideo';
+import { dadesFilm, pellicula } from '../src/lib/videoRonda';
+import { cinema, dadesFinals } from '../src/paisatge/cinema';
 import { jugaTot, ronda } from './ajuda';
 
 const pals = [{ id: 'd', tipus: 'driver', nom: 'Driver' }, { id: 'f7', tipus: 'ferro', nom: 'Ferro 7' }] as Pal[];
@@ -33,7 +36,14 @@ describe('reptes', () => {
 });
 describe('vídeo de la ronda', () => {
   const ctx = () => { const l: string[] = []; return { l, x: new Proxy({} as CanvasRenderingContext2D, { get: (_, k) => (k === 'fillText' ? (s: string) => { l.push(s); } : k === 'measureText' ? () => ({ width: 10 }) : k === 'createLinearGradient' ? () => ({ addColorStop() {} }) : () => {}), set: () => true }) }; };
-  it('sense posicions surt la targeta i es pinta a qualsevol instant', () => { const p = pellicula(b as Ronda, pals, [], [], 'm'); expect(p.ambMapa).toBe(false); expect(p.durada).toBeLessThan(25); const { l, x } = ctx(); for (let t = 0; t <= p.durada + 1; t += 0.1) p.dibuixa(x, t); expect(l).toContain('Prova'); expect(l).toContain('231\u00a0m'); expect(l.join(' ')).not.toMatch(/NaN|undefined|null/); });
-  it('amb posicions pinta el mapa i els millors moments', () => { const r = structuredClone(b) as Ronda; r.copia.recorregut.forats.forEach((f, i) => { f.posicions = { tee: { lat: 41 + i * 0.002, lng: 2 }, centre: { lat: 41.0015 + i * 0.002, lng: 2.001 }, entrada: null, fons: null, obstacles: [] }; }); const p = pellicula(r, pals, [], [], 'm'); expect(p.ambMapa).toBe(true); expect(p.moments).toBe(3); const { l, x } = ctx(); for (let t = 0; t <= p.durada; t += 0.1) p.dibuixa(x, t); expect(l).toContain('Birdie'); });
+  it('sense posicions surt la targeta i es pinta a qualsevol instant', () => { const p = pellicula(b as Ronda, pals, [], [], 'm'); expect(p.ambMapa).toBe(false); expect(p.durada).toBeLessThanOrEqual(15); const { l, x } = ctx(); for (let t = 0; t <= p.durada + 1; t += 0.1) p.dibuixa(x, t); expect(l).toContain('Prova'); expect(l).toContain('231\u00a0m'); expect(l.join(' ')).not.toMatch(/NaN|undefined|null/); });
+  it('amb posicions pinta el mapa i els millors moments', () => { const r = structuredClone(b) as Ronda; r.copia.recorregut.forats.forEach((f, i) => { f.posicions = { tee: { lat: 41 + i * 0.002, lng: 2 }, centre: { lat: 41.0015 + i * 0.002, lng: 2.001 }, entrada: null, fons: null, obstacles: [] }; }); const p = pellicula(r, pals, [], [], 'm'); expect(p.ambMapa).toBe(true); expect(p.moments).toBe(2); expect(p.durada).toBeLessThanOrEqual(15); const { l, x } = ctx(); for (let t = 0; t <= p.durada; t += 0.1) p.dibuixa(x, t); expect(l).toContain('Birdie'); });
+  it('la pel·lícula en 3D no passa de quinze segons, amb forats situats o sense, i només ensenya xifres que se saben', () => {
+    const r = structuredClone(b) as Ronda, op = { avatar: AVATAR_INICIAL, pals, bossa: { c1: '#000', c2: '#fff' }, esquerra: false }, ex = { metres: null, minuts: null }, o = { llum: 'tarda' as const, lleuger: false }, dura = (q: Ronda) => duradaActes(cinema(q, pals, [], [], 'm', op, ex, o).actes);
+    expect(cinema(r, pals, [], [], 'm', op, ex, o).amb3D).toBe(false); expect(dura(r)).toBeLessThanOrEqual(15.001); expect(dura(ronda())).toBeLessThanOrEqual(15.001);
+    r.copia.recorregut.forats.forEach((f, i) => { f.posicions = { tee: { lat: 41 + i * 0.002, lng: 2 }, centre: { lat: 41.0015 + i * 0.002, lng: 2.001 }, entrada: null, fons: null, obstacles: [] }; });
+    const f = cinema(r, pals, [], [], 'm', op, ex, o); expect(f.amb3D).toBe(true); expect(duradaActes(f.actes)).toBeLessThanOrEqual(15.001); expect(duradaActes(f.actes)).toBeGreaterThan(10);
+    r.resultatsPerForat.forEach((q) => { q.putts = null; q.girManual = null; }); const d = dadesFinals(r, dadesFilm(r, pals, [], 'm'), ex, 'm').map(([, t]) => t); expect(d).toContain('Punts'); expect(d).not.toContain('Putts'); expect(d).not.toContain('Greens en regulació'); expect(d).not.toContain('A peu');
+  });
   it('una ronda buida no peta', () => { const p = pellicula(ronda(), pals, [], [], 'm'); const { x } = ctx(); for (let t = 0; t <= p.durada; t += 0.5) p.dibuixa(x, t); });
 });

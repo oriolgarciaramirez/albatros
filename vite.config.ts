@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
@@ -15,7 +15,6 @@ const arrencada = (): Plugin => ({
 });
 
 /** El relleu dels camps amb forats situats va amb l'app. El dels altres es desa la primera vegada que s'obre el camp */
-const AMB_FORATS = readdirSync('public/arbres').map((f) => f.replace('.bin', ''));
 
 /** El motor de MediaPipe surt del paquet instal·lat, sense copiar-lo al repositori */
 const mediapipe = (): Plugin => ({
@@ -57,8 +56,8 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globIgnores: ['models/**', '**/marcador*'],
-        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'cataleg.json', 'limits.json', 'mapa/llocs.json', 'mapa/{7,8}/**/*.webp', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
+        globIgnores: ['models/**', '**/marcador*', '**/viuMotor*', '**/vision_bundle*', '**/nuvol*', '**/tslib*', '**/cinema*'],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'cataleg.json', 'limits.json', 'mapa/llocs.json', 'mapa/{7,8}/**/*.webp', 'icona-*.png'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/\/marcador\.html/],
@@ -77,6 +76,15 @@ export default defineConfig({
           urlPattern: /\/avatar\/v\d+\/[^/]+$/,
           handler: 'CacheFirst',
           options: { cacheName: 'golfista', expiration: { maxEntries: 60, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+        }, {
+          // Codi que no tothom fa servir (partides compartides, anàlisi del swing, vídeo): es desa quan es demana per primer cop
+          urlPattern: /\/assets\/[^/]+\.js$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'codi-extra', expiration: { maxEntries: 40, maxAgeSeconds: 60 * 86400, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+        }, {
+          urlPattern: /\/(portades|fotos)\/[^/]+\.webp$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'fotos-1', expiration: { maxEntries: 160, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
         }, {
           // Mapa general propi: els mosaics no canvien mai de contingut dins d'una mateixa versió
           urlPattern: /\/mapa\/\d+\/\d+\/\d+\.webp$/,

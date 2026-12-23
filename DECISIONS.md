@@ -201,3 +201,15 @@ Mentrestant, la ronda de 9 forats es desa, surt a les estadístiques i explica p
 - **Brúixola de l'iPhone.** Només es llegeix amb el telèfon inclinat, que és quan és fiable; després se segueix el gir amb el giroscopi. Amb «Miro la bandera» s'alinea a mà.
 - **Sense desnivell.** El làser mostra distància real i prou, també en mode competició.
 - Rècords deixa el lloc a Làser a l'inici. Continua a Estadístiques.
+
+## 2.13.0 · Vídeo cinematogràfic (23/12/2026)
+
+- **Quinze segons com a màxim.** Arribada volant al forat, swing amb càmera lenta a l'impacte, els dos millors moments sobre el terreny de debò i les xifres. Als camps sense forats situats, la càmera cau des de tot Catalunya fins al club i surt la targeta.
+- **Es codifica imatge a imatge** amb WebCodecs (`mp4-muxer`, MIT): no se'n perd cap encara que el telèfon vagi just. Sense WebCodecs es grava el llenç en temps real, amb pausa mentre es prepara cada escena.
+- **Es crea sol** en obrir el full, es veu mentre es fa i queda desat mentre l'app és oberta.
+- **Res inventat.** De cada cop només se sap d'on surt i on arriba: l'alçada de la traça és il·lustrativa. Si no hi ha cops marcats, no es dibuixa cap traça. Una xifra que no s'ha apuntat no surt.
+- Sense targeta gràfica o sense connexió es fa el vídeo en pla d'abans, també retallat a quinze segons.
+- **Portades ja fetes.** El forat de l'inici el dibuixava cada telèfon en obrir l'app, i l'encallava una estona. Ara són 33 imatges fetes amb `eines/portades`, tres per camp. Els retrats del golfista esperen que ningú no toqui la pantalla.
+- **Instal·lar pesa un 38 % menys** (de 7,6 a 4,7 MB): relleu, arbres i contorns es baixen en entrar al camp, i el codi que no tothom fa servir, quan es demana.
+- **3D amb ritme** (`src/lib/ritme.ts`): un sol dibuix per imatge, menys resolució mentre es mou si el telèfon no hi arriba i sencera quan s'atura. En obrir un forat el terreny es calculava tres cops; ara un.
+- **Fotos dels clubs.** Només amb llicència lliure i comprovada: Wikimedia Commons en té de 12 dels 78 clubs. No es copien les dels webs dels clubs. L'usuari en pot afegir de seves, que es queden al telèfon i no entren a la còpia ni al núvol.

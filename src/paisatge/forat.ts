@@ -1,8 +1,7 @@
 import * as T from 'three';
 import type { Posicions, Punt } from '../tipus';
 import { avanca, distancia, pla, rumb } from '../lib/geo';
-import { alcada, alcadaG, dinsDe, type Arbre, type Contorn, type Relleu } from '../lib/relleu';
-import { colorPendent } from '../ui/Relleu';
+import { alcada, alcadaG, colorPendent, dinsDe, type Arbre, type Contorn, type Relleu } from '../lib/relleu';
 import { urlTessela } from '../ui/mapes-url';
 import { creaArbres, type Lloc } from './arbres';
 import { creaCel, PALETES, type Llum } from './cel';
@@ -22,11 +21,11 @@ function mosaic(p: Punt[], z: number, max: number, avisa: () => void) {
   const M = p.map((q) => merc(q, z)), mx = Math.min(...M.map((q) => q.x)), my = Math.min(...M.map((q) => q.y)), w = Math.max(...M.map((q) => q.x)) - mx, h = Math.max(...M.map((q) => q.y)) - my, e = Math.min(1, max / Math.max(w, h));
   const cv = document.createElement('canvas'); cv.width = Math.ceil(w * e); cv.height = Math.ceil(h * e); const x = cv.getContext('2d')!; x.scale(e, e); x.fillStyle = '#66784a'; x.fillRect(0, 0, w, h);
   const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8;
-  let mort = false, falten = 0, arribades = 0, fi!: () => void; const tot = new Promise<void>((ok) => { fi = ok; });
+  let mort = false, falten = 0, total = 0, arribades = 0, meitat = false, fi!: () => void; const tot = new Promise<void>((ok) => { fi = ok; });
   for (let tx = Math.floor(mx / 256); tx * 256 < mx + w; tx++) for (let ty = Math.floor(my / 256); ty * 256 < my + h; ty++) {
-    const im = new Image(); im.crossOrigin = 'anonymous'; falten++;
+    const im = new Image(); im.crossOrigin = 'anonymous'; falten++; total++;
     const fet = () => { if (--falten === 0) { if (!mort) { tex.needsUpdate = true; avisa(); } fi(); } };
-    im.onload = () => { if (!mort) { x.drawImage(im, tx * 256 - mx, ty * 256 - my, 256.5, 256.5); arribades++; if (falten % 12 === 1) { tex.needsUpdate = true; avisa(); } } fet(); }; im.onerror = fet; im.src = urlTessela('orto', z, tx, ty);
+    im.onload = () => { if (!mort) { x.drawImage(im, tx * 256 - mx, ty * 256 - my, 256.5, 256.5); arribades++; if (!meitat && falten < total * 0.45) { meitat = true; tex.needsUpdate = true; avisa(); } } fet(); }; im.onerror = fet; im.src = urlTessela('orto', z, tx, ty);
   }
   return { cv, tex, tot, uv: (q: Punt): [number, number] => { const m = merc(q, z); return [(m.x - mx) / w, 1 - (m.y - my) / h]; }, arribades: () => arribades, llenca: () => { mort = true; tex.dispose(); } };
 }
@@ -213,7 +212,7 @@ export function creaForat(canvas: HTMLCanvasElement, d: DadesForat, avisa: () =>
   }
   const posaCam = (v: { ull: T.Vector3; mira: T.Vector3 }) => { cam.position.copy(v.ull); cam.up.set(0, 1, 0); cam.lookAt(v.mira); return v.mira; };
   return {
-    r, s, cam, temps, dibuixa, vola, vista, posaCam, llarg, dir, linia, altCam, llest: Promise.all([prop.tot, lluny.tot, ampla.tot]).then(() => { if (op.ambHerba && !fluix && !mort && prop.arribades()) sembra(); return prop.arribades(); }),
+    r, s, cam, temps, dibuixa, vola, vista, posaCam, llarg, dir, linia, altCam, llest: Promise.all([prop.tot, lluny.tot, ampla.tot, r.compileAsync(s, cam).catch(() => {})]).then(() => { if (op.ambHerba && !fluix && !mort && prop.arribades()) sembra(); return prop.arribades(); }),
     exagera(k: number) { exag = k; alca(); }, ambPendents(v: boolean) { pendents = v; alca(); },
     mida(wp: number, hp: number, dens = Math.min(fluix ? 1.25 : 2, devicePixelRatio)) { r.setPixelRatio(dens); r.setSize(wp, hp, false); cam.aspect = wp / hp; cam.fov = wp > hp ? 44 : 54; cam.updateProjectionMatrix(); },
     llenca() { mort = true; lin?.dispose(); herba?.dispose(); llença.forEach((q) => q.dispose()); sol.dispose(); r.dispose(); r.forceContextLoss(); },

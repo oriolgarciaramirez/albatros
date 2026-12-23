@@ -1,4 +1,4 @@
-import type { Pal, Punt, Ronda, Unitat } from '../tipus';
+import type { Pal, Posicions, Punt, Ronda, Unitat } from '../tipus';
 import { metresCop, triaCops } from './cops';
 import { data, dist, respectePar } from './format';
 import { distancia, pla } from './geo';
@@ -17,31 +17,37 @@ const F = "ui-rounded, 'SF Pro Rounded', -apple-system, system-ui, 'Segoe UI', R
 const lim = (v: number, a = 0, b = 1) => Math.max(a, Math.min(b, v)), suau = (u: number) => { const v = lim(u); return v * v * (3 - 2 * v); }, surt = (u: number) => 1 - (1 - lim(u)) ** 3, salt = (u: number) => { const v = lim(u); return 1 + 2.2 * (v - 1) ** 3 + 1.2 * (v - 1) ** 2; };
 const COLOR: Record<Contorn['t'], string> = { c: '#2f8f4e', g: '#7ed28a', b: '#ecd9a6', a: '#4a9fd8', t: '#3fa45f' };
 
-/**
- * Resum de la ronda com una pel·lícula: una funció que pinta l'instant t. Així la vista prèvia, la gravació i les proves
- * dibuixen exactament el mateix. El recorregut surt de les posicions dels forats i dels cops marcats: si no n'hi ha, es pinta la targeta.
- */
-export function pellicula(r: Ronda, pals: Pal[], contorns: Contorn[], nous: RecordPersonal[], unitat: Unitat, golfista: { width: number; height: number } & CanvasImageSource | null = null): Pellicula {
-  const jo = r.jugadors.find((j) => j.jo)!, fs = foratsDeRonda(r), tot = totals(r, jo), R = r.copia.recorregut;
+type ForatFilm = { n: number; par: number; q: NonNullable<ReturnType<typeof troba>>; d: number | null; tee: Punt | null; green: Punt | null; linia: Punt[]; pos: Posicions | null };
+export type { Moment };
+/** Forats jugats i millors moments: els millors forats i el cop més llarg, sense repetir */
+export function dadesFilm(r: Ronda, pals: Pal[], contorns: Contorn[], unitat: Unitat): { forats: ForatFilm[]; situats: ForatFilm[]; moments: Moment[]; llarg: number | null } {
+  const jo = r.jugadors.find((j) => j.jo)!, fs = foratsDeRonda(r), R = r.copia.recorregut;
   const pos = (n: number) => R.forats.find((f) => f.numero === n)?.posicions ?? (R.dobleVolta ? R.forats.find((f) => f.numero === n - 9)?.posicions : null) ?? null;
-  const forats = fs.map((f) => { const q = troba(r, jo.id, f.numero), p = pos(f.numero); return { n: f.numero, par: f.par, q, d: q?.cops != null ? q.cops - f.par : q?.aixecada ? 2 : null, tee: p?.tee ?? null, green: p?.centre ?? null, linia: p ? liniaJoc(p, contorns, f.par) : [] }; }).filter((f) => jugat(f.q));
-  const situats = forats.filter((f) => f.tee && f.green), ambMapa = forats.length > 0 && situats.length >= forats.length * 0.7;
-
-  // Millors moments: el cop més llarg i els millors forats, sense repetir
+  const forats = fs.map((f) => { const q = troba(r, jo.id, f.numero)!, p = pos(f.numero); return { n: f.numero, par: f.par, q, d: q?.cops != null ? q.cops - f.par : q?.aixecada ? 2 : null, tee: p?.tee ?? null, green: p?.centre ?? null, linia: p ? liniaJoc(p, contorns, f.par) : [], pos: p }; }).filter((f) => jugat(f.q));
   const moments: Moment[] = [];
   const copsDe = (n: number) => { const c = r.cops.filter((k) => k.numeroForat === n); return { linies: c.map((k) => [k.inici, k.final]), noms: c.map((k) => (k.palId ? nomPalDe(pals, k.palId) : '')) }; };
   const llarg = triaCops(r.cops).filter((c) => !c.descart).sort((a, b) => b.metres - a.metres)[0];
   const nomCamp = (n: number) => tr`Forat ${n}`;
-  for (const f of [...forats].filter((k) => k.d !== null && k.d <= 0 && k.q!.cops !== null).sort((a, b) => a.d! - b.d! || a.q!.cops! - b.q!.cops! || b.par - a.par).slice(0, 2)) {
+  for (const f of [...forats].filter((k) => k.d !== null && k.d <= 0 && k.q.cops !== null).sort((a, b) => a.d! - b.d! || a.q.cops! - b.q.cops! || b.par - a.par).slice(0, 2)) {
     if (!f.tee || !f.green) continue; const c = copsDe(f.n);
-    moments.push({ numero: f.n, titol: NOM_RESULTAT(f.d!, f.q!.cops!), detall: `${nomCamp(f.n)} · ${tr`par ${f.par}`}`, tee: f.tee, green: f.green, linies: c.linies.length ? c.linies : [f.linia], traços: !c.linies.length, noms: c.noms });
+    moments.push({ numero: f.n, titol: NOM_RESULTAT(f.d!, f.q.cops!), detall: `${nomCamp(f.n)} · ${tr`par ${f.par}`}`, tee: f.tee, green: f.green, linies: c.linies.length ? c.linies : [f.linia], traços: !c.linies.length, noms: c.noms });
   }
   if (llarg && llarg.metres > 60) {
     const p = pos(llarg.cop.numeroForat), k = llarg.cop;
     moments.push({ numero: k.numeroForat, titol: dist(metresCop(k), unitat), detall: `${k.palId ? nomPalDe(pals, k.palId) : tr`Cop més llarg`} · ${nomCamp(k.numeroForat)}`, tee: p?.tee ?? k.inici, green: p?.centre ?? k.final, linies: [[k.inici, k.final]], traços: false, noms: [] });
   }
+  return { forats, situats: forats.filter((f) => f.tee && f.green), moments, llarg: llarg ? metresCop(llarg.cop) : null };
+}
 
-  const T0 = 2.4, Tm = lim(forats.length * 0.42, 3, 7.6), Tk = 2.7, T3 = 3.6, durada = T0 + Tm + 0.5 + moments.length * Tk + T3;
+/**
+ * Resum de la ronda dibuixat en pla: una funció que pinta l'instant t. És el vídeo dels telèfons que no poden amb el 3D i dels
+ * moments sense connexió. El recorregut surt de les posicions dels forats i dels cops marcats: si no n'hi ha, es pinta la targeta.
+ */
+export function pellicula(r: Ronda, pals: Pal[], contorns: Contorn[], nous: RecordPersonal[], unitat: Unitat, golfista: { width: number; height: number } & CanvasImageSource | null = null): Pellicula {
+  const jo = r.jugadors.find((j) => j.jo)!, tot = totals(r, jo), R = r.copia.recorregut, { forats, situats, moments } = dadesFilm(r, pals, contorns, unitat);
+  const ambMapa = forats.length > 0 && situats.length >= forats.length * 0.7; moments.splice(2);
+
+  const T0 = 2.2, Tm = lim(forats.length * 0.3, 2.4, 4.6), Tk = 2.2, T3 = 3.2, durada = T0 + Tm + 0.5 + moments.length * Tk + T3;
   const txt = (x: CanvasRenderingContext2D, s: string, px: number, py: number, mida: number, pes: number, color: string, al: CanvasTextAlign = 'center', max = VW - 96) => { x.font = `${pes} ${mida}px ${F}`; let m = mida; while (x.measureText(s).width > max && m > 18) { m -= 2; x.font = `${pes} ${m}px ${F}`; } x.fillStyle = color; x.textAlign = al; x.textBaseline = 'middle'; x.fillText(s, px, py); };
   const fons = (x: CanvasRenderingContext2D, t: number) => { const g = x.createLinearGradient(0, 0, 0, VH); g.addColorStop(0, '#0f5a35'); g.addColorStop(0.55, '#0b3d25'); g.addColorStop(1, '#072a1a'); x.fillStyle = g; x.fillRect(0, 0, VW, VH); const y = 1090; for (const [k, a, c] of [[0.6, 34, '#0e4d2e'], [1, 26, '#0a3b24']] as const) { x.fillStyle = c; x.beginPath(); x.moveTo(0, VH); for (let i = 0; i <= VW; i += 24) x.lineTo(i, y + k * 70 + a * Math.sin(i / 130 + k * 5 + t * 0.25 * k)); x.lineTo(VW, VH); x.fill(); } };
   const ruta = (x: CanvasRenderingContext2D, p: P2[]) => { x.beginPath(); p.forEach((q, i) => (i ? x.lineTo(q.x, q.y) : x.moveTo(q.x, q.y))); };
@@ -73,18 +79,18 @@ export function pellicula(r: Ronda, pals: Pal[], contorns: Contorn[], nous: Reco
     const u = suau((t - 0.5) / 1.5), A = { x: 120, y: 900 }, B = { x: 600, y: 900 }, q = (v: number): P2 => ({ x: A.x + (B.x - A.x) * v, y: A.y - 300 * 4 * v * (1 - v) * 0.55 }); x.strokeStyle = '#d7f56c'; x.lineWidth = 5; x.lineCap = 'round'; x.setLineDash([2, 14]); ruta(x, Array.from({ length: 41 }, (_, i) => q((i / 40) * u))); x.stroke(); x.setLineDash([]);
     x.strokeStyle = '#fff'; x.lineWidth = 5; x.beginPath(); x.moveTo(B.x, B.y); x.lineTo(B.x, B.y - 130); x.stroke(); x.fillStyle = '#ff6a4d'; x.beginPath(); x.moveTo(B.x, B.y - 130); x.lineTo(B.x + 62, B.y - 108); x.lineTo(B.x, B.y - 86); x.fill(); bola(x, q(u), 13); x.globalAlpha = 1;
   };
-  const marcador = (x: CanvasRenderingContext2D, n: number) => { const l = forats.slice(0, n), c = l.reduce((s, f) => s + (f.q!.cops ?? 0), 0), d = l.reduce((s, f) => s + (f.q!.cops !== null ? f.q!.cops - f.par : 0), 0), alguna = l.some((f) => f.q!.cops !== null); txt(x, alguna ? String(c) : '–', 60, 130, 96, 800, '#fff', 'left'); const w = x.measureText(alguna ? String(c) : '–').width; txt(x, alguna ? respectePar(d) : '', 60 + w + 26, 140, 46, 700, '#d7f56c', 'left'); txt(x, n ? tr`Forat ${forats[n - 1]!.n}` : '', VW - 60, 130, 40, 700, '#cfe6d6', 'right'); };
+  const marcador = (x: CanvasRenderingContext2D, n: number) => { const l = forats.slice(0, n), c = l.reduce((s, f) => s + (f.q.cops ?? 0), 0), d = l.reduce((s, f) => s + (f.q.cops !== null ? f.q.cops - f.par : 0), 0), alguna = l.some((f) => f.q.cops !== null); txt(x, alguna ? String(c) : '–', 60, 130, 96, 800, '#fff', 'left'); const w = x.measureText(alguna ? String(c) : '–').width; txt(x, alguna ? respectePar(d) : '', 60 + w + 26, 140, 46, 700, '#d7f56c', 'left'); txt(x, n ? tr`Forat ${forats[n - 1]!.n}` : '', VW - 60, 130, 40, 700, '#cfe6d6', 'right'); };
   const escena2 = (x: CanvasRenderingContext2D, t: number) => {
     if (!forats.length) return;
     const pas = Tm / forats.length, i = Math.min(forats.length - 1, Math.floor(t / pas)), u = lim((t - i * pas) / pas), fets = t >= Tm ? forats.length : i + (u > 0.82 ? 1 : 0);
     if (gran) {
       terreny(x, cGran); x.lineCap = 'round'; x.lineJoin = 'round';
       forats.forEach((f, k) => { if (!f.tee || !f.green || k > i) return; const v = k < i || t >= Tm ? 1 : suau(u / 0.82), l = tros(f.linia.map(gran.f), v), C = l.at(-1)!; x.strokeStyle = k === i && t < Tm ? '#d7f56c' : '#ffffffb0'; x.lineWidth = k === i && t < Tm ? 6 : 3; ruta(x, l); x.stroke(); if (k === i && t < Tm) bola(x, C, 12); });
-      forats.forEach((f, k) => { if (k >= fets || !f.green) return; const p = gran.f(f.green), z = salt((t - (k + 0.82) * pas) / 0.28); x.fillStyle = colorD(f.d); x.beginPath(); x.arc(p.x, p.y, 19 * Math.max(0, z), 0, 7); x.fill(); if (z > 0.5) txt(x, f.q!.aixecada ? '–' : String(f.q!.cops), p.x, p.y + 1, 23, 800, '#0b3d25'); });
+      forats.forEach((f, k) => { if (k >= fets || !f.green) return; const p = gran.f(f.green), z = salt((t - (k + 0.82) * pas) / 0.28); x.fillStyle = colorD(f.d); x.beginPath(); x.arc(p.x, p.y, 19 * Math.max(0, z), 0, 7); x.fill(); if (z > 0.5) txt(x, f.q.aixecada ? '–' : String(f.q.cops), p.x, p.y + 1, 23, 800, '#0b3d25'); });
       credit(x);
     } else {
       const col = 3, w = 190, h = forats.length > 9 ? 124 : 200, files = Math.ceil(forats.length / col), y0 = 250 + Math.max(0, (800 - files * h) / 2);
-      forats.forEach((f, k) => { if (k > i || (k === i && t < Tm && u < 0.15)) return; const z = k < i || t >= Tm ? 1 : salt((u - 0.15) / 0.6), cx = VW / 2 + ((k % col) - 1) * w, cy = y0 + (Math.floor(k / col) + 0.5) * h; x.save(); x.translate(cx, cy); x.scale(z, z); x.fillStyle = '#ffffff14'; x.beginPath(); x.roundRect(-w / 2 + 8, -h / 2 + 7, w - 16, h - 14, 24); x.fill(); txt(x, String(f.n), -w / 2 + 34, -h / 2 + 32, 22, 600, '#a9cdb8'); txt(x, f.q!.aixecada ? '–' : String(f.q!.cops), 8, 6, 60, 800, colorD(f.d)); x.restore(); });
+      forats.forEach((f, k) => { if (k > i || (k === i && t < Tm && u < 0.15)) return; const z = k < i || t >= Tm ? 1 : salt((u - 0.15) / 0.6), cx = VW / 2 + ((k % col) - 1) * w, cy = y0 + (Math.floor(k / col) + 0.5) * h; x.save(); x.translate(cx, cy); x.scale(z, z); x.fillStyle = '#ffffff14'; x.beginPath(); x.roundRect(-w / 2 + 8, -h / 2 + 7, w - 16, h - 14, 24); x.fill(); txt(x, String(f.n), -w / 2 + 34, -h / 2 + 32, 22, 600, '#a9cdb8'); txt(x, f.q.aixecada ? '–' : String(f.q.cops), 8, 6, 60, 800, colorD(f.d)); x.restore(); });
     }
     marcador(x, fets);
   };
@@ -97,7 +103,7 @@ export function pellicula(r: Ronda, pals: Pal[], contorns: Contorn[], nous: Reco
   const escena4 = (x: CanvasRenderingContext2D, t: number) => {
     const a = surt(t / 0.6), v = surt(t / 1.1), hi = tot.jugats > tot.aixecades; x.globalAlpha = a; txt(x, r.copia.campNom, VW / 2, 230, 48, 700, '#fff'); txt(x, data(r.data), VW / 2, 290, 30, 500, '#a9cdb8');
     txt(x, hi ? String(Math.round(tot.cops * v)) : '–', VW / 2, 480, 250, 800, '#fff'); txt(x, hi ? respectePar(tot.respecte) : '', VW / 2, 640, 70, 800, '#d7f56c');
-    const n = (f: (d: number) => boolean) => forats.filter((k) => k.d !== null && k.q!.cops !== null && f(k.d)).length, dades: [string, string][] = [[String(tot.punts), tr`Punts`], [String(n((d) => d < 0)), tr`Birdies o millor`], [String(n((d) => d === 0)), tr`Pars`]];
+    const n = (f: (d: number) => boolean) => forats.filter((k) => k.d !== null && k.q.cops !== null && f(k.d)).length, dades: [string, string][] = [[String(tot.punts), tr`Punts`], [String(n((d) => d < 0)), tr`Birdies o millor`], [String(n((d) => d === 0)), tr`Pars`]];
     dades.forEach(([b, c], i) => { const z = salt((t - 0.5 - i * 0.12) / 0.5); if (z <= 0) return; const cx = VW / 2 + (i - 1) * 212; x.save(); x.translate(cx, 800); x.scale(z, z); x.fillStyle = '#ffffff16'; x.beginPath(); x.roundRect(-98, -78, 196, 156, 30); x.fill(); txt(x, b, 0, -16, 66, 800, '#fff'); txt(x, c, 0, 42, 24, 600, '#cfe6d6', 'center', 176); x.restore(); });
     nous.slice(0, 2).forEach((q, i) => { const z = salt((t - 1.1 - i * 0.2) / 0.5); if (z <= 0) return; x.save(); x.translate(VW / 2, 950 + i * 74); x.scale(z, z); x.fillStyle = '#d7f56c'; x.beginPath(); x.roundRect(-270, -30, 540, 60, 30); x.fill(); txt(x, tr`Rècord: ${nomRecord(q.id).toLowerCase()}`, 0, 1, 28, 750, '#0b3d25', 'center', 500); x.restore(); });
     txt(x, "Riu's Golf", VW / 2, 1200, 34, 700, '#d7f56c'); x.globalAlpha = 1;
@@ -113,20 +119,4 @@ export function pellicula(r: Ronda, pals: Pal[], contorns: Contorn[], nous: Reco
       x.restore();
     },
   };
-}
-
-const TIPUS = ['video/mp4;codecs=avc1.42E01F', 'video/mp4;codecs=avc1.640028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
-export const potGravar = () => typeof MediaRecorder !== 'undefined' && 'captureStream' in HTMLCanvasElement.prototype && TIPUS.some((t) => MediaRecorder.isTypeSupported(t));
-/** Grava la pel·lícula en temps real des del llenç. Si l'app passa a segon pla el telèfon atura el dibuix i es cancel·la. */
-export function gravaPellicula(c: HTMLCanvasElement, p: Pellicula, avanc: (u: number) => void, aturat: () => boolean): Promise<File> {
-  return new Promise((ok, no) => {
-    const x = c.getContext('2d')!, mimeType = TIPUS.find((t) => MediaRecorder.isTypeSupported(t))!; p.dibuixa(x, 0);
-    const flux = (c as HTMLCanvasElement & { captureStream(f: number): MediaStream }).captureStream(30), rec = new MediaRecorder(flux, { mimeType, videoBitsPerSecond: 5_000_000 }), tros: Blob[] = []; let motiu = '', t0 = 0, id = 0;
-    const fi = (m = '') => { motiu = m; cancelAnimationFrame(id); document.removeEventListener('visibilitychange', amagat); if (rec.state !== 'inactive') rec.stop(); }, amagat = () => { if (document.hidden) fi('amagat'); };
-    rec.ondataavailable = (e) => { if (e.data.size) tros.push(e.data); }; rec.onerror = () => fi('error');
-    rec.onstop = () => { flux.getTracks().forEach((t) => t.stop()); const tipus = (rec.mimeType || mimeType).split(';')[0]!; if (motiu || !tros.length) no(new Error(motiu || 'buit')); else ok(new File(tros, `ronda.${tipus.includes('mp4') ? 'mp4' : 'webm'}`, { type: tipus })); };
-    document.addEventListener('visibilitychange', amagat); rec.start(1000);
-    const pas = (t: number) => { t0 ||= t; const s = (t - t0) / 1000; if (aturat()) { fi('aturat'); return; } p.dibuixa(x, Math.min(s, p.durada - 0.01)); avanc(lim(s / p.durada)); if (s < p.durada + 0.1) id = requestAnimationFrame(pas); else fi(); };
-    id = requestAnimationFrame(pas);
-  });
 }

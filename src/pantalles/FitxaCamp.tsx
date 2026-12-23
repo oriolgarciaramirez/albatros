@@ -16,7 +16,7 @@ import { Evolucio } from '../ui/Evolucio';
 import { Icona } from '../ui/Icona';
 import { LlibreForats } from '../ui/LlibreForats';
 import { desaNota, EditaNota, idNota } from '../ui/Nota';
-import { Ortofoto } from '../ui/Ortofoto';
+import { Galeria } from '../ui/Galeria';
 import { FilaRonda, rondesAcabades } from './Inici';
 import { FullTargeta, recorregutPropi, teePerDefecte } from './Jugar';
 import { MeteoCamp } from './Meteo';
@@ -56,7 +56,7 @@ function Fitxa({ camp: c, perfil }: { camp: Camp; perfil: Perfil }) {
   return (
     <Pantalla titol={c.nom} enrereA="/camps" subtitol={`${c.municipi}${c.provincia ? `, ${c.provincia}` : ''}`}
       accions={<button className="rodo" aria-pressed={!!preferit} aria-label={tr`Preferit`} onClick={() => void (preferit ? bd.preferits.delete(c.id) : bd.preferits.put({ campId: c.id }))}><Icona nom="estrella" ple={!!preferit} /></button>}>
-      <Ortofoto camp={c} />
+      <Galeria camp={c} />
       <div className="etiquetes" style={{ marginBottom: 14 }}>
         <span className="etiqueta">{c.tipus === 'golf' ? tr`Golf` : tr`Pitch and putt`}</span>
         {c.nombreForats && <span className="etiqueta">{tr`${c.nombreForats} forats`}</span>}

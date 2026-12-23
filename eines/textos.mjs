@@ -5,9 +5,9 @@ import { readFileSync, globSync } from 'node:fs';
 import ts from 'ts-api';
 
 const claus = new Map(), solts = [];
-const PROPIS = /^(tee|no|Ctrl Z|\d+dvh|#[0-9a-f]{6}|ui-rounded.*|GPS|gps|OpenStreetMap|, CC BY 4\.0 · ©|Golf|P&P|Hcp|Riu's Golf|Open-Meteo|ICGC|ICGC, CC BY 4\.0 · © OpenStreetMap|CC BY 4\.0|World Handicap System|© OpenStreetMap|CSV|React|Dexie|MapLibre GL JS|Firebase JS SDK|Three\.js|MediaPipe|Workbox|MIT|,? ?CC BY 4\.0|mm|Català|Castellano|English|Targeta pròpia|Únic|Apache 2\.0|BSD-3-Clause)[.,:/ ]*$/;
+const PROPIS = /^(tee|no|Ctrl Z|\d+dvh|#[0-9a-f]{6}|ui-rounded.*|GPS|gps|OpenStreetMap|Fontanals Golf Club|, CC BY 4\.0 · ©|Golf|P&P|Hcp|Riu's Golf|Open-Meteo|ICGC|ICGC, CC BY 4\.0 · © OpenStreetMap|CC BY 4\.0|World Handicap System|© OpenStreetMap|CSV|React|Dexie|MapLibre GL JS|Firebase JS SDK|Three\.js|MediaPipe|Workbox|MIT|,? ?CC BY 4\.0|mm|Català|Castellano|English|Targeta pròpia|Únic|Apache 2\.0|BSD-3-Clause)[.,:/ ]*$/;
 const PROPS = new Set(['titol', 'detall', 'valor', 'text', 'peu', 'lloc', 'etiqueta', 'subtitol', 'aria-label', 'placeholder', 'alt', 'accepta', 'cancella', 't', 'nom', 'que', 'exercici', 'origen']);
-for (const f of globSync('src/**/*.{ts,tsx}').filter((f) => !f.includes('textos/') && !f.includes('camps-dades') && !f.includes('src/paisatge') && !f.includes('src/avatar'))) {
+for (const f of globSync('src/**/*.{ts,tsx}').filter((f) => !f.includes('textos/') && !f.includes('camps-dades') && !(f.includes('src/paisatge') && !f.includes('cinema')) && !f.includes('src/avatar'))) {
   const src = ts.createSourceFile(f, readFileSync(f, 'utf8'), ts.ScriptTarget.Latest, true, f.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);
   const on = (n) => `${f}:${src.getLineAndCharacterOfPosition(n.getStart()).line + 1}`;
   const solt = (n, s) => { if (/\p{L}{2,}/u.test(s) && !PROPIS.test(s.trim())) solts.push(`${on(n)}  ${s.trim()}`); };
@@ -33,6 +33,7 @@ for (const f of globSync('src/**/*.{ts,tsx}').filter((f) => !f.includes('textos/
 }
 const llegeix = (i, nom) => { const m = {}; const s = ts.createSourceFile('x.ts', readFileSync(`src/textos/${i}.ts`, 'utf8'), ts.ScriptTarget.Latest, true); (function v(n) { if (ts.isVariableDeclaration(n) && n.name.getText() === nom) n.initializer.forEachChild((p) => { if (ts.isPropertyAssignment(p)) { if (p.name.text in m) solts.push(`src/textos/${i}.ts  clau repetida: ${p.name.text}`); m[p.name.text] = p.initializer.text; } }); ts.forEachChild(n, v); })(s); return m; };
 const dades = new Set();
+for (const l of Object.values(JSON.parse(readFileSync('dades/fotos.json', 'utf8')).fotos)) for (const f of l) dades.add(f.peu);
 for (const f of globSync('dades/camps/*.json')) {
   const c = JSON.parse(readFileSync(f, 'utf8')), a = (s) => s && dades.add(s);
   a(c.estatNota); a(c.gespa); a(c.greens); a(c.horaris?.text); c.serveis.forEach(a); (c.requisits ?? []).forEach((r) => a(r.text));

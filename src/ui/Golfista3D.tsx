@@ -22,7 +22,7 @@ export default function Golfista3D({ opcions, pla, gest, llest, error }: { opcio
       const pas = (t: number) => {
         id = 0; if (mort || !visible) return; t0 ||= t;
         if (gestAra === 'repos' && !toca && (saltat = !saltat)) { id = requestAnimationFrame(pas); return; }
-        const dt = t - abans; abans = t; if (dt > 45 && dt < 400) lents++; else if (lents) lents -= 0.5;
+        const dt = abans ? t - abans : 0; abans = t; if (dt > 45) lents += dt > 200 ? 3 : 1; else if (lents) lents -= 0.5;
         if (lents > 8) { lents = 0; if (dpr > 1) { dpr = Math.max(1, dpr - 0.5); mides(); } else quiet = true; }
         const gira = k.update(); let viu = f.pinta((t - t0) / 1000); if (!viu && gestAra !== 'repos') { gestAra = 'repos'; caixa.dataset.gest = 'repos'; f.gest('repos'); t0 = 0; viu = true; }
         if ((viu && !(quiet && gestAra === 'repos')) || gira || toca) id = requestAnimationFrame(pas);

@@ -65,3 +65,7 @@ Malla, variacions, pesos, textures de pell i d'ulls, cabells, celles, pestanyes,
 ## Programari
 
 React, Three.js, Workbox i vite-plugin-pwa (MIT), Dexie, Firebase i MediaPipe (Apache 2.0) i MapLibre GL JS (BSD de 3 clàusules).
+
+## Fotos dels clubs
+
+32 fotos de 12 clubs, de Wikimedia Commons, amb llicència CC BY o CC BY-SA. Autor, llicència, enllaç i data de comprovació (23/12/2026) són a `dades/fotos.json`. Es van buscar per categoria, per nom i per coordenades (900 m al voltant de cada club) als 78 clubs. Es regeneren amb `python3 eines/fotos.py`. Les portades de l'inici (`public/portades`) són dibuixos propis amb dades de l'ICGC i d'OpenStreetMap.

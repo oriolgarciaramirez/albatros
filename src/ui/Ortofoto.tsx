@@ -9,7 +9,7 @@ export function Ortofoto({ camp }: { camp: Camp }) {
   const [w, setW] = useState(0);
   const [bo, setBo] = useState(0);
   useEffect(() => { const o = new ResizeObserver(([e]) => setW(e!.contentRect.width)); if (ref.current) o.observe(ref.current); return () => o.disconnect(); }, []);
-  const h = 210, z = 15, n = 2 ** z;
+  const h = 262, z = 15, n = 2 ** z;
   // Centre dels forats cartografiats, si n'hi ha: la coordenada del camp sol ser la casa club
   const c = camp.recorreguts.flatMap((r) => r.forats).map((f) => f.posicions?.centre).filter((x) => !!x);
   const lat = c.length ? c.reduce((a, p) => a + p.lat, 0) / c.length : camp.lat, lng = c.length ? c.reduce((a, p) => a + p.lng, 0) / c.length : camp.lng;
