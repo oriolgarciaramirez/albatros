@@ -606,7 +606,7 @@ test('vídeo de la ronda i rècords', async ({ page, browserName }) => {
   const v = page.locator('video.pellicula');
   if (browserName === 'chromium') {
     await expect(page.locator('canvas.pellicula').or(v)).toBeVisible(); await expect(v).toBeVisible({ timeout: 90_000 });
-    const d = await v.evaluate(async (x: HTMLVideoElement) => { if (!x.videoWidth) await new Promise((ok) => x.addEventListener('loadedmetadata', ok, { once: true })); return { w: x.videoWidth, h: x.videoHeight, d: x.duration }; }); expect(d.w).toBe(720); expect(d.h).toBe(1280); expect(d.d).toBeGreaterThan(5); expect(d.d).toBeLessThanOrEqual(15.2);
+    const d = await v.evaluate(async (x: HTMLVideoElement) => { if (!x.videoWidth) await new Promise((ok) => x.addEventListener('loadedmetadata', ok, { once: true })); return { w: x.videoWidth, h: x.videoHeight, d: x.duration }; }); expect([d.w, d.h].sort((a, b) => a - b)).toEqual([expect.any(Number), expect.any(Number)]); expect(d.h / d.w).toBeCloseTo(16 / 9, 2); expect(d.w).toBeGreaterThanOrEqual(720); expect(d.d).toBeGreaterThan(5); expect(d.d).toBeLessThanOrEqual(15.2);
     const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Comparteix el vídeo' }).tap()]); expect(readFileSync(await f.path()).length).toBeGreaterThan(50_000);
     // Tornar-hi no el torna a fer
     await page.getByRole('button', { name: 'Tanca' }).last().tap(); await page.getByRole('button', { name: 'Vídeo', exact: true }).tap(); await expect(v).toBeVisible({ timeout: 2000 });
@@ -684,7 +684,10 @@ test('golfista: canviar-li l\'aspecte no repeteix el swing ni torna a muntar l\'
   await configura(page); await page.goto('./#/golfista');
   const e = page.locator('.escenari-3d'), tresD = page.getByRole('button', { name: "Veure'l en 3D" }); await expect(page.locator('.escenari')).toBeVisible(); if (await tresD.isVisible()) await tresD.tap(); await expect(e).toHaveAttribute('data-llest', 'golfista', { timeout: 40_000 }); await expect(e).toHaveAttribute('data-gest', 'repos');
   await page.getByRole('button', { name: 'Swing' }).tap(); await expect(e).toHaveAttribute('data-gest', 'swing');
-  await expect(e).toHaveAttribute('data-gest', 'repos', { timeout: 40_000 });
+  await expect(e).toHaveAttribute('data-gest', 'repos', { timeout: 60_000 });
+  // Cada tipus de cop canvia el pal i el moviment
+  await page.getByRole('radio', { name: 'Chip', exact: true }).tap(); await expect(e).toHaveAttribute('data-cop', 'chip'); await expect(e).toHaveAttribute('data-gest', 'swing'); await expect(e).toHaveAttribute('data-gest', 'repos', { timeout: 60_000 });
+  await page.getByRole('radio', { name: 'Roba', exact: true }).tap();
   const gestos = await page.evaluate(() => { const c = document.querySelector('.escenari-3d')! as HTMLElement, l: string[] = []; new MutationObserver(() => l.push(c.dataset.gest!)).observe(c, { attributeFilter: ['data-gest'] }); (window as unknown as { gestos: string[] }).gestos = l; return l.length; }); expect(gestos).toBe(0);
   const toca = async (g: string, n: number) => { const abans = Number((await e.getAttribute('data-vestits')) ?? 0); await page.getByRole('radiogroup', { name: g }).getByRole('radio').nth(n).tap(); await expect.poll(async () => Number(await e.getAttribute('data-vestits')), { timeout: 30_000 }).toBeGreaterThan(abans); };
   await toca('Polo', 3); await toca('Pantalons', 2); await page.getByRole('radio', { name: 'Cabell', exact: true }).tap(); await toca('Cabell', 5); await toca('Barba', 3);

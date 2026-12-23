@@ -66,6 +66,12 @@ Malla, variacions, pesos, textures de pell i d'ulls, cabells, celles, pestanyes,
 
 React, Three.js, Workbox i vite-plugin-pwa (MIT), Dexie, Firebase i MediaPipe (Apache 2.0) i MapLibre GL JS (BSD de 3 clàusules).
 
+## Vol de la bola
+
+- Mitjanes del PGA Tour i de l'LPGA Tour per pal (velocitat, angle, efecte, alçada, angle de caiguda i vol), de TrackMan: https://support.trackmangolf.com/hc/en-us/article_attachments/7349802113051 i https://support.trackmangolf.com/hc/en-us/article_attachments/7349801987483. Consultades el 23/12/2026.
+- Forma dels coeficients de resistència i sustentació: Smits i Smith, «A new aerodynamic model of a golf ball in flight», Science and Golf II (1994). Els valors són ajustats per nosaltres a la taula anterior.
+- Bot sobre la gespa: Penner, «The run of a golf ball», Canadian Journal of Physics 80 (2002). Un estudi posterior (https://link.springer.com/article/10.1007/s12283-023-00442-4) avisa que hi ha poques dades per ajustar-lo.
+
 ## Fotos dels clubs
 
 32 fotos de 12 clubs, de Wikimedia Commons, amb llicència CC BY o CC BY-SA. Autor, llicència, enllaç i data de comprovació (23/12/2026) són a `dades/fotos.json`. Es van buscar per categoria, per nom i per coordenades (900 m al voltant de cada club) als 78 clubs. Es regeneren amb `python3 eines/fotos.py`. Les portades de l'inici (`public/portades`) són dibuixos propis amb dades de l'ICGC i d'OpenStreetMap.

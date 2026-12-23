@@ -127,6 +127,8 @@ Al mapa del forat hi ha quatre vistes: **Mapa**, **Perfil**, **3D** i **Green**.
 - Les fletxes del green només surten on les dades són prou bones.
 - En mode competició tot això s'amaga.
 
+A la vista 3D del forat, els cops marcats surten amb línia plena. Si tens distàncies als pals, tria'n un a **Vol previst** i el veuràs amb línia de punts.
+
 ## Mapes
 
 El botó de les capes canvia entre **Mapa**, **Satèl·lit** i **Relleu**. **3D** aixeca el terreny: gira'l i inclina'l amb dos dits. Al mapa de camps, toca una bandera i prem **Vola-hi**.
@@ -159,6 +161,7 @@ Toca la figura de l'inici, o entra per Ajustos. Hi pots canviar la cara, el cabe
 
 - Gira'l amb el dit i amplia'l amb dos dits. **Swing** i **Birdie!** el fan moure.
 - Porta la teva bossa, amb els teus pals i els seus colors.
+- **Swing**: tria el tipus de cop, del driver al putt, i mira'l de prop. Gira'l amb un dit.
 - Surt a l'inici, al perfil si no hi tens foto, al resum de la ronda, a la targeta per compartir i al vídeo. A la pantalla de forat no hi és mai.
 - Si el telèfon va just, es veu com una imatge. **Veure'l en 3D** el posa en moviment.
 
@@ -170,9 +173,19 @@ Toca la figura de l'inici, o entra per Ajustos. Hi pots canviar la cara, el cabe
 - **Compara dos vídeos**: costat a costat, a càmera lenta, i amb línies dibuixades.
 - **Pla de la setmana, escalfament, rutina, metrònom i jocs** de putt i approach.
 
+## Compartir una ronda
+
+1. Obre la ronda acabada i prem **Comparteix**.
+2. Tria una plantilla: Minimalista, Estadístiques, Recorregut, Foto aèria o Forat en 3D.
+3. Tria el format: Història, Publicació o Quadrat.
+4. Tria text blanc o negre, i encén o apaga les xifres que vulguis.
+5. Prem **Comparteix**, **Baixa PNG** o **Copia**.
+
+Les tres primeres tenen el fons transparent. A Instagram, obre una història amb la teva foto i enganxa-hi la imatge copiada. La targeta sencera amb tots els forats és més avall, a **Targeta en imatge**.
+
 ## Vídeo de la ronda, rècords i reptes
 
-- Al resum d'una ronda, **Vídeo**. Es crea sol i dura quinze segons com a màxim: el forat en 3D, el teu golfista, els millors moments i les xifres. No surtis de l'app fins que acabi, i després prem **Comparteix el vídeo**.
+- Al resum d'una ronda, **Vídeo**. Es crea sol, vertical o apaïsat, i dura quinze segons com a màxim: el forat en 3D, el teu golfista, els millors moments i les xifres. No surtis de l'app fins que acabi, i després prem **Comparteix el vídeo**.
 - A Estadístiques, **Rècords i reptes**. Per reptar un amic, envia-li l'enllaç. Si ell ja té l'app instal·lada, ha de copiar l'enllaç i enganxar-lo a **Tens un repte?**, perquè l'iPhone obre els enllaços a Safari i no a l'app.
 
 ## Personalitzar

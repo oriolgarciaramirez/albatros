@@ -213,3 +213,15 @@ Mentrestant, la ronda de 9 forats es desa, surt a les estadístiques i explica p
 - **Instal·lar pesa un 38 % menys** (de 7,6 a 4,7 MB): relleu, arbres i contorns es baixen en entrar al camp, i el codi que no tothom fa servir, quan es demana.
 - **3D amb ritme** (`src/lib/ritme.ts`): un sol dibuix per imatge, menys resolució mentre es mou si el telèfon no hi arriba i sencera quan s'atura. En obrir un forat el terreny es calculava tres cops; ara un.
 - **Fotos dels clubs.** Només amb llicència lliure i comprovada: Wikimedia Commons en té de 12 dels 78 clubs. No es copien les dels webs dels clubs. L'usuari en pot afegir de seves, que es queden al telèfon i no entren a la còpia ni al núvol.
+
+## 2.14.0 · Compartir, swing i física del vol (23/12/2026)
+
+- **Compartir activitat** (`src/lib/compartir.ts`, `src/ui/Compartir.tsx`). La vista prèvia és el fitxer: el mateix llenç es veu i es baixa. Les plantilles amb fons transparent no porten cap imatge. La distància només surt si el telèfon ha seguit el camí; la durada, si la ronda es va apuntar jugant. Un tall del GPS no s'uneix amb una línia.
+- **Crèdits a les imatges.** La plantilla Recorregut porta «© OpenStreetMap» només quan dibuixa els forats. La foto aèria i el 3D porten també l'ICGC. A l'app no hi ha cap altra menció que les obligatòries.
+- **Un sol vol** (`src/lib/vol.ts`). Mapa, 3D, foto i vídeo dibuixen el mateix càlcul: gravetat, resistència i sustentació a passos fixos de 1/120 s, contacte exacte amb el terreny, bots i rodolament. Els coeficients s'han ajustat a 23 pals publicats per TrackMan (error mitjà del vol, 1,9 %; màxim, 4,5 %).
+- **Marcat i previst no es confonen.** Línia plena: un cop marcat, que comença i acaba exactament on es va marcar; l'altura del mig és calculada i es diu. Línia de punts: previsió amb la distància que tens apuntada per a aquell pal, sobre el terreny de debò i sense vent. En competició no hi ha previsió.
+- **Swing** (`src/avatar/swing.ts`). Cada tipus de cop té postura, bola, amplada i tempo. La postura es resol perquè el pal toqui a terra amb el seu angle, i la cara del pal passa per la bola a l'instant de l'impacte. La vara es descriu per l'angle dins del pla del swing i això dona una acceleració seguida. És un model general; no analitza ningú.
+- **No s'ha fet**: adaptar la postura al pendent. El golfista surt sempre en un escenari pla, i a la pantalla de forat no hi és per decisió de l'usuari.
+- **Menys dibuixos.** La bossa i els pals del golfista s'ajunten per material (`src/avatar/fusiona.ts`): de 775 a 117 dibuixos per imatge, amb els mateixos triangles.
+- **Pantalla de forat**: l'avís d'ubicació és una barra d'una línia que es pot tancar, i el resultat va abans que les eines.
+- **Vídeo** també apaïsat, i a 1080 × 1920 o 1920 × 1080 si el telèfon té WebCodecs i va sobrat.
