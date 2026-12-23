@@ -102,6 +102,22 @@ Per saber la distància fins a un punt qualsevol, prem **Mapa** i toca'n un o do
 
 Molts camps encara no tenen els greens situats. Pots marcar-los tu al mapa del forat, amb **Corregeix**. Queden desats per a la propera vegada.
 
+## Làser
+
+S'obre des de l'inici, o durant la ronda amb el botó **Làser**. La primera vegada, prem **Engega el làser** i accepta la càmera, el moviment i la ubicació.
+
+1. Apunta: si mires cap al green, un búnquer o l'aigua, en surt la distància a dalt. Necessita GPS i un camp amb els obstacles dibuixats.
+2. Per a la bandera, posa la creu al peu i prem **Mesura la bandera**. La imatge es congela.
+3. Porta les marques **Punta** i **Peu** al seu lloc. Amb **+** i **−** ho veus més gran.
+4. Prem **Fes-la servir** i la distància passa a la ronda.
+
+Abans de fer-lo servir de debò, prem **Calibra la càmera** (un sol cop, deu segons): tria una cosa lluny, posa-la a la línia groga, prem, inclina el telèfon fins que torni a ser a l'altra línia i prem. El marge baixa molt.
+
+- Si la direcció no quadra, mira la bandera i prem **Miro la bandera**.
+- Un iPhone no deixa fer servir el seu làser a una app web: la mesura surt de la càmera i del GPS, i per això sempre porta el marge al costat.
+- Les banderes no fan totes el mateix. L'app compta 2,13 metres.
+- Si tens un telèmetre, **Escriu-la** et deixa posar la distància a mà.
+
 ## Relleu, vista 3D i vol
 
 Al mapa del forat hi ha quatre vistes: **Mapa**, **Perfil**, **3D** i **Green**.
@@ -124,6 +140,8 @@ El botó de les capes canvia entre **Mapa**, **Satèl·lit** i **Relleu**. **3D*
 L'estrella el posa a preferits i a l'inici. Un preu amb **≈** surt d'una guia de golf, no del club: confirma'l. **No disponible** vol dir que no hem trobat la dada publicada. Si te la diuen al club, prem **Apunta un preu**.
 
 A Informació, Què sabem d'aquest camp diu quines dades ha publicat el club, quines venen de la federació, quines són estimades i quines no hem trobat, amb la data.
+
+A la fitxa, les fotos es passen amb el dit. Amb la càmera n'hi pots posar de teves: es queden al teu telèfon i no entren a la còpia de seguretat.
 
 ## Estadístiques
 
@@ -154,7 +172,7 @@ Toca la figura de l'inici, o entra per Ajustos. Hi pots canviar la cara, el cabe
 
 ## Vídeo de la ronda, rècords i reptes
 
-- Al resum d'una ronda, **Vídeo de la ronda** i **Crea el vídeo**. Triga el mateix que dura: no surtis de l'app.
+- Al resum d'una ronda, **Vídeo**. Es crea sol i dura quinze segons com a màxim: el forat en 3D, el teu golfista, els millors moments i les xifres. No surtis de l'app fins que acabi, i després prem **Comparteix el vídeo**.
 - A Estadístiques, **Rècords i reptes**. Per reptar un amic, envia-li l'enllaç. Si ell ja té l'app instal·lada, ha de copiar l'enllaç i enganxar-lo a **Tens un repte?**, perquè l'iPhone obre els enllaços a Safari i no a l'app.
 
 ## Personalitzar

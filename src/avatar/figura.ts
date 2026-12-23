@@ -5,6 +5,7 @@ import { creaBossa, llocVentall } from './bossa3d';
 import { creaCos, type Cos } from './cos';
 import { formaCos } from './tipus';
 import { creaEscena } from './escena';
+import { fusiona } from './fusiona';
 import { creaPal } from './pals3d';
 import { Esquelet, type Postura } from './postura';
 import { DURADA, moment, posturaSwing } from './swing';
@@ -16,7 +17,7 @@ export type FiguraViva = {
   camera: T.PerspectiveCamera; centre: T.Vector3; enquadra: (p: Pla, aspecte: number) => void; mida: (w: number, h: number, dpr?: number) => void;
   /** Comença un gest. Retorna quant dura, en segons */
   gest: (g: Gest) => number; /** Pinta l'instant t (en segons des de l'inici del gest). Retorna si encara es mou */ pinta: (t: number) => boolean;
-  /** Canvia d'aspecte sense refer l'escena: els colors, a l'instant; el cabell, la complexió o la barba, només el cos */ vesteix: (o: Opcions) => Promise<void>; llenca: () => void;
+  /** Canvia d'aspecte sense refer l'escena: els colors, a l'instant; el cabell, la complexió o la barba, només el cos */ vesteix: (o: Opcions) => Promise<void>; /** Dibuixos i triangles de l'última imatge, per a les mesures */ info: () => { dibuixos: number; triangles: number }; llenca: () => void;
 };
 const V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z);
 const DUR: Record<Gest, number> = { repos: 40, swing: 0.7 + DURADA.pujada + DURADA.baixada + DURADA.final + 1.5, celebra: 3.4 };
@@ -29,12 +30,13 @@ export async function creaFigura(canvas: HTMLCanvasElement, o: Opcions): Promise
   posaCos(await creaCos(o.avatar), o.avatar);
   const e = creaEscena(canvas, true), tot = new T.Group(), persona = new T.Group(); persona.add(cos.grup); tot.add(persona); e.s.add(tot);
   const driver = o.pals.find((p) => p.actiu && p.tipus === 'driver'), bosses: { llenca: () => void }[] = [];
-  const pal = creaPal('driver', driver?.loft ?? 10, driver?.colors ?? {}, true); persona.add(pal.grup); bosses.push(pal);
+  const palSencer = creaPal('driver', driver?.loft ?? 10, driver?.colors ?? {}, true), pal = { ...fusiona(palSencer.grup), llarg: palSencer.llarg }; persona.add(pal.grup); bosses.push(palSencer, pal);
   // El pal es fa a mida de la figura: a la posada inicial, el cap toca a terra
   const midaPal = () => { const x = posturaSwing(cos, 0); pal.grup.scale.setScalar(x.grip.y / -x.vara.y / (pal.llarg + 0.15)); }; midaPal();
   if (o.ambBossa !== false) {
-    const b = creaBossa(o.bossa.c1, o.bossa.c2, true); b.grup.position.set(4.5, 0, -0.9); b.grup.rotation.set(-0.12, -0.3, 0); b.grup.scale.setScalar(0.9); tot.add(b.grup); bosses.push(b);
+    const b = creaBossa(o.bossa.c1, o.bossa.c2, true); b.grup.position.set(4.5, 0, -0.9); b.grup.rotation.set(-0.12, -0.3, 0); b.grup.scale.setScalar(0.9); bosses.push(b);
     const l = ordenaBossa(o.pals).filter((p) => p.id !== driver?.id); l.forEach((p, i) => { const x = creaPal(p.tipus, p.loft, p.colors ?? {}, true), q = llocVentall(i, l.length); x.grup.position.copy(q.p); x.grup.quaternion.copy(q.q); b.grup.add(x.grup); bosses.push(x); });
+    const f = fusiona(b.grup); tot.add(f.grup); bosses.push(f);
   }
   // Esquerrà: tota l'escena és el mirall de la d'un dretà, guant inclòs
   tot.scale.x = o.esquerra ? -1 : 1;
@@ -89,6 +91,7 @@ export async function creaFigura(canvas: HTMLCanvasElement, o: Opcions): Promise
       await e.r.compileAsync(nou.grup, e.c, e.s).catch(() => {}); if (torn !== vestits) { nou.llenca(); return; }
       const vell = cos; persona.remove(vell.grup); posaCos(nou, n.avatar); persona.add(nou.grup); midaPal(); abans = null; vell.llenca();
     },
+    info: () => ({ dibuixos: e.r.info.render.calls, triangles: e.r.info.render.triangles }),
     llenca() { vestits++; bosses.forEach((b) => b.llenca()); cos.llenca(); e.llenca(); },
   };
 }

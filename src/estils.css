@@ -571,3 +571,20 @@ input[type='date'], input[type='time'] { min-height: 44px; border: 0; background
 .galeria-aire .orto { height: 100%; margin: 0; border-radius: 0; } .galeria-punts { position: absolute; top: 14px; left: 0; right: 0; display: flex; justify-content: center; gap: 6px; pointer-events: none; } .galeria-punts i { width: 7px; height: 7px; border-radius: 4px; background: #ffffff99; box-shadow: 0 0 0 1px #0003; transition: width 0.2s; } .galeria-punts i.ara { width: 18px; background: #fff; }
 .galeria-mes { position: absolute; right: 12px; top: 206px; background: rgba(8, 24, 16, 0.62); color: #fff; border: 0; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); } .galeria > .nota { margin: 8px 6px 0; } .galeria-gran { width: 100%; max-height: 66dvh; object-fit: contain; border-radius: var(--r); display: block; }
 .galeria-aire .orto figcaption { right: auto; left: 0; border-radius: 0 8px 0 0; }
+
+/* Avís d'ubicació: una línia de 36 px. Els botons tenen una àrea tàctil de 44 */
+.barra-ubicacio { display: flex; align-items: center; gap: 7px; height: 36px; margin: 0 0 8px; padding: 0 2px 0 12px; border-radius: 18px; background: var(--avis-suau); color: var(--avis); font-size: 0.85rem; font-weight: 550; } .barra-ubicacio > svg { flex: none; } .barra-ubicacio > span { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.barra-ubicacio button { position: relative; height: 28px; padding: 0 12px; border-radius: 14px; color: inherit; font-weight: 700; background: color-mix(in srgb, currentColor 13%, transparent); } .barra-ubicacio button::after { content: ''; position: absolute; inset: -8px -4px; } .barra-ubicacio .tanca { width: 30px; padding: 0; display: grid; place-items: center; background: none; }
+.gps.dalt { padding: 10px 16px; margin-bottom: 10px; } .gps.dalt .gps-peu { margin-top: 5px; } .joc .forat-cap { margin-bottom: 8px; } .gps > .marca-cop:first-child, .gps > .gps-botons:first-child { margin-top: 0; } .joc .tira-viva { margin-top: 12px; } .joc section + .gps { margin-top: 12px; }
+@media (max-height: 700px) { .joc .forat-num { font-size: 4rem; } .gps-tres .mig b { font-size: 3.1rem; } .resultats button { min-height: 66px; } }
+
+/* Compartir l'activitat */
+.accions .fort { background: var(--accent-fons); color: var(--sobre-accent); }
+.previa { position: relative; display: grid; place-items: center; border-radius: var(--r); overflow: hidden; margin-bottom: 14px; min-height: 160px; background: var(--carta2); }
+.previa canvas { display: block; height: min(46dvh, 460px); max-width: 100%; object-fit: contain; }
+.previa .roda { position: absolute; }
+.previa.quadres { --q1: #5d7466; --q2: #526a5b; background: conic-gradient(var(--q1) 25%, var(--q2) 0 50%, var(--q1) 0 75%, var(--q2) 0) 0 0 / 28px 28px; }
+.previa.quadres.fosc { --q1: #f4f6f3; --q2: #e2e8e1; }
+.xip.actiu { background: var(--accent-fons); color: var(--sobre-accent); }
+.plantilles { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 14px; padding: 0 16px; } .plantilles .xip { flex: none; }
+.compartir-accions { margin-bottom: 16px; }

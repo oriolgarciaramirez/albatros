@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type TouchEvent } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type TouchEvent } from 'react';
 import type { Cop, Jugador, Pal, Perfil, Posicions, Punt, ResultatForat, Ronda } from '../tipus';
 import { bd, canviaPerfil, desaRonda, nomPal } from '../lib/bd';
 import { obstaclesDavant, PRECISIO_BONA } from '../lib/cops';
@@ -149,6 +149,13 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
     try { localStorage.setItem('gps', gpsActiu ? '0' : '1'); } catch { /* mode privat */ }
     setGpsActiu(!gpsActiu);
   };
+  /** Botó de la barra: demana la ubicació i, si el telèfon la té barrada, diu on es permet */
+  const activaUbicacio = async () => {
+    if (!gpsActiu) { await activaGps(); return; }
+    const x = await posicioNova(999, 6000).catch((e: Error) => e.message);
+    if (typeof x === 'string') { await pregunta({ titol: tr`Activa la ubicació`, text: textErrorUbicacio(x), accepta: tr`Entesos` }); return; }
+    setGpsActiu(false); setTimeout(() => setGpsActiu(true), 0);
+  };
   const desaPosicions = async (p: Partial<Posicions>) => {
     const clau = `${r.recorregutId}:${f.numero}`;
     const abans = await bd.posicions.get(clau);
@@ -215,7 +222,6 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
         </div>
       </div>
       {errDesa && <Avis to="mal">{tr`No s'ha pogut desar l'últim canvi. Allibera espai al telèfon i torna a apuntar el forat.`}</Avis>}
-      {inicial.estat !== 'acabada' && <TiraViva r={r} />}
       {viu && viu.discrepancies.length > 0 && <Discrepancies r={r} l={viu.discrepancies} />}
       {/* D'un en un: la targeta ha de quedar a mà */}
       {avisos.slice(0, 1).map((a) => <Avis key={a.id} to={a.to}>{a.text} <button className="tanca-avis" onClick={() => setVistos([...vistos, a.id])}>{avisos.length > 1 ? tr`Entesos, en queden ${avisos.length - 1}` : tr`Entesos`}</button></Avis>)}
@@ -233,8 +239,7 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
       <Gps r={r} pos={pos} gps={gps} actiu={gpsActiu} activa={activaGps} perfil={perfil} mesura={aqui} laser={laser?.forat === f.numero ? laser : null}
         obreMapa={() => setFull('mapa')} obreLaser={() => void obreLaser(() => setFull('laser'))} obreCops={() => setFull('cops')} cops={r.cops.filter((c) => c.numeroForat === f.numero).length}
         marcant={marcant} pica={() => void pica()} bola={() => void bola()}
-        cancella={() => { recorda(); setMesura(null); torrada(tr`Punt de sortida esborrat`); }} />
-
+        cancella={() => { recorda(); setMesura(null); torrada(tr`Punt de sortida esborrat`); }} activaUbicacio={() => void activaUbicacio()}>
       <section aria-label={tr`Els teus cops al forat ${f.numero}`}>
         <div className="resultats">
           {chips.map((c) => <button key={c} className={c === f.par ? 'par' : ''} aria-pressed={res?.cops === c && !res.aixecada} onClick={() => apunta(jo.id, { cops: c, aixecada: false })}><b>{c}</b> {c === 1 ? tr`En un` : c - f.par === 2 ? tr`Doble` : nomBoto(c)}</button>)}
@@ -244,7 +249,9 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
           <button aria-pressed={!!res?.aixecada} onClick={() => apunta(jo.id, res?.aixecada ? { aixecada: false } : { aixecada: true, cops: null, putts: null })}>{tr`Bola aixecada`}</button>
         </div>
       </section>
+      </Gps>
 
+      {inicial.estat !== 'acabada' && <TiraViva r={r} />}
       {r.jugadors.length > 1 && (
         <Grup titol={tr`Acompanyants`}>
           {r.jugadors.filter((j) => !j.jo).map((j) => <Acompanyant key={j.id} j={j} f={f} n={fs.length} r={r} apunta={apunta} altres={() => setAltresPer(j.id)} />)}
@@ -318,7 +325,7 @@ function Passat({ r, numero, rondes, obre }: { r: Ronda; numero: number; rondes:
   return <Grup><Fila icona="nota" titol={h.mitjana !== null ? tr`Aquí fas ${nombre(h.mitjana, 1)} de mitjana, el millor ${h.millor}` : tr`Primer cop en aquest forat`} detall={nota?.text || tr`Historial i nota d'aquest forat`} onClick={obre} cap /></Grup>;
 }
 
-function Gps({ r, pos, gps, actiu, activa, perfil, mesura, marcant, laser, cops, obreMapa, obreLaser, obreCops, pica, bola, cancella }: { r: Ronda; pos: Posicions; gps: EstatUbicacio; actiu: boolean; activa: () => void; perfil: Perfil; mesura: Mesura | null; marcant: 'sortida' | 'bola' | null; laser: Laser | null; cops: number; obreMapa: () => void; obreLaser: () => void; obreCops: () => void; pica: () => void; bola: () => void; cancella: () => void }) {
+function Gps({ r, pos, gps, actiu, activa, perfil, mesura, marcant, laser, cops, obreMapa, obreLaser, obreCops, pica, bola, cancella, activaUbicacio, children }: { children: ReactNode; activaUbicacio: () => void; r: Ronda; pos: Posicions; gps: EstatUbicacio; actiu: boolean; activa: () => void; perfil: Perfil; mesura: Mesura | null; marcant: 'sortida' | 'bola' | null; laser: Laser | null; cops: number; obreMapa: () => void; obreLaser: () => void; obreCops: () => void; pica: () => void; bola: () => void; cancella: () => void }) {
   const pals = useLiveQuery(() => bd.pals.toArray()) ?? CAP_PAL;
   // Només les acabades: així apuntar un cop no obliga a rellegir tot l'historial
   const acabades = useLiveQuery(() => bd.rondes.where('estat').equals('acabada').toArray());
@@ -338,16 +345,22 @@ function Gps({ r, pos, gps, actiu, activa, perfil, mesura, marcant, laser, cops,
   const vent = useVent(r, !r.competicio);
   const { relleu } = useRelleu(r.competicio ? null : r.campId);
   const rel = vent && des && pos.centre ? ventRelatiu(vent.direccio, rumb(des, pos.centre)) : null;
+  const barra = <BarraUbicacio actiu={actiu} gps={gps} antic={antic} activa={activaUbicacio} />;
   if (!pos.centre && !actiu) return (
-    <section className="gps">
-      <p style={{ fontWeight: 600 }}>{tr`Sense posició del green`}</p>
-      <p className="nota">{tr`Marca'l al mapa o activa el GPS i marca'l quan hi arribis. Es desa per a la propera vegada.`}</p>
-      <div className="gps-botons"><button className="boto petit suau" onClick={activa}><Icona nom="mira" mida={20} />{tr`Activa GPS`}</button><button className="boto petit suau" onClick={obreMapa}><Icona nom="mapa" mida={20} />{tr`Mapa`}</button></div>
-    </section>
+    <>
+      {barra}{children}
+      <section className="gps">
+        <p style={{ fontWeight: 600 }}>{tr`Sense posició del green`}</p>
+        <p className="nota">{tr`Marca'l al mapa o activa el GPS i marca'l quan hi arribis. Es desa per a la propera vegada.`}</p>
+        <div className="gps-botons tres"><button className="boto petit suau" onClick={activa} aria-label={tr`Activa GPS`}><Icona nom="mira" mida={20} />{tr`GPS`}</button><button className="boto petit suau" onClick={obreMapa}><Icona nom="mapa" mida={20} />{tr`Mapa`}</button><button className="boto petit suau" onClick={obreLaser}><Icona nom="laser" mida={20} />{tr`Làser`}</button></div>
+      </section>
+    </>
   );
   const fins = mesura && p ? distancia(mesura.punt, p) : 0;
   return (
-    <section className="gps" aria-label={tr`Distàncies al green`}>
+    <>
+    {barra}
+    <section className="gps dalt" aria-label={tr`Distàncies al green`}>
       <div className="gps-tres">
         <div><span>{tr`Entrada`}</span><b>{u(des && pos.entrada ? distancia(des, pos.entrada) : null)}</b></div>
         <div className="mig"><span>{la !== null ? tr`Bandera, amb làser` : tr`Centre del green`}</span><b>{u(la ?? dc)}</b></div>
@@ -357,9 +370,17 @@ function Gps({ r, pos, gps, actiu, activa, perfil, mesura, marcant, laser, cops,
         <span>{!actiu ? tr`Des del tee. GPS apagat` : gps.error === 'denegat' ? tr`Sense permís d'ubicació` : !p ? tr`Buscant senyal GPS…` : lluny ? tr`Des del tee. Ets lluny del forat` : p.quiet ? tr`GPS ±${nombre(Math.round(p.precisio))} m, mitjana de ${p.lectures} lectures` : tr`GPS ±${nombre(Math.round(p.precisio))} m. Queda't quiet per afinar`}</span>
         <span>{perfil.unitat === 'm' ? tr`metres` : tr`iardes`}</span>
       </div>
-      {actiu && gps.error && <div style={{ marginTop: 10 }}><Avis>{textErrorUbicacio(gps.error)}</Avis></div>}
-      {actiu && p && p.precisio > PRECISIO_MAX && <div style={{ marginTop: 10 }}><Avis>{tr`El GPS és poc precís ara mateix (±${nombre(Math.round(p.precisio))} m). Espera uns segons a cel obert abans de fiar-te'n.`}</Avis></div>}
-      {actiu && p && !gps.error && antic > 20 && <div style={{ marginTop: 10 }}><Avis>{tr`L'última lectura del GPS és de fa ${antic} s. Si t'has mogut, espera que s'actualitzi.`}</Avis></div>}
+    </section>
+    {children}
+    <section className="gps" aria-label={tr`Eines del forat`}>
+      {!actiu ? <div className="gps-botons tres"><button className="boto petit suau" onClick={activa} aria-label={tr`Activa GPS`}><Icona nom="mira" mida={20} />{tr`GPS`}</button><button className="boto petit suau" onClick={obreMapa}><Icona nom="mapa" mida={20} />{tr`Mapa`}</button><button className="boto petit suau" onClick={obreLaser}><Icona nom="laser" mida={20} />{tr`Làser`}</button></div> : <>
+        <div className="marca-cop">
+          {mesura ? <><button className="boto" disabled={!!marcant} aria-busy={!!marcant} onClick={bola}><Icona nom="bola" mida={20} />{marcant ? tr`Buscant la posició…` : tr`La bola és aquí: ${p ? dist(fins, perfil.unitat) : '…'}`}</button><button className="rodo" onClick={cancella} aria-label={tr`Esborra el punt de sortida`}><Icona nom="x" /></button></>
+            : <button className="boto suau" disabled={!!marcant} aria-busy={!!marcant} onClick={pica}><Icona nom="diana" mida={20} />{marcant ? tr`Buscant la posició…` : tr`Pico aquí`}</button>}
+        </div>
+        {mesura && fins < 3 && <p className="nota" style={{ marginTop: 6 }}>{tr`Punt de sortida marcat. Quan arribis a la bola, prem el botó.`}</p>}
+        <div className="gps-botons tres"><button className="boto petit suau" onClick={obreMapa}><Icona nom="mapa" mida={20} />{tr`Mapa`}</button><button className="boto petit suau" onClick={obreLaser}><Icona nom="laser" mida={20} />{tr`Làser`}</button><button className="boto petit suau" disabled={!cops} onClick={obreCops}><Icona nom="diana" mida={20} />{tr`Cops`}{cops > 0 && ` ${cops}`}</button></div>
+      </>}
       {obs.length > 0 && <div className="obstacles" role="group" tabIndex={0} aria-label={tr`Obstacles`}>{obs.map((o, k) => <span className="etiqueta" key={k}><Icona nom={o.tipus === 'aigua' ? 'gota' : 'bola'} mida={14} />{o.tipus === 'aigua' ? tr`Aigua` : tr`Búnquer`} {u(o.metres)}</span>)}</div>}
       {!r.competicio && relleu && des && pos.centre && dcm !== null && <JugaCom relleu={relleu} des={des} cap={pos.centre} metres={dcm} vent={vent && rel ? { kmh: vent.vent, angle: rel.angle } : null} perfil={perfil} />}
       {rel && vent && <p style={{ marginTop: 10, fontSize: '.9rem' }}><Icona nom="vent" mida={18} /> <span style={{ verticalAlign: 4 }}>{textVent(rel, nombre(vent.vent))}</span></p>}
@@ -370,16 +391,17 @@ function Gps({ r, pos, gps, actiu, activa, perfil, mesura, marcant, laser, cops,
         </details>
       )}
       {r.competicio && <p className="nota" style={{ marginTop: 8 }}>{tr`Mode competició. Consulta les regles locals: poden prohibir els mesuradors de distància.`}</p>}
-      {!actiu ? <div className="gps-botons tres"><button className="boto petit suau" onClick={activa}><Icona nom="mira" mida={20} />{tr`Activa GPS`}</button><button className="boto petit suau" onClick={obreMapa}><Icona nom="mapa" mida={20} />{tr`Mapa`}</button><button className="boto petit suau" onClick={obreLaser}><Icona nom="laser" mida={20} />{tr`Làser`}</button></div> : <>
-        <div className="marca-cop">
-          {mesura ? <><button className="boto" disabled={!!marcant} aria-busy={!!marcant} onClick={bola}><Icona nom="bola" mida={20} />{marcant ? tr`Buscant la posició…` : tr`La bola és aquí: ${p ? dist(fins, perfil.unitat) : '…'}`}</button><button className="rodo" onClick={cancella} aria-label={tr`Esborra el punt de sortida`}><Icona nom="x" /></button></>
-            : <button className="boto suau" disabled={!!marcant} aria-busy={!!marcant} onClick={pica}><Icona nom="diana" mida={20} />{marcant ? tr`Buscant la posició…` : tr`Pico aquí`}</button>}
-        </div>
-        {mesura && fins < 3 && <p className="nota" style={{ marginTop: 6 }}>{tr`Punt de sortida marcat. Quan arribis a la bola, prem el botó.`}</p>}
-        <div className="gps-botons tres"><button className="boto petit suau" onClick={obreMapa}><Icona nom="mapa" mida={20} />{tr`Mapa`}</button><button className="boto petit suau" onClick={obreLaser}><Icona nom="laser" mida={20} />{tr`Làser`}</button><button className="boto petit suau" disabled={!cops} onClick={obreCops}><Icona nom="diana" mida={20} />{tr`Cops`}{cops > 0 && ` ${cops}`}</button></div>
-      </>}
     </section>
+    </>
   );
+}
+/** Una sola línia: què passa amb la ubicació i com s'arregla. Es pot tancar, i no torna a sortir fins que canvia el motiu. */
+function BarraUbicacio({ actiu, gps, antic, activa }: { actiu: boolean; gps: EstatUbicacio; antic: number; activa: () => void }) {
+  const [tancada, setTancada] = useState(() => sessionStorage.getItem('barra-ubicacio') ?? ''), p = gps.punt;
+  const [motiu, text, boto] = !actiu ? ['off', tr`Ubicació desactivada`, tr`Activa`] as const : gps.error === 'denegat' ? ['denegat', tr`Sense permís d'ubicació`, tr`Activa`] as const : gps.error ? ['error', tr`Sense senyal GPS`, tr`Reintenta`] as const
+    : p && p.precisio > PRECISIO_MAX ? ['precisio', tr`GPS poc precís, ±${nombre(Math.round(p.precisio))} m`, null] as const : p && antic > 20 ? ['antic', tr`Última lectura de fa ${antic} s`, null] as const : ['', '', null] as const;
+  if (!motiu || motiu === tancada) return null;
+  return <div className="barra-ubicacio" role="status"><Icona nom="mira" mida={16} /><span>{text}</span>{boto && <button onClick={activa} aria-label={motiu === 'error' ? tr`Torna a buscar la ubicació` : tr`Activa la ubicació`}>{boto}</button>}<button className="tanca" onClick={() => { try { sessionStorage.setItem('barra-ubicacio', motiu); } catch { /* mode privat */ } setTancada(motiu); }} aria-label={tr`Amaga aquest avís`}><Icona nom="x" mida={14} /></button></div>;
 }
 function FullLaser({ perfil, ara, posa, tanca }: { perfil: Perfil; ara: number | null; posa: (m: number | null) => void; tanca: () => void }) {
   const [t, setT] = useState(ara === null ? '' : String(Math.round(converteix(ara, perfil.unitat))));

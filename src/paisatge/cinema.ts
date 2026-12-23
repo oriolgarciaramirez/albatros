@@ -46,19 +46,19 @@ function actor(op: Opcions) {
 }
 
 /** Un forat de debò en 3D, amb la traça dels cops marcats */
-type Plato = { e: EscenaForat; cv: HTMLCanvasElement; foto: (que: 'portada' | 'green') => HTMLCanvasElement; mou: (x: X) => void; llenca: () => void };
-async function plato(campId: string, f: { pos: NonNullable<ReturnType<typeof dadesFilm>['forats'][number]['pos']>; par: number }, contorns: Contorn[], llum: Llum, lleuger: boolean): Promise<Plato | null> {
+type Plato = { e: EscenaForat; cv: HTMLCanvasElement; foto: (que: 'portada' | 'green' | 'aeria') => HTMLCanvasElement; mou: (x: X) => void; llenca: () => void };
+async function plato(campId: string, f: { pos: NonNullable<ReturnType<typeof dadesFilm>['forats'][number]['pos']>; par: number }, contorns: Contorn[], llum: Llum, lleuger: boolean, W = VW, H = VH, dens = lleuger ? 0.75 : 1, ambLinia = false): Promise<Plato | null> {
   const [relleu, arbres] = await Promise.all([carregaRelleu(campId), carregaArbres(campId)]); if (!relleu) return null;
-  const cv = document.createElement('canvas'), e = creaForat(cv, { relleu, contorns, arbres, pos: f.pos, linia: liniaJoc(f.pos, contorns, f.par) }, () => {}, { llum, lleuger, ambLinia: false, ambHerba: true, verd: true });
-  e.mida(VW, VH, lleuger ? 0.75 : 1); e.r.toneMappingExposure *= 1.35; if (!(await Promise.race([e.llest, new Promise<number>((ok) => setTimeout(() => ok(-1), 15000))]))) { e.llenca(); return null; }
-  const mou = (x: X) => { e.dibuixa(); x.drawImage(cv, 0, 0, VW, VH); };
-  return { e, cv, mou, llenca: () => e.llenca(), foto: (que) => { e.posaCam(e.vista(que)); e.dibuixa(); const o = document.createElement('canvas'); o.width = VW; o.height = VH; o.getContext('2d')!.drawImage(cv, 0, 0, VW, VH); return o; } };
+  const cv = document.createElement('canvas'), e = creaForat(cv, { relleu, contorns, arbres, pos: f.pos, linia: liniaJoc(f.pos, contorns, f.par) }, () => {}, { llum, lleuger, ambLinia, ambHerba: true, verd: true });
+  e.mida(W, H, dens); e.r.toneMappingExposure *= 1.35; if (!(await Promise.race([e.llest, new Promise<number>((ok) => setTimeout(() => ok(-1), 15000))]))) { e.llenca(); return null; }
+  const mou = (x: X) => { e.dibuixa(); x.drawImage(cv, 0, 0, W, H); };
+  return { e, cv, mou, llenca: () => e.llenca(), foto: (que) => { e.posaCam(e.vista(que)); e.dibuixa(); const o = document.createElement('canvas'); o.width = W; o.height = H; o.getContext('2d')!.drawImage(cv, 0, 0, W, H); return o; } };
 }
 const desenfoca = (c: HTMLCanvasElement, k = 5) => { const p = document.createElement('canvas'); p.width = VW / k; p.height = VH / k; const x = p.getContext('2d')!; x.imageSmoothingQuality = 'high'; x.drawImage(c, 0, 0, p.width, p.height); return p; };
 const alaVista = (x: X, c: HTMLCanvasElement, z: number, dy = 0) => { x.imageSmoothingQuality = 'high'; x.drawImage(c, (VW * (1 - z)) / 2, (VH * (1 - z)) / 2 + dy, VW * z, VH * z); };
 
 /** Les traces dels cops, com cintes de llum que creixen. L'alçada del vol és dibuixada: del cop només se sap d'on surt i on arriba. */
-function traces(e: EscenaForat, m: Moment) {
+function traces(e: EscenaForat, m: Pick<Moment, 'linies'>) {
   const o = e.linia[0]!, loc = (p: Punt) => { const q = pla(o, p); return V(q.e, 0, -q.n); }, l = m.linies.map(([a, b]) => { const A = loc(a!), B = loc(b!), D = A.distanceTo(B); return { A, B, D, h: D < 25 ? D * 0.05 : lim(D * 0.17, 5, 32) }; }).filter((q) => q.D > 2), tot = l.reduce((s, q) => s + q.D, 0) || 1;
   const mat = new T.MeshBasicMaterial({ color: LLIMA, fog: false, transparent: true, opacity: 0.95, toneMapped: false });
   // Gruix constant a la pantalla: ni una canonada a prop ni un fil a lluny
@@ -147,4 +147,10 @@ export function dadesFinals(r: Ronda, D: ReturnType<typeof dadesFilm>, extres: E
   const g = D.forats.map((f) => gir(f.q, f.par)).filter((v): v is boolean => v !== null); if (g.length >= D.forats.length * 0.8 && g.length) l.push([`${g.filter(Boolean).length}/${g.length}`, tr`Greens en regulació`]);
   const p = D.forats.filter((f) => f.q.putts !== null); if (p.length === D.forats.length && p.length) l.push([String(p.reduce((s, f) => s + f.q.putts!, 0)), tr`Putts`]);
   if (extres.metres !== null && extres.metres > 300) l.push([`${nombre(extres.metres / 1000, 1)} km`, tr`A peu`]); return l;
+}
+
+/** Una foto fixa d'un forat jugat, amb els cops marcats, per posar-hi les xifres a sobre. Null si el camp no té relleu o el telèfon no pot. */
+export async function fotoForat(campId: string, f: { pos: NonNullable<ReturnType<typeof dadesFilm>['forats'][number]['pos']>; par: number }, cops: Punt[][], contorns: Contorn[], W: number, H: number, vista: 'aeria' | 'portada', o: { llum: Llum; lleuger: boolean }): Promise<HTMLCanvasElement | null> {
+  const p = await plato(campId, f, contorns, o.llum, o.lleuger, W, H, 1, !cops.length).catch(() => null); if (!p) return null;
+  const t = cops.length ? traces(p.e, { linies: cops }) : null; try { p.e.posaCam(p.e.vista(vista)); t?.posa(1); return p.foto(vista); } finally { t?.llenca(); p.llenca(); }
 }

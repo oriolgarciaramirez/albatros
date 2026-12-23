@@ -130,11 +130,13 @@ export async function comparteixFitxer(fitxer: File, titol: string, torna?: () =
       }
     }
   }
+  baixaFitxer(fitxer); return 'baixat';
+}
+export function baixaFitxer(fitxer: File) {
   const u = URL.createObjectURL(fitxer);
   const a = Object.assign(document.createElement('a'), { href: u, download: fitxer.name });
   document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(u), 10000);
-  return 'baixat';
 }
 
 /** Menú de compartir del telèfon amb un text i un enllaç. Si no n'hi ha, es copia. */
