@@ -10,6 +10,7 @@ const quieta = async (page: Page) => { let a = await vista(page); for (let i = 0
 test('mapa: un dit arrossega, dos apropen, giren i inclinen, i dos tocs apropen', async ({ page, browserName }) => {
   test.skip(browserName !== 'chromium'); test.setTimeout(120_000); await simulaXarxa(page); await configura(page); await page.goto('./#/camps'); await page.getByRole('radio', { name: 'Mapa' }).tap();
   await expect(page.getByRole('button', { name: 'Terreny en 3D' })).toBeVisible({ timeout: 40_000 });
+  test.skip(!(await page.evaluate(() => 'mapaProva' in window)), 'El mapa només es pot llegir a la versió de proves');
   const c = await page.context().newCDPSession(page), b = (await page.locator('.mapa').first().boundingBox())!, x = b.x + b.width / 2, y = b.y + Math.min(b.height, 620) * 0.42; const v0 = await quieta(page);
   await dits(c, (u) => [[x + 70 * u, y + 40 * u]]); const v1 = await quieta(page); expect(v1.lng).toBeLessThan(v0.lng); expect(v1.lat).toBeGreaterThan(v0.lat); expect(v1.zoom).toBeCloseTo(v0.zoom, 3); expect([v1.pitch, v1.bearing]).toEqual([v0.pitch, v0.bearing]);
   await dits(c, (u) => [[x - 40 - 50 * u, y], [x + 40 + 50 * u, y]]); const v2 = await quieta(page); expect(v2.zoom).toBeGreaterThan(v1.zoom + 0.6); expect(Math.abs(v2.bearing)).toBeLessThan(0.5); expect(v2.pitch).toBe(0);

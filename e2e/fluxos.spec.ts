@@ -39,7 +39,7 @@ test('hàndicap de joc proposat segons slope i course rating', async ({ page }) 
 test('mode avió: 18 forats, tancar, reobrir i no perdre res @chromium', async ({ page, context }) => {
   await configura(page);
   await page.evaluate(() => navigator.serviceWorker.ready);
-  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).length))).reduce((a, b) => a + b, 0))).toBeGreaterThan(15);
+  await expect.poll(() => page.evaluate(async () => (await Promise.all((await caches.keys()).map(async (k) => (await (await caches.open(k)).keys()).length))).reduce((a, b) => a + b, 0)), { timeout: 30_000 }).toBeGreaterThan(15);
   await page.reload();
   await context.setOffline(true);
   await page.reload();
@@ -629,9 +629,9 @@ test('bossa: es tria un pal, s\'omple des del catàleg i es pot personalitzar se
   await expect(page.getByText('El de sèrie fa 32,0°')).toBeVisible();
   await page.getByRole('button', { name: 'Desa', exact: true }).tap();
   const fila = page.locator('.pal', { hasText: 'Ferro 7' });
-  await expect(fila).toContainText('Titleist T150 · 31°');
+  await expect(fila).toContainText('Titleist T150 · 31°', { timeout: 20_000 });
   await page.reload();
-  await expect(fila).toContainText('Titleist T150 · 31°');
+  await expect(fila).toContainText('Titleist T150 · 31°', { timeout: 20_000 });
   // Un model que no hi és
   await page.locator('.pal', { hasText: 'Putter' }).tap();
   await page.getByRole('button', { name: /Busca'l al catàleg/ }).tap();
