@@ -2055,6 +2055,7 @@ const UI: Record<string, string> = {
   "Mitjana de {0} en aquest camp": "Media de {0} en este campo",
   "Mitjana de {0}": "Media de {0}",
   "mitjana {0}": "media {0}",
+  "El fons és transparent. Per a Instagram: toca Copia, obre la història amb la teva foto, toca Aa i enganxa.": "El fondo es transparente. Para Instagram: toca Copiar, abre la historia con tu foto, toca Aa y pega.",
 };
 /** Textos de les fitxes dels camps */
 export const DADES: Record<string, string> = {

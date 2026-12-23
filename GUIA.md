@@ -178,7 +178,7 @@ Toca la figura de l'inici, o entra per Ajustos. A dalt hi ha les parts: **Cara**
 1. Obre la ronda acabada i prem **Comparteix**.
 2. Tria una targeta: **Resum**, **Estadístiques**, **Evolució** (forat a forat), **Moments**, **Comparativa** (surt quan tens rondes anteriors senceres amb els mateixos forats), **Recorregut**, **Adhesiu**, **Foto aèria** o **Forat en 3D**.
 3. Tria el format: Història, Publicació o Quadrat (el que va millor per a WhatsApp).
-4. Tria el fons: verd, clar, transparent o una foto teva. La foto no surt del telèfon.
+4. Tria el fons: verd, clar, transparent o una foto teva. La foto no surt del telèfon. En format Història ja surt transparent (PNG) sense tocar res.
 5. Prem **Comparteix**, **Baixa PNG** o **Copia**.
 
 Només hi surt el que has apuntat: amb els putts i els carrers, les targetes són més completes. Amb el fons transparent, a Instagram, obre una història amb la teva foto i enganxa-hi la imatge copiada. La targeta sencera amb tots els forats és més avall, a **Targeta en imatge**.

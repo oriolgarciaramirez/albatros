@@ -29,8 +29,13 @@ test('compartir: les targetes, en tots els formats i fons, són exactament el qu
   test.setTimeout(150_000); await simulaXarxa(page); await configura(page); await rondaFeta(page, 'fontanals');
   await page.getByRole('button', { name: 'Comparteix', exact: true }).tap(); await expect(page.getByRole('dialog', { name: "Comparteix l'activitat" })).toBeVisible();
   await expect(page.getByRole('radiogroup', { name: 'Plantilla' }).getByRole('radio')).toHaveCount(await page.getByRole('radio', { name: 'Forat en 3D' }).count() ? 8 : 7); await expect(peca(page, 'Comparativa')).toHaveCount(0); // Sense rondes anteriors no hi ha res a comparar
-  let i = await baixa(page); expect([i.w, i.h]).toEqual([1080, 1920]); expect(i.plens).toBe(1); expect(i.nom).toMatch(/^rius-golf-\d{4}-\d\d-\d\d-resum\.png$/);
-  await page.getByRole('radio', { name: 'Transparent' }).tap();
+  // Una història surt transparent sense tocar res, en PNG, a totes les targetes
+  await expect(page.getByRole('radio', { name: 'Transparent' })).toHaveAttribute('aria-checked', 'true');
+  let i = await baixa(page);
+  for (const pl of ['Resum', 'Estadístiques', 'Evolució', 'Moments', 'Recorregut', 'Adhesiu']) { await peca(page, pl).tap(); i = await baixa(page); expect([i.w, i.h], pl).toEqual([1080, 1920]); expect(i.vores, pl).toEqual([0, 0, 0, 0]); expect(i.buits, pl).toBeGreaterThan(0.3); expect(i.nom, pl).toMatch(/\.png$/); }
+  // La publicació continua sortint amb el fons verd
+  await peca(page, 'Resum').tap(); await page.getByRole('radio', { name: 'Publicació', exact: true }).tap(); i = await baixa(page); expect(i.plens).toBe(1); await page.getByRole('radio', { name: 'Història', exact: true }).tap(); i = await baixa(page); expect(i.nom).toMatch(/^rius-golf-\d{4}-\d\d-\d\d-resum\.png$/);
+  await page.getByRole('radio', { name: 'Publicació', exact: true }).tap(); await page.getByRole('radio', { name: 'Transparent' }).tap();
   for (const [pl, fm, w, h] of [['Resum', 'Història', 1080, 1920], ['Estadístiques', 'Publicació', 1080, 1350], ['Evolució', 'Quadrat', 1080, 1080], ['Moments', 'Història', 1080, 1920], ['Recorregut', 'Publicació', 1080, 1350], ['Adhesiu', 'Quadrat', 1080, 1080]] as const) {
     await peca(page, pl).tap(); await page.getByRole('radio', { name: fm, exact: true }).tap(); i = await baixa(page);
     expect([i.w, i.h], pl).toEqual([w, h]); expect(i.vores, pl).toEqual([0, 0, 0, 0]); expect(i.buits, pl).toBeGreaterThan(0.4); expect(i.clars, pl).toBeGreaterThan(500);
@@ -47,10 +52,17 @@ test('compartir: les targetes, en tots els formats i fons, són exactament el qu
   expect(await page.locator('.previa canvas').evaluate((c: HTMLCanvasElement) => { const d = c.getContext('2d')!.getImageData(c.width - 6, c.height >> 1, 1, 1).data; return d[0]! > d[1]! * 1.6; })).toBe(true); expect(fora).toEqual([]);
 });
 
+test('compartir: copiar una història deixa al porta-retalls un PNG transparent', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Només Chromium deixa llegir el porta-retalls a les proves');
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']); await simulaXarxa(page); await configura(page); await rondaFeta(page, 'fontanals'); await page.getByRole('button', { name: 'Comparteix', exact: true }).tap(); await llest(page);
+  await expect(page.getByRole('button', { name: 'Copia' })).toHaveClass(/fort/); await page.getByRole('button', { name: 'Copia' }).tap(); await expect(page.getByText(/Imatge copiada/)).toBeVisible();
+  expect(await page.evaluate(async () => { const [it] = await navigator.clipboard.read(), b = await it!.getType('image/png'), im = await createImageBitmap(b), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d')!; x.drawImage(im, 0, 0); return [b.type, im.width, im.height, x.getImageData(0, 0, 1, 1).data[3]]; })).toEqual(['image/png', 1080, 1920, 0]);
+});
+
 test('compartir: la comparativa surt quan hi ha rondes per comparar', async ({ page }) => {
   await simulaXarxa(page); await configura(page); const id = await rondaFeta(page, 'fontanals');
   await page.evaluate(async (id) => { const bd = await new Promise<IDBDatabase>((ok) => { const q = indexedDB.open('albatros'); q.onsuccess = () => ok(q.result); }), t = bd.transaction('rondes', 'readwrite'), R = t.objectStore('rondes'), r = await new Promise<any>((ok) => { const q = R.get(id); q.onsuccess = () => ok(q.result); }); for (const k of [1, 2]) R.put({ ...r, id: `${id}-${k}`, data: new Date(Date.now() - k * 9 * 864e5).toISOString(), resultatsPerForat: r.resultatsPerForat.map((x: any, i: number) => ({ ...x, cops: x.cops + (i < k * 2 ? 1 : 0) })) }); await new Promise((ok) => { t.oncomplete = ok; }); bd.close(); }, id);
-  await page.reload(); await page.getByRole('button', { name: 'Comparteix', exact: true }).tap(); await peca(page, 'Comparativa').tap(); const i = await baixa(page); expect(i.plens).toBe(1); expect(i.nom).toContain('comparativa');
+  await page.reload(); await page.getByRole('button', { name: 'Comparteix', exact: true }).tap(); await peca(page, 'Comparativa').tap(); const i = await baixa(page); expect(i.vores).toEqual([0, 0, 0, 0]); expect(i.nom).toContain('comparativa');
 });
 
 test('compartir: sense camí ni forats situats no s\'inventa res', async ({ page }) => {

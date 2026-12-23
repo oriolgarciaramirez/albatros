@@ -251,3 +251,9 @@ Tot surt de dos encàrrecs de l'usuari. El segon, sobre els avatars Mii, mana so
 - **Un sol bucle de dibuix** (`src/lib/ritme.ts`): dibuixa només quan alguna cosa es mou, i si el telèfon no hi arriba baixa la resolució mentre dura el moviment.
 - **Vídeo.** El golfista és dins del forat de debò, amb la seva ombra. Fons desenfocat, estela de moviment calculada amb imatges intermèdies, càmera lenta a l'impacte i fosos entre plans. Als camps sense forats situats, el fons és un prat neutre que no pretén ser el camp. Puja de 6 a 8 Mb/s de base.
 - **Targetes per compartir** (`src/lib/targetes.ts`). De les captures de Strava se'n pren el principi (una xifra gran, etiquetes petites, molt d'aire, el fons que tu vulguis), no el dibuix. El llenguatge és el d'una targeta de golf: cercle per sota del par, quadrat per sobre, línia acumulada respecte al par. Un percentatge sempre diu sobre quants forats. La comparació només fa servir rondes acabades, anteriors, senceres i amb els mateixos forats, i del mateix camp si n'hi ha dues o més. El que no s'ha apuntat no surt.
+
+## 2.16.1 · Històries transparents (23/12/2026)
+
+- En format Història, les targetes surten d'entrada com a PNG amb fons transparent. Publicació i Quadrat continuen amb fons verd. Cada grup de formats recorda el seu fons, i verd, clar i foto es poden triar igualment.
+- Amb fons transparent, **Copia** passa a ser el botó principal: enganxar la imatge a la història és el camí que conserva la transparència. No s'ha provat a l'Instagram d'un iPhone real.
+- La foto aèria i el forat en 3D són imatges senceres i no poden ser transparents.
