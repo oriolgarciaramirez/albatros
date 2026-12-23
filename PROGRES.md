@@ -1,10 +1,11 @@
 # Estat dels requisits
 
-Versió 2.16.1, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
+Versió 2.17.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
 
 | Requisit | Estat | Notes |
 | --- | --- | --- |
 | Nom, icona, pantalla d'arrencada, pantalla completa | Fet | Falta veure-ho instal·lat a l'iPhone |
+| Presentació animada i instal·lació guiada (2.17.0) | Fet | Provat amb els dos motors. La instal·lació real des de Safari només es pot fer en un iPhone |
 | Sense connexió | Fet | Provat amb Chromium. WebKit per a Linux no permet simular-ho |
 | Actualitzar des de la 1.1.1 sense perdre dades | Fet | Perfil, bossa, ronda acabada, ronda a mitges, preferit i preu, amb els dos motors |
 | Comptes, sincronització i mode convidat | **Pendent d'activar** | Fet i provat contra l'emulador oficial de Firebase. Falta crear el projecte (passos al README) |

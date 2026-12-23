@@ -257,3 +257,11 @@ Tot surt de dos encàrrecs de l'usuari. El segon, sobre els avatars Mii, mana so
 - En format Història, les targetes surten d'entrada com a PNG amb fons transparent. Publicació i Quadrat continuen amb fons verd. Cada grup de formats recorda el seu fons, i verd, clar i foto es poden triar igualment.
 - Amb fons transparent, **Copia** passa a ser el botó principal: enganxar la imatge a la història és el camí que conserva la transparència. No s'ha provat a l'Instagram d'un iPhone real.
 - La foto aèria i el forat en 3D són imatges senceres i no poden ser transparents.
+
+## 2.17.0 · Presentació i instal·lació guiada (23/12/2026)
+
+- La presentació és un dibuix en canvas 2D amb perspectiva feta a mà: no carrega cap imatge, vídeo ni el motor 3D, i funciona sense connexió des del primer cop.
+- Surt un cop al navegador (convida a instal·lar) i un cop a l'app instal·lada (porta a les dades), i acaba amb una salutació amb el nom. Qui ja estava configurat no la veu. Es pot tornar a veure des d'Ajuda.
+- Sempre es pot saltar. Amb el moviment reduït del telèfon es mostra un sol fotograma fix.
+- El repositori és públic: la salutació diu "Riu", que ja és el nom de l'app, fins que la persona escriu el seu nom, que es desa només al telèfon.
+- L'iPhone no deixa instal·lar des d'un botó: es dibuixa un telèfon que ensenya on tocar a cada pas. A Android, quan el navegador ho ofereix, hi ha un botó d'un sol toc.

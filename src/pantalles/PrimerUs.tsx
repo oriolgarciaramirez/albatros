@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react';
 import { canviaPerfil } from '../lib/bd';
 import { comptesActius } from '../lib/compte';
 import { llegeixHandicap, nombre } from '../lib/format';
-import { esIos, instalada } from '../lib/ganxos';
+import { instalada } from '../lib/ganxos';
 import { carregaIdioma, idioma, IDIOMES, preparaIdiomes, tr, type Idioma } from '../lib/i18n';
 import { sessio } from '../lib/sessio';
 import type { Perfil } from '../tipus';
-import { Avis, FilaText, FilaTria, Grup, Segment } from '../ui/components';
+import { FilaText, FilaTria, Grup, Segment } from '../ui/components';
+import { Installacio } from '../ui/Installacio';
+import { Obertura, presenta, type Mode } from '../ui/Obertura';
 import { FormCompte } from './Compte';
-import { PassosInstalacio } from './Textos';
 
 export const COLORS_TEE = () => [['negre', tr`Negres`], ['blanc', tr`Blanques`], ['groc', tr`Grogues`], ['blau', tr`Blaves`], ['vermell', tr`Vermelles`], ['rosa', tr`Roses`], ['taronja', tr`Taronges`], ['verd', tr`Verdes`]].map(([v, t]) => ({ v: v!, t: t! }));
 export async function triaIdioma(i: Idioma) { await carregaIdioma(i); dispatchEvent(new Event('idioma')); }
@@ -20,24 +21,30 @@ export function TriaIdioma() {
 type Pas = 'instala' | 'compte' | 'dades';
 // Sobreviu al canvi d'idioma, que torna a muntar la pantalla
 let desat: Pas | null = null;
+const vistes = new Set<Mode>();
 export function PrimerUs({ perfil }: { perfil: Perfil }) {
   const inicial: Pas = desat ?? (!instalada() && sessionStorage.getItem('navegador') !== '1' ? 'instala' : comptesActius && !sessio ? 'compte' : 'dades');
-  const [pas, setPas_] = useState<Pas>(inicial);
+  const [pas, setPas_] = useState<Pas>(inicial), [, torna] = useState(0);
   const setPas = (p: Pas) => { desat = p; setPas_(p); scrollTo(0, 0); };
+  // Dues presentacions, un sol cop cada una: la invitació al navegador i l'arribada a l'app ja instal·lada
+  const mode: Mode | null = pas === 'instala' ? 'convida' : instalada() ? 'arriba' : null, obertura = mode !== null && !vistes.has(mode);
+  const damunt = obertura && <Obertura mode={mode} nom={perfil.nom} onFet={() => { vistes.add(mode); torna((n) => n + 1); }} />;
   if (pas === 'instala') return (
-    <main className="pantalla">
-      <img src={`${import.meta.env.BASE_URL}icona-192.png`} alt="" className="portada" />
-      <TriaIdioma />
-      <h1 className="titol-gran">{tr`Posa Riu's Golf a la pantalla d'inici`}</h1>
-      <p style={{ color: 'var(--text2)' }}>{tr`Fes-ho abans de començar. L'app instal·lada i Safari desen les dades per separat, i el que apuntis aquí no passaria a l'app.`}</p>
-      {!esIos() && <div style={{ marginTop: 16 }}><Avis to="info">{tr`Aquests passos són per a l'iPhone. Obre aquesta mateixa adreça amb Safari al telèfon.`}</Avis></div>}
-      <PassosInstalacio />
-      <button className="boto suau" onClick={() => { try { sessionStorage.setItem('navegador', '1'); } catch { /* mode privat */ } setPas(comptesActius && !sessio ? 'compte' : 'dades'); }}>{tr`Continua al navegador igualment`}</button>
-      <p className="nota" style={{ marginTop: 10, textAlign: 'center' }}>{tr`Només per fer-hi un cop d'ull. Safari pot esborrar aquestes dades si passes dies sense obrir-la.`}</p>
-    </main>
+    <>
+      <main className="pantalla instal" inert={obertura}>
+        <TriaIdioma />
+        <h1 className="titol-gran">{tr`Posa Riu's Golf a la pantalla d'inici`}</h1>
+        <p className="instal-text">{tr`Fes-ho abans de començar. L'app instal·lada i Safari desen les dades per separat, i el que apuntis aquí no passaria a l'app.`}</p>
+        <Installacio />
+        <button className="boto suau" onClick={() => { try { sessionStorage.setItem('navegador', '1'); } catch { /* mode privat */ } setPas(comptesActius && !sessio ? 'compte' : 'dades'); }}>{tr`Continua al navegador igualment`}</button>
+        <p className="nota" style={{ marginTop: 10, textAlign: 'center' }}>{tr`Només per fer-hi un cop d'ull. Safari pot esborrar aquestes dades si passes dies sense obrir-la.`}</p>
+      </main>
+      {damunt}
+    </>
   );
   if (pas === 'compte') return (
-    <main className="pantalla">
+    <>
+    <main className="pantalla" inert={obertura}>
       <img src={`${import.meta.env.BASE_URL}icona-192.png`} alt="" className="portada" />
       <TriaIdioma />
       <h1 className="titol-gran">{tr`Benvingut a Riu's Golf`}</h1>
@@ -46,8 +53,10 @@ export function PrimerUs({ perfil }: { perfil: Perfil }) {
       <button className="boto suau" style={{ marginTop: 10 }} onClick={() => setPas('dades')}>{tr`Continua sense compte`}</button>
       <p className="nota" style={{ marginTop: 10, textAlign: 'center' }}>{tr`El pots crear més endavant i passar-hi tot el que hagis apuntat.`}</p>
     </main>
+    {damunt}
+    </>
   );
-  return <Dades perfil={perfil} />;
+  return <><div inert={obertura}><Dades perfil={perfil} /></div>{damunt}</>;
 }
 
 function Dades({ perfil }: { perfil: Perfil }) {
@@ -73,6 +82,7 @@ function Dades({ perfil }: { perfil: Perfil }) {
       </Grup>
       <Grup titol={tr`Distàncies`}><div className="fila"><span className="fila-cos"><Segment etiqueta={tr`Unitat de distància`} opcions={[{ v: 'm', t: tr`Metres` }, { v: 'yd', t: tr`Iardes` }]} valor={unitat} onCanvi={setUnitat} /></span></div></Grup>
       <button className="boto" disabled={malament} onClick={async () => {
+        presenta({ mode: 'final', nom: nom.trim() });
         await canviaPerfil({ nom: nom.trim(), hi: h, teeColor: tee, genere, unitat, configurat: true });
         void navigator.storage?.persist?.();
       }}>{tr`Comença`}</button>

@@ -23,6 +23,7 @@ import { Joc } from './pantalles/Joc';
 import { Jugadors } from './pantalles/Jugadors';
 import { Jugar } from './pantalles/Jugar';
 import { PrimerUs } from './pantalles/PrimerUs';
+import { Obertura, type Presentacio } from './ui/Obertura';
 import { RepteRebut, Reptes } from './pantalles/Reptes';
 import { Ronda } from './pantalles/Ronda';
 import { idioma, tr } from './lib/i18n';
@@ -78,9 +79,13 @@ export function App() {
   const [llengua, setLlengua] = useState(idioma);
   useEffect(() => { const f = () => setLlengua(idioma()); addEventListener('idioma', f); return () => removeEventListener('idioma', f); }, []);
   const partides = usePartides();
+  const [presentacio, setPresentacio] = useState<Presentacio | null>(null);
+  useEffect(() => { const f = (e: Event) => setPresentacio((e as CustomEvent<Presentacio>).detail); addEventListener('presentacio', f); return () => removeEventListener('presentacio', f); }, []);
   const { parts, consulta, ruta } = useRuta();
   const configurat = perfil?.configurat;
   useEffect(() => { scrollTo(0, 0); }, [configurat]);
+  // La primera vegada, el fons és el de l'arrencada: entre la icona i la presentació no hi ha cap flaix blanc
+  useEffect(() => { if (configurat === undefined) return; document.documentElement.classList.toggle('estrena', !configurat); try { if (configurat) localStorage.setItem('estrenada', '1'); else localStorage.removeItem('estrenada'); } catch { /* mode privat */ } }, [configurat]);
   // Clar o fosc, el que tingui el telèfon
   useEffect(() => {
     const m = matchMedia('(prefers-color-scheme: dark)');
@@ -113,7 +118,7 @@ export function App() {
       case 'rondes': return <Rondes />;
       case 'estadistiques': return b === 'compara' ? <Compara key={consulta.get('a')} inicial={consulta.get('a')} /> : b === 'forats' ? <PerForats /> : b === 'mapa' ? <MapaCops /> : b === 'objectius' ? <Objectius perfil={perfil} /> : <Estadistiques perfil={perfil} />;
       case 'bossa': return <Bossa perfil={perfil} />;
-      case 'ajustos': return b === 'credits' || b === 'fonts' ? <Credits /> : b === 'compte' ? <Compte /> : b === 'personalitza' ? <Personalitza perfil={perfil} /> : b === 'ajuda' ? <Ajuda /> : <Ajustos perfil={perfil} />;
+      case 'ajustos': return b === 'credits' || b === 'fonts' ? <Credits /> : b === 'compte' ? <Compte /> : b === 'personalitza' ? <Personalitza perfil={perfil} /> : b === 'ajuda' ? <Ajuda nom={perfil.nom} /> : <Ajustos perfil={perfil} />;
       case 'coach': return <Suspense fallback={<main className="pantalla"><Carregant /></main>}><Coach perfil={perfil} parts={parts.slice(1)} consulta={consulta} /></Suspense>;
       case 'reptes': return <Reptes perfil={perfil} />;
       case 'repte': return <RepteRebut consulta={consulta} perfil={perfil} />;
@@ -137,6 +142,7 @@ export function App() {
         </nav>
       )}
       <Actualitzacio jugant={jugant} />
+      {presentacio && <Obertura {...presentacio} onFet={() => setPresentacio(null)} />}
       <XarxaMuda><MotorDirecte /></XarxaMuda>
     </ProveidorAvisos>
   );

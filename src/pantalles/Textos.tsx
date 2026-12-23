@@ -3,6 +3,7 @@ import { tr } from '../lib/i18n';
 import { comptesActius } from '../lib/compte';
 import { Avis, Fila, Grup, Pantalla } from '../ui/components';
 import { Icona } from '../ui/Icona';
+import { presenta } from '../ui/Obertura';
 
 /** Passos d'instal·lació. Es fan servir al primer ús i a la pantalla d'ajuda. */
 export const PassosInstalacio = () => (
@@ -13,12 +14,13 @@ export const PassosInstalacio = () => (
   </ol>
 );
 
-export function Ajuda() {
+export function Ajuda({ nom = '' }: { nom?: string }) {
   return (
     <Pantalla titol={tr`Ajuda`} enrereA="/ajustos">
       <section className="grup"><h2>{tr`Instal·lar-la a l'iPhone`}</h2>
         {instalada() ? <Avis to="info" icona="fet">{tr`Ja la tens instal·lada.`}</Avis> : !esIos() && <Avis to="info">{tr`Aquests passos són per a l'iPhone. Obre aquesta mateixa adreça amb Safari al telèfon.`}</Avis>}
         <PassosInstalacio />
+        <button type="button" className="boto suau" onClick={() => presenta({ mode: 'repas', nom })}>{tr`Torna a veure la presentació`}</button>
       </section>
       <Grup titol={tr`Preguntes`}>
         <Fila titol={tr`Funciona sense cobertura?`} detall={tr`Sí. Obre-la un cop amb connexió abans d'anar al camp. Els mapes només es veuen a les zones que ja has mirat.`} />

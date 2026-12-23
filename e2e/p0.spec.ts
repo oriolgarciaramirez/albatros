@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { comencaRonda, configura, simulaXarxa } from './ajuda';
+import { comencaRonda, configura, simulaXarxa, salta } from './ajuda';
 
 /**
  * GPS de mentida que es comporta com el del telèfon: el seguiment en viu pot quedar-se amb una posició vella,
@@ -121,6 +121,7 @@ test('10.3 el punt de sortida es desa per usuari', async ({ page }) => {
   await page.addInitScript(() => { if (!localStorage.getItem('prova')) { localStorage.setItem('prova', '1'); localStorage.setItem('compte', JSON.stringify({ uid: 'anna', correu: 'anna@exemple.cat' })); } });
   await gpsFals(page); await simulaXarxa(page);
   await page.goto('./');
+  await salta(page);
   await page.getByRole('button', { name: 'Continua al navegador igualment' }).click();
   const sense = page.getByRole('button', { name: 'Continua sense compte' }), nom = page.getByLabel('Nom');
   await expect(sense.or(nom)).toBeVisible(); if (await sense.isVisible()) await sense.click();

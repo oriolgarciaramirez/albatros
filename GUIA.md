@@ -16,6 +16,8 @@ El nom i la icona de la pantalla d'inici poden continuar sent els antics, perqu�
 
 Fes-ho abans de res. El que apuntis a Safari no passa a l'app instal·lada.
 
+En obrir l'enllaç surt una presentació d'uns segons (es pot saltar) i després un telèfon dibuixat que ensenya on tocar a cada pas.
+
 1. Obre Safari a l'iPhone.
 2. Ves a https://oriolgarciaramirez.github.io/albatros/
 3. Prem Comparteix (el quadrat amb la fletxa cap amunt). Si no el veus, prem abans els tres punts.

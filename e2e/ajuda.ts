@@ -1,5 +1,5 @@
 import type { CDPSession } from '@playwright/test';
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 const dos = (n: number) => String(n).padStart(2, '0');
 /** Sense xarxa externa: les proves no depenen de l'ICGC ni d'Open-Meteo. */
@@ -13,8 +13,13 @@ export async function simulaXarxa(page: Page, meteo: 'be' | 'error' = 'be') {
     return r.fulfill({ headers: { 'access-control-allow-origin': '*' }, json: { hourly: { time: h, temperature_2m: h.map((_, i) => 8 + (i % 12)), precipitation_probability: h.map(() => 20), precipitation: h.map(() => 0.2), wind_speed_10m: h.map(() => 14), wind_gusts_10m: h.map(() => 28), wind_direction_10m: h.map(() => 315), weather_code: h.map(() => 2) }, daily: { time: dies, sunrise: dies.map((d) => d + 'T08:15'), sunset: dies.map((d) => d + 'T17:30') } } });
   });
 }
+/** Passa la presentació, com qui té pressa */
+export const salta = async (page: Page) => { await page.getByRole('button', { name: 'Salta' }).click(); await expect(page.locator('.obertura')).toHaveCount(0); };
+/** Per als camins on la presentació pot sortir o no: espera una de les dues coses */
+export const saltaSiHiEs = async (page: Page, despres: Locator) => { const s = page.getByRole('button', { name: 'Salta' }); await expect(s.or(despres).first()).toBeVisible({ timeout: 20_000 }); if (await s.isVisible()) await salta(page); };
 export async function configura(page: Page, hi = '18,4') {
   await page.goto('./');
+  await salta(page);
   await page.getByRole('button', { name: 'Continua al navegador igualment' }).click();
   const sense = page.getByRole('button', { name: 'Continua sense compte' });
   await expect(sense.or(page.getByRole('button', { name: 'Comença', exact: true }))).toBeVisible();
@@ -22,6 +27,7 @@ export async function configura(page: Page, hi = '18,4') {
   await page.getByLabel('Nom').fill('Pau');
   await page.getByLabel('Hàndicap index').fill(hi);
   await page.getByRole('button', { name: 'Comença', exact: true }).click();
+  await salta(page);
   await expect(page.getByRole('heading', { name: 'Hola, Pau' })).toBeVisible();
 }
 // El full puja amb una animació: el toc espera que s'aturi, com faria una persona

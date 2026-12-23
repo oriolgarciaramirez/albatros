@@ -1,13 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { acaba, comencaRonda, configura, obreOpcions, sensePerdua, simulaXarxa } from './ajuda';
+import { acaba, comencaRonda, configura, obreOpcions, salta, sensePerdua, simulaXarxa } from './ajuda';
 
 test.beforeEach(async ({ page }) => { await simulaXarxa(page); });
 
 test('primer ús: explica la instal·lació abans de desar res', async ({ page }) => {
   await page.goto('./');
+  await salta(page);
   await expect(page.getByRole('heading', { name: /pantalla d'inici/ })).toBeVisible();
-  await expect(page.getByText("Afegeix a la pantalla d'inici")).toBeVisible();
+  await expect(page.locator('.passos').getByText("Afegeix a la pantalla d'inici")).toBeVisible();
   await configura(page);
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Hola, Pau' })).toBeVisible();
@@ -435,13 +436,15 @@ for (const [codi, nom, titol, camps] of [['es', 'Castellano', '¿Quién juega?',
     test.skip(!process.env.PROVES, 'cal la versió de proves');
     const falten = () => page.evaluate(() => [...((globalThis as any).__falten as Set<string>)]);
     await page.goto('./');
+    await salta(page);
     await page.getByRole('radio', { name: nom }).click();
     await page.locator('.boto.suau').click();
     await page.locator('.boto.suau').last().click();
     await expect(page.getByRole('heading', { name: titol })).toBeVisible();
     await page.locator('input').first().fill('Pau');
     await page.locator('main .boto').last().click();
-    await expect(page.getByRole('link', { name: camps })).toBeVisible();
+    await page.locator('.obertura-salta').click();
+    await expect(page.locator('.pestanyes').getByRole('link', { name: camps })).toBeVisible();
     for (const r of ['camps', 'camps/terramar', 'camps/cerdanya', 'camps/ribera-salada', 'camps/pp-can-pascual', 'jugar?camp=terramar', 'jugar?camp=pp-fornells', 'estadistiques', 'bossa', 'golfista', 'ajustos', 'ajustos/credits', 'ajustos/personalitza', 'ajustos/compte', 'ajustos/ajuda', 'privacitat', 'jugadors', 'camp-nou', 'rondes', 'coach', 'coach/nou', 'coach/pla', 'coach/escalfament', 'coach/rutina', 'coach/metronom', 'coach/compara', 'coach/joc/par18', 'reptes', 'repte?d=WzEsInN0YWJsZWZvcmQiLCIiLCJSaXUiLDI3XQ', 'repte?d=res', 'no-existeix']) {
       await page.goto(`./#/${r}`); await page.waitForTimeout(200);
       for (const b of await page.locator('.segment.bloc button').all()) { await b.click(); await page.waitForTimeout(80); if (await page.getByRole('alertdialog').count()) await page.keyboard.press('Escape'); }
@@ -460,6 +463,7 @@ test('amb la xarxa lenta, mana l\'últim idioma triat', async ({ page }) => {
   await simulaXarxa(page);
   await page.route(/assets\/en-.*\.js/, async (r) => { await new Promise((ok) => setTimeout(ok, 1500)); await r.continue(); });
   await page.goto('./');
+  await salta(page);
   await page.getByRole('radio', { name: 'English' }).click();
   await page.getByRole('radio', { name: 'Castellano' }).click();
   await expect(page.locator('h1').first()).toContainText('Pon Riu');
