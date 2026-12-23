@@ -274,3 +274,5 @@ Tot surt de dos encàrrecs de l'usuari. El segon, sobre els avatars Mii, mana so
 - La salutació i el camp del nom diuen "Albert" per defecte, a petició de l'usuari. El nom de pila queda visible al repositori públic; el cognom no s'hi escriu enlloc més que al nom de l'app.
 - Al Safari de l'iPhone una fletxa assenyala on és el botó de debò (dins dels tres punts des del Safari 26).
 - La pantalla final ja no s'aparta sola: la targeta es queda fins que es toca.
+
+Correcció 2.18.1: al motor de Safari la targeta de jugador ensenyava el dors (només el logo). Ara té una sola cara i no gira més de 90°.

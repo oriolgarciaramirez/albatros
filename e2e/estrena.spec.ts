@@ -44,7 +44,9 @@ test('estrena des de la icona: la targeta, sense tornar a picar, i el comiat amb
   await page.getByLabel('Nom').fill('Marc'); await expect(page.locator('.targeta.petita strong')).toHaveText('Marc');
   await page.getByLabel('Nom').fill('Albert');
   await page.getByRole('button', { name: 'Comença', exact: true }).click();
-  await expect(dialeg(page).getByRole('heading', { name: 'Tot a punt, Albert.' })).toBeAttached();
+  // El text surt quan la targeta ha arribat; sense GPU els fotogrames triguen més
+  await expect(dialeg(page)).toHaveClass(/llest/, { timeout: 30_000 });
+  await expect(dialeg(page).getByRole('heading', { name: 'Tot a punt, Albert.' })).toBeVisible();
   await expect(dialeg(page).locator('.targeta')).toContainText('18,4');
   await dialeg(page).getByRole('button', { name: 'Som-hi' }).click({ timeout: 30_000 }); // la targeta es queda fins que es toca
   await expect(page.getByRole('heading', { name: 'Hola, Albert' })).toBeVisible();

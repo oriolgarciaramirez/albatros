@@ -16,7 +16,6 @@ export function Targeta({ nom, hcp, tee, petita }: DadesTargeta & { petita?: boo
         <strong>{nom || tr`El teu nom`}</strong>
         <dl>{camp(tr`Hàndicap`, hcp, 0)}{camp(tr`Barres`, tee, 1)}</dl>
       </div>
-      <div className="targeta-dors" aria-hidden><img src={`${import.meta.env.BASE_URL}icona-192.png`} alt="" /></div>
     </div>
   );
 }
