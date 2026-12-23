@@ -220,10 +220,15 @@ export type Perfil = {
 /** Una meta de l'usuari sobre un indicador, amb el punt de partida real del dia que se la va posar */
 export type MetricaObjectiu = 'respecte18' | 'puttsRonda' | 'gir' | 'carrers' | 'scrambling' | 'tresPutts' | 'penalitats';
 export type Objectiu = { id: string; metrica: MetricaObjectiu; tipus: TipusCamp; meta: number; inici: number; creat: string };
+/** Una peça de la cara: quina forma, i com es col·loca. Mida, alçada, separació i gir van de −1 a 1, amb 0 al mig */
+export type PecaCara = { f: number; mida: number; y: number; sep: number; gir: number };
 export type Avatar = {
-  sexe: 'h' | 'd'; /** -1 prim, 1 robust */ pes: number; /** 0 a 1 */ muscul: number;
-  pell: string; ulls: string; cabell: 'cap' | 'rapat' | 'curt' | 'pentinat' | 'ondulat' | 'arrissat' | 'mitja' | 'llarg' | 'cua'; colorCabell: string; barba: 'cap' | 'ombra' | 'curta' | 'plena' | 'bigoti' | 'perilla';
-  ulleres: 'cap' | 'vista' | 'sol'; barret: 'cap' | 'gorra' | 'visera'; guant: boolean;
+  /** 2: golfista per peces. Els d'abans eren realistes i d'ells només es conserva l'equivalent */ v?: 2;
+  sexe: 'h' | 'd'; /** −1 prim, 1 robust */ pes: number; /** −1 baix, 1 alt */ alt: number;
+  pell: string; cara: number; ulls: string; ull: PecaCara; cella: PecaCara; nas: PecaCara; boca: PecaCara;
+  cabell: 'cap' | 'rapat' | 'curt' | 'pentinat' | 'serrell' | 'ondulat' | 'arrissat' | 'mitja' | 'llarg' | 'cua' | 'monyo'; /** Ratlla a l'altra banda */ girat: boolean; colorCabell: string;
+  barba: 'cap' | 'ombra' | 'curta' | 'plena' | 'bigoti' | 'perilla'; barbaMida: number;
+  ulleres: 'cap' | 'rodones' | 'vista' | 'fines' | 'sol'; barret: 'cap' | 'gorra' | 'visera'; guant: boolean;
   colors: { polo: string; coll: string; pantalo: string; sabata: string; sola: string; barret: string; guant: string; cinturo: string };
 };
 export type TargetaInici = 'jugar' | 'preferits' | 'temps' | 'handicap' | 'rondes' | 'coach';

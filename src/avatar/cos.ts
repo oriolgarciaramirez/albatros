@@ -1,205 +1,115 @@
 import * as T from 'three';
-import { carregaFigura, URL_AVATAR, type Figura } from './dades';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import type { Avatar } from '../tipus';
+import { creaBarba, creaCabell, materialCabell } from './cabell';
+import { creaBarret, creaCap, creaFaccions, creaUlleres } from './cap';
 import { teixit } from './materials';
+import { capsula, ellipsoide, malla, mix, ss, talla, uneix, type Sdf, type V3 } from './sdf';
 
+/**
+ * El golfista: un personatge estilitzat de disseny propi, amb el cap gran, el cos compacte i cada tret per separat. Tot surt de
+ * fórmules (`sdf.ts`) i de les peces triades, sense baixar cap model. Unitats: l'espatlla és sempre a 14, com espera `swing.ts`.
+ */
 export type Cos = {
-  grup: T.Group; ossos: Record<string, T.Bone>; repos: Record<string, T.Vector3>; f: Figura; llenca: () => void;
-  /** Canvia només els colors: cap malla ni cap textura no es torna a fer */ pinta: (a: Avatar) => void;
+  grup: T.Group; ossos: Record<string, T.Bone>; repos: Record<string, T.Vector3>;
+  f: { meta: { cap: { centre: V3; mig: number; alt: number }; grip: { c: V3; eix: V3 }[] } }; llenca: () => void;
+  /** Canvia només els colors: cap malla no es torna a fer */ pinta: (a: Avatar) => void;
   /** Cap on miren els ulls, en radians: costat (positiu, cap a +X) i alçada */ mirada: (costat: number, alt: number) => void;
-  /** Mà esquerra: 0 agafa un pal, `puny` la tanca del tot i `relax` la deixa penjar oberta. La dreta sempre agafa. */ mans: (puny: number, relax: number) => void;
+  /** Mà esquerra: 0 agafa el pal i 1 penja oberta. La dreta sempre agafa. */ mans: (relax: number) => void;
   /** 0 a 1: parpelles tancades i somriure */ cara: (tanca: number, somriu: number) => void;
+  /** Deixa caure la cua segons la gravetat. Es crida amb la postura ja posada */ penja: () => void;
 };
-const PENGEN = new Set(['llarg', 'cua', 'mitja']);
+const N3 = (v: V3): V3 => { const l = Math.hypot(...v); return [v[0] / l, v[1] / l, v[2] / l]; }, creu = (a: V3, b: V3): V3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], mes = (a: V3, b: V3, k = 1): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
 
-const imatges = new Map<string, Promise<T.Texture>>();
-/** Cada textura es baixa i es descodifica un sol cop, i la comparteixen totes les figures */
-function imatge(nom: string, color = false): Promise<T.Texture> {
-  let p = imatges.get(nom);
-  if (!p) { p = new T.TextureLoader().loadAsync(`${URL_AVATAR}${nom}.webp`).then((t) => { t.colorSpace = color ? T.SRGBColorSpace : T.NoColorSpace; t.anisotropy = 4; return t; }); p.catch(() => imatges.delete(nom)); imatges.set(nom, p); }
-  return p;
+/** Ossos en repòs. L'espatlla queda fixa: l'alçada allarga o escurça les cames i el tronc de sota */
+export function ossosDe(a: Pick<Avatar, 'pes' | 'alt'>): { noms: string[]; pare: number[]; j: Record<string, V3>; ma: { f: V3; eix: V3; p: V3; c: V3 } } {
+  const w = 1 + (a.pes > 0 ? 0.2 : 0.13) * a.pes, d1 = N3([0.62, -0.78, 0]), d2 = N3([0.5, -0.48, 0.71]), hip = 7.7 + 0.35 * a.alt, bra: V3 = [2.35 * w, 13.75, 0.1], colze = mes(bra, d1, 2.7), ma = mes(colze, d2, 2.55), canell = mes(colze, d2, 1.3);
+  const eix0: V3 = [-0.385, 0.446, 0.808], k = eix0[0] * d2[0] + eix0[1] * d2[1] + eix0[2] * d2[2], eix = N3(mes(eix0, d2, -k)), p = creu(d2, eix);
+  const L: Record<string, V3> = { arrel: [0, 8.3, 0], col1: [0, 9.2, 0], col2: [0, 10.7, 0], col3: [0, 12.3, 0], coll: [0, 14.7, 0.1], cap: [0, 15.2, 0.15], 'clav.L': [0.4, 13.8, 0.1], 'bra.L': bra, 'avant.L': colze, 'canell.L': canell, 'ma.L': ma, 'cuixa.L': [1.2 * w, hip, 0], 'cama.L': [1.42 * w, 4.45, 0.12], 'peu.L': [1.62 * w, 1.35, 0], 'puntera.L': [1.68 * w, 0.4, 1.35] };
+  const noms = ['arrel', 'col1', 'col2', 'col3', 'coll', 'cap', ...['L', 'R'].flatMap((s) => ['clav', 'bra', 'avant', 'canell', 'ma', 'cuixa', 'cama', 'peu', 'puntera'].map((n) => `${n}.${s}`))], P: Record<string, string> = { col1: 'arrel', col2: 'col1', col3: 'col2', coll: 'col3', cap: 'coll', clav: 'col3', bra: 'clav', avant: 'bra', canell: 'avant', ma: 'canell', cuixa: 'arrel', cama: 'cuixa', peu: 'cama', puntera: 'peu' };
+  const j: Record<string, V3> = {}; for (const n of noms) { const q = L[n] ?? L[n.replace('.R', '.L')]!; j[n] = n.endsWith('.R') ? [-q[0], q[1], q[2]] : q; }
+  const pare = noms.map((n) => { const [b, s] = n.split('.') as [string, string?], q = P[b]; if (!q) return -1; return noms.indexOf(noms.includes(q) ? q : `${q}.${s}`); }); return { noms, pare, j, ma: { f: d2, eix, p, c: mes(mes(ma, d2, 0.95), p, 0.35) } };
 }
-const SOROLL = 'float hs(vec3 p){ return fract(sin(dot(p, vec3(12.99, 78.23, 37.72))) * 43758.55); } float ns(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(mix(hs(i),hs(i+vec3(1,0,0)),f.x),mix(hs(i+vec3(0,1,0)),hs(i+vec3(1,1,0)),f.x),f.y),mix(mix(hs(i+vec3(0,0,1)),hs(i+vec3(1,0,1)),f.x),mix(hs(i+vec3(0,1,1)),hs(i+vec3(1,1,1)),f.x),f.y),f.z); }\n';
-type Uniforms = Record<string, { value: unknown }>;
-/** Afegeix trossos propis als materials de three.js. `vRep` és la posició en repòs i `vTint`, les màscares de la pell. */
-function retoca(m: T.MeshPhysicalMaterial, clau: string, u: Uniforms, o: { color?: string; normal?: string; vertex?: string; tint?: boolean }) {
-  m.onBeforeCompile = (s) => {
-    Object.assign(s.uniforms, u); const dec = Object.entries(u).map(([k, v]) => `uniform ${typeof v.value === 'number' ? 'float' : 'vec3'} ${k};`).join('');
-    s.vertexShader = `varying vec3 vRep;${dec}${o.tint ? 'attribute vec4 tint; varying vec4 vTint;' : ''}\n` + s.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\nvRep = position;${o.tint ? 'vTint = tint;' : ''}${o.vertex ?? ''}`);
-    s.fragmentShader = `varying vec3 vRep;${dec}${o.tint ? 'varying vec4 vTint;' : ''}${SOROLL}` + s.fragmentShader.replace('#include <map_fragment>', o.color ?? '#include <map_fragment>').replace('#include <normal_fragment_maps>', o.normal ?? '#include <normal_fragment_maps>');
-  };
-  m.customProgramCacheKey = () => clau;
-}
-const lin = (c: string) => new T.Color(c);
 
+/** Cada volum es calcula un sol cop per combinació: en canviar els ulls no es torna a fer el cos. Se'n guarden els últims. */
+const cau = new Map<string, T.BufferGeometry>();
+const desa = (clau: unknown[], f: () => T.BufferGeometry) => { const k = JSON.stringify(clau); let g = cau.get(k); if (g) cau.delete(k); else g = f(); cau.set(k, g); if (cau.size > 60) cau.delete(cau.keys().next().value!); return g; };
+const pels = new Map<string, ReturnType<typeof creaCabell>>(), barbes = new Map<string, T.BufferGeometry[]>();
+/** Deixa respirar la pantalla entre peça i peça */
+const respira = () => new Promise<void>((ok) => { if (typeof MessageChannel === 'undefined') { setTimeout(ok, 0); return; } const c = new MessageChannel(); c.port1.onmessage = () => { c.port1.close(); ok(); }; c.port2.postMessage(0); });
+/** Pesos d'un punt: parelles d'os i pes */
+type Pes = (x: number, y: number, z: number) => [string, number][];
 export async function creaCos(a: Avatar): Promise<Cos> {
-  const ambBarret = a.barret !== 'cap', malla = a.cabell === 'cap' || a.cabell === 'rapat' || (ambBarret && a.barret === 'gorra' && !PENGEN.has(a.cabell)) ? null : a.cabell;
-  const [f, tPell, tRoba, tSab, tUll, tCelles, tPest, tCab] = await Promise.all([
-    carregaFigura(a.sexe, a.pes, a.muscul, malla, (n) => n !== 'guantL' || a.guant), imatge(`pell-${a.sexe}`), imatge(`roba-${a.sexe}`), imatge('sabata'), imatge('ull', true), imatge(`celles-${a.sexe}`), imatge('pestanyes'), malla ? imatge(`cab-${malla}`) : null,
-  ]);
-  const grup = new T.Group(), llença: { dispose(): void }[] = [], reg = <X extends { dispose(): void }>(x: X) => { llença.push(x); return x; };
-  const os: T.Bone[] = f.ossos.map((n, i) => { const b = new T.Bone(); b.name = n; const p = f.meta.j[i]!, q = f.pare[i]! < 0 ? [0, 0, 0] : f.meta.j[f.pare[i]!]!; b.position.set(p[0] - q[0]!, p[1] - q[1]!, p[2] - q[2]!); return b; });
-  os.forEach((b, i) => { const p = f.pare[i]!; if (p >= 0) os[p]!.add(b); });
-  grup.add(os[0]!); grup.updateMatrixWorld(true);
-  const esq = new T.Skeleton(os); reg(esq);
-  const mat = (color: string, o: T.MeshPhysicalMaterialParameters = {}) => reg(new T.MeshPhysicalMaterial({ color, roughness: 0.5, ...o })), tex = (...q: Parameters<typeof teixit>) => reg(teixit(...q));
-  const { cap, ulls } = f.meta, u = cap.u, teCabell = a.cabell !== 'cap';
+  const grup = new T.Group(), llença: { dispose(): void }[] = [], reg = <X extends { dispose(): void }>(x: X) => { llença.push(x); return x; }, { noms, pare, j, ma } = ossosDe(a), w = 1 + (a.pes > 0 ? 0.2 : 0.13) * a.pes, dona = a.sexe === 'd', KC = [a.sexe, a.pes, a.alt], M0 = (n: string, ...q: Parameters<typeof malla>) => desa([n, KC], () => malla(...q));
+  const os = noms.map((n, i) => { const b = new T.Bone(), q = pare[i]! < 0 ? [0, 0, 0] : j[noms[pare[i]!]!]!, p = j[n]!; b.name = n; b.position.set(p[0] - q[0]!, p[1] - q[1]!, p[2] - q[2]!); return b; }); os.forEach((b, i) => { if (pare[i]! >= 0) os[pare[i]!]!.add(b); }); grup.add(os[0]!); grup.updateMatrixWorld(true);
+  const esq = reg(new T.Skeleton(os)), ossos = Object.fromEntries(os.map((b) => [b.name, b])), repos = Object.fromEntries(noms.map((n) => [n, new T.Vector3(...j[n]!)]));
+  const mat = (color: string, o: T.MeshPhysicalMaterialParameters = {}) => reg(new T.MeshPhysicalMaterial({ color, roughness: 0.6, ...o })), tex = (...q: Parameters<typeof teixit>) => reg(teixit(...q)), C = (c: string) => new T.Color(c);
+  const pell = mat(a.pell, { roughness: 0.58, sheen: 0.35, sheenRoughness: 0.55, specularIntensity: 0.55, clearcoat: 0.06, clearcoatRoughness: 0.6 }), polo = mat(a.colors.polo, { roughness: 0.86, normalMap: tex('pique', 1), normalScale: new T.Vector2(0.24, 0.24), sheen: 0.5, sheenRoughness: 0.6 }), coll = mat(a.colors.coll, { roughness: 0.86, sheen: 0.5, sheenRoughness: 0.6 }), pant = mat(a.colors.pantalo, { roughness: 0.88, normalMap: tex('sarja', 1.5), normalScale: new T.Vector2(0.08, 0.08), sheen: 0.3 }), sab = mat(a.colors.sabata, { roughness: 0.45, clearcoat: 0.3, clearcoatRoughness: 0.35 }), sola = mat(a.colors.sola, { roughness: 0.8 }), guant = mat(a.colors.guant, { roughness: 0.66, sheen: 0.3 }), cinturo = mat(a.colors.cinturo, { roughness: 0.5, clearcoat: 0.25 }), metall = mat('#d9dcdc', { metalness: 1, roughness: 0.28 }), boto = mat('#f4f1ea', { roughness: 0.4 });
+  const pinta0 = (g: T.BufferGeometry, m: T.Material, f: Pes) => { const p = g.attributes.position!, si = new Uint8Array(p.count * 4), sw = new Float32Array(p.count * 4); for (let i = 0; i < p.count; i++) { const l = f(p.getX(i), p.getY(i), p.getZ(i)).filter((q) => q[1] > 0.002).sort((x, y) => y[1] - x[1]).slice(0, 4), s = l.reduce((t, q) => t + q[1], 0); l.forEach((q, k) => { si[i * 4 + k] = noms.indexOf(q[0]); sw[i * 4 + k] = q[1] / s; }); } g.setAttribute('skinIndex', new T.BufferAttribute(si, 4)); g.setAttribute('skinWeight', new T.BufferAttribute(sw, 4)); const x = new T.SkinnedMesh(reg(g), m); x.bind(esq, new T.Matrix4()); x.castShadow = x.receiveShadow = true; x.frustumCulled = false; grup.add(x); return x; };
+  const rigid = (o: T.Object3D, on: string, ombra = true) => { o.position.sub(repos[on]!); ossos[on]!.add(o); o.traverse((x) => { if (x instanceof T.Mesh) { x.castShadow = ombra && x.material !== undefined && !(x.material as T.Material).transparent; x.receiveShadow = true; reg(x.geometry as T.BufferGeometry); } }); return o; };
 
-  // Pell: la textura porta porus, ombres, llavis i galtes; el to el posa l'usuari
-  const uPel = { value: lin(a.colorCabell) }, uClosca = { value: teCabell ? (a.cabell === 'rapat' ? 0.78 : 0.86) : 0 }, uBarba = { value: { cap: 0, ombra: 0.34, curta: 0.86, plena: 0.9, bigoti: 0.12, perilla: 0.12 }[a.barba] };
-  const pell = mat(a.pell, { roughness: 0.56, map: tPell, sheen: 0.3, sheenRoughness: 0.5, specularIntensity: 0.6 });
-  retoca(pell, `pell3-${a.sexe}`, { uPel, uClosca, uBarba }, { tint: true, color: `
-    { vec3 q = texture2D(map, vMapUv).rgb * 1.7; float calb = vTint.r * (1. - step(.01, uClosca)); q = mix(q, vec3(dot(q, vec3(.34)) * .25 + .74), calb); diffuseColor.rgb *= pow(q, vec3(2.2));
-      diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * ${a.sexe === 'd' ? 'vec3(.92, .52, .54)' : 'vec3(.95, .74, .73)'}, vTint.b * ${a.sexe === 'd' ? '.75' : '.5'});
-      float gra = .72 + .28 * smoothstep(.25, .75, ns(vRep * 46.)); diffuseColor.rgb = mix(diffuseColor.rgb, uPel, clamp(vTint.r * uClosca + vTint.g * uBarba * gra, 0., .9)); diffuseColor.rgb *= 1. - .45 * vTint.a; }` });
-  pell.normalMap = tex('pell', 9); pell.normalScale = new T.Vector2(0.12, 0.12);
+  // Tronc: pit, panxa i mànigues foses en una sola peça
+  const B = j['bra.L']!, dB = N3(mes(j['avant.L']!, B, -1)), pit = 2.55 * w * (dona ? 0.93 : 1), pan = (dona ? 2.0 : 2.3) * (w + (a.pes > 0 ? 0.1 * a.pes : 0)), fons = 1.75 * (1 + 0.24 * Math.max(0, a.pes) + 0.08 * Math.min(0, a.pes)), maniga = mes(B, dB, 1.55), CINT = 8.75;
+  const tronc: Sdf = (x, y, z) => { let d = uneix(ellipsoide(x, y, z, [0, 12.1, 0.02], [pit, 2.7, fons * 0.98], 2.3), ellipsoide(x, y, z, [0, 9.7, 0.08], [pan, 2.5, fons], 2.3), 1.6); if (dona) d = uneix(d, ellipsoide(Math.abs(x), y, z, [0.95, 11.9, fons * 0.62], [0.95, 0.85, 0.75]), 0.9); return uneix(d, capsula(Math.abs(x), y, z, [0, 13.55, 0], [B[0] * 0.8, 13.5, 0.05], 1.05), 0.8); };
+  const samarreta: Sdf = (x, y, z) => { const X = Math.abs(x), t = (X - maniga[0]) * dB[0] + (y - maniga[1]) * dB[1] + (z - maniga[2]) * dB[2]; let d = uneix(tronc(x, y, z), talla(capsula(X, y, z, mes(B, dB, -0.4), mes(B, dB, 2.2), 1.06, 1.1), t, 0.12), 0.6); d += 0.035 * Math.sin(y * 3.1 + x * 0.9) * ss(10.8, 9.2, y); d -= 0.16 * ss(10.6, 9.4, y); return talla(d, CINT + 0.12 - y, 0.4); };
+  const braç = (x: number, y: number, z: number): [string, number][] => { const s = x > 0 ? 'L' : 'R', X = Math.abs(x), u = (X - B[0]) * dB[0] + (y - B[1]) * dB[1] + (z - B[2]) * dB[2], r = Math.hypot(X - B[0] - dB[0] * u, y - B[1] - dB[1] * u, z - B[2] - dB[2] * u), k = ss(-0.95, 0.75, u) * ss(B[0] * 0.45, B[0] * 0.95, X) * ss(1.95, 1.2, r); return [[`bra.${s}`, k], [`clav.${s}`, (1 - k) * ss(0.6, 2.2, X) * ss(12, 13.6, y) * 0.7]]; };
+  pinta0(M0('samarreta', samarreta, [-6.2, 8.3, -3.6], [6.2, 15.2, 3.9], 0.24, 0.42), polo, (x, y, z) => { const l = braç(x, y, z), r = 1 - l[0]![1] - l[1]![1], a1 = ss(8.4, 9.8, y), a2 = ss(9.8, 11.4, y), a3 = ss(11.2, 12.9, y); return [...l, ['arrel', r * (1 - a1)], ['col1', r * (a1 - a2)], ['col2', r * (a2 - a3)], ['col3', r * a3]]; });
+  // Coll del polo, tapeta i botons
+  const COL = 14.62, coll3: Pes = () => [['col3', 0.75], ['coll', 0.25]];
+  pinta0(M0('coll', (x, y, z) => { const r = Math.hypot(x, (z - 0.12) * 1.06), R = mix(1.98, 1.42, ss(COL - 0.75, COL + 0.35, y)), d = Math.max(Math.abs(r - R) - 0.13, Math.abs(y - COL + 0.12) - 0.62 - 0.22 * ss(0.4, 1, z / (r + 0.01))) * 0.85; return z > 0 ? talla(d, -(Math.abs(x) - 0.1 - Math.max(0, COL + 0.3 - y) * 0.42) * 0.9, 0.1) : d; }, [-2.6, 13.4, -2.4], [2.6, 15.5, 2.7], 0.115), coll, coll3);
+  const zPit = (y: number) => { let z = 4; for (let i = 0; i < 40; i++) z -= samarreta(0, y, z) * 0.8; return z; };
+  pinta0(M0('tapeta', (x, y, z) => Math.max(Math.abs(samarreta(x, y, z) - 0.03) - 0.09, Math.abs(x) - 0.27, Math.abs(y - 12.95) - 0.95, -z), [-0.6, 11.7, 0.8], [0.6, 14.2, 3.2], 0.1), coll, () => [['col3', 1]]);
+  for (const y of [13.35, 12.55]) { const m = new T.Mesh(new T.CylinderGeometry(0.13, 0.13, 0.08, 16), boto); m.rotation.x = Math.PI / 2 - 0.12; m.position.set(0, y, zPit(y) + 0.09); rigid(m, 'col3'); }
+  await respira();
+  // Pantalons, cinturó i sabates
+  const cu = j['cuixa.L']!, ca = j['cama.L']!, pe = j['peu.L']!, malucs = (x: number, y: number, z: number) => ellipsoide(x, y, z, [0, 8.1, 0.03], [pan * 0.985, 1.9, fons * 0.97], 2.3);
+  pinta0(M0('pantalo', (x, y, z) => { const X = Math.abs(x); let d = uneix(capsula(X, y, z, cu, ca, 1.22 * w, 1.06 * w), capsula(X, y, z, ca, [pe[0], 0.6, 0.02], 1.06 * w, 0.95 * w), 0.4); d = uneix(d, malucs(x, y, z), 0.7); d += 0.05 * Math.sin(y * 4.2) * ss(2.9, 1.6, y); return talla(talla(d, 1.02 - y, 0.12), y - CINT + 0.02, 0.1); }, [-4.6, 0.8, -3.4], [4.6, 9.1, 3.4], 0.26, 0.42), pant, (x, y) => { const s = x > 0 ? 'L' : 'R', h = ss(8.4, 6.9, y - 0.35 * Math.abs(x) + 0.3), g = ss(5.2, 3.7, y); return [['arrel', 1 - h], [`cuixa.${s}`, h * (1 - g)], [`cama.${s}`, h * g]]; });
+  const cin: Pes = (_x, y) => [['arrel', 1 - ss(8.4, 9.8, y)], ['col1', ss(8.4, 9.8, y)]];
+  pinta0(M0('cinturo', (x, y, z) => talla(Math.min(tronc(x, y, z), malucs(x, y, z)) - 0.1, Math.abs(y - CINT) - 0.25, 0.08), [-4.4, 8.3, -3.2], [4.4, 9.2, 3.4], 0.17), cinturo, cin);
+  { const g = new T.Mesh(new T.TorusGeometry(0.3, 0.07, 6, 4, Math.PI * 2), metall); let z = 4; for (let i = 0; i < 40; i++) z -= (Math.min(tronc(0, CINT, z), malucs(0, CINT, z)) - 0.1) * 0.8; g.rotation.z = Math.PI / 4; g.position.set(0, CINT, z + 0.04); g.scale.set(1, 1, 0.8); rigid(g, 'arrel'); }
+  const peu: Pes = (x, _y, z) => { const s = x > 0 ? 'L' : 'R', t = ss(0.9, 1.7, z); return [[`peu.${s}`, 1 - t], [`puntera.${s}`, t]]; }, sx = pe[0] + 0.05, forma: Sdf = (x, y, z) => { const X = Math.abs(x); return uneix(ellipsoide(X, y, z, [sx, 0.62, 0.95], [1.02, 0.72, 1.45], 2.5), ellipsoide(X, y, z, [sx, 0.85, -0.25], [0.93, 0.95, 1.05], 2.4), 0.5); };
+  pinta0(M0('sabata', (x, y, z) => talla(forma(x, y, z), 0.26 - y, 0.06), [-4, 0, -1.7], [4, 2.1, 2.9], 0.18), sab, peu); pinta0(M0('sola', (x, y, z) => talla(talla(forma(x, 0.55, z) - 0.09, y - 0.3, 0.08), 0.02 - y, 0.05), [-4, -0.2, -1.8], [4, 0.6, 3], 0.17), sola, peu);
+  { const S = [-0.05, 0.25, 0.55]; for (const s of [1, -1]) for (const q of S) { let y = 2; for (let i = 0; i < 30; i++) y -= forma(sx, y, q + 0.55) * 0.8; const m = new T.Mesh(new T.CapsuleGeometry(0.055, 0.5, 4, 8), sola); m.rotation.z = Math.PI / 2; m.position.set(s * sx, y + 0.03, q + 0.55); rigid(m, `peu.${s > 0 ? 'L' : 'R'}`); } }
+  await respira();
+  // Braços i mans
+  const E = j['avant.L']!, M = j['ma.L']!, dE = N3(mes(M, E, -1));
+  pinta0(M0('bracos', (x, y, z) => { const X = Math.abs(x); return uneix(capsula(X, y, z, mes(B, dB, 0.6), E, 0.78, 0.68), capsula(X, y, z, E, mes(M, dE, 0.15), 0.68, 0.55), 0.18); }, [-7.2, 9.0, -1.2], [7.2, 14.4, 3.2], 0.2), pell, (x, y, z) => { const s = x > 0 ? 'L' : 'R', X = Math.abs(x), t = (X - E[0]) * dE[0] + (y - E[1]) * dE[1] + (z - E[2]) * dE[2], u = -((X - E[0]) * dB[0] + (y - E[1]) * dB[1] + (z - E[2]) * dB[2]), k = ss(-0.6, 0.6, (t - u) / 2 + 0.05), m = ss(0.9, 1.7, t), q = ss(2.0, 2.6, t); return [[`bra.${s}`, 1 - k], [`avant.${s}`, k * (1 - m)], [`canell.${s}`, k * m * (1 - q)], [`ma.${s}`, k * m * q]]; });
+  const local = (P: V3, s: number): V3 => { const d: V3 = [P[0] * s - M[0], P[1] - M[1], P[2] - M[2]], q = (v: V3) => d[0] * v[0] + d[1] * v[1] + d[2] * v[2]; return [q(ma.f), q(ma.eix), q(ma.p)]; };
+  const DITS = [-0.72, -0.24, 0.24, 0.7], palmell = (u: number, v: number, q: number) => uneix(ellipsoide(u, v, q, [0.58, 0, -0.06], [0.82, 0.98, 0.42], 2.5), capsula(u, v, q, [-0.45, 0, 0], [0.35, 0, -0.02], 0.55, 0.52), 0.3);
+  const puny = (u: number, v: number, q: number) => { let d = palmell(u, v, q); for (const [i, t] of DITS.entries()) { const k = i === 0 ? 0.92 : 1; let g = capsula(u, v, q, [1.12, t, -0.1], [1.5 * k, t, 0.22], 0.31, 0.3); g = Math.min(g, capsula(u, v, q, [1.5 * k, t, 0.22], [1.32 * k, t, 0.8], 0.3, 0.29)); g = Math.min(g, capsula(u, v, q, [1.32 * k, t, 0.8], [0.72, t, 0.86], 0.29, 0.26)); d = uneix(d, g, 0.1); } const p = Math.min(capsula(u, v, q, [0.2, 0.68, 0.18], [0.62, 1.12, 0.5], 0.36, 0.32), capsula(u, v, q, [0.62, 1.12, 0.5], [1.12, 1.22, 0.62], 0.32, 0.27)); return uneix(d, p, 0.16); };
+  const oberta = (u: number, v: number, q: number) => { let d = palmell(u, v, q); for (const [i, t] of DITS.entries()) { const L = [0.82, 0.96, 1, 0.9][i]!, g = Math.min(capsula(u, v, q, [1.15, t, -0.08], [1.15 + 0.62 * L, t * 0.98, 0.1], 0.3, 0.28), capsula(u, v, q, [1.15 + 0.62 * L, t * 0.98, 0.1], [1.15 + 1.0 * L, t * 0.92, 0.42], 0.28, 0.25)); d = uneix(d, g, 0.09); } return uneix(d, capsula(u, v, q, [0.25, 0.75, 0.12], [0.98, 1.32, 0.42], 0.35, 0.27), 0.22); };
+  const ferMa = (s: number, f: typeof puny, m: T.Material) => { const c: V3 = [s * (M[0] + ma.f[0] * 0.8), M[1] + ma.f[1] * 0.8, M[2] + ma.f[2] * 0.8], x = new T.Mesh(M0(`ma${s}${f === puny}`, (x1, y, z) => f(...local([x1, y, z], s)), mes(c, [-2.4, -2.4, -2.4]), mes(c, [2.4, 2.4, 2.4]), 0.13), m); rigid(x, s > 0 ? 'ma.L' : 'ma.R'); return x; };
+  const mL = a.guant ? guant : pell, tancada = ferMa(1, puny, mL), penjant = ferMa(1, oberta, mL); ferMa(-1, puny, pell); penjant.visible = false;
+  if (a.guant) { const g = new T.Mesh(M0('puny', (x, y, z) => { const [u, v, q] = local([x, y, z], 1); return Math.max(Math.abs(Math.hypot(v, q) - 0.6) - 0.09, Math.abs(u + 0.02) - 0.24); }, mes(M, [-1.2, -1.2, -1.2]), mes(M, [1.2, 1.2, 1.2]), 0.11), guant); rigid(g, 'ma.L'); }
 
-  // Cabell: clapes amb transparència i un reflex que segueix la corba del cap
-  const uCab = { value: lin(a.colorCabell) }, PEL = `{ vec4 q = texture2D(map, vMapUv); diffuseColor.a *= q.a; diffuseColor.rgb = uCab * (.22 + q.r * 1.75); }`;
-  const deCabell = (t: T.Texture | null, clau: string, o: T.MeshPhysicalMaterialParameters = {}) => { const m = mat('#ffffff', { map: t, roughness: 0.52, side: T.DoubleSide, alphaTest: 0.6, sheen: 0.4, sheenRoughness: 0.35, sheenColor: lin(a.colorCabell).lerp(lin('#fff'), 0.3), specularIntensity: 0.6, ...o }); retoca(m, clau, { uCab }, { color: PEL }); return m; };
-  const VEL = { alphaTest: 0.01, transparent: true, depthWrite: false }, cabell = tCab ? deCabell(tCab, 'cab2') : null, cabellVel = tCab ? deCabell(tCab, 'cab2', VEL) : null, celles = deCabell(tCelles, 'cab2', { ...VEL, roughness: 0.9, sheen: 0, opacity: 0.85 });
-  const pestanyes = mat('#1a1210', { map: tPest, roughness: 0.9, side: T.DoubleSide, ...VEL, opacity: a.sexe === 'd' ? 0.8 : 0.45 }); retoca(pestanyes, 'pest2', {}, { color: 'diffuseColor.a *= texture2D(map, vMapUv).a;' });
+  await respira();
+  // Cap
+  const cap = creaCap(a), CC: V3 = [0, 14.95 + cap.b, 0.35], gc = new T.Group(); gc.position.set(...CC);
+  pinta0(M0('coll2', (x, y, z) => capsula(x, y, z, [0, 13.4, 0], [0, 16.4, 0.3], 1.32, 1.24), [-1.7, 13.2, -1.6], [1.7, 17, 1.9], 0.24), pell, (_x, y) => { const t = ss(13.6, 14.8, y), u = ss(14.8, 15.9, y); return [['col3', 1 - t], ['coll', t - u], ['cap', u]]; });
+  const KF = [a.sexe, a.cara, a.nas], g = desa(['cap', KF], () => malla(cap.tot, [-cap.a - 1.1, -cap.b - 0.3, -cap.c - 0.4], [cap.a + 1.1, cap.b + 0.3, cap.c + 1.8], 0.19)).clone(), P = g.attributes.position!, tint = new Float32Array(P.count * 3), pc = reg(pell.clone()), uPel = { value: C(a.colorCabell) }, uClosca = { value: a.cabell === 'cap' ? 0 : 0.92 }, uBarba = { value: a.barba === 'cap' ? 0 : a.barba === 'ombra' ? 0.42 : 0.85 };
+  for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i), z = P.getZ(i), X = Math.abs(x); tint[i * 3] = ss(-0.12, 0.25, cap.closca(x, y, z)) * (X > cap.a * 1.0 ? 0 : 1); tint[i * 3 + 1] = ss(-0.1, a.barba === 'ombra' ? 0.6 : 0.2, cap.barba(x, y, z, a.barba === 'ombra' ? 'plena' : a.barba)); tint[i * 3 + 2] = Math.exp(-(((X - 2.35) / 0.95) ** 2) - ((y + 1.15) / 0.75) ** 2) * ss(0.5, 2, z) + 0.55 * Math.exp(-((X / 0.75) ** 2) - ((y + 0.95) / 0.6) ** 2) * ss(cap.c * 0.95, cap.c * 1.06, z) + 0.6 * ss(cap.a * 0.96, cap.a * 1.05, X); }
+  g.setAttribute('tint', new T.BufferAttribute(tint, 3));
+  pc.onBeforeCompile = (s) => { Object.assign(s.uniforms, { uPel, uClosca, uBarba }); s.vertexShader = 'attribute vec3 tint; varying vec3 vTint; varying vec3 vRep;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvTint = tint; vRep = position;'); s.fragmentShader = 'uniform vec3 uPel; uniform float uClosca, uBarba; varying vec3 vTint, vRep; float hs(vec3 p){ return fract(sin(dot(p, vec3(12.99, 78.23, 37.72))) * 43758.55); }\n' + s.fragmentShader.replace('#include <map_fragment>', `diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.06, .66, .60), clamp(vTint.b, 0., 1.) * ${dona ? '.62' : '.42'}); float gra = .75 + .25 * hs(floor(vRep * 16.)); diffuseColor.rgb = mix(diffuseColor.rgb, uPel * .62, clamp(max(vTint.r * uClosca, vTint.g * uBarba) * gra, 0., .95));`); }; pc.customProgramCacheKey = () => `cappeca1${dona}`;
+  const uCab = { value: C(a.colorCabell) }, cabell = reg(materialCabell(uCab)), faccions = creaFaccions(a, cap, reg), afegeix = (q: T.BufferGeometry, m: T.Material) => { const x = new T.Mesh(q, m); gc.add(x); return x; };
+  afegeix(g, pc); const espatlles: Sdf = (x, y, z) => { const X = x + CC[0], Y = y + CC[1], Z = z + CC[2]; return Math.min(tronc(X, Y, Z), capsula(X, Y, Z, [-B[0], 13.7, 0.1], [B[0], 13.7, 0.1], 1.15), capsula(X, Y, Z, [0, 13.5, 0], [0, 15.8, 0.2], 1.5)) - 0.15; }, KP = JSON.stringify([KF, a.cabell, a.girat, a.barret === 'gorra', a.pes]), KB = JSON.stringify([KF, a.boca.y, a.boca.mida, a.barba, a.barbaMida]); await respira();
+  let pel = pels.get(KP); if (!pel) { pel = creaCabell(a, cap, espatlles); if (pel.penja) { const [x, y, z] = pel.penja.eix; pel.penja.g.translate(-x, -y, -z); } pels.set(KP, pel); if (pels.size > 14) pels.delete(pels.keys().next().value!); } await respira(); let bar = barbes.get(KB); if (!bar) { bar = creaBarba(a, cap); barbes.set(KB, bar); if (barbes.size > 14) barbes.delete(barbes.keys().next().value!); }
+  for (const q of [...pel.fix, ...bar]) afegeix(q, cabell); let cua: T.Group | null = null; if (pel.penja) { const [x, y, z] = pel.penja.eix; cua = new T.Group(); cua.position.set(x, y, z); cua.add(new T.Mesh(pel.penja.g, cabell)); gc.add(cua); }
+  const telaB = mat(a.colors.barret, { side: T.DoubleSide, roughness: 0.84, normalMap: tex('sarja', 1.4), normalScale: new T.Vector2(0.22, 0.22), sheen: 0.4 }), foscB = mat('#000', { roughness: 0.9 });
+  if (a.barret !== 'cap') gc.add(creaBarret(a, cap, telaB, foscB)); if (a.ulleres !== 'cap') gc.add(creaUlleres(a, cap, mat));
+  ajunta(gc, cua);
+  gc.traverse((x) => { if (x instanceof T.Mesh) x.castShadow = !(x.material as T.Material).transparent; }); rigid(gc, 'cap'); gc.add(faccions.grup); gc.traverse((x) => { if (x instanceof T.Mesh && (x.material as T.Material).transparent) x.castShadow = false; });
 
-  // Roba: plecs de debò a la textura (vermell i verd), ombres i costures (blau), i el punt del teixit a sobre
-  const J = f.meta.j, y = (n: string) => J[f.ossos.indexOf(n)]![1], malucs = y('arrel'), pit = y('bra.L');
-  const deRoba = (c: string, t: T.Texture, clau: string, punt: string, plec: string, o: T.MeshPhysicalMaterialParameters = {}) => {
-    const m = mat(c, { roughness: 0.82, normalMap: t, side: T.DoubleSide, sheen: 0.4, sheenRoughness: 0.6, sheenColor: lin(c).lerp(lin('#fff'), 0.35), specularIntensity: 0.4, ...o });
-    retoca(m, clau, { uMal, uPit }, { color: `{ float ao = texture2D(normalMap, vNormalMapUv).b; diffuseColor.rgb *= mix(.42, 1.06, smoothstep(.15, .98, ao)); }`, normal: `
-      { vec3 mapN; mapN.xy = texture2D(normalMap, vNormalMapUv).xy * 2. - 1.; float lluny = clamp(1.3 - fwidth(vNormalMapUv.x) * 420., 0., 1.); vec2 g = vNormalMapUv * ${punt}; mapN.xy = mapN.xy * normalScale + ${clau.startsWith('polo') ? 'vec2(sin(g.x + 1.57 * step(0., sin(g.y * .5))) * cos(g.y), cos(g.x) * sin(g.y))' : 'vec2(sin(g.x + g.y), sin(g.x + g.y))'} * .10 * lluny;
-        vec3 p = vRep * vec3(.8, 1.5, .8) + vec3(0., abs(vRep.x) * -.5, 0.); const vec2 e = vec2(.09, 0.); float n0 = ns(p); mapN.xy += vec2(ns(p + e.xyy) - n0, ns(p + e.yxy) - n0) * (${plec});
-        mapN.z = sqrt(max(.05, 1. - dot(mapN.xy, mapN.xy))); normal = normalize(tbn * mapN); }` }); return m;
-  };
-  const h = a.sexe === 'h', banda = (c: string, w: string) => `exp(-pow((vRep.y - ${c}) / ${w}, 2.))`, uMal = { value: malucs }, uPit = { value: pit }, uU = { value: u }, uUll = { value: new T.Vector3(...ulls[0]!.c) }, uUllR = { value: ulls[0]!.r };
-  const polo = deRoba(a.colors.polo, tRoba, `polo2-${a.sexe}`, '900.', `${h ? '.9' : '2.6'} * (.25 + ${banda('uMal - .8', '1.')} + .5 * ${banda('uPit + 1.', '.9')} * smoothstep(.8, 1.9, abs(vRep.x)))`, { normalScale: new T.Vector2(1.15, 1.15) });
-  const pant = deRoba(a.colors.pantalo, tRoba, 'pant2', '1300.', '.25', { normalScale: new T.Vector2(1.25, 1.25) });
-  const coll = mat(a.colors.coll, { side: T.DoubleSide, roughness: 0.8, normalMap: tex('pique', 3.4), normalScale: new T.Vector2(0.35, 0.35), sheen: 0.4, sheenColor: lin(a.colors.coll).lerp(lin('#fff'), 0.35) });
-  const uSola = { value: lin(a.colors.sola) }, sab = mat(a.colors.sabata, { roughness: 0.42, normalMap: tSab, clearcoat: 0.25, clearcoatRoughness: 0.4, side: T.DoubleSide });
-  retoca(sab, 'sab2', { uSola }, { color: `{ vec2 q = vNormalMapUv; float ll = texture2D(normalMap, q).b / .745; float mitjo = step(.832, q.x) * step(.74, q.y), so = step(.735, q.y) * (1. - mitjo), vora = smoothstep(.70, .76, length((q - vec2(.36, .36)) * vec2(1.05, 1.1)) * 1.9) * (1. - so) * (1. - mitjo) * step(q.x, .62); diffuseColor.rgb = mix(mix(diffuseColor.rgb, uSola, so), vec3(.86), mitjo) * mix(1., ll, .8 - .5 * mitjo); }`,
-    normal: '{ vec3 mapN; mapN.xy = (texture2D(normalMap, vNormalMapUv).xy * 2. - 1.) * normalScale * .8; mapN.z = sqrt(max(.05, 1. - dot(mapN.xy, mapN.xy))); normal = normalize(tbn * mapN); }' });
-  const guant = mat(a.colors.guant, { roughness: 0.62, side: T.DoubleSide, sheen: 0.3 });
-  // Les ombres entre els dits són el que fa que sembli una mà i no una manyopla
-  retoca(guant, 'guant2', {}, { tint: true, color: '{ float so = smoothstep(.05, .55, vTint.r); diffuseColor.rgb *= mix(vec3(.86, .865, .87), vec3(.30, .32, .36), so); float punt = .5 + .5 * sin(vRep.x * 95.) * sin(vRep.y * 95.); diffuseColor.rgb *= .955 + .045 * punt; }' });
-  // Ulls: esclera i iris de la textura. L'iris és gris i pren el color triat
-  const uIris = { value: lin(a.ulls) }, uMirada = { value: new T.Vector3() }, ull = mat('#ffffff', { map: tUll, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.4 });
-  retoca(ull, 'ull3', { uIris, uUll, uUllR, uMirada }, { vertex: `{ vec3 cu = vec3(sign(position.x) * uUll.x, uUll.yz), qu = transformed - cu; float ca = cos(uMirada.x), sa = sin(uMirada.x), cb = cos(uMirada.y), sb = sin(uMirada.y); qu = vec3(qu.x, cb * qu.y + sb * qu.z, -sb * qu.y + cb * qu.z); qu = vec3(ca * qu.x + sa * qu.z, qu.y, -sa * qu.x + ca * qu.z); transformed = cu + qu; }`, color: `{ vec4 q = texture2D(map, vMapUv); float d = min(distance(vMapUv, vec2(.2925, .29)), distance(vMapUv, vec2(.7075, .7025))), m = smoothstep(.121, .106, d), l = dot(q.rgb, vec3(.5, .4, .1)); float nina = smoothstep(.034, .040, d); q.rgb = mix(q.rgb * vec3(1.02, .99, .97), uIris * (.35 + l * 9.) * (.55 + .45 * smoothstep(.115, .085, d)), m); q.rgb *= mix(1., nina, step(d, .06)); float ombraP = 1. - smoothstep(uUll.y - uUllR * .1, uUll.y + uUllR * .75, vRep.y); diffuseColor.rgb *= q.rgb * mix(.34, .8, ombraP); }` });
-  const cornia = mat('#ffffff', { transparent: true, opacity: 0.02, roughness: 0.03, clearcoat: 0.6, clearcoatRoughness: 0.02, depthWrite: false, envMapIntensity: 0.6 });
-
-  const M: Record<string, T.Material | null> = { pell, polo, coll, pantalo: pant, sabates: sab, guantL: guant, celles, pestanyes, ulls: ull, pel: null }, gestos: T.SkinnedMesh[] = [], dits: { m: T.SkinnedMesh; i: number }[] = [];
-  const penja = (g: T.BufferGeometry, m: T.Material, nom: string, ombra = true) => { const x = new T.SkinnedMesh(g, m); x.bind(esq, new T.Matrix4()); x.castShadow = ombra; x.receiveShadow = true; x.frustumCulled = false; x.name = nom; grup.add(x); const nm = g.morphAttributes.position?.length ?? 0; if (nm && nom !== 'guantL') gestos.push(x); if (nom === 'guantL' || nm > 2) dits.push({ m: x, i: nm - 2 }); return x; };
-  if (f.parts.pell && f.parts.polo) amaga(f.parts.pell, f.parts.polo, f);
-  if (f.parts.sabates && f.parts.pantalo) mitjons(f.parts.sabates, f.parts.pantalo, f);
-  const y0 = cap.ulls[1] + 0.34 * u;
-  for (const [n, g] of Object.entries(f.parts)) {
-    reg(g); const esCab = n.startsWith('cab_'), m = esCab ? cabell : M[n];
-    if (n === 'ulls') { const [dins, fora] = parteix(g, (uv, i) => uv.getX(i) > 0.86 && uv.getY(i) < 0.14); penja(dins, ull, n, false); penja(fora, cornia, 'cornia', false); reg(fora); continue; }
-    if (n === 'pel') { pelCurt(g); continue; }
-    if (esCab && ambBarret) aplana(g, cap, y0, a.barret === 'gorra');
-    if (m) penja(g, m, n, n !== 'celles' && n !== 'pestanyes');
-    if (esCab && cabellVel) penja(g, cabellVel, `${n}-vel`, false).renderOrder = 12;
-  }
-  /** Barba i cabell rapat: capes fines sobre la pell, cada una amb menys pèls que l'anterior */
-  function pelCurt(g: T.BufferGeometry) {
-    const canal = { cap: -1, ombra: -1, curta: 1, plena: 1, bigoti: 2, perilla: 3 }[a.barba], rapat = a.cabell === 'rapat' || (teCabell && !malla), llarg = { cap: 0, ombra: 0, curta: 0.018, plena: 0.075, bigoti: 0.05, perilla: 0.06 }[a.barba];
-    const fes = (c: number, gruix: number, capes: number, dens: number) => {
-      const t = g.attributes.tint!, ix = g.index!, ok: number[] = []; for (let i = 0; i < ix.count; i += 3) { const v = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; if (!v.some((q) => t.getComponent(q, c) > 0.06)) continue; const alt = Math.max(...v.map((q) => g.attributes.position!.getY(q))); if (!c && ambBarret && alt > y0 + 0.02 * u && (a.barret === 'gorra' || alt < y0 + 0.4 * u)) continue; ok.push(...v); }
-      if (!ok.length) return; const q = g.clone(); q.setIndex(ok); reg(q);
-      for (let k = 1; k <= capes; k++) {
-        const w = k / capes, m = mat('#ffffff', { roughness: 0.75, alphaTest: 0.02, transparent: true, depthWrite: false, sheen: 0.3, sheenColor: lin(a.colorCabell).lerp(lin('#fff'), 0.25), specularIntensity: 0.3 });
-        retoca(m, `pel2-${c}-${k}-${capes}-${gruix}-${dens}`, { uCab, uU }, { tint: true, vertex: `transformed += normal * uU * ${(gruix * w).toFixed(4)} * smoothstep(0., .8, tint[${c}]); transformed.y -= uU * ${(gruix * w * w * 0.7).toFixed(4)} * ${c ? '1.' : '.2'};`,
-          color: `{ vec3 p = vRep / uU; float r = ns(vec3(p.x * ${dens.toFixed(1)}, p.y * ${(dens * 0.45).toFixed(1)}, p.z * ${dens.toFixed(1)})) * .75 + ns(p * ${(dens * 1.9).toFixed(1)}) * .25; diffuseColor.rgb = uCab * (.5 + ${(w * 0.5).toFixed(2)} + r * .3); diffuseColor.a = smoothstep(0., .55, vTint[${c}]) * smoothstep(${(0.16 + w * 0.4).toFixed(2)}, ${(0.38 + w * 0.4).toFixed(2)}, r) * .9; }` });
-        penja(q, m, 'pel', false).renderOrder = k;
-      }
-    };
-    if (rapat) fes(0, a.cabell === 'rapat' ? 0.03 : 0.05, 4, 62);
-    if (canal > 0) fes(canal, llarg, a.barba === 'plena' ? 9 : 6, 42);
-  }
-  const ossos = Object.fromEntries(os.map((b) => [b.name, b])), repos = Object.fromEntries(f.ossos.map((n, i) => [n, new T.Vector3(...f.meta.j[i]!)]));
-  // Peces rígides: posicions de repòs convertides a l'espai de l'os
-  const enganxa = (o: T.Object3D, on: string) => { o.position.sub(repos[on]!); ossos[on]!.add(o); o.traverse((x) => { if (x instanceof T.Mesh) { x.castShadow = true; reg(x.geometry); } }); };
-  const boto = mat('#f4f1ea', { roughness: 0.35 }), folres: T.MeshPhysicalMaterial[] = [];
-  for (const b of f.meta.botons) { const m = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.03, 14), boto); m.rotation.x = Math.PI / 2 - 0.25; m.position.set(...b); enganxa(m, 'col3'); }
-  const telaB = mat(a.colors.barret, { side: T.DoubleSide, roughness: 0.82, normalMap: tex('sarja', 7, 4), normalScale: new T.Vector2(0.4, 0.4), sheen: 0.4, sheenColor: lin(a.colors.barret).lerp(lin('#fff'), 0.4) }), foscB = mat('#000', { roughness: 0.9 });
-  // Farciment a l'aixella: la samarreta hi té una costura oberta que, amb el braç endavant, deixava veure-hi a través
-  if (f.parts.polo) { const folre = mat(a.colors.polo, { roughness: 0.9 }); folres.push(folre); const p = f.parts.polo.attributes.position!, v = new T.Vector3(); for (const s of ['L', 'R']) { const A = repos[`bra.${s}`]!, c = A.clone().add(new T.Vector3((s === 'L' ? -1 : 1) * 0.12, -0.35, 0)); const d: number[] = []; for (let i = 0; i < p.count; i++) { const q = v.fromBufferAttribute(p, i).distanceTo(c); if (q < 1.6) d.push(q); } d.sort((x, y) => x - y); const m = new T.Mesh(new T.SphereGeometry((d[Math.floor(d.length * 0.03)] ?? 0.7) * 0.86, 20, 14), folre); m.position.copy(c); enganxa(m, `clav.${s}`); m.castShadow = false; } }
-  if (ambBarret) enganxa(barret(a, cap, telaB, foscB), 'cap');
-  if (a.ulleres !== 'cap') enganxa(ulleres(a, cap, ulls, mat), 'cap');
   const pinta = (b: Avatar) => {
-    pell.color.set(b.pell); pell.sheenColor.set(b.pell).lerp(lin('#ffb49c'), 0.25); uPel.value.set(b.colorCabell); uCab.value.set(b.colorCabell); uIris.value.set(b.ulls); uSola.value.set(b.colors.sola); foscB.color.set(b.colors.barret).multiplyScalar(0.72);
-    for (const [m, c] of [[polo, b.colors.polo], [pant, b.colors.pantalo], [coll, b.colors.coll], [telaB, b.colors.barret]] as const) { m.color.set(c); m.sheenColor.set(c).lerp(lin('#fff'), 0.35); }
-    for (const m of folres) m.color.set(b.colors.polo).multiplyScalar(0.8); sab.color.set(b.colors.sabata); guant.color.set(b.colors.guant); for (const m of [cabell, cabellVel]) m?.sheenColor.set(b.colorCabell).lerp(lin('#fff'), 0.3);
+    for (const m of [pell, pc]) { m.color.set(b.pell); m.sheenColor.set(b.pell).lerp(C('#ffb49c'), 0.35); } uPel.value.set(b.colorCabell); uCab.value.set(b.colorCabell); cabell.sheenColor.set(b.colorCabell).lerp(C('#fff'), 0.25); faccions.pinta(b); foscB.color.set(b.colors.barret).multiplyScalar(0.72);
+    for (const [m, c] of [[polo, b.colors.polo], [pant, b.colors.pantalo], [coll, b.colors.coll], [telaB, b.colors.barret]] as const) { m.color.set(c); m.sheenColor.set(c).lerp(C('#fff'), 0.35); } coll.color.multiplyScalar(0.94); sab.color.set(b.colors.sabata); sola.color.set(b.colors.sola); guant.color.set(b.colors.guant); cinturo.color.set(b.colors.cinturo);
   };
-  pinta(a);
-  return { grup, ossos, repos, f, pinta, mirada: (x, y) => { uMirada.value.set(x, y, 0); }, mans: (puny, relax) => { for (const { m, i } of dits) { m.morphTargetInfluences![i] = puny; m.morphTargetInfluences![i + 1] = relax; } }, cara: (tanca, somriu) => { for (const m of gestos) { m.morphTargetInfluences![0] = tanca; m.morphTargetInfluences![1] = somriu; } }, llenca: () => llença.forEach((x) => x.dispose()) };
+  pinta(a); const Q = new T.Quaternion(), avall = new T.Vector3(), rq = new T.Quaternion();
+  return { grup, ossos, repos, f: { meta: { cap: { centre: CC, mig: cap.b, alt: CC[1] + cap.b + 0.5 }, grip: [{ c: ma.c, eix: ma.eix }, { c: [-ma.c[0], ma.c[1], ma.c[2]], eix: [-ma.eix[0], ma.eix[1], ma.eix[2]] }] } }, pinta, mirada: faccions.mirada, cara: faccions.cara, mans: (r) => { penjant.visible = r > 0.5; tancada.visible = r <= 0.5; },
+    penja: () => { if (!cua) return; Q.identity(); for (let o: T.Object3D | null = ossos.cap!; o && o !== grup; o = o.parent) Q.premultiply(o.quaternion); avall.set(0, -1, 0).applyQuaternion(Q.invert()); rq.setFromUnitVectors(new T.Vector3(0, -1, 0), avall); cua.quaternion.identity().slerp(rq, 0.72); }, llenca: () => llença.forEach((x) => x.dispose()) };
 }
 
-/** Sota la màniga i a l'espatlla, la pell s'enfonsa una mica: en aixecar els braços no ha de travessar la roba */
-function amaga(pell: T.BufferGeometry, polo: T.BufferGeometry, f: Figura) {
-  const J = (n: string) => new T.Vector3(...f.meta.j[f.ossos.indexOf(n)]!), v = new T.Vector3(), q = new T.Vector3();
-  for (const s of ['L', 'R']) {
-    const A = J(`bra.${s}`), B = J(`avant.${s}`), d = B.clone().sub(A), l2 = d.lengthSq(), mira = (g: T.BufferGeometry, fes: (i: number, u: number, r: number) => void) => { const p = g.attributes.position!; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const u = v.clone().sub(A).dot(d) / l2, r = v.distanceTo(q.copy(A).addScaledVector(d, u)); if (u > -0.45 && u < 1 && r < 1.5) fes(i, u, r); } };
-    let fi = 0; mira(polo, (_, u, r) => { if (r < 1.1) fi = Math.max(fi, u); }); if (fi < 0.2) continue;
-    const p = pell.attributes.position!; mira(pell, (i, u) => { const w = Math.min(1, Math.max(0, (fi - 0.1 - u) / 0.12)); if (!w || p.getY(i) > A.y + 0.75) return; q.copy(A).addScaledVector(d, Math.max(0, u)); v.fromBufferAttribute(p, i).lerp(q, 0.24 * w); p.setXYZ(i, v.x, v.y, v.z); });
-  }
-}
-/** Els mitjons que queden dins del pantaló s'aprimen, perquè en doblegar el genoll no surtin per fora */
-function mitjons(sab: T.BufferGeometry, pant: T.BufferGeometry, f: Figura) {
-  const b = pant.attributes.position!, p = sab.attributes.position!; let y0 = Infinity; for (let i = 0; i < b.count; i++) y0 = Math.min(y0, b.getY(i));
-  for (const s of ['L', 'R']) { const A = f.meta.j[f.ossos.indexOf(`peu.${s}`)]!, B = f.meta.j[f.ossos.indexOf(`cama.${s}`)]!; for (let i = 0; i < p.count; i++) { const y = p.getY(i), w = Math.min(1, Math.max(0, (y - y0 - 0.12) / 0.2)); if (!w || Math.sign(p.getX(i)) !== Math.sign(A[0])) continue; const u = (y - A[1]) / (B[1] - A[1]), cx = A[0] + (B[0] - A[0]) * u, cz = A[2] + (B[2] - A[2]) * u; p.setX(i, p.getX(i) + (cx - p.getX(i)) * 0.4 * w); p.setZ(i, p.getZ(i) + (cz - p.getZ(i)) * 0.4 * w); } }
-}
-/** Separa els triangles en dos grups que comparteixen els punts */
-function parteix(g: T.BufferGeometry, fora: (uv: T.BufferAttribute, i: number) => boolean): [T.BufferGeometry, T.BufferGeometry] {
-  const uv = g.attributes.uv as T.BufferAttribute, ix = g.index!, a: number[] = [], b: number[] = []; for (let i = 0; i < ix.count; i += 3) { const v = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; (v.every((q) => fora(uv, q)) ? b : a).push(...v); }
-  const x = g.clone(); x.setIndex(b); g.setIndex(a); return [g, x];
-}
-/** Amb gorra o visera, el cabell que quedaria a fora s'enfonsa cap al crani */
-function aplana(g: T.BufferGeometry, c: Figura['meta']['cap'], y0: number, gorra: boolean) {
-  const p = g.attributes.position!, z0 = (c.davant + c.darrere) / 2, rx = c.amp * 1.0, rz = (c.davant - c.darrere) / 2, h = c.alt - y0;
-  for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), dy = (y - y0) / h; if (dy < -0.35 || (!gorra && dy > 0.35)) continue; const pes = Math.min(1, (dy + 0.35) / 0.35) * (gorra ? 1 : Math.min(1, (0.35 - dy) / 0.1)), r = Math.hypot(x / rx, Math.max(0, dy), (z - z0) / rz), k = r > 0.98 ? 1 + (0.98 / r - 1) * pes : 1; p.setXYZ(i, x * k, y0 + (y - y0) * (dy > 0 ? k : 1), z0 + (z - z0) * k); }
-}
-type Mat = (c: string, o?: T.MeshPhysicalMaterialParameters) => T.Material;
-function ulleres(a: Avatar, cap: Figura['meta']['cap'], ulls: Figura['meta']['ulls'], mat: Mat): T.Group {
-  const u = cap.u, g = new T.Group(), sol = a.ulleres === 'sol', marc = mat(sol ? '#15181a' : '#2b2320', { roughness: 0.25, clearcoat: 1 }), vidre = mat(sol ? '#101614' : '#ffffff', { roughness: 0.05, clearcoat: 1, transparent: true, opacity: sol ? 0.86 : 0.14, side: T.DoubleSide });
-  const w = Math.abs(ulls[0]!.c[0]), z = cap.ulls[2] + 0.36 * u, y = cap.ulls[1] - 0.03 * u, R = w * 0.86;
-  for (const s of [1, -1]) {
-    const forma = new T.Shape(), hx = R * 0.98, hy = R * (sol ? 0.74 : 0.68), c = R * 0.45; forma.moveTo(-hx + c, -hy); forma.lineTo(hx - c, -hy); forma.quadraticCurveTo(hx, -hy, hx, -hy + c); forma.lineTo(hx, hy - c); forma.quadraticCurveTo(hx, hy, hx - c, hy); forma.lineTo(-hx + c, hy); forma.quadraticCurveTo(-hx, hy, -hx, hy - c); forma.lineTo(-hx, -hy + c); forma.quadraticCurveTo(-hx, -hy, -hx + c, -hy);
-    const punts = forma.getPoints(10).map((p) => new T.Vector3(p.x, p.y, 0)), p = new T.Group();
-    p.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(punts.slice(0, -1), true), 64, 0.024 * u, 6, true), marc), new T.Mesh(new T.ShapeGeometry(forma, 8), vidre));
-    p.position.set(s * w * 1.05, 0, 0); p.rotation.y = s * 0.16; g.add(p);
-    const lat = cap.amp * 0.98, v = new T.CatmullRomCurve3([new T.Vector3(s * (w * 1.05 + hx * 0.98), hy * 0.45, -0.12 * u), new T.Vector3(s * lat * 0.98, hy * 0.4, -0.45 * u), new T.Vector3(s * lat, hy * 0.25, -1.0 * u), new T.Vector3(s * lat * 0.97, -hy * 0.6, -1.28 * u)]);
-    g.add(new T.Mesh(new T.TubeGeometry(v, 24, 0.022 * u, 6), marc));
-  }
-  g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3([new T.Vector3(-w * 0.17, R * 0.12, 0.03 * u), new T.Vector3(0, R * 0.2, 0.06 * u), new T.Vector3(w * 0.17, R * 0.12, 0.03 * u)]), 10, 0.024 * u, 6), marc));
-  g.position.set(0, y, z); return g;
-}
-
-function barret(a: Avatar, c: Figura['meta']['cap'], tela: T.Material, fosc: T.Material): T.Group {
-  const g = new T.Group(), u = c.u, z0 = (c.davant + c.darrere) / 2 - 0.06 * u, y0 = c.ulls[1] + 0.34 * u;
-  const rx = c.amp + 0.05 * u, rz = (c.davant - c.darrere) / 2 + 0.03 * u, h = c.alt - y0 + 0.1 * u;
-  const NX = 60, NY = a.barret === 'visera' ? 3 : 16, pos: number[] = [], uvs: number[] = [], idx: number[] = [];
-  const caiguda = (t: number) => 0.13 * u * Math.sin(t); // més baixa al clatell que al front
-  for (let j = 0; j <= NY; j++) for (let i = 0; i <= NX; i++) {
-    const t = (i / NX) * 2 * Math.PI, k = a.barret === 'visera' ? (j / NY) * 0.26 : j / NY, f = k * (Math.PI / 2), r = Math.cos(f) ** 0.7, panell = 1;
-    pos.push(Math.cos(t) * rx * r * panell, Math.sin(f) ** 0.95 * h + (1 - k) * caiguda(t), Math.sin(t) * rz * r * panell); uvs.push(i / NX, j / NY);
-  }
-  for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const p = j * (NX + 1) + i; idx.push(p, p + NX + 1, p + 1, p + 1, p + NX + 1, p + NX + 2); }
-  const cg = new T.BufferGeometry(); cg.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); cg.setAttribute('uv', new T.Float32BufferAttribute(uvs, 2)); cg.setIndex(idx); cg.computeVertexNormals();
-  g.add(new T.Mesh(cg, tela));
-  if (a.barret === 'gorra') { const b = new T.Mesh(new T.SphereGeometry(0.06 * u, 12, 8), tela); b.scale.y = 0.6; b.position.y = h; g.add(b);
-    // Costures dels sis panells
-    for (let s = 0; s < 6; s++) { const t = (s / 6) * 2 * Math.PI + Math.PI / 6, l = Array.from({ length: 14 }, (_, j) => { const k = j / 13, f = k * (Math.PI / 2), r = Math.cos(f) ** 0.7; return new T.Vector3(Math.cos(t) * rx * r * 1.004, Math.sin(f) ** 0.95 * h * 1.004 + (1 - k) * caiguda(t), Math.sin(t) * rz * r * 1.004); }); g.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(l), 24, 0.008 * u, 5), fosc)); const o = new T.Mesh(new T.TorusGeometry(0.03 * u, 0.011 * u, 6, 14), fosc), q = t + Math.PI / 6, r = Math.cos(0.95) ** 0.7; o.position.set(Math.cos(q) * rx * r * 1.01, Math.sin(0.95) ** 0.95 * h, Math.sin(q) * rz * r * 1.01); o.lookAt(o.position.clone().multiplyScalar(2)); g.add(o); }
-  }
-  // Visera: làmina corbada amb gruix
-  const VP: number[] = [], VI: number[] = [], nx = 28, ny = 8, ll = 1.0 * u, am = 1.08;
-  for (const s of [0, 1]) for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
-    const q = (i / nx) * 2 - 1, t = Math.PI / 2 - q * am, k = j / ny, e = ll * k * Math.sqrt(Math.max(0, 1 - Math.abs(q) ** 3.2)) ;
-    const x = Math.cos(t) * rx * 1.005 + Math.cos(t) * e * 0.10, z = Math.sin(t) * rz * 1.005 + e, y = caiguda(t) + 0.02 * u - 0.13 * u * (x / rx) ** 2 * k - 0.16 * e + (s ? -0.035 * u : 0);
-    VP.push(x, y, z);
-  }
-  const n = (nx + 1) * (ny + 1);
-  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const p = j * (nx + 1) + i; VI.push(p, p + nx + 1, p + 1, p + 1, p + nx + 1, p + nx + 2, n + p, n + p + 1, n + p + nx + 1, n + p + 1, n + p + nx + 2, n + p + nx + 1); }
-  for (let i = 0; i < nx; i++) { const p = ny * (nx + 1) + i; VI.push(p, n + p, p + 1, p + 1, n + p, n + p + 1); }
-  const vg = new T.BufferGeometry(); vg.setAttribute('position', new T.Float32BufferAttribute(VP, 3)); vg.setAttribute('uv', new T.Float32BufferAttribute(VP.flatMap((_, i) => (i % 3 ? [] : [VP[i]! / (3 * u), VP[i + 2]! / (3 * u)])), 2)); vg.setIndex(VI); vg.computeVertexNormals();
-  g.add(new T.Mesh(vg, tela));
-  g.position.set(0, y0, z0); g.rotation.x = -0.05;
-  return g;
+/** Ajunta les malles quietes del mateix material: menys dibuixos per imatge */
+function ajunta(g: T.Group, menys: T.Object3D | null) {
+  g.updateMatrixWorld(true); const inv = g.matrixWorld.clone().invert(), lots = new Map<T.Material, T.Mesh[]>(); g.traverse((x) => { if (x instanceof T.Mesh && x.parent !== menys && !(x.material as T.Material).transparent) { const l = lots.get(x.material as T.Material); if (l) l.push(x); else lots.set(x.material as T.Material, [x]); } });
+  for (const [m, l] of lots) { if (l.length < 2) continue; const comu = Object.keys(l[0]!.geometry.attributes).filter((k) => l.every((x) => x.geometry.attributes[k])), gs = l.map((x) => { const q = x.geometry.clone().applyMatrix4(inv.clone().multiply(x.matrixWorld)) as T.BufferGeometry; for (const k of Object.keys(q.attributes)) if (!comu.includes(k)) q.deleteAttribute(k); return q; }), u = mergeGeometries(gs); gs.forEach((q) => q.dispose()); if (!u) continue; l.forEach((x) => { x.removeFromParent(); x.geometry.dispose(); }); g.add(new T.Mesh(u, m)); }
 }

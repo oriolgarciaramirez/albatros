@@ -8,7 +8,7 @@ import { totals } from './ronda';
 import { dadesFilm } from './videoRonda';
 
 /** Imatges per compartir una ronda. Tot el que hi surt ve de la targeta, del camí fet i dels cops marcats: el que no hi és, no es pinta. */
-export type Plantilla = 'minimalista' | 'estadistiques' | 'recorregut' | 'aeria' | 'forat3d';
+export type Plantilla = 'minimalista' | 'aeria' | 'forat3d';
 export type Format = '9:16' | '4:5' | '1:1' | '16:9';
 export const MIDES: Record<Format, [number, number]> = { '9:16': [1080, 1920], '4:5': [1080, 1350], '1:1': [1080, 1080], '16:9': [1920, 1080] };
 export const CLAUS = ['camp', 'data', 'resultat', 'cops', 'forats', 'detall', 'distancia', 'durada'] as const;
@@ -17,8 +17,7 @@ export type Mostra = Record<Clau, boolean>;
 export const NOM_CLAU = (k: Clau) => ({ camp: tr`Nom del camp`, data: tr`Data`, resultat: tr`Respecte al par`, cops: tr`Cops`, forats: tr`Forats jugats`, detall: tr`Birdies, pars i bogeys`, distancia: tr`Distància`, durada: tr`Durada` })[k];
 const tot = (l: Clau[]): Mostra => Object.fromEntries(CLAUS.map((k) => [k, l.includes(k)])) as Mostra;
 export const MOSTRA: Record<Plantilla, Mostra> = {
-  minimalista: tot(['camp', 'resultat', 'forats']), estadistiques: tot(['camp', 'data', 'resultat', 'cops', 'detall', 'distancia', 'durada']),
-  recorregut: tot(['camp', 'resultat', 'cops', 'forats', 'distancia', 'durada']), aeria: tot(['camp', 'data', 'resultat', 'cops', 'forats']), forat3d: tot(['camp', 'data', 'resultat', 'cops', 'forats']),
+  minimalista: tot(['camp', 'resultat', 'forats']), aeria: tot(['camp', 'data', 'resultat', 'cops', 'forats']), forat3d: tot(['camp', 'data', 'resultat', 'cops', 'forats']),
 };
 
 export type Traçat = { /** De tee a green, seguint el dibuix del forat */ forats: { n: number; linia: Punt[]; d: number | null }[]; /** Camí fet a peu, a trossos: un salt sense GPS no s'uneix */ cami: Punt[][]; cops: [Punt, Punt][] };
@@ -64,10 +63,10 @@ export const encaixaGran = (l: Punt[], marge: number, c: { x: number; y: number;
 const F = "ui-rounded, 'SF Pro Rounded', -apple-system, system-ui, 'Segoe UI', Roboto, sans-serif";
 export type Tinta = 'clar' | 'fosc';
 const TINTES = { clar: { text: '#ffffff', accent: '#d7f56c', ombra: 'rgba(0,0,0,.5)' }, fosc: { text: '#101613', accent: '#08713a', ombra: 'rgba(255,255,255,.55)' } };
-function txt(x: X, s: string, px: number, py: number, mida: number, pes: number, color: string, al: CanvasTextAlign = 'center', max = 940) { let m = mida; x.font = `${pes} ${m}px ${F}`; const w = x.measureText(s).width; if (w > max) { m = Math.floor((m * max) / w); x.font = `${pes} ${m}px ${F}`; } x.fillStyle = color; x.textAlign = al; x.textBaseline = 'alphabetic'; x.fillText(s, px, py); }
+export function txt(x: X, s: string, px: number, py: number, mida: number, pes: number, color: string, al: CanvasTextAlign = 'center', max = 940) { let m = mida; x.font = `${pes} ${m}px ${F}`; const w = x.measureText(s).width; if (w > max) { m = Math.floor((m * max) / w); x.font = `${pes} ${m}px ${F}`; } x.fillStyle = color; x.textAlign = al; x.textBaseline = 'alphabetic'; x.fillText(s, px, py); return x.measureText(s).width; }
 /** En una línia si hi cap; si no, en dues tan iguals com es pugui */
-function linies(x: X, s: string, mida: number, max: number): string[] { x.font = `700 ${mida}px ${F}`; const p = s.split(' '); if (x.measureText(s).width <= max || p.length < 2) return [s]; const talls = p.slice(1).map((_, i) => [p.slice(0, i + 1).join(' '), p.slice(i + 1).join(' ')]), ample = (l: string[]) => Math.max(...l.map((q) => x.measureText(q).width)); return talls.reduce((a, b) => (ample(b) < ample(a) ? b : a)); }
-const ruta = (x: X, l: P2[]) => { x.beginPath(); l.forEach((p, i) => (i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y))); };
+export function linies(x: X, s: string, mida: number, max: number): string[] { x.font = `700 ${mida}px ${F}`; const p = s.split(' '); if (x.measureText(s).width <= max || p.length < 2) return [s]; const talls = p.slice(1).map((_, i) => [p.slice(0, i + 1).join(' '), p.slice(i + 1).join(' ')]), ample = (l: string[]) => Math.max(...l.map((q) => x.measureText(q).width)); return talls.reduce((a, b) => (ample(b) < ample(a) ? b : a)); }
+export const ruta = (x: X, l: P2[]) => { x.beginPath(); l.forEach((p, i) => (i ? x.lineTo(p.x, p.y) : x.moveTo(p.x, p.y))); };
 
 /** Dibuixa els forats, el camí i els cops. És el mateix a la plantilla transparent i sobre la foto aèria. */
 export function pintaTraçat(x: X, t: Traçat, f: (p: Punt) => P2, c: { text: string; accent: string }, k = 1, numeros = false) {
@@ -81,23 +80,16 @@ export function pintaTraçat(x: X, t: Traçat, f: (p: Punt) => P2, c: { text: st
 export const puntsTraçat = (t: Traçat): Punt[] => [...t.forats.flatMap((h) => h.linia), ...t.cami.flat(), ...t.cops.flat()];
 
 type Bloc = { h: number; pinta: (y: number) => void };
-/** Pinta una plantilla de fons transparent. Els blocs s'apilen i queden centrats; si no hi caben, tot s'encongeix alhora. */
-export function pintaPlantilla(x: X, d: DadesCompartir, o: { plantilla: 'minimalista' | 'estadistiques' | 'recorregut'; format: Format; tinta: Tinta; mostra: Mostra }) {
+/** L'adhesiu: el resultat i prou, centrat, a sobre del fons que hi hagi. Els blocs s'apilen i queden centrats; si no hi caben, tot s'encongeix alhora. */
+export function pintaPlantilla(x: X, d: DadesCompartir, o: { format: Format; tinta: Tinta; mostra: Mostra }) {
   const [W, H] = MIDES[o.format], c = TINTES[o.tinta], hi = disponibles(d), si = (k: Clau) => o.mostra[k] && hi[k], m = W / 2, B: Bloc[] = [], buit = (h: number) => B.push({ h, pinta: () => {} });
-  x.clearRect(0, 0, W, H); x.save(); x.shadowColor = c.ombra; x.shadowBlur = 16; x.shadowOffsetY = 2;
+  x.save(); x.shadowColor = c.ombra; x.shadowBlur = 16; x.shadowOffsetY = 2;
   const camp = (mida: number) => { if (!si('camp')) return; for (const s of linies(x, d.camp, mida, 900)) B.push({ h: mida * 1.14, pinta: (y) => txt(x, s, m, y + mida * 0.86, mida, 700, c.text) }); };
   const quan = () => { if (si('data')) B.push({ h: 50, pinta: (y) => txt(x, d.data, m, y + 38, 34, 550, c.text) }); };
-  const resultat = (mida: number) => { if (!si('resultat')) return; buit(26); B.push({ h: mida * 0.74, pinta: (y) => txt(x, respectePar(d.respecte!), m, y + mida * 0.73, mida, 800, c.accent) }); B.push({ h: 58, pinta: (y) => txt(x, tr`Respecte al par`, m, y + 48, 34, 600, c.text) }); };
   const files = (l: Xifra[], col: number, mida: number, h: number) => { const w = Math.min(320, 980 / col); for (let i = 0; i < l.length; i += col) { const fila = l.slice(i, i + col); B.push({ h, pinta: (y) => fila.forEach((q, j) => { const cx = m + (j - (fila.length - 1) / 2) * w; txt(x, q.v, cx, y + mida * 0.87, mida, 750, c.text, 'center', w - 24); txt(x, q.l, cx, y + mida * 0.87 + 42, 30, 550, c.text, 'center', w - 14); }) }); } };
   const graella = (l: Xifra[]) => { const g = l.filter((q) => !q.petita), p = l.filter((q) => q.petita); if (!l.length) return; buit(34); files(g, g.length === 4 ? 2 : 3, 76, 146); files(p, Math.max(1, p.length), 62, 128); };
-  if (o.plantilla === 'minimalista') { camp(66); quan(); if (si('resultat')) { buit(34); B.push({ h: 420 * 0.74, pinta: (y) => txt(x, respectePar(d.respecte!), m, y + 420 * 0.73, 420, 800, c.accent) }); } const l = xifres(d, { ...o.mostra, forats: false }); if (si('forats')) { buit(26); B.push({ h: 62, pinta: (y) => txt(x, d.aixecades ? tr`${plural(d.forats, tr`forat`, tr`forats`)}, ${d.aixecades} sense acabar` : plural(d.forats, tr`forat`, tr`forats`), m, y + 46, 48, 600, c.text) }); } graella(l); }
-  else if (o.plantilla === 'estadistiques') { camp(60); quan(); resultat(300); graella(xifres(d, o.mostra)); }
-  else {
-    if (d.traçat) { const h = o.format === '9:16' ? 760 : o.format === '4:5' ? 560 : 420, t = d.traçat; B.push({ h: h + 30, pinta: (y) => pintaTraçat(x, t, encaixaGran(puntsTraçat(t), 6, { x: 90, y, w: W - 180, h }).f, c, o.format === '1:1' ? 0.85 : 1) }); }
-    camp(54); quan(); resultat(o.format === '1:1' ? 170 : 220); graella(xifres(d, o.mostra));
-  }
-  // Els contorns surten d'OpenStreetMap: qui en faci servir el dibuix n'ha de portar el crèdit
-  const credit = o.plantilla === 'recorregut' && !!d.traçat?.forats.length; buit(20); B.push({ h: 34, pinta: (y) => txt(x, credit ? "Riu's Golf · © OpenStreetMap" : "Riu's Golf", m, y + 26, 25, 650, c.text) });
+  camp(66); quan(); if (si('resultat')) { buit(34); B.push({ h: 420 * 0.74, pinta: (y) => txt(x, respectePar(d.respecte!), m, y + 420 * 0.73, 420, 800, c.accent) }); } const l = xifres(d, { ...o.mostra, forats: false }); if (si('forats')) { buit(26); B.push({ h: 62, pinta: (y) => txt(x, d.aixecades ? tr`${plural(d.forats, tr`forat`, tr`forats`)}, ${d.aixecades} sense acabar` : plural(d.forats, tr`forat`, tr`forats`), m, y + 46, 48, 600, c.text) }); } graella(l);
+  buit(20); B.push({ h: 34, pinta: (y) => txt(x, "Riu's Golf", m, y + 26, 25, 650, c.text) });
   const alt = B.reduce((s, b) => s + b.h, 0), k = Math.min(1, (H - 110) / alt); x.translate(m * (1 - k), (H - alt * k) / 2); x.scale(k, k); let y = 0; for (const b of B) { b.pinta(y); y += b.h; } x.restore();
 }
 

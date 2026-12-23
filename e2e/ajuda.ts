@@ -1,3 +1,4 @@
+import type { CDPSession } from '@playwright/test';
 import { expect, type Page } from '@playwright/test';
 
 const dos = (n: number) => String(n).padStart(2, '0');
@@ -32,3 +33,11 @@ export async function comencaRonda(page: Page, camp: string) {
   await expect(page.locator('.forat-num')).toHaveText('1');
 }
 export const sensePerdua = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+
+/** Dits de debò, enviats al navegador com ho faria la pantalla. Només Chromium ho permet. */
+export type P = [number, number];
+export async function dits(c: CDPSession, cami: (u: number) => P[], passos = 14, ms = 12) {
+  const T = (l: P[]) => l.map(([x, y], id) => ({ x, y, id })); await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: T(cami(0)) });
+  for (let i = 1; i <= passos; i++) { await c.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: T(cami(i / passos)) }); await new Promise((ok) => setTimeout(ok, ms)); }
+  await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+}

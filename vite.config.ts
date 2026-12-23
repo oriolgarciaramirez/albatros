@@ -72,11 +72,6 @@ export default defineConfig({
           handler: 'StaleWhileRevalidate',
           options: { cacheName: 'dades-camps', expiration: { maxEntries: 120, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
         }, {
-          // Golfista: la carpeta porta la versió, i el contingut d'una versió no canvia mai
-          urlPattern: /\/avatar\/v\d+\/[^/]+$/,
-          handler: 'CacheFirst',
-          options: { cacheName: 'golfista', expiration: { maxEntries: 60, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
-        }, {
           // Codi que no tothom fa servir (partides compartides, anàlisi del swing, vídeo): es desa quan es demana per primer cop
           urlPattern: /\/assets\/[^/]+\.js$/,
           handler: 'CacheFirst',

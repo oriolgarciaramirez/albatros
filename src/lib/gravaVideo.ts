@@ -5,7 +5,7 @@ export const duradaActes = (l: Acte[]) => l.reduce((s, a) => s + a.dura, 0);
 type Codec = { codec: string; mux: 'avc' | 'hevc' | 'vp9' | 'av1' };
 const CODECS: Codec[] = [{ codec: 'avc1.640028', mux: 'avc' }, { codec: 'avc1.4d0028', mux: 'avc' }, { codec: 'avc1.42e028', mux: 'avc' }, { codec: 'vp09.00.40.08', mux: 'vp9' }];
 const TIPUS = ['video/mp4;codecs=avc1.42E01F', 'video/mp4;codecs=avc1.640028', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
-const conf = (codec: string, w: number, h: number): VideoEncoderConfig => ({ codec, width: w, height: h, bitrate: Math.round(6_000_000 * Math.sqrt((w * h) / 921_600)), framerate: FPS, latencyMode: 'quality', ...(codec.startsWith('avc') ? { avc: { format: 'avc' as const } } : {}) });
+const conf = (codec: string, w: number, h: number): VideoEncoderConfig => ({ codec, width: w, height: h, bitrate: Math.round(8_000_000 * Math.sqrt((w * h) / 921_600)), framerate: FPS, latencyMode: 'quality', ...(codec.startsWith('avc') ? { avc: { format: 'avc' as const } } : {}) });
 async function triaCodec(w: number, h: number): Promise<Codec | null> { if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') return null; for (const c of CODECS) { try { if ((await VideoEncoder.isConfigSupported(conf(c.codec, w, h))).supported) return c; } catch { /* el següent */ } } return null; }
 const ambGravadora = () => typeof MediaRecorder !== 'undefined' && 'captureStream' in HTMLCanvasElement.prototype && TIPUS.some((t) => MediaRecorder.isTypeSupported(t));
 /** Amb WebCodecs cada imatge es fa sense pressa i es pot anar a la resolució sencera */
@@ -40,7 +40,7 @@ export async function gravaActes(c: HTMLCanvasElement, actes: Acte[], avanc: (u:
     } finally { if (enc.state !== 'closed') enc.close(); }
   }
   if (!ambGravadora()) throw new Error('sense');
-  const mimeType = TIPUS.find((t) => MediaRecorder.isTypeSupported(t))!, flux = (c as HTMLCanvasElement & { captureStream(f: number): MediaStream }).captureStream(FPS), rec = new MediaRecorder(flux, { mimeType, videoBitsPerSecond: 6_000_000 }), tros: Blob[] = [];
+  const mimeType = TIPUS.find((t) => MediaRecorder.isTypeSupported(t))!, flux = (c as HTMLCanvasElement & { captureStream(f: number): MediaStream }).captureStream(FPS), rec = new MediaRecorder(flux, { mimeType, videoBitsPerSecond: 8_000_000 }), tros: Blob[] = [];
   rec.ondataavailable = (e) => { if (e.data.size) tros.push(e.data); }; const fi = new Promise<void>((ok, no) => { rec.onstop = () => ok(); rec.onerror = () => no(new Error('error')); });
   try {
     let engegat = false;

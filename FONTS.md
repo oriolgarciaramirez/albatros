@@ -40,7 +40,7 @@ Models d'elevacions del mateix servei (LiDAR 2021-2023, CC BY 4.0), alçada de l
 
 ## Figura 3D
 
-Malla, variacions, pesos, textures de pell i d'ulls, cabells, celles, pestanyes, samarreta, pantalons i sabates de [MakeHuman](http://www.makehumancommunity.org/) i del seu paquet oficial de recursos (`makehuman_system_assets_cc0.zip`), CC0, comprovat el 23/12/2026. El coll del polo, la barba, les gorres, les ulleres, la bossa i els pals són propis. Es regenera amb `eines/avatar/realista.py` i `eines/avatar/textures.py`.
+Disseny i geometria propis, calculats al telèfon (`src/avatar/`). No es baixa cap model ni cap textura de tercers. La idea de compondre la cara amb peces que es mouen, giren i canvien de mida és un sistema conegut dels creadors d'avatars; les peces, les proporcions i els materials són d'aquesta app.
 
 ## Temps
 

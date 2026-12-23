@@ -1,18 +1,19 @@
 /**
- * Manté el 3D fluid a qualsevol telèfon: com a màxim un dibuix per imatge, menys resolució mentre es mou si no hi arriba,
- * i la resolució sencera quan s'atura. `mida` rep la densitat de píxels que toca.
+ * El bucle de tots els 3D: un sol dibuix per imatge i només mentre alguna cosa es mou. Si el telèfon no hi arriba, baixa la resolució
+ * mentre dura el moviment i la recupera quan s'atura. `pas` rep els segons de debò que han passat i diu si encara cal continuar.
  */
-export function creaRitme(dibuixa: () => void, mida: (dens: number) => void, maxim: number) {
-  const nivells = [maxim, 1.5, 1.15, 0.85].filter((x, i) => i === 0 || x < maxim - 0.1); let nivell = 0, posat = 0, id = 0, abans = 0, mitjana = 16, repos = 0, mort = false;
-  const densitat = (n: number) => { if (posat === n) return; posat = n; mida(nivells[n]!); };
-  const pinta = (t: number) => {
-    const dt = t - abans; abans = t; if (dt > 0 && dt < 260) { mitjana += (dt - mitjana) * 0.12; if (mitjana > 25 && nivell < nivells.length - 1) { nivell++; mitjana = 16; } }
-    densitat(nivell); dibuixa(); clearTimeout(repos); repos = window.setTimeout(() => { if (!mort && posat) { densitat(0); dibuixa(); } }, 260);
+export function creaBucle(o: { pas: (dt: number, t: number) => boolean; dibuixa: () => void; mida: (dens: number) => void; maxim: number }) {
+  const nivells = [o.maxim, 1.5, 1.15, 0.9].filter((x, i) => i === 0 || x < o.maxim - 0.1); let nivell = 0, posat = 0, id = 0, abans = 0, mitjana = 16, vistos = 0, repos = 0, mort = false, visible = true;
+  const densitat = (n: number) => { if (posat !== n) { posat = n; o.mida(nivells[n]!); } };
+  const imatge = (t: number) => {
+    id = 0; if (mort || !visible) return; const real = abans ? t - abans : 16; abans = t;
+    if (real < 260) { mitjana += (real - mitjana) * 0.1; vistos++; if (vistos > 14 && mitjana > 24 && nivell < nivells.length - 1) { nivell++; mitjana = 16; vistos = 0; } }
+    const viu = o.pas(Math.min(0.1, real / 1000), t); densitat(nivell); o.dibuixa(); clearTimeout(repos);
+    if (viu) id = requestAnimationFrame(imatge); else { abans = 0; vistos = 0; if (posat) repos = window.setTimeout(() => { if (!mort && !id) { densitat(0); o.dibuixa(); } }, 140); }
   };
   return {
-    /** Dibuix d'una animació, cridat dins de requestAnimationFrame */ pinta,
-    /** Demana un dibuix: per molts avisos que arribin alhora, se'n fa un de sol */ demana() { if (!id && !mort) id = requestAnimationFrame((t) => { id = 0; if (!mort) pinta(t); }); },
-    /** Canvi de mida del llenç */ refes() { mida(nivells[posat]!); }, nivell: () => nivell,
+    /** Demana imatges fins que `pas` digui que no cal: per molts avisos que arribin alhora, n'hi ha un de sol */ desperta() { if (!id && !mort) id = requestAnimationFrame(imatge); },
+    /** El llenç ha canviat de mida */ refes() { o.mida(nivells[posat]!); }, nivell: () => nivell, veu(v: boolean) { visible = v; if (v) this.desperta(); },
     atura() { mort = true; cancelAnimationFrame(id); clearTimeout(repos); },
   };
 }

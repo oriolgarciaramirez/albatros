@@ -10,7 +10,7 @@ import { tr } from '../lib/i18n';
 import { Carregant, Estat } from './components';
 import { ControlsMapa } from './ControlsMapa';
 import { Icona } from './Icona';
-import { canviaCapa, carregaGL, estil, localMapa, posa3D, posaGolf, posaLlocs, posaTapes, preparaMapaCamp, vigilaForats, vigilaFotos, type Capa } from './mapes';
+import { afinaTacte, TACTE, canviaCapa, carregaGL, estil, localMapa, posa3D, posaGolf, posaLlocs, posaTapes, preparaMapaCamp, vigilaForats, vigilaFotos, type Capa } from './mapes';
 
 const RADI = 38, BANDERA = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 20V4l9 3.6L8 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /** El que tapen la cerca, els botons i la barra de sota: el mapa ocupa tota la pantalla */
@@ -32,9 +32,9 @@ export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; j
     let mort = false, m: MapaGL | undefined;
     carregaGL().then((gl) => {
       if (mort || !caixa.current) return;
-      m = new gl.Map({ container: caixa.current, style: estil('mapa'), bounds: TOT, fitBoundsOptions: { padding: MARGES }, minZoom: 5.6, fadeDuration: 120, pixelRatio: Math.min(2, devicePixelRatio), maxZoom: 19, maxPitch: 72, maxBounds: [[-5, 37.6], [7.8, 45.6]], locale: localMapa(), attributionControl: { compact: true } });
-      m.on('click', () => setTriat(null));
-      m.on('load', () => { if (mort) return; mapa.current = { m: m!, gl }; void posaLlocs(m!); setEstat('llest'); });
+      m = new gl.Map({ container: caixa.current, style: estil('mapa'), bounds: TOT, fitBoundsOptions: { padding: MARGES }, minZoom: 5.6, ...TACTE, pixelRatio: Math.min(2, devicePixelRatio), maxZoom: 19, maxBounds: [[-5, 37.6], [7.8, 45.6]], locale: localMapa(), attributionControl: { compact: true } });
+      afinaTacte(m); m.on('click', () => setTriat(null));
+      m.on('load', () => { if (mort) return; mapa.current = { m: m!, gl }; if (__PROVES__) (globalThis as { mapaProva?: MapaGL }).mapaProva = m!; void posaLlocs(m!); setEstat('llest'); });
     }).catch(() => !mort && setEstat('error'));
     return () => { mort = true; mapa.current = null; m?.remove(); };
   }, []);
@@ -97,7 +97,7 @@ export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; j
       {estat === 'carregant' && <Carregant text={tr`Carregant el mapa…`} />}
       {estat === 'error' && <Estat icona="mapa" titol={tr`No s'ha pogut obrir el mapa`} text={tr`La llista funciona igualment, també sense connexió.`} />}
       {estat === 'llest' && (
-        <ControlsMapa capa={capa} onCapa={(c) => { setCapa(c); canviaCapa(M()!, c); }} tresD={tresD} on3D={(v) => { set3D(v); posa3D(M()!, v); }}>
+        <ControlsMapa m={M()!} capa={capa} onCapa={(c) => { setCapa(c); canviaCapa(M()!, c); }} tresD={tresD} on3D={(v, tacte) => { set3D(v); posa3D(M()!, v, tacte); }}>
           <button type="button" onClick={() => { setTriat(null); M()?.fitBounds(TOT, { padding: MARGES, pitch: 0, bearing: 0, duration: quiet() ? 0 : 700 }); if (tresD) { set3D(false); M()?.setTerrain(null); } }} aria-label={tr`Tot Catalunya`}><Icona nom="globus" /></button>
           <button type="button" onClick={onUbica} aria-label={tr`La meva ubicació`}><Icona nom="mira" /></button>
         </ControlsMapa>

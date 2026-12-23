@@ -1,5 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks';
-import { lazy, Suspense, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import type { Pal, Perfil, Ronda } from '../tipus';
 import { bd, canviaPerfil, nomPal, nomTipusPal } from '../lib/bd';
 import { COLORS_BOSSA } from '../lib/colorsPal';
@@ -15,15 +15,17 @@ const Bossa3D = lazy(() => import('./Bossa3D'));
 /** La bossa en 3D. Mentre es prepara, surt la foto de l'última vegada: també és en 3D i ja es veu igual. */
 export function BossaVista({ pals, rondes, perfil, edita }: { pals: Pal[]; rondes: Ronda[]; perfil: Perfil; edita: (p: Pal) => void }) {
   const [triat, setTriat] = useState<string | null>(null), [llest, setLlest] = useState(false), [falla, setFalla] = useState(false), [pinta, setPinta] = useState(false);
-  const col = { ...COLORS_BOSSA, ...perfil.bossa }, p = pals.find((x) => x.id === triat && x.actiu), e = p ? dadesPal(rondes, p) : null, foto = useLiveQuery(() => bd.retrats.get('bossa')), clau = JSON.stringify([col.c1, col.c2, ordenaBossa(pals).map((x) => [x.tipus, x.loft, x.colors])]);
+  const col = { ...COLORS_BOSSA, ...perfil.bossa }, p = pals.find((x) => x.id === triat && x.actiu), e = p ? dadesPal(rondes, p) : null, foto = useLiveQuery(async () => (await bd.retrats.get('bossa')) ?? null), clau = JSON.stringify([col.c1, col.c2, ordenaBossa(pals).map((x) => [x.tipus, x.loft, x.colors])]);
   const canvia = (c: Partial<NonNullable<Perfil['bossa']>>) => void canviaPerfil({ bossa: { c1: col.c1, c2: col.c2, ...c } });
+  // Muntar la bossa ocupa el telèfon un moment: abans es deixa pintar la foto
+  const [aPunt, setAPunt] = useState(false), sabut = foto !== undefined; useEffect(() => { if (!sabut) return; let b = 0; const a = requestAnimationFrame(() => { b = requestAnimationFrame(() => setAPunt(true)); }); return () => { cancelAnimationFrame(a); cancelAnimationFrame(b); }; }, [sabut]);
   const metres = !p || p.tipus === 'putter' ? null : e!.tipica !== null ? { v: dist(e!.tipica, perfil.unitat), t: tr`típica, de ${e!.bons} cops` } : p.distanciaDeclarada !== null ? { v: dist(p.distanciaDeclarada, perfil.unitat), t: tr`declarada per tu` } : { v: '–', t: tr`sense mesurar` };
   if (!pals.some((x) => x.actiu)) return null;
   return (
     <section className="grup bossa-vista">
       <div className="bossa-caixa" data-3d={falla ? 'no' : llest ? 'llest' : 'carregant'}>
         {!llest && (foto?.signatura === clau ? <img className="bossa-foto" src={foto.dades} alt="" /> : !falla && <span className="roda" role="status" aria-label={tr`Preparant la bossa`} />)}
-        {!falla && <div className="bossa-3d" style={{ opacity: llest ? 1 : 0, ...(foto?.signatura === clau ? { transition: 'none' } : {}) }}><Suspense fallback={null}><Bossa3D pals={pals} triat={triat} tria={setTriat} colors={{ c1: col.c1, c2: col.c2 }} llest={(dades) => { setLlest(true); if (dades && foto?.signatura !== clau) void bd.retrats.put({ clau: 'bossa', signatura: clau, dades }).catch(() => {}); }} error={() => { setFalla(true); setLlest(false); }} /></Suspense></div>}
+        {!falla && <div className="bossa-3d" style={{ opacity: llest ? 1 : 0, ...(foto?.signatura === clau ? { transition: 'none' } : {}) }}><Suspense fallback={null}>{aPunt && <Bossa3D pals={pals} triat={triat} tria={setTriat} colors={{ c1: col.c1, c2: col.c2 }} llest={(dades) => { setLlest(true); if (dades && foto?.signatura !== clau) void bd.retrats.put({ clau: 'bossa', signatura: clau, dades }).catch(() => {}); }} error={() => { setFalla(true); setLlest(false); }} />}</Suspense></div>}
         {!falla && <div className="bossa-eines"><button className="rodo" onClick={() => setPinta(true)} aria-label={tr`Colors de la bossa`}><Icona nom="gota" mida={20} /></button></div>}
         {p ? (
           <button className="fitxa-pal" onClick={() => edita(p)} aria-label={tr`Edita ${nomPal(p)}`}>

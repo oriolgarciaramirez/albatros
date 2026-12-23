@@ -56,7 +56,7 @@ export function Targeta({ r }: { r: TipusRonda }) {
   );
 }
 
-/** Capçalera del resum, amb el golfista que ho celebra si hi ha motiu */
+/** Capçalera del resum, amb el golfista */
 function Lema({ golfista, titol, text }: { golfista: string | null; titol: string; text: string }) {
   return <section className="lema"><div><h2>{titol}</h2><p>{text}</p></div>{golfista && <img src={golfista} alt="" />}</section>;
 }
@@ -68,7 +68,7 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
   const { pregunta, torrada } = useAvisos();
   const [fent, setFent] = useState(false);
   const [traca, setTraca] = useState(false), [video, setVideo] = useState(false), [comparteix, setComparteix] = useState(false);
-  const festa = useRetrat('celebra', perfil), repos = useRetrat('inici', perfil);
+  const repos = useRetrat('inici', perfil);
   const nous = useMemo(() => (r && r.estat === 'acabada' ? recordsNous(r, totes, pals) : []), [r, totes, pals]);
   if (r === undefined) return <Pantalla titol={tr`Ronda`} enrereA="/"><Carregant /></Pantalla>;
   if (!r) return <Pantalla titol={tr`Ronda`} enrereA="/"><Estat icona="avis" titol={tr`Aquesta ronda ja no hi és`} /></Pantalla>;
@@ -78,7 +78,7 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
   const c = comparaRonda(r, totes), an = onPerdoCops([r]), txt = textPartida(r);
   const pitjor = an.perdues[0];
   const llarg = triaCops(r.cops).filter((x) => !x.descart).sort((a, b) => b.metres - a.metres)[0]?.cop;
-  const birdies = foratsDeRonda(r).filter((f) => { const q = troba(r, jo.id, f.numero); return q?.cops != null && q.cops < f.par; }).length, bo = birdies > 0 || nous.length > 0;
+  const birdies = foratsDeRonda(r).filter((f) => { const q = troba(r, jo.id, f.numero); return q?.cops != null && q.cops < f.par; }).length;
   const act = activitat(r, rastre, Date.now()), ambTemps = act.rellotge && r.acabada && act.durada > 6e4;
   const nomFitxer = `targeta-${r.data.slice(0, 10)}`;
   const envia = async (f: () => Promise<File>) => {
@@ -89,7 +89,7 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
   };
   return (
     <Pantalla titol={r.copia.campNom} enrereA="/rondes" subtitol={[dataHora(r.data), td(r.copia.recorregut.nom), nomModalitat(r.modalitat), r.competicio && tr`Competició`].filter(Boolean).join(' · ')}>
-      {t.jugats > 0 && <Lema golfista={(bo ? festa : repos) ?? repos} titol={nous.length ? tr`Rècord nou!` : birdies ? plural(birdies, tr`birdie o millor`, tr`birdies o millor`) : t.jugats > t.aixecades ? respectePar(t.respecte) : tr`${t.punts} punts`} text={nous.length ? nomRecord(nous[0]!.id) : birdies ? tr`Bona feina, ${perfil.nom || tr`golfista`}.` : tr`Ronda desada.`} />}
+      {t.jugats > 0 && <Lema golfista={repos} titol={nous.length ? tr`Rècord nou!` : birdies ? plural(birdies, tr`birdie o millor`, tr`birdies o millor`) : t.jugats > t.aixecades ? respectePar(t.respecte) : tr`${t.punts} punts`} text={nous.length ? nomRecord(nous[0]!.id) : birdies ? tr`Bona feina, ${perfil.nom || tr`golfista`}.` : tr`Ronda desada.`} />}
       <div className="accions">
 {t.jugats > 0 && <button className="fort" onClick={() => setComparteix(true)}><Icona nom="comparteix" />{tr`Comparteix`}</button>}
         {t.jugats > 0 && <button onClick={() => setVideo(true)}><Icona nom="video" />{tr`Vídeo`}</button>}
@@ -113,14 +113,14 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
       </Grup>
       <section className="grup"><h2>{tr`Targeta`}</h2><Targeta r={r} />
         <p className="nota" style={{ margin: '8px 4px 0' }}>{tr`Cercle: per sota del par. Quadrat: per sobre. Doble traç: dos cops o més.`} <PuntTee color={r.copia.tee.color} />{tr`Tee: ${td(r.copia.tee.nom)}`}</p></section>
-      {comparteix && <Suspense fallback={null}><Compartir r={r} pals={pals} perfil={perfil} rastre={rastre} alVideo={() => { setComparteix(false); setVideo(true); }} tanca={() => setComparteix(false)} /></Suspense>}
-      {video && <Suspense fallback={null}><VideoRonda r={r} pals={pals} nous={nous} perfil={perfil} golfista={(bo ? festa : repos) ?? null} extres={{ metres: act.metres, minuts: ambTemps ? act.durada / 6e4 : null }} tanca={() => setVideo(false)} /></Suspense>}
+      {comparteix && <Suspense fallback={null}><Compartir r={r} pals={pals} perfil={perfil} rastre={rastre} totes={totes} nous={nous} alVideo={() => { setComparteix(false); setVideo(true); }} tanca={() => setComparteix(false)} /></Suspense>}
+      {video && <Suspense fallback={null}><VideoRonda r={r} pals={pals} nous={nous} perfil={perfil} golfista={repos} extres={{ metres: act.metres, minuts: ambTemps ? act.durada / 6e4 : null }} tanca={() => setVideo(false)} /></Suspense>}
       {r.notes && <Grup titol={tr`Notes`} farcit>{r.notes}</Grup>}
       {r.cops.length > 0 && <Grup titol={tr`Cops mesurats`}><Fila icona="diana" titol={tr`Traça de cada forat`} detall={llarg && tr`El més llarg: ${dist(metresCop(llarg), perfil.unitat)}${llarg.palId ? `, ${nomPalDe(pals, llarg.palId)}` : ''}, al forat ${llarg.numeroForat}`} valor={<span className="xifra">{r.cops.length}</span>} onClick={() => setTraca(true)} cap /></Grup>}
       {traca && <Traca r={r} perfil={perfil} canvia={(cops) => void bd.rondes.update(r.id, { cops })} tanca={() => setTraca(false)} />}
       <Grup>
         {totes.length > 1 && <Fila icona="grafic" titol={tr`Compara-la amb una altra`} a={`/estadistiques/compara?a=${r.id}`} />}
-        <Fila icona="nota" titol={tr`Targeta en imatge`} detall={tr`Tots els forats, amb els cops de cada jugador`} onClick={() => { if (!fent) void envia(async () => new File([await imatgeTargeta(r, bo ? festa : repos)], `${nomFitxer}.png`, { type: 'image/png' })); }} />
+        <Fila icona="nota" titol={tr`Targeta en imatge`} detall={tr`Tots els forats, amb els cops de cada jugador`} onClick={() => { if (!fent) void envia(async () => new File([await imatgeTargeta(r, repos)], `${nomFitxer}.png`, { type: 'image/png' })); }} />
         <Fila icona="baixa" titol={tr`Exporta en CSV`} detall={tr`Per obrir-la amb un full de càlcul`} onClick={() => void envia(async () => new File([csvRonda(r)], `${nomFitxer}.csv`, { type: 'text/csv' }))} />
         <Fila icona="paperera" perill titol={tr`Esborra la ronda`} onClick={async () => { if (await pregunta({ titol: tr`Esborrar aquesta ronda?`, text: tr`Desapareixerà de les estadístiques i no es podrà recuperar.`, accepta: tr`Esborra`, perill: true })) { await llencaRonda(r); torrada(tr`Ronda esborrada`); ves('/', true); } }} />
       </Grup>

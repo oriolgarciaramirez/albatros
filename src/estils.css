@@ -201,6 +201,7 @@ input::placeholder, textarea::placeholder { color: var(--text3); opacity: 1; }
 .mapa-caixa.gran .maplibregl-ctrl-bottom-right { bottom: calc(var(--sab) + 92px); } body:has(.partida) .mapa-caixa.gran .maplibregl-ctrl-bottom-right { bottom: calc(var(--sab) + 162px); }
 /* Dues classes: el CSS de MapLibre arriba després i posa position: relative */
 .mapa-caixa > .mapa { position: absolute; inset: 0; width: 100%; height: 100%; }
+.agulla { display: block; width: 10px; height: 26px; background: linear-gradient(#d8412f 50%, var(--text3) 50%); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .mapa-botons { position: absolute; right: 10px; top: 10px; display: grid; gap: 8px; z-index: 2; }
 .marca { min-width: 44px; min-height: 44px; display: grid; place-items: center; cursor: pointer; }
 .marca > span { display: grid; place-items: center; color: #fff; font: 700 14px var(--rodo); }
@@ -575,12 +576,18 @@ input[type='date'], input[type='time'] { min-height: 44px; border: 0; background
 /* Compartir l'activitat */
 .accions .fort { background: var(--accent-fons); color: var(--sobre-accent); }
 .previa { position: relative; display: grid; place-items: center; border-radius: var(--r); overflow: hidden; margin-bottom: 14px; min-height: 160px; background: var(--carta2); }
-.previa canvas { display: block; height: min(46dvh, 460px); max-width: 100%; object-fit: contain; }
+.previa canvas { display: block; border-radius: 14px; margin: 10px 0; box-shadow: 0 6px 22px rgba(0, 0, 0, .18); height: min(46dvh, 460px); max-width: 100%; object-fit: contain; }
 .previa .roda { position: absolute; }
-.previa.quadres { --q1: #5d7466; --q2: #526a5b; background: conic-gradient(var(--q1) 25%, var(--q2) 0 50%, var(--q1) 0 75%, var(--q2) 0) 0 0 / 28px 28px; }
-.previa.quadres.fosc { --q1: #f4f6f3; --q2: #e2e8e1; }
+:is(.previa, .tira-peces canvas).quadres { --q1: #5d7466; --q2: #526a5b; background: conic-gradient(var(--q1) 25%, var(--q2) 0 50%, var(--q1) 0 75%, var(--q2) 0) 0 0 / 28px 28px; }
+.previa.quadres canvas { box-shadow: none; border-radius: 0; }
+:is(.previa, .tira-peces canvas).quadres.fosc { --q1: #f4f6f3; --q2: #e2e8e1; }
 .xip.actiu { background: var(--accent-fons); color: var(--sobre-accent); }
-.plantilles { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 14px; padding: 0 16px; } .plantilles .xip { flex: none; }
+.tira-peces { display: flex; gap: 10px; overflow-x: auto; scrollbar-width: none; margin: 0 -16px 14px; padding: 4px 16px 6px; scroll-snap-type: x proximity; }
+.tira-peces button { flex: none; display: grid; gap: 6px; justify-items: center; padding: 0; background: none; border: 0; color: var(--text2); scroll-snap-align: center; }
+.tira-peces canvas, .tira-peces i { width: 92px; height: 115px; border-radius: 14px; display: grid; place-items: center; box-shadow: 0 0 0 1px var(--linia); transition: box-shadow .18s, transform .18s; }
+.tira-peces i { background: linear-gradient(160deg, #2f7a4a, #0b472b); color: #d7f56c; } .tira-peces i.aeria { background: linear-gradient(160deg, #6d8f58, #2f5a3a); color: #fff; } .tira-peces i .icona { width: 30px; height: 30px; }
+.tira-peces span { font-size: .8125rem; font-weight: 550; } .tira-peces [aria-checked=true] { color: var(--text); } .tira-peces [aria-checked=true] :is(canvas, i) { box-shadow: 0 0 0 3px var(--accent); } .tira-peces button:active :is(canvas, i) { transform: scale(.97); }
+.boto-foto { position: relative; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; margin: -4px 0 14px; border-radius: var(--r); background: var(--carta2); color: var(--accent); font-weight: 600; } .boto-foto input { position: absolute; inset: 0; opacity: 0; } .boto-foto:focus-within { outline: 3px solid var(--accent); outline-offset: 2px; }
 .compartir-accions { margin-bottom: 16px; }
 .pellicula-caixa.ampla { width: 100%; } .pellicula-caixa.ampla .pellicula { width: 100%; height: auto; aspect-ratio: 16/9; }
 
@@ -592,3 +599,9 @@ input[type='date'], input[type='time'] { min-height: 44px; border: 0; background
 .pal-cos { flex: 1; min-width: 0; } .pal-cos b { display: block; font-weight: 600; overflow-wrap: anywhere; } .pal-cos small { display: block; color: var(--text2); font-size: 0.82rem; overflow-wrap: anywhere; } .pal-cos i { display: block; height: 4px; border-radius: 2px; background: var(--accent); margin-top: 7px; } .pal-cos i.declarada { opacity: 0.38; }
 .pal-metres { text-align: right; flex: none; } .pal-metres b { display: block; font-size: 1.06rem; } .pal-metres small { color: var(--text2); font-size: 0.78rem; } .pals-nota { margin: -2px 4px 20px; }
 .bossa-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; } .bossa-caixa > .roda { position: absolute; inset: 0; margin: auto; }
+/* Editor del golfista per peces */
+.parts { display: flex; gap: 6px; overflow-x: auto; margin: 0 calc(var(--marge, 16px) * -1) 12px; padding: 2px var(--marge, 16px); scrollbar-width: none; overscroll-behavior-x: contain; } .parts::-webkit-scrollbar { display: none; }
+.parts button { flex: 0 0 66px; height: 66px; border-radius: 16px; display: grid; place-items: center; align-content: center; gap: 1px; background: var(--carta); color: var(--text); } .parts svg { width: 42px; height: 34px; } .parts small { font-size: 0.72rem; font-weight: 600; color: var(--text2); } .parts button[aria-checked='true'] { box-shadow: inset 0 0 0 2.5px var(--accent); } .parts button[aria-checked='true'] small { color: var(--accent); }
+.tria-peces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 10px 0; } .tria-peces button { min-height: 68px; border-radius: 16px; background: var(--carta2); color: var(--text); display: grid; place-items: center; align-content: center; gap: 1px; padding: 6px 2px; } .tria-peces svg { width: min(100%, 62px); height: 48px; } .tria-peces small { font-size: 0.72rem; font-weight: 550; line-height: 1.1; color: var(--text2); } .tria-peces button[aria-checked='true'] { box-shadow: inset 0 0 0 2.5px var(--accent); }
+.sub-peces { display: block; font-weight: 500; padding-top: 10px; }
+.regles { padding: 6px 0 10px; } .regula { display: grid; grid-template-columns: 92px 1fr; align-items: center; gap: 10px; min-height: 48px; } .regula > b { font-weight: 500; } .regula > span { display: grid; grid-template-columns: 1fr 1fr; } .regula small { grid-row: 2; font-size: 0.72rem; color: var(--text2); } .regula small:last-child { text-align: right; } .regula input { grid-column: 1 / 3; width: 100%; height: 30px; accent-color: var(--accent); touch-action: pan-y; }

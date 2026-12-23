@@ -48,6 +48,8 @@ export class Esquelet {
       const mq = alinea(ge, gd, ma.eix, ma.dits), W = ma.punt.clone().sub(gc.clone().applyQuaternion(mq));
       const cl = this.on(`clav.${s}`), rep = this.r(`bra.${s}`).clone().sub(this.r(`clav.${s}`)).normalize(), ves = W.clone().sub(cl).normalize(), cq = this.q.col3!.clone();
       const ara = rep.clone().applyQuaternion(cq), qc = new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(ara, ves), 0.17); this.posa(`clav.${s}`, qc.multiply(cq));
+      // Si el braç no hi arriba, l'espatlla s'hi acosta una mica: la mà no ha de deixar mai el pal
+      const os = this.c.ossos[`clav.${s}`]!, par = this.c.ossos.col3!; os.position.copy(this.r(`clav.${s}`)).sub(this.r('col3')); const bra = this.on(`bra.${s}`), falta = W.distanceTo(bra) - (this.r(`bra.${s}`).distanceTo(this.r(`avant.${s}`)) + this.r(`avant.${s}`).distanceTo(can)) * 0.998; if (falta > 0 && par) os.position.add(W.clone().sub(bra).setLength(Math.min(falta * 1.02, 0.75)).applyQuaternion(this.q.col3!.clone().invert()));
       const r1 = this.r(`avant.${s}`).clone().sub(this.r(`bra.${s}`)), r2 = can.clone().sub(this.r(`avant.${s}`));
       this.dosOssos(`bra.${s}`, `avant.${s}`, `ma.${s}`, W, ma.colze ?? V(k * 0.6, -0.8, -0.6), r1.clone().cross(r2).normalize());
       // El canell reparteix la torsió

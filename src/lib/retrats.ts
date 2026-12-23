@@ -12,9 +12,9 @@ import { ordenaBossa } from './ordreBossa';
  * El golfista és en 3D, però gairebé enlloc no cal dibuixar-lo en viu: se'n fa un retrat un sol cop, es desa al telèfon
  * i les pantalles l'ensenyen com una imatge. Three.js només es carrega quan falta un retrat o a la pantalla del golfista.
  */
-export type Retrat = 'inici' | 'cara' | 'celebra';
-const MENES: Record<Retrat, { pla: Pla; gest: Gest; w: number; h: number }> = { inici: { pla: 'cos', gest: 'repos', w: 560, h: 640 }, cara: { pla: 'bust', gest: 'repos', w: 240, h: 240 }, celebra: { pla: 'sol', gest: 'celebra', w: 480, h: 640 } };
-const VERSIO = 3;
+export type Retrat = 'inici' | 'cara';
+const MENES: Record<Retrat, { pla: Pla; gest: Gest; w: number; h: number }> = { inici: { pla: 'cos', gest: 'repos', w: 560, h: 640 }, cara: { pla: 'bust', gest: 'repos', w: 240, h: 240 } };
+const VERSIO = 4;
 export const opcionsFigura = (p: Perfil, pals: Pal[]): Opcions => ({ avatar: avatarDe(p), pals, bossa: { c1: p.bossa?.c1 ?? COLORS_BOSSA.c1, c2: p.bossa?.c2 ?? COLORS_BOSSA.c2 }, esquerra: !!p.esquerra });
 export const signatura = (o: Opcions): string => JSON.stringify([VERSIO, o.avatar, o.bossa, o.esquerra, ordenaBossa(o.pals).map((p) => [p.tipus, p.loft, p.colors])]);
 

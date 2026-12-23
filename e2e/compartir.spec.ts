@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
-import { acaba, comencaRonda, configura, obreOpcions, simulaXarxa } from './ajuda';
+import { acaba, comencaRonda, configura, dits, obreOpcions, simulaXarxa } from './ajuda';
 
 /** Una ronda acabada, amb cops marcats i el camí fet, com la deixaria el telèfon */
 async function rondaFeta(page: Page, camp: string, ambCami = true) {
@@ -24,26 +24,40 @@ async function llegeix(page: Page, ruta: string) {
 const llest = (page: Page) => expect(page.locator('.previa canvas')).toHaveAttribute('data-estat', 'llest', { timeout: 60_000 });
 async function baixa(page: Page) { await llest(page); await page.waitForTimeout(250); await llest(page); const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Baixa PNG' }).tap()]); return { nom: f.suggestedFilename(), ...(await llegeix(page, (await f.path())!)) }; }
 
-test('compartir: PNG transparent de debò, en les tres plantilles i els tres formats, igual que la vista prèvia', async ({ page }) => {
-  test.setTimeout(120_000); await simulaXarxa(page); await configura(page); await rondaFeta(page, 'fontanals');
+const peca = (page: Page, n: string) => page.getByRole('radiogroup', { name: 'Plantilla' }).getByRole('radio', { name: n, exact: true });
+test('compartir: les targetes, en tots els formats i fons, són exactament el que es veu', async ({ page }) => {
+  test.setTimeout(150_000); await simulaXarxa(page); await configura(page); await rondaFeta(page, 'fontanals');
   await page.getByRole('button', { name: 'Comparteix', exact: true }).tap(); await expect(page.getByRole('dialog', { name: "Comparteix l'activitat" })).toBeVisible();
-  for (const [pl, fm, w, h] of [['Minimalista', 'Història', 1080, 1920], ['Estadístiques', 'Publicació', 1080, 1350], ['Recorregut', 'Quadrat', 1080, 1080]] as const) {
-    await page.getByRole('radio', { name: pl, exact: true }).tap(); await page.getByRole('radio', { name: fm, exact: true }).tap(); const i = await baixa(page);
-    expect([i.w, i.h]).toEqual([w, h]); expect(i.vores).toEqual([0, 0, 0, 0]); expect(i.buits, pl).toBeGreaterThan(0.5); expect(i.plens, pl).toBeGreaterThan(0.005); expect(i.clars).toBeGreaterThan(500); expect(i.nom).toMatch(/^rius-golf-\d{4}-\d\d-\d\d-\w+\.png$/);
+  await expect(page.getByRole('radiogroup', { name: 'Plantilla' }).getByRole('radio')).toHaveCount(await page.getByRole('radio', { name: 'Forat en 3D' }).count() ? 8 : 7); await expect(peca(page, 'Comparativa')).toHaveCount(0); // Sense rondes anteriors no hi ha res a comparar
+  let i = await baixa(page); expect([i.w, i.h]).toEqual([1080, 1920]); expect(i.plens).toBe(1); expect(i.nom).toMatch(/^rius-golf-\d{4}-\d\d-\d\d-resum\.png$/);
+  await page.getByRole('radio', { name: 'Transparent' }).tap();
+  for (const [pl, fm, w, h] of [['Resum', 'Història', 1080, 1920], ['Estadístiques', 'Publicació', 1080, 1350], ['Evolució', 'Quadrat', 1080, 1080], ['Moments', 'Història', 1080, 1920], ['Recorregut', 'Publicació', 1080, 1350], ['Adhesiu', 'Quadrat', 1080, 1080]] as const) {
+    await peca(page, pl).tap(); await page.getByRole('radio', { name: fm, exact: true }).tap(); i = await baixa(page);
+    expect([i.w, i.h], pl).toEqual([w, h]); expect(i.vores, pl).toEqual([0, 0, 0, 0]); expect(i.buits, pl).toBeGreaterThan(0.4); expect(i.clars, pl).toBeGreaterThan(500);
   }
   // El fitxer és exactament el que es veu
   const [f] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: 'Baixa PNG' }).tap()]), d = readFileSync((await f.path())!).toString('base64');
   expect(await page.locator('.previa canvas').evaluate(async (c: HTMLCanvasElement, q) => { const im = new Image(); im.src = `data:image/png;base64,${q}`; await im.decode(); const o = document.createElement('canvas'); o.width = im.width; o.height = im.height; const x = o.getContext('2d')!; x.drawImage(im, 0, 0); const a = x.getImageData(0, 0, o.width, o.height).data, b = c.getContext('2d')!.getImageData(0, 0, c.width, c.height).data; let m = 0; for (let i = 0; i < a.length; i++) if (Math.abs(a[i]! - b[i]!) > 3 && (i % 4 === 3 || a[i | 3]! > 200)) m++; return m; }, d)).toBe(0);
   await page.getByRole('radio', { name: 'Text negre' }).tap(); const n = await baixa(page); expect(n.foscos).toBeGreaterThan(500); expect(n.vores).toEqual([0, 0, 0, 0]);
-  // Treure una xifra canvia la imatge; el que no s'ha mesurat no es pot activar
-  await page.getByRole('radio', { name: 'Estadístiques', exact: true }).tap(); await page.getByRole('radio', { name: 'Història', exact: true }).tap(); const abans = (await baixa(page)).plens; await page.getByRole('switch', { name: 'Cops' }).click(); await page.getByRole('switch', { name: 'Distància' }).click(); await expect.poll(async () => (await baixa(page)).plens).toBeLessThan(abans);
+  // A l'adhesiu, treure una xifra canvia la imatge
+  const abans = n.plens; await page.getByRole('switch', { name: 'Forats jugats' }).click(); await expect.poll(async () => (await baixa(page)).plens).toBeLessThan(abans);
+  // Amb una foto pròpia: queda a sota i no surt del telèfon
+  const png = await page.evaluate(() => { const c = document.createElement('canvas'); c.width = 900; c.height = 600; const x = c.getContext('2d')!; x.fillStyle = '#c03020'; x.fillRect(0, 0, 900, 600); return c.toDataURL('image/png').split(',')[1]!; }), fora: string[] = []; page.on('request', (q) => { if (q.method() !== 'GET') fora.push(q.url()); });
+  await peca(page, 'Resum').tap(); await page.locator('.boto-foto input').setInputFiles({ name: 'foto.png', mimeType: 'image/png', buffer: Buffer.from(png, 'base64') }); await expect(page.getByRole('radio', { name: 'Foto', exact: true })).toHaveAttribute('aria-checked', 'true'); i = await baixa(page); expect(i.plens).toBe(1);
+  expect(await page.locator('.previa canvas').evaluate((c: HTMLCanvasElement) => { const d = c.getContext('2d')!.getImageData(c.width - 6, c.height >> 1, 1, 1).data; return d[0]! > d[1]! * 1.6; })).toBe(true); expect(fora).toEqual([]);
+});
+
+test('compartir: la comparativa surt quan hi ha rondes per comparar', async ({ page }) => {
+  await simulaXarxa(page); await configura(page); const id = await rondaFeta(page, 'fontanals');
+  await page.evaluate(async (id) => { const bd = await new Promise<IDBDatabase>((ok) => { const q = indexedDB.open('albatros'); q.onsuccess = () => ok(q.result); }), t = bd.transaction('rondes', 'readwrite'), R = t.objectStore('rondes'), r = await new Promise<any>((ok) => { const q = R.get(id); q.onsuccess = () => ok(q.result); }); for (const k of [1, 2]) R.put({ ...r, id: `${id}-${k}`, data: new Date(Date.now() - k * 9 * 864e5).toISOString(), resultatsPerForat: r.resultatsPerForat.map((x: any, i: number) => ({ ...x, cops: x.cops + (i < k * 2 ? 1 : 0) })) }); await new Promise((ok) => { t.oncomplete = ok; }); bd.close(); }, id);
+  await page.reload(); await page.getByRole('button', { name: 'Comparteix', exact: true }).tap(); await peca(page, 'Comparativa').tap(); const i = await baixa(page); expect(i.plens).toBe(1); expect(i.nom).toContain('comparativa');
 });
 
 test('compartir: sense camí ni forats situats no s\'inventa res', async ({ page }) => {
   await simulaXarxa(page); await configura(page); await comencaRonda(page, 'terramar'); await page.getByRole('button', { name: '4 Par' }).tap(); await obreOpcions(page); await page.getByRole('button', { name: /^Desa i acaba la partida/ }).tap(); await acaba(page);
   await page.evaluate(async () => { const bd = await new Promise<IDBDatabase>((ok) => { const q = indexedDB.open('albatros'); q.onsuccess = () => ok(q.result); }), t = bd.transaction('rondes', 'readwrite').objectStore('rondes'), L = await new Promise<any[]>((ok) => { const q = t.getAll(); q.onsuccess = () => ok(q.result); }); for (const r of L) { r.copia.recorregut.forats.forEach((f: any) => { f.posicions = null; }); t.put(r); } await new Promise((ok) => setTimeout(ok, 200)); bd.close(); }); await page.reload();
-  await page.getByRole('button', { name: 'Comparteix', exact: true }).tap(); await llest(page); await page.getByRole('radio', { name: 'Recorregut', exact: true }).tap(); await llest(page);
-  await expect(page.getByText(/no té cap recorregut desat/)).toBeVisible(); await expect(page.getByRole('radio', { name: 'Foto aèria' })).toHaveCount(0); await expect(page.getByRole('switch', { name: 'Distància' })).toHaveCount(0); await expect(page.locator('.fila', { hasText: 'Distància' })).toContainText('No disponible');
+  await page.getByRole('button', { name: 'Comparteix', exact: true }).tap(); await llest(page); await expect(peca(page, 'Resum')).toBeVisible(); await expect(peca(page, 'Recorregut')).toHaveCount(0); await expect(page.getByRole('radio', { name: 'Foto aèria' })).toHaveCount(0);
+  await peca(page, 'Adhesiu').tap(); await expect(page.getByRole('switch', { name: 'Distància' })).toHaveCount(0); await expect(page.locator('.fila', { hasText: 'Distància' })).toContainText('No disponible');
 });
 
 test('compartir: foto aèria i forat en 3D amb els cops marcats, també apaïsats', async ({ page }) => {
@@ -57,6 +71,12 @@ test('forat en 3D: hi surten els cops marcats i cap de simulat', async ({ page }
   test.setTimeout(180_000); await simulaXarxa(page); await configura(page); const id = await rondaFeta(page, 'fontanals'); await page.goto(`./#/ronda/${id}/joc`); await expect(page.locator('.forat-num')).toBeVisible();
   for (let k = 0; k < 20 && (await page.locator('.forat-num').textContent()) !== '2'; k++) await page.getByRole('button', { name: /Forat (següent|anterior)/ }).last().tap();
   await page.getByRole('button', { name: /Mapa/ }).first().tap(); await page.getByRole('radio', { name: '3D' }).tap(); const c = page.locator('.tres-d'); await expect(c).toHaveClass(/llest/, { timeout: 90_000 }); await expect(c).toHaveAttribute('data-traces', 'fet', { timeout: 60_000 }); await expect(c).toHaveAttribute('data-marcats', '2'); await expect(page.getByText(/Vol previst/)).toHaveCount(0); await expect(page.getByRole('button', { name: 'Torna a veure els cops' })).toBeVisible();
+  // Amb els dits: un desplaça sense girar, dos apropen, i en desplaçar-los junts la càmera s'inclina
+  if (test.info().project.name !== 'iphone-chromium') return; const cd = await page.context().newCDPSession(page), q = (await c.locator('canvas').first().boundingBox())!, x = q.x + q.width / 2, y = q.y + q.height * 0.55;
+  const cam = async () => { let a = ''; for (let i = 0; i < 60; i++) { await page.waitForTimeout(250); const v = await page.evaluate(() => { const k = (window as unknown as { camProva: { position: { x: number; y: number; z: number }; getWorldDirection(v: unknown): unknown; matrixWorld: { elements: number[] } } }).camProva, m = k.matrixWorld.elements; return JSON.stringify([k.position.x, k.position.y, k.position.z, Math.atan2(-m[8]!, -m[10]!), Math.asin(-m[9]!)].map((n) => Math.round(n * 1e3) / 1e3)); }); if (v === a) break; a = v; } return JSON.parse(a) as number[]; };
+  const v0 = await cam(); await dits(cd, (u) => [[x + 60 * u, y + 20 * u]]); const v1 = await cam(); expect(Math.hypot(v1[0]! - v0[0]!, v1[2]! - v0[2]!)).toBeGreaterThan(1); expect(v1[3]).toBeCloseTo(v0[3]!, 1); expect(v1[4]).toBeCloseTo(v0[4]!, 1);
+  await dits(cd, (u) => [[x - 40 - 50 * u, y], [x + 40 + 50 * u, y]]); const v2 = await cam(); expect(v2[1]).toBeLessThan(v1[1]! * 0.8); expect(v2[4]).toBeCloseTo(v1[4]!, 1);
+  await dits(cd, (u) => [[x - 45, y + 70 - 110 * u], [x + 45, y + 70 - 110 * u]]); const v3 = await cam(); expect(Math.abs(v3[4]! - v2[4]!)).toBeGreaterThan(0.1);
 });
 
 test.describe('pantalla de forat: el selector de par es veu sense desplaçar', () => {

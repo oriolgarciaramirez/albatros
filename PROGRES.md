@@ -1,6 +1,6 @@
 # Estat dels requisits
 
-Versió 2.15.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
+Versió 2.16.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
 
 | Requisit | Estat | Notes |
 | --- | --- | --- |
@@ -25,9 +25,10 @@ Versió 2.15.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat
 | Làser: apuntar amb GPS i brúixola, i mesurar la bandera amb la càmera | Parcial | Provat amb càmera i sensors simulats, amb distàncies conegudes. Falta provar-lo al camp amb un iPhone |
 | Coach: vídeo, anàlisi, comparació, pla, escalfament, rutina, metrònom, jocs | Parcial | Provat amb vídeos sintètics i càmera simulada. Falta un swing de veritat i l'iPhone |
 | Vídeo de la ronda | Parcial | MP4 H.264 de 15 s, amb el forat real en 3D, el golfista i les xifres, creat amb Chromium. Falta crear-ne un a l'iPhone |
-| Compartir activitat: PNG transparent, tres plantilles, tres formats, xifres triables, text blanc o negre | Fet | El fitxer es compara píxel a píxel amb la vista prèvia, amb els dos motors. Falta enganxar-lo a Instagram des d'un iPhone |
+| Compartir activitat: resum, estadístiques, evolució, moments, comparativa, recorregut i adhesiu, en tres formats i quatre fons | Fet | El fitxer es compara píxel a píxel amb la vista prèvia, amb els dos motors. Falta enganxar-lo a Instagram des d'un iPhone |
+| Gestos dels mapes i dels 3D: un dit, dos dits, doble toc, inèrcia i brúixola | Parcial | Provat amb dits simulats al Chromium (mapa, forat en 3D i bossa) i amb 14 proves unitàries. Falta el tacte d'un iPhone |
 | Foto aèria i forat en 3D amb les xifres | Fet | També apaïsats, 1920 × 1080 |
-| Swing del driver, només al vídeo de la ronda | Fet | Proves amb quatre cossos: impacte, mans al grip, peus quiets, ordre malucs, pit, braços i pal |
+| Swing del driver, a El meu golfista i al vídeo | Fet | Proves amb cinc complexions: impacte, mans al grip, el pal no travessa el cap, peus quiets, ordre malucs, pit, braços i pal |
 | Vol de la bola: una sola física per al mapa, el 3D i el vídeo | Fet | Comprovat amb les mitjanes publicades de TrackMan. El bot i el rodolament són la part menys exacta |
 | Selector de par visible sense desplaçar | Fet | 375 × 667, 390 × 844 i 1280 × 800, amb la ubicació apagada i encesa |
 | Fotos reals dels clubs, amb autor i llicència, i fotos pròpies | Parcial | 12 de 78 clubs tenen fotos lliures. Als altres se'n poden posar de pròpies |
@@ -36,7 +37,7 @@ Versió 2.15.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat
 | Bossa 3D amb teixits, cremalleres, corretges i potes; pals amb coll, cavitat i ranures | Fet | Disseny propi, sense cap marca |
 | Pals agrupats per tipus, colors de la bossa, coach de material | Fet | |
 | Logotips de marques | **No es posen** | Els fabricants no en permeten l'ús sense autorització. Vegeu DECISIONS |
-| Golfista: figura, personalització, pal recolzat a terra i celebració | Fet | Estil 2. Falta veure com va de fluid a l'iPhone |
+| Golfista: cara per peces, onze cabells, sis barbes, estatura i complexió, pal recolzat a terra i swing | Fet | Disseny propi. Falta veure com va de fluid a l'iPhone |
 | Golfista a l'inici, perfil, resum, targeta i vídeo, amb la bossa | Fet | Mai a la pantalla de forat, comprovat amb un test |
 | Fotos amb llicència | Pendent | Cap foto comprovada. Es mostra l'ortofoto |
 | Forats en 3D: terreny, arbres, aigua, búnquers, quatre vistes i vol | Fet | 18 recorreguts amb forats situats. Falta mesurar la fluïdesa a l'iPhone |
@@ -55,7 +56,7 @@ Versió 2.15.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat
 | GPS i mesura de cops | Parcial | Provat amb ubicació simulada. Falta el camp |
 | Pantalla encesa | Parcial | Falta provar-ho a l'iPhone (iOS 18.4 o posterior) |
 
-Proves: 217 unitàries, 12 de regles i 132 fluxos entre els dos motors, comptes i partides compartides inclosos.
+Proves: 289 unitàries, 12 de regles i 164 fluxos entre els dos motors, comptes i partides compartides inclosos.
 
 ## Dades
 

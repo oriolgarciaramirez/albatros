@@ -662,11 +662,13 @@ test('golfista: surt a l\'inici, es personalitza, es desa i mai no és a la pant
   const abans = await inici.getAttribute('src');
   await page.getByRole('button', { name: 'El meu golfista' }).tap();
   await expect(page.getByRole('heading', { name: 'El meu golfista' }).first()).toBeVisible();
-  await expect(page.getByText('Complexió')).toHaveCount(0); await expect(page.getByText('Musculatura')).toHaveCount(0); await expect(page.getByRole('button', { name: 'Swing' })).toHaveCount(0);
-  const plena = page.getByRole('radio', { name: 'Plena' }); await plena.tap(); await expect(plena).toHaveAttribute('aria-checked', 'true');
+  await expect(page.getByRole('button', { name: /Birdie/ })).toHaveCount(0); const part = (n: string) => page.getByRole('radiogroup', { name: 'Què vols canviar' }).getByRole('radio', { name: n, exact: true }).tap();
+  await part('Ulls'); await page.getByRole('radiogroup', { name: 'Ulls', exact: true }).getByRole('radio').nth(2).tap(); await page.getByRole('slider', { name: /Separació/ }).first().fill('0.5');
+  await part('Barba'); const plena = page.getByRole('radio', { name: 'Plena' }); await plena.tap(); await expect(plena).toHaveAttribute('aria-checked', 'true'); await part('Cos');
   const esquerra = page.getByRole('switch', { name: /Jugo amb l'esquerra/ }); await esquerra.tap(); await expect(esquerra).toBeChecked();
+  await page.getByRole('slider', { name: /Estatura/ }).fill('-0.5'); await page.waitForTimeout(400);
   await page.reload();
-  await expect(plena).toHaveAttribute('aria-checked', 'true');
+  await part('Barba'); await expect(plena).toHaveAttribute('aria-checked', 'true'); await part('Ulls'); await expect(page.getByRole('radiogroup', { name: 'Ulls', exact: true }).getByRole('radio').nth(2)).toHaveAttribute('aria-checked', 'true'); await expect(page.getByRole('slider', { name: /Separació/ }).first()).toHaveValue('0.5'); await part('Cos'); await expect(page.getByRole('slider', { name: /Estatura/ })).toHaveValue('-0.5');
   await page.goto('./#/');
   await expect.poll(() => inici.getAttribute('src'), { timeout: 40_000 }).not.toBe(abans);
   // El perfil l'ensenya quan no hi ha foto, i la pantalla de forat no
@@ -680,10 +682,10 @@ test('golfista: canviar-li l\'aspecte no repeteix cap gest ni torna a muntar l\'
   test.setTimeout(150_000);
   await configura(page); await page.goto('./#/golfista');
   const e = page.locator('.escenari-3d'), tresD = page.getByRole('button', { name: "Veure'l en 3D" }); await expect(page.locator('.escenari')).toBeVisible(); if (await tresD.isVisible()) await tresD.tap(); await expect(e).toHaveAttribute('data-llest', 'golfista', { timeout: 40_000 }); await expect(e).toHaveAttribute('data-gest', 'repos');
-  await page.getByRole('button', { name: 'Birdie!' }).tap(); await expect(e).toHaveAttribute('data-gest', 'celebra'); await expect(e).toHaveAttribute('data-gest', 'repos', { timeout: 60_000 });
+  await page.getByRole('button', { name: 'Swing' }).tap(); await expect(e).toHaveAttribute('data-gest', 'swing'); await expect(e).toHaveAttribute('data-gest', 'repos', { timeout: 60_000 });
   const gestos = await page.evaluate(() => { const c = document.querySelector('.escenari-3d')! as HTMLElement, l: string[] = []; new MutationObserver(() => l.push(c.dataset.gest!)).observe(c, { attributeFilter: ['data-gest'] }); (window as unknown as { gestos: string[] }).gestos = l; return l.length; }); expect(gestos).toBe(0);
   const toca = async (g: string, n: number) => { const abans = Number((await e.getAttribute('data-vestits')) ?? 0); await page.getByRole('radiogroup', { name: g }).getByRole('radio').nth(n).tap(); await expect.poll(async () => Number(await e.getAttribute('data-vestits')), { timeout: 30_000 }).toBeGreaterThan(abans); };
-  await toca('Polo', 3); await toca('Pantalons', 2); await page.getByRole('radio', { name: 'Cara', exact: true }).tap(); await toca('Cabell', 3); await toca('Barba', 2);
+  const part = (n: string) => page.getByRole('radiogroup', { name: 'Què vols canviar' }).getByRole('radio', { name: n, exact: true }).tap(); await part('Roba'); await toca('Polo', 3); await toca('Pantalons', 2); await part('Cabell'); await toca('Cabell', 3); await part('Barba'); await toca('Barba', 2); await part('Nas'); await toca('Nas', 3);
   expect(await page.evaluate(() => (window as unknown as { gestos: string[] }).gestos)).toEqual([]); await expect(e).toHaveAttribute('data-escenes', '1');
 });
 

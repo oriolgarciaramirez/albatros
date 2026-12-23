@@ -128,10 +128,13 @@ export function preparaMapaCamp(m: MapaGL, c: { id: string; lat: number; lng: nu
   if (m.getLayer('bosc')) { const n = 2 ** CARRERS, x = Math.floor(((c.lng + 180) / 360) * n), y = Math.floor(((1 - Math.asinh(Math.tan((c.lat * Math.PI) / 180)) / Math.PI) / 2) * n); for (const i of [0, -1, 1]) for (const j of [0, -1, 1]) void fetch(`${G}/servei/catalunya/mapa-base2/vt/${CARRERS}/${x + i}/${y + j}.pbf`).catch(() => {}); }
   return carregaLimits().then((l) => { const q = (l?.camps[c.id] ?? []).flat(); if (q.length < 6) return null; const la = q.filter((_, i) => !(i % 2)), ln = q.filter((_, i) => i % 2); return [[Math.min(...ln), Math.min(...la)], [Math.max(...ln), Math.max(...la)]]; });
 }
+/** El tacte de tots els mapes: un dit arrossega i llisca, dos dits apropen, giren i inclinen, dos tocs apropen on s'ha tocat. El nord s'enganxa quan hi ets a prop */
+export const TACTE = { clickTolerance: 8, bearingSnap: 9, maxPitch: 72, touchPitch: true, touchZoomRotate: true, dragRotate: true, doubleClickZoom: true, fadeDuration: 120 } as const;
+export function afinaTacte(m: MapaGL) { m.dragPan.enable({ linearity: 0.28, maxSpeed: 2600, deceleration: 1900, easing: (t: number) => 1 - (1 - t) ** 3 }); m.scrollZoom.setWheelZoomRate(1 / 380); }
 /** Terreny en 3D: s'aixeca amb una inclinació suau, i es torna a aplanar */
-export function posa3D(m: MapaGL, si: boolean, anima = true) {
-  m.setTerrain(si ? { source: 'dem', exaggeration: 1.25 } : null);
-  const o = { pitch: si ? 62 : 0, ...(si ? {} : { bearing: 0 }), duration: anima && !matchMedia('(prefers-reduced-motion: reduce)').matches ? 900 : 0 }; m.easeTo(o);
+export function posa3D(m: MapaGL, si: boolean, tacte = false) {
+  m.setTerrain(si ? { source: 'dem', exaggeration: 1.25 } : null); if (tacte) return; // Si s'ha inclinat amb els dits, la càmera ja és on la persona vol
+  const o = { pitch: si ? 62 : 0, ...(si ? {} : { bearing: 0 }), duration: !matchMedia('(prefers-reduced-motion: reduce)').matches ? 900 : 0 }; m.easeTo(o);
 }
 export const localMapa = () => ({
   'AttributionControl.ToggleAttribution': tr`Mostra o amaga l'atribució`,

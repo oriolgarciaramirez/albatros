@@ -133,13 +133,12 @@ La ruta base surt del nom del repositori. Si canvies el nom, l'adreça canvia, i
 ```
 dades/camps/      una fitxa per camp
 public/cataleg.json   models de pals, boles i guants, amb la font oficial
-public/avatar/    figura d'home i de dona, cabells i textures, fets amb eines/avatar/ (la carpeta porta la versió)
 public/relleu/    alçades de cada camp, fetes amb eines/relleu.py
 public/contorns/  carrers, greens, búnquers i aigua d'OpenStreetMap
 public/models/    model que troba el cos al vídeo (MediaPipe)
 firestore.rules   qui pot llegir i escriure al núvol
 src/lib/          càlculs purs, base de dades, sincronització, còpies, GPS, temps
-src/avatar/       figura, bossa i pals en 3D
+src/avatar/       golfista (peces.ts té les formes de la cara), bossa i pals en 3D, tot calculat, sense models baixats
 src/paisatge/     forats en 3D: terreny, cel, arbres, aigua i gespa
 public/limits.json    límit de cada camp, d'OpenStreetMap
 src/pantalles/    una pantalla per fitxer

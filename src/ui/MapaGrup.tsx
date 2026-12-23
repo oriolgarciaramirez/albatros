@@ -8,7 +8,7 @@ import { tr } from '../lib/i18n';
 import { textPresencia } from '../lib/viu';
 import { Carregant, Estat } from './components';
 import { ControlsMapa } from './ControlsMapa';
-import { canviaCapa, carregaGL, estil, localMapa, posa3D, posaGolf, vigilaForats, type Capa } from './mapes';
+import { afinaTacte, TACTE, canviaCapa, carregaGL, estil, localMapa, posa3D, posaGolf, vigilaForats, type Capa } from './mapes';
 
 export const COLORS_GRUP = ['#1f6feb', '#d9480f', '#8a3ffc', '#0b7285'];
 export type EnMapa = { id: string; nom: string; jo: boolean; color: string; pos: Posicio | null; cops: CopDirecte[] };
@@ -21,8 +21,8 @@ export default function MapaGrup({ r, gent, camina, forat, ara }: { r: Ronda; ge
     let mort = false, m: MapaGL | undefined, v: { atura: () => void } | undefined;
     carregaGL().then((gl) => {
       if (mort || !caixa.current) return;
-      m = new gl.Map({ container: caixa.current, style: estil('satellit'), center: [r.copia.lng, r.copia.lat], zoom: 15, minZoom: 11, maxZoom: 19, maxPitch: 68, locale: localMapa(), attributionControl: { compact: true } });
-      m.on('load', () => {
+      m = new gl.Map({ container: caixa.current, style: estil('satellit'), center: [r.copia.lng, r.copia.lat], zoom: 15, minZoom: 11, maxZoom: 19, ...TACTE, locale: localMapa(), attributionControl: { compact: true } });
+      afinaTacte(m); m.on('load', () => {
         if (mort) return; for (const s of ['camina', 'cops-grup']) m!.addSource(s, { type: 'geojson', data: { type: 'FeatureCollection', features: [] } });
         m!.addLayer({ id: 'camina', type: 'line', source: 'camina', layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': '#fff', 'line-width': 3, 'line-opacity': 0.75, 'line-dasharray': [0.4, 1.8] } });
         m!.addLayer({ id: 'cops-grup', type: 'line', source: 'cops-grup', layout: { 'line-cap': 'round' }, paint: { 'line-color': ['get', 'c'], 'line-width': 3.5 } });
@@ -51,7 +51,7 @@ export default function MapaGrup({ r, gent, camina, forat, ara }: { r: Ronda; ge
   return (
     <div className="mapa-caixa" style={{ height: 'min(46dvh, 380px)' }}><div ref={caixa} className="mapa" />
       {estat === 'carregant' && <Carregant />}{estat === 'error' && <Estat icona="mapa" titol={tr`Sense mapa`} text={tr`La targeta i les distàncies continuen funcionant.`} />}
-      {estat === 'llest' && <ControlsMapa capa={capa} onCapa={(c) => { setCapa(c); canviaCapa(mapa.current!.m, c); }} tresD={tresD} on3D={(v) => { set3D(v); posa3D(mapa.current!.m, v); }} />}
+      {estat === 'llest' && <ControlsMapa m={mapa.current!.m} capa={capa} onCapa={(c) => { setCapa(c); canviaCapa(mapa.current!.m, c); }} tresD={tresD} on3D={(v, tacte) => { set3D(v); posa3D(mapa.current!.m, v, tacte); }} />}
     </div>
   );
 }

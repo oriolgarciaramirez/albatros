@@ -131,7 +131,7 @@ A la vista 3D del forat, els cops marcats surten amb línia plena. **Torna a veu
 
 ## Mapes
 
-El botó de les capes canvia entre **Mapa**, **Satèl·lit** i **Relleu**. **3D** aixeca el terreny: gira'l i inclina'l amb dos dits. Al mapa de camps, toca una bandera i el mapa s'hi acosta. **Obre la fitxa** hi entra i el botó del globus torna a tot Catalunya.
+El botó de les capes canvia entre **Mapa**, **Satèl·lit** i **Relleu**. **3D** aixeca el terreny: un dit el mou, dos l'apropen, el giren i l'inclinen, i dos tocs seguits s'acosten al punt tocat. Si l'has girat, surt una brúixola que el torna a orientar. Al mapa de camps, toca una bandera i el mapa s'hi acosta. **Obre la fitxa** hi entra i el botó del globus torna a tot Catalunya.
 
 ## Camps
 
@@ -158,9 +158,9 @@ Objectius: tria què vols millorar i fins on. Es mesura amb les últimes cinc ro
 
 ## El meu golfista
 
-Toca la figura de l'inici, o entra per Ajustos. A **Cara** tries figura, to de pell, cabell i barba. A **Roba**, polo, pantalons i gorra, i si jugues amb l'esquerra. Es desa sol.
+Toca la figura de l'inici, o entra per Ajustos. A dalt hi ha les parts: **Cara**, **Cabell**, **Ulls** (i ulleres), **Celles**, **Nas**, **Boca**, **Barba**, **Cos** (estatura, complexió i si jugues amb l'esquerra) i **Roba**. A cada una tries una forma i, amb les barres, la mida, l'alçada, la separació i la inclinació. Es desa sol.
 
-- Gira'l amb el dit i amplia'l amb dos dits. **Birdie!** el fa celebrar.
+- Gira'l amb el dit i amplia'l amb dos dits. **Swing** li fa fer un cop. La resta de l'estona està quiet, amb el pal a terra.
 - Porta la teva bossa, amb els teus pals i els seus colors.
 - Surt a l'inici, al perfil si no hi tens foto, al resum de la ronda, a la targeta per compartir i al vídeo. A la pantalla de forat no hi és mai.
 - Si el telèfon va just, es veu com una imatge. **Veure'l en 3D** el posa en moviment.
@@ -176,12 +176,12 @@ Toca la figura de l'inici, o entra per Ajustos. A **Cara** tries figura, to de p
 ## Compartir una ronda
 
 1. Obre la ronda acabada i prem **Comparteix**.
-2. Tria una plantilla: Minimalista, Estadístiques, Recorregut, Foto aèria o Forat en 3D.
-3. Tria el format: Història, Publicació o Quadrat.
-4. Tria text blanc o negre, i encén o apaga les xifres que vulguis.
+2. Tria una targeta: **Resum**, **Estadístiques**, **Evolució** (forat a forat), **Moments**, **Comparativa** (surt quan tens rondes anteriors senceres amb els mateixos forats), **Recorregut**, **Adhesiu**, **Foto aèria** o **Forat en 3D**.
+3. Tria el format: Història, Publicació o Quadrat (el que va millor per a WhatsApp).
+4. Tria el fons: verd, clar, transparent o una foto teva. La foto no surt del telèfon.
 5. Prem **Comparteix**, **Baixa PNG** o **Copia**.
 
-Les tres primeres tenen el fons transparent. A Instagram, obre una història amb la teva foto i enganxa-hi la imatge copiada. La targeta sencera amb tots els forats és més avall, a **Targeta en imatge**.
+Només hi surt el que has apuntat: amb els putts i els carrers, les targetes són més completes. Amb el fons transparent, a Instagram, obre una història amb la teva foto i enganxa-hi la imatge copiada. La targeta sencera amb tots els forats és més avall, a **Targeta en imatge**.
 
 ## Vídeo de la ronda, rècords i reptes
 

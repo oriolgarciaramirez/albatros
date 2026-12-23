@@ -41,8 +41,8 @@ function fulla(ample: number, sola: number): T.BufferGeometry {
 function plana(s: T.Shape, x: number): T.BufferGeometry { const g = new T.ShapeGeometry(s, 24), p = g.attributes.position!, u = g.attributes.uv!; for (let i = 0; i < p.count; i++) { const z = p.getX(i), y = p.getY(i); u.setXY(i, z, y); p.setXYZ(i, x, y, z); } g.computeVertexNormals(); return g; }
 export type Pal3D = { grup: T.Group; llarg: number; llenca: () => void };
 /** Pal genèric, sense cap marca. El grip és a l'origen i la vara baixa per l'eix −Y. La cara mira a +X i la punta a +Z. */
-export function creaPal(tipus: TipusPal, loft: number | null, colors: Partial<ColorsPal> = {}, vinil = false): Pal3D {
-  void vinil; const c = { ...COLORS_PAL[tipus], ...colors }, g = new T.Group(), L = LLARG[tipus] - (tipus === 'ferro' && loft ? (loft - 30) * 0.045 : tipus === 'fusta' && loft ? (loft - 15) * 0.06 : 0);
+export function creaPal(tipus: TipusPal, loft: number | null, colors: Partial<ColorsPal> = {}, /** Vara escurçada, per a les mans del golfista */ curt?: number): Pal3D {
+  const c = { ...COLORS_PAL[tipus], ...colors }, g = new T.Group(), L = curt ?? LLARG[tipus] - (tipus === 'ferro' && loft ? (loft - 30) * 0.045 : tipus === 'fusta' && loft ? (loft - 15) * 0.06 : 0);
   const mats: { dispose(): void }[] = [], mat = (o: T.MeshPhysicalMaterialParameters) => { const m = new T.MeshPhysicalMaterial(o); mats.push(m); return m; }, tx = (...a: Parameters<typeof teixit>) => { const t = teixit(...a); mats.push(t); return t; };
   const metall = tipus === 'ferro' || tipus === 'wedge' || tipus === 'putter', posa = (q: T.BufferGeometry, m: T.Material, y = 0) => { const x = new T.Mesh(q, m); x.position.y = y; x.castShadow = true; g.add(x); return x; };
   const negre = mat({ color: '#141617', roughness: 0.35, clearcoat: 0.6 });

@@ -5,6 +5,7 @@ import { alcada, alcadaG, colorPendent, dinsDe, type Arbre, type Contorn, type R
 import { urlTessela } from '../ui/mapes-url';
 import { creaArbres, type Lloc } from './arbres';
 import { creaCel, PALETES, type Llum } from './cel';
+import { creaGespa } from './gespa';
 import { atzar, normalAigua, texturaHerba, texturaSoroll } from './textures';
 
 export type DadesForat = { relleu: Relleu; contorns: Contorn[]; arbres: Arbre[]; pos: Posicions; linia: Punt[]; colorTee?: string };
@@ -183,6 +184,9 @@ export function creaForat(canvas: HTMLCanvasElement, d: DadesForat, avisa: () =>
       const n = 120, Q: number[] = [], u: number[] = [], ix: number[] = []; for (let i = 0; i <= n; i++) { const c = corba.getPointAt(i / n), t = corba.getTangentAt(i / n), w = 0.6; for (const k of [-1, 1]) { const x = c.x - t.z * w * k, z = c.z + t.x * w * k; Q.push(x, altCam({ x, z }) + 0.35, z); u.push(i / n, (k + 1) / 2); } if (i < n) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); }
       lin = new T.BufferGeometry(); lin.setAttribute('position', new T.Float32BufferAttribute(Q, 3)); lin.setAttribute('uv', new T.Float32BufferAttribute(u, 2)); lin.setIndex(ix); const m = new T.Mesh(lin, mlin); m.renderOrder = 4; m.frustumCulled = false; extres.add(m);
     }
+    posaOmbra();
+  }
+  function posaOmbra() {
     const mig = corba.getPointAt(0.5), y = altCam(mig), M = llarg / 2 + 130; sol.target.position.set(mig.x, y, mig.z); sol.position.copy(sol.target.position).addScaledVector(dSol, 700); Object.assign(sol.shadow.camera, { left: -M, right: M, top: M, bottom: -M, near: 100, far: 1500 }); sol.shadow.camera.updateProjectionMatrix(); sol.shadow.mapSize.setScalar(fluix ? 1024 : 3072); sol.shadow.bias = -0.0004; sol.shadow.normalBias = 0.5; sol.shadow.intensity = 0.86; r.shadowMap.needsUpdate = true;
   }
   /** Els arbres que taparien la càmera s'amaguen mentre hi passa per sobre */
@@ -190,7 +194,10 @@ export function creaForat(canvas: HTMLCanvasElement, d: DadesForat, avisa: () =>
   function aparta() { let canvi = false; const mc = cam.getWorldDirection(V()), baixa = mc.y > -0.35; mc.setY(0).normalize(); for (const l of dedins) { const dx = l.x - cam.position.x, dz = l.z - cam.position.z, k = dx * mc.x + dz * mc.z, davant = baixa && k > 0 && k < 75 && Math.abs(dx * mc.z - dz * mc.x) < 2 + k * 0.1 + l.alt * 0.25, prop = (Math.hypot(l.x - cam.position.x, l.z - cam.position.z) < 9 + l.alt * 0.5 || davant) && l.y + l.alt > cam.position.y - (davant ? 1 : 6); if (prop !== amagats.has(l)) { canvi = true; if (prop) amagats.add(l); else amagats.delete(l); } } if (canvi) bosc.posa((l) => l.y, (l) => amagats.has(l)); }
   alca();
   const ambBandera = () => { const D = cam.position.distanceTo(bandera.position); bandera.scale.setScalar(Math.max(1, Math.min(5.5, D / 62))); const p = gb.attributes.position!; for (let i = 0; i < p.count; i++) { const x = ondes[i * 3]!; p.setZ(i, Math.sin(x * 8 - temps.value * 6) * 0.07 * x * 1.6); } p.needsUpdate = true; bandera.children[1]!.rotation.y = az + 1.2; };
-  const dibuixa = () => { aparta(); ambBandera(); r.render(s, cam); };
+  const dibuixa = (com?: () => void) => { aparta(); ambBandera(); if (com) com(); else r.render(s, cam); };
+  /** Ombres fines al voltant d'un punt, per als primers plans; sense punt, les de tot el forat */
+  const ombraA = (p: T.Vector3 | null, radi = 9) => { if (!p) { r.shadowMap.autoUpdate = false; posaOmbra(); return; } sol.target.position.copy(p); sol.target.updateMatrixWorld(); sol.position.copy(p).addScaledVector(dSol, 120); Object.assign(sol.shadow.camera, { left: -radi, right: radi, top: radi, bottom: -radi, near: 20, far: 260 }); sol.shadow.camera.updateProjectionMatrix(); sol.shadow.normalBias = 0.015; sol.shadow.bias = -0.0003; sol.shadow.intensity = 0.92; r.shadowMap.autoUpdate = true; r.shadowMap.needsUpdate = true; };
+  const gespa = (p: T.Vector3, radi: number, n: number) => creaGespa(s, altCam, p, radi, n);
 
   /** Vol: t de 0 a 1. Surt de darrere del tee, segueix la línia i acaba girant al voltant del green. */
   function vola(t: number) {
@@ -212,7 +219,8 @@ export function creaForat(canvas: HTMLCanvasElement, d: DadesForat, avisa: () =>
   }
   const posaCam = (v: { ull: T.Vector3; mira: T.Vector3 }) => { cam.position.copy(v.ull); cam.up.set(0, 1, 0); cam.lookAt(v.mira); return v.mira; };
   return {
-    r, s, cam, temps, dibuixa, vola, vista, posaCam, llarg, dir, linia, altCam, llest: Promise.all([prop.tot, lluny.tot, ampla.tot, r.compileAsync(s, cam).catch(() => {})]).then(() => { if (op.ambHerba && !fluix && !mort && prop.arribades()) sembra(); return prop.arribades(); }),
+    r, s, cam, temps, dibuixa, ombraA, gespa, vola, vista, posaCam, llarg, dir, linia, altCam, llest: Promise.all([prop.tot, lluny.tot, ampla.tot, r.compileAsync(s, cam).catch(() => {})]).then(() => { if (op.ambHerba && !fluix && !mort && prop.arribades()) sembra(); return prop.arribades(); }),
+    /** El centre de la vista no surt del forat i el que l'envolta */ dins(p: { x: number; z: number }) { const q = cl(p.x, -p.z), M = 140, c = Math.max(-costat - M, Math.min(costat + M, q.c)), l = Math.max(-abans - M, Math.min(llarg + despres + M, q.l)); if (c === q.c && l === q.l) return p; const k = de(c, l); return { x: k.e, z: -k.n }; },
     exagera(k: number) { exag = k; alca(); }, ambPendents(v: boolean) { pendents = v; alca(); },
     mida(wp: number, hp: number, dens = Math.min(fluix ? 1.25 : 2, devicePixelRatio)) { r.setPixelRatio(dens); r.setSize(wp, hp, false); cam.aspect = wp / hp; cam.fov = wp > hp ? 44 : 54; cam.updateProjectionMatrix(); },
     llenca() { mort = true; lin?.dispose(); herba?.dispose(); llença.forEach((q) => q.dispose()); sol.dispose(); r.dispose(); r.forceContextLoss(); },

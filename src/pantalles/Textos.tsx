@@ -68,7 +68,6 @@ export function Credits() {
       </Grup>
       <Grup titol={tr`Temps`}>{f('Open-Meteo', tr`Previsió meteorològica, CC BY 4.0`, 'https://open-meteo.com/')}</Grup>
       <Grup titol={tr`Càlculs`} peu={tr`Sempre són una estimació no oficial. L'hàndicap oficial només el dona la federació.`}>{f('World Handicap System', tr`Regles del Sistema d'Hàndicap, edició 2024`, 'https://media.rfegolf.es/ArticulosDocumentos/REGLAS/Reglas%202024/2024%20Reglas%20del%20Sistema%20de%20HANDICAPS.pdf')}</Grup>
-      <Grup titol={tr`Figura del golfista`}>{f('MakeHuman', tr`Cos, pell, ulls, cabells i patrons de roba i sabates, CC0. La bossa i els pals són propis`, 'http://www.makehumancommunity.org/')}</Grup>
       <Grup titol={tr`Programari lliure`}>{([['React', 'MIT', 'https://react.dev'], ['Dexie', 'Apache 2.0', 'https://dexie.org'], ['MapLibre GL JS', 'BSD-3-Clause', 'https://maplibre.org'], ['Firebase JS SDK', 'Apache 2.0', 'https://firebase.google.com'], ['Three.js', 'MIT', 'https://threejs.org'], ['MediaPipe', 'Apache 2.0', 'https://ai.google.dev/edge/mediapipe/solutions/vision/pose_landmarker'], ['Workbox', 'MIT', 'https://developer.chrome.com/docs/workbox']] as const).map(([n, l, u]) => <Fila key={n} titol={n} detall={tr`Llicència ${l}`} href={u} cap />)}</Grup>
       <p className="nota" style={{ margin: '0 4px' }}>{tr`Riu's Golf no té cap relació amb els clubs ni amb les federacions. Preus i horaris poden canviar: confirma'ls amb el club.`}</p>
     </Pantalla>
