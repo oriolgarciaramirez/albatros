@@ -39,7 +39,7 @@ export function fases(fs: Fotograma[]): Fases | null {
   // Instant exacte entre dos fotogrames: on la velocitat vertical passa per zero
   const zero = (i: number) => { const p = vy[i]!, q = vy[i + 1]!; return p === q ? t[i]! : t[i]! + Math.max(0, Math.min(1, p / (p - q))) * (t[i + 1]! - t[i]!); };
   // Llindar de quietud: una mica per sobre del tremolor del propi vídeo
-  const terra = [...v.slice(1, a)].sort((p, q) => p - q)[Math.floor(a * 0.1)] ?? 0, quiet = Math.min(0.16 * H, Math.max(0.05 * H, terra * 3)); let k = a;
+  const terra = v.slice(1, a).sort((p, q) => p - q)[Math.floor(a * 0.1)] ?? 0, quiet = Math.min(0.16 * H, Math.max(0.05 * H, terra * 3)); let k = a;
   while (k > 0 && v[k]! < Math.max(quiet, 0.16 * H)) k--; // pot haver-hi una pausa curta a dalt
   while (k > 0 && !(v[k]! < quiet && (k < 2 || v[k - 1]! < quiet))) k--;
   if (y[k]! - y[a]! < 0.15 * H) return null; // les mans no han pujat prou: no és un swing sencer

@@ -25,7 +25,7 @@ export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; j
     let mort = false, m: MapaGL | undefined;
     carregaGL().then((gl) => {
       if (mort || !caixa.current) return;
-      m = new gl.Map({ container: caixa.current, style: estil('mapa'), bounds: [[0.2, 40.55], [3.3, 42.75]], fitBoundsOptions: { padding: 14 }, minZoom: 5.5, maxZoom: 19, maxPitch: 72, maxBounds: [[-1.4, 39.8], [4.9, 43.6]], locale: localMapa(), attributionControl: { compact: true } });
+      m = new gl.Map({ container: caixa.current, style: estil('mapa'), bounds: [[0.2, 40.55], [3.3, 42.75]], fitBoundsOptions: { padding: { top: 14, left: 14, bottom: 30, right: 66 } }, minZoom: 5.5, maxZoom: 19, maxPitch: 72, maxBounds: [[-1.4, 39.8], [4.9, 43.6]], locale: localMapa(), attributionControl: { compact: true } });
       m.on('click', () => setTriat(null));
       m.on('load', () => { if (mort) return; mapa.current = { m: m!, gl }; setEstat('llest'); });
     }).catch(() => !mort && setEstat('error'));

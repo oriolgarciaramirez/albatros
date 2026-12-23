@@ -24,6 +24,8 @@ jobs:
       - run: npm ci
       - name: Tests dels càlculs i de les dades
         run: npm test
+      - name: Errors habituals del codi
+        run: npm run lint
       - name: Cap text sense traduir
         run: npm run textos
       - name: Navegador per a les proves

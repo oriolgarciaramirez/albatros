@@ -52,7 +52,7 @@ function programa(ms = 3000) { clearTimeout(rellotge); rellotge = setTimeout(() 
 export function vigilaCanvis() {
   if (!sessio || !comptesActius) return;
   Dexie.on('storagemutated', (parts) => {
-    const seves = Object.keys(parts).filter((k) => k.startsWith(`idb://${bd.name}/`) && !/^\/(sinc|meteo)\//.test(k.slice(`idb://${bd.name}`.length)));
+    const seves = Object.keys(parts).filter((k) => k.startsWith(`idb://${bd.name}/`) && !/^\/(sinc|meteo|rastres|directes|retrats)\//.test(k.slice(`idb://${bd.name}`.length)));
     if (!seves.length || fent) { if (seves.length) altra = true; return; }
     posa(navigator.onLine ? 'pendent' : 'sense_xarxa');
     programa();
@@ -84,6 +84,8 @@ async function preparaCompte(u: Sessio, ambDades: boolean, nou: boolean) {
         await passaDades(g, seva);
         let videosBe = true; // si no hi caben, el convidat no es buida
         for (const v of await g.videos.toArray()) await (v.blob instanceof Blob ? desaVideo(seva, v, v.blob) : seva.videos.put(v)).catch(() => { videosBe = false; });
+        // El recorregut caminat i l'estat de les partides en directe no van al núvol del compte: es mouen a mà
+        await seva.rastres.bulkPut(await g.rastres.toArray()); await seva.directes.bulkPut(await g.directes.toArray());
         const x = await sincronitza(seva, r).then(() => pendents(seva)).catch(() => null);
         // El convidat només es buida quan tot és al núvol
         if (x && !x.length && videosBe) { await g.transaction('rw', g.tables, async () => { for (const t of g.tables) await t.clear(); }); localStorage.removeItem('ronda-pendent'); }

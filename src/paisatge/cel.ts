@@ -7,7 +7,7 @@ export const PALETES: Record<Llum, Paleta> = {
   mati: { zenit: '#4d86c4', mig: '#a9cbe6', horitzo: '#ffe6c9', sol: '#ffdcae', llum: 3.5, ambient: 0.62, altura: 20, costat: -62, boira: '#dfe3df', nuvol: '#fff6ea', ombra: '#b7c2d3', exposicio: 0.98 },
   dia: { zenit: '#2f6fb8', mig: '#7fb2dd', horitzo: '#dcebf3', sol: '#fff2dc', llum: 4.1, ambient: 0.6, altura: 38, costat: -48, boira: '#cfe0e9', nuvol: '#ffffff', ombra: '#b9c9da', exposicio: 0.92 },
   tarda: { zenit: '#3f6fae', mig: '#c9b9b6', horitzo: '#ffc988', sol: '#ffbe78', llum: 3.9, ambient: 0.55, altura: 13, costat: 58, boira: '#eccdae', nuvol: '#ffe3c2', ombra: '#a08ea6', exposicio: 0.98 },
-  vespre: { zenit: '#1b2f58', mig: '#6d6a92', horitzo: '#f0a377', sol: '#ffae86', llum: 3.1, ambient: 0.95, altura: 11, costat: 40, boira: '#a28fa0', nuvol: '#d9a9a0', ombra: '#5d5878', exposicio: 1.25 },
+  vespre: { zenit: '#1b2f58', mig: '#6d6a92', horitzo: '#f0a377', sol: '#ffc4a0', llum: 3.2, ambient: 0.95, altura: 11, costat: 40, boira: '#a28fa0', nuvol: '#d9a9a0', ombra: '#5d5878', exposicio: 1.25 },
 };
 export const llumDe = (h: number): Llum => (h >= 6 && h < 10 ? 'mati' : h >= 10 && h < 16 ? 'dia' : h >= 16 && h < 19 ? 'tarda' : 'vespre');
 

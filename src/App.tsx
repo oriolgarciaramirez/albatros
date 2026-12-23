@@ -6,12 +6,13 @@ import { arrel, useRuta, ves } from './lib/encaminador';
 import { usePerfil } from './lib/ganxos';
 import { Avis, Carregant, Estat, Pantalla, ProveidorAvisos } from './ui/components';
 import { Icona, type NomIcona } from './ui/Icona';
-import { Xarxa } from './ui/Xarxa';
+import { Xarxa, XarxaMuda } from './ui/Xarxa';
 import { Ajustos } from './pantalles/Ajustos';
 import { Ajuda, Credits, Privacitat } from './pantalles/Textos';
 import { Compte } from './pantalles/Compte';
 import { Personalitza } from './pantalles/Personalitza';
 import { BarraPartida, usePartides } from './ui/Partida';
+import { MotorDirecte } from './ui/Directe';
 import { Bossa } from './pantalles/Bossa';
 import { CampNou } from './pantalles/CampNou';
 import { Camps } from './pantalles/Camps';
@@ -28,12 +29,15 @@ import { idioma, tr } from './lib/i18n';
 import { comptesActius, sincronitzaAra, vigilaCanvis } from './lib/compte';
 import { sessio } from './lib/sessio';
 
+const Activitat = lazy(() => import('./pantalles/Activitat').then((m) => ({ default: m.Activitat }))), Directe = lazy(() => import('./pantalles/Activitat').then((m) => ({ default: m.Directe })));
+const progres = () => import('./pantalles/Progres'), Compara = lazy(() => progres().then((m) => ({ default: m.Compara }))), MapaCops = lazy(() => progres().then((m) => ({ default: m.MapaCops }))), Objectius = lazy(() => progres().then((m) => ({ default: m.Objectius }))), PerForats = lazy(() => progres().then((m) => ({ default: m.PerForats })));
+const Espera = <main className="pantalla"><Carregant /></main>;
 const Golfista = lazy(() => import('./pantalles/Golfista'));
 const Coach = lazy(() => import('./pantalles/Coach'));
 const pestanyes = (): { r: string; t: string; i: NomIcona }[] => [
   { r: '/', t: tr`Inici`, i: 'casa' }, { r: '/camps', t: tr`Camps`, i: 'mapa' }, { r: '/jugar', t: tr`Jugar`, i: 'bandera' }, { r: '/estadistiques', t: tr`Estadístiques`, i: 'grafic' }, { r: '/bossa', t: tr`Bossa`, i: 'bossa' },
 ];
-const PARE: Record<string, string> = { '/camp-nou': '/camps', '/ronda': '/', '/rondes': '/', '/ajustos': '/', '/jugadors': '/', '/golfista': '/', '/privacitat': '/', '/coach': '/estadistiques', '/reptes': '/estadistiques', '/repte': '/estadistiques' };
+const PARE: Record<string, string> = { '/camp-nou': '/camps', '/ronda': '/', '/rondes': '/', '/directe': '/jugar', '/ajustos': '/', '/jugadors': '/', '/golfista': '/', '/privacitat': '/', '/coach': '/estadistiques', '/reptes': '/estadistiques', '/repte': '/estadistiques' };
 
 function Actualitzacio({ jugant }: { jugant: boolean }) {
   const { needRefresh: [cal], updateServiceWorker } = useRegisterSW({ onRegisteredSW: (_u, r) => { if (r) setInterval(() => { if (navigator.onLine && !document.hidden) void r.update().catch(() => {}); }, 60 * 60 * 1000); } });
@@ -93,9 +97,10 @@ export function App() {
 
   if (estat === 'error') return <Pantalla titol="Riu's Golf"><Estat icona="avis" titol={tr`No es poden obrir les dades`} text={tr`Potser el telèfon no té espai o el navegador és en mode privat. Tanca l'app i torna-la a obrir.`}><button className="boto petit" onClick={() => location.reload()}>{tr`Torna-ho a provar`}</button></Estat></Pantalla>;
   if (estat === 'carregant' || !perfil) return <main className="pantalla"><div style={{ height: '38dvh' }} /><Carregant text={tr`Obrint…`} /></main>;
-  if (!perfil.configurat && parts[0] !== 'privacitat' && parts[0] !== 'repte') return <ProveidorAvisos key={llengua}><PrimerUs perfil={perfil} /></ProveidorAvisos>;
+  if (!perfil.configurat && parts[0] !== 'privacitat' && parts[0] !== 'repte' && parts[0] !== 'directe') return <ProveidorAvisos key={llengua}><PrimerUs perfil={perfil} /></ProveidorAvisos>;
   // Un repte s'ha de poder llegir abans de configurar res
   if (!perfil.configurat && parts[0] === 'repte') return <ProveidorAvisos key={llengua}><RepteRebut consulta={consulta} perfil={perfil} /></ProveidorAvisos>;
+  if (!perfil.configurat && parts[0] === 'directe') return <ProveidorAvisos key={llengua}><Suspense fallback={Espera}><Directe key={parts[1] ?? ''} codi={parts[1] ?? null} /></Suspense></ProveidorAvisos>;
   const [a, b, c] = parts;
   const jugant = a === 'ronda' && c === 'joc';
   const cos = () => {
@@ -104,9 +109,10 @@ export function App() {
       case 'camps': return b ? <FitxaCamp key={b} id={b} perfil={perfil} /> : <Camps />;
       case 'camp-nou': return <CampNou />;
       case 'jugar': return <Jugar perfil={perfil} campInicial={consulta.get('camp')} />;
-      case 'ronda': if (b) return jugant ? <Joc key={b} id={b} perfil={perfil} /> : <Ronda key={b} id={b} perfil={perfil} />; break;
+      case 'ronda': if (b) return jugant ? <Joc key={b} id={b} perfil={perfil} /> : c === 'activitat' ? <Activitat key={b} id={b} perfil={perfil} /> : <Ronda key={b} id={b} perfil={perfil} />; break;
+      case 'directe': return <Directe key={b ?? ''} codi={b ?? null} perfil={perfil} />;
       case 'rondes': return <Rondes />;
-      case 'estadistiques': return <Estadistiques perfil={perfil} />;
+      case 'estadistiques': return b === 'compara' ? <Compara key={consulta.get('a')} inicial={consulta.get('a')} /> : b === 'forats' ? <PerForats /> : b === 'mapa' ? <MapaCops /> : b === 'objectius' ? <Objectius perfil={perfil} /> : <Estadistiques perfil={perfil} />;
       case 'bossa': return <Bossa perfil={perfil} />;
       case 'ajustos': return b === 'credits' || b === 'fonts' ? <Credits /> : b === 'compte' ? <Compte /> : b === 'personalitza' ? <Personalitza perfil={perfil} /> : b === 'ajuda' ? <Ajuda /> : <Ajustos perfil={perfil} />;
       case 'coach': return <Suspense fallback={<main className="pantalla"><Carregant /></main>}><Coach perfil={perfil} parts={parts.slice(1)} consulta={consulta} /></Suspense>;
@@ -123,14 +129,15 @@ export function App() {
   const oberta = !jugant && !(a === undefined && perfil.inici.includes('jugar')) ? partides?.[0] : undefined;
   return (
     <ProveidorAvisos key={llengua}>
-      <div key={ruta.split('?')[0]} className={oberta ? 'amb-partida' : undefined}><Xarxa clau={ruta}>{cos()}</Xarxa></div>
-      {oberta && <BarraPartida r={oberta} perfil={perfil} />}
+      <div key={ruta.split('?')[0]} className={oberta ? 'amb-partida' : undefined}><Xarxa clau={ruta}><Suspense fallback={Espera}>{cos()}</Suspense></Xarxa></div>
+      {oberta && <XarxaMuda key={oberta.id}><BarraPartida r={oberta} perfil={perfil} /></XarxaMuda>}
       {!jugant && (
         <nav className="pestanyes" aria-label={tr`Seccions`}>
           {pestanyes().map((p) => <a key={p.r} href={'#' + p.r} aria-current={activa === p.r ? 'page' : undefined} onClick={(e) => { e.preventDefault(); if (ruta === p.r) scrollTo({ top: 0, behavior: 'smooth' }); else ves(p.r); }}><Icona nom={p.i} mida={25} /><span>{p.t}</span></a>)}
         </nav>
       )}
       <Actualitzacio jugant={jugant} />
+      <XarxaMuda><MotorDirecte /></XarxaMuda>
     </ProveidorAvisos>
   );
 }

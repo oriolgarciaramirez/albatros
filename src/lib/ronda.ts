@@ -1,5 +1,5 @@
 import type { Forat, Jugador, Recorregut, ResultatForat, Ronda, Tee } from '../tipus';
-import { arrodoneix, copsRebuts, diferencial, indexosRelatius, puntsStableford, resultatAjustat } from './handicap';
+import { arrodoneix, copsRebuts, diferencial, handicapDeCamp, indexosRelatius, puntsStableford, resultatAjustat } from './handicap';
 import { tr } from './i18n';
 import { nomPal } from './pals';
 
@@ -38,6 +38,7 @@ export function foratsDeRonda(r: Ronda): ForatJugat[] {
   }));
 }
 
+export const RONDA_DIRECTE_MS = 36 * 36e5;
 export const resultatBuit = (jugadorId: string, numero: number): ResultatForat => ({
   jugadorId, numero, cops: null, aixecada: false, putts: null, carrer: null, girManual: null, bunker: null, penalitats: null, palSortida: null,
 });
@@ -47,7 +48,10 @@ export const jugat = (x: ResultatForat | undefined): x is ResultatForat => !!x &
 
 export function ambResultat(r: Ronda, jugadorId: string, numero: number, canvi: Partial<ResultatForat>): Ronda {
   const actual = troba(r, jugadorId, numero) ?? resultatBuit(jugadorId, numero);
-  const nou = { ...actual, ...canvi };
+  const nou: ResultatForat = { ...actual, ...canvi };
+  // L'hora és la del primer resultat: corregir-lo després no canvia quan es va jugar
+  const fet: boolean = jugat(nou);
+  if (!fet) delete nou.quan; else nou.quan ??= new Date().toISOString();
   // Mai més putts que cops
   if (nou.cops !== null && nou.putts !== null && nou.putts > nou.cops) nou.putts = nou.cops;
   return { ...r, resultatsPerForat: [...r.resultatsPerForat.filter((x) => x !== actual), nou] };
@@ -115,6 +119,8 @@ export function handicapJocProposat(handicapCamp18: number | null, percentatge: 
   if (handicapCamp18 === null) return null;
   return arrodoneix((nForats === 9 ? handicapCamp18 / 2 : handicapCamp18) * (percentatge / 100));
 }
+/** Cops que rep un jugador en aquest tee. Sense valoració del tee, es fa servir l'índex tal com és. */
+export const copsDeJoc = (hi: number | null, tee: Tee, pct: number, nForats: number): number => handicapJocProposat(handicapDeCamp(hi, tee.slope, tee.courseRating, tee.par), pct, nForats) ?? (hi === null ? 0 : arrodoneix(nForats === 9 ? hi / 2 : hi));
 
 export const NOM_RESULTAT = (d: number, cops: number): string => {
   if (cops === 1) return tr`Forat en un`;

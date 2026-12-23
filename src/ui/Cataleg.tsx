@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Material, TipusPal } from '../tipus';
 import { carregaCataleg, cerca, cobertura, type Cataleg, type ModelMaterial, type ModelPal } from '../lib/cataleg';
 import { nomTipusPal } from '../lib/bd';
-import { data, fins1 } from '../lib/format';
+import { data, fins1, plural } from '../lib/format';
 import { tr } from '../lib/i18n';
 import { Avis, Carregant, Estat, Fila, Full, Grup, Segment } from './components';
 import { Icona } from './Icona';
@@ -17,10 +17,12 @@ const resumLofts = (m: ModelPal): string | null => { if (!m.lofts) return null; 
 /** Cercador amb autocompletat. Sempre deixa escriure un model que no hi sigui. */
 export function CercaPal({ tipus, tria, aMa, tanca }: { tipus: TipusPal; tria: (m: ModelPal) => void; aMa: (text: string) => void; tanca: () => void }) {
   const c = useCataleg(), [q, setQ] = useState(''), [tots, setTots] = useState<'tipus' | 'tots'>('tipus');
-  const l = c && c !== 'error' ? cerca(c.pals.filter((m) => tots === 'tots' || m.tipus === tipus), q) : [];
+  const [marca, setMarca] = useState<string | null>(null), de = c && c !== 'error' ? c.pals.filter((m) => tots === 'tots' || m.tipus === tipus) : [], l = cerca(de.filter((m) => !marca || m.marca === marca), q);
+  const marques = [...new Set(de.map((m) => m.marca))].sort((a, b) => a.localeCompare(b)).map((m) => ({ m, n: de.filter((x) => x.marca === m).length }));
   return <Cercador titol={tr`Catàleg de pals`} c={c} q={q} setQ={setQ} aMa={aMa} tanca={tanca} hiHa={l.length > 0}
-    filtre={<Segment bloc etiqueta={tr`Tipus de pal`} valor={tots} onCanvi={setTots} opcions={[{ v: 'tipus', t: nomTipusPal(tipus) }, { v: 'tots', t: tr`Tots els pals` }]} />}>
-    {l.slice(0, 40).map((m) => <Fila key={m.marca + m.nom + m.tipus} titol={`${m.marca} ${m.nom}`} detall={[nomTipusPal(m.tipus), m.any, resumLofts(m)].filter(Boolean).join(' · ')} onClick={() => tria(m)} cap />)}
+    filtre={<><Segment bloc etiqueta={tr`Tipus de pal`} valor={tots} onCanvi={setTots} opcions={[{ v: 'tipus', t: nomTipusPal(tipus) }, { v: 'tots', t: tr`Tots els pals` }]} />
+      {marques.length > 1 && <div className="marques" role="group" aria-label={tr`Marca`}>{marques.map(({ m, n }) => <button key={m} aria-pressed={marca === m} onClick={() => setMarca(marca === m ? null : m)}>{m}<small>{n}</small></button>)}</div>}</>}>
+    {l.slice(0, 60).map((m) => <Fila key={m.marca + m.nom + m.tipus} titol={`${m.marca} ${m.nom}`} detall={[tots === 'tots' && nomTipusPal(m.tipus), m.any, resumLofts(m) && tr`loft ${resumLofts(m)}`, m.vares?.length && plural(m.vares.length, tr`vara`, tr`vares`)].filter(Boolean).join(' · ')} onClick={() => tria(m)} cap />)}
   </Cercador>;
 }
 export function CercaMaterial({ categoria, tria, aMa, tanca }: { categoria: Material['categoria']; tria: (m: ModelMaterial) => void; aMa: (text: string) => void; tanca: () => void }) {

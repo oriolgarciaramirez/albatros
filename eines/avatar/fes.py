@@ -315,7 +315,7 @@ def figura(sexe,mus='avg',pes='avg',estil='B',extra=()):
     llavi=ss(1,.55,np.hypot(X/.27,(Y-my)/(.125-.05*np.clip(ax/.27,0,1))))*(Z>-.3)
     galta=np.interp(ax,[0,.25,.45,.62,.80],[my+.20,my+.10,my+.12,my+.42,my+(1.0 if estil=='B' else .62)])
     mb=np.minimum(galta-Y,np.minimum(Y-(my-1.0),(.74+Z)+.12*(Y-my)))
-    boca_=np.hypot(X/.30,(Y-my)/np.where(Y>my,.095,.15))
+    boca_=np.hypot(X/.30,(Y-my)/np.where(Y>my,.095,.108))
     mbig=.075-np.hypot(np.maximum(ax-.20,0)*1.0,(Y-(my+.135-.45*np.clip(ax-.10,0,1)))*1.15)
     fb=sel('fb',lambda:[f for f in body if all((capw+collw)[f]>.9) and np.mean(Y[f])<my+1.15 and np.mean(Y[f])>my-1.25 and np.mean(Z[f])>-1.0])
     Nb2=suavitza(Nh,veins(fb),3,.5); Nb2/=np.maximum(np.linalg.norm(Nb2,axis=1),1e-6)[:,None]

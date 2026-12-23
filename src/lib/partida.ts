@@ -54,7 +54,8 @@ export function skins(r: Ronda): Skins {
 export const nomModalitat = (m: Ronda['modalitat']): string => ({ stroke: tr`Stroke play`, stableford: tr`Stableford`, match: tr`Match play`, skins: tr`Skins` })[m];
 /** Una línia amb com va la partida segons la modalitat. */
 export function textPartida(r: Ronda): string | null {
-  const jo = r.jugadors.find((j) => j.jo)!, altres = r.jugadors.filter((j) => !j.jo);
+  // Qui només mira la partida no hi juga: s'explica des del primer jugador
+  const jo = r.jugadors.find((j) => j.jo) ?? r.jugadors[0]!, altres = r.jugadors.filter((j) => j !== jo);
   if (r.modalitat === 'match' && altres.length) return altres.map((b) => textMatch(matchPlay(r, jo, b), jo.nom, b.nom)).join(' · ');
   if (r.modalitat === 'skins' && altres.length) { const s = skins(r); return r.jugadors.map((j) => `${j.nom} ${s.guanyats[j.id]}`).join(' · ') + (s.acumulats ? ` · ${tr`${s.acumulats} acumulats`}` : ''); }
   return null;

@@ -10,6 +10,7 @@ import { obtePrevisio, type Previsio } from '../lib/meteo';
 import { oblidaMesura } from '../lib/mesura';
 import { textPartida } from '../lib/partida';
 import { foratsDeRonda, jugat, totals, troba } from '../lib/ronda';
+import { motorViu } from '../lib/viu';
 import { Targeta } from '../pantalles/Ronda';
 import { Avis, Fila, Full, Grup, useAvisos } from './components';
 import { Icona } from './Icona';
@@ -23,6 +24,11 @@ export async function acabaRonda(r: Ronda) {
   });
   oblidaPendent();
   oblidaMesura(r.id);
+}
+/** Esborrar una partida compartida també vol dir marxar-ne: els altres ho han de saber. */
+export async function llencaRonda(r: Ronda) {
+  if (r.directe) await motorViu().then((m) => m.surt(r.id, r.directe!.codi)).catch(() => {});
+  oblidaPendent(); oblidaMesura(r.id); await bd.rondes.delete(r.id); await bd.rastres.delete(r.id);
 }
 
 export function useAvisosPartida(r: Ronda | undefined, actiu: boolean): AvisPartida[] {
@@ -61,11 +67,12 @@ export function AccionsPartida({ r, acaba, tanca, dins }: { r: Ronda; acaba: () 
   return (
     <Grup titol={tr`Partida`} peu={tr`Cada cop es desa sol. Pots sortir quan vulguis i continuar després, també des d'un altre aparell si tens compte.`}>
       {!dins && <Fila icona="bandera" titol={tr`Continua jugant`} onClick={() => { tanca(); ves(`/ronda/${r.id}/joc`); }} cap />}
+      <Fila icona="rellotge" titol={tr`Activitat`} detall={tr`Temps, distància, ritme, classificació i jugadors`} onClick={() => { tanca(); ves(`/ronda/${r.id}/activitat`); }} cap />
       <Fila icona="fet" titol={tr`Desa i acaba la partida`} detall={tr`Revisa la targeta abans de confirmar`} onClick={acaba} cap />
       {dins && <Fila icona="casa" titol={tr`Desa i surt`} detall={tr`La trobaràs a la barra de baix`} onClick={() => { tanca(); ves('/'); }} />}
       <Fila icona="paperera" perill titol={tr`Surt sense desar`} detall={tr`Esborra aquesta partida`} onClick={async () => {
         if (!(await pregunta({ titol: tr`Sortir sense desar?`, text: tr`S'esborrarà tot el que has apuntat en aquesta partida i no es podrà recuperar.`, accepta: tr`Esborra la partida`, perill: true }))) return;
-        oblidaPendent(); oblidaMesura(r.id); await bd.rondes.delete(r.id); tanca(); torrada(tr`Partida esborrada`); ves('/', true);
+        await llencaRonda(r); tanca(); torrada(tr`Partida esborrada`); ves('/', true);
       }} />
     </Grup>
   );

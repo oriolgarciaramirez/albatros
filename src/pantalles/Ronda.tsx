@@ -15,6 +15,8 @@ import { ves } from '../lib/encaminador';
 import { Carregant, Estat, Fila, Grup, Pantalla, PuntTee, Score, useAvisos } from '../ui/components';
 import { Icona } from '../ui/Icona';
 import { td, tr } from '../lib/i18n';
+import { llencaRonda } from '../ui/Partida';
+import { activitat, horesMinuts } from '../lib/activitat';
 import { useRetrat } from '../lib/retrats';
 import { nomRecord, recordsNous, valorRecord } from '../lib/records';
 import { rondesAcabades } from './Inici';
@@ -61,7 +63,7 @@ function Lema({ golfista, titol, text }: { golfista: string | null; titol: strin
 
 export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
   const r = useLiveQuery(async () => (await bd.rondes.get(id)) ?? null, [id]);
-  const pals = useLiveQuery(() => bd.pals.toArray()) ?? CAPP;
+  const pals = useLiveQuery(() => bd.pals.toArray()) ?? CAPP, rastre = useLiveQuery(() => bd.rastres.get(id), [id]);
   const totes = useLiveQuery(rondesAcabades) ?? CAPR;
   const { pregunta, torrada } = useAvisos();
   const [fent, setFent] = useState(false);
@@ -77,6 +79,7 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
   const pitjor = an.perdues[0];
   const llarg = triaCops(r.cops).filter((x) => !x.descart).sort((a, b) => b.metres - a.metres)[0]?.cop;
   const birdies = foratsDeRonda(r).filter((f) => { const q = troba(r, jo.id, f.numero); return q?.cops != null && q.cops < f.par; }).length, bo = birdies > 0 || nous.length > 0;
+  const act = activitat(r, rastre, Date.now()), ambTemps = act.rellotge && r.acabada && act.durada > 6e4;
   const nomFitxer = `targeta-${r.data.slice(0, 10)}`;
   const envia = async (f: () => Promise<File>) => {
     setFent(true);
@@ -102,6 +105,7 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
       {nous.length > 0 && <Grup titol={nous.length > 1 ? tr`Rècords personals nous` : tr`Rècord personal nou`}>{nous.map((x) => <Fila key={x.id} icona="trofeu" titol={nomRecord(x.id)} detall={x.numero ? tr`Forat ${x.numero}` : undefined} valor={<b className="xifra" style={{ color: 'var(--text)' }}>{valorRecord(x, perfil.unitat)}</b>} a="/reptes" />)}</Grup>}
       {txt && <Grup titol={tr`Resultat de la partida`} peu={r.ambHandicap === false ? tr`A cops bruts.` : tr`Amb els cops d'hàndicap.`} farcit><b>{txt}</b></Grup>}
       <Grup titol={tr`Resum`}>
+        {ambTemps && <Fila icona="rellotge" titol={[horesMinuts(act.durada), act.metres !== null && tr`${nombre(act.metres / 1000, 1)} km a peu`].filter(Boolean).join(', ')} detall={act.ritme !== null ? tr`${nombre(act.ritme, 0)} minuts per forat. Mira la cronologia` : tr`Mira la cronologia`} a={`/ronda/${r.id}/activitat`} />}
         {c && <Fila icona="grafic" titol={t.respecte < c.mitjana - 0.05 ? tr`Millor que la teva mitjana aquí` : t.respecte > c.mitjana + 0.05 ? tr`Per sobre de la teva mitjana aquí` : tr`Igual que la teva mitjana aquí`} detall={tr`Mitjana de ${c.mitjana > 0 ? '+' : ''}${nombre(c.mitjana, 1)} en ${plural(c.rondes, tr`ronda`, tr`rondes`)}.`} valor={<b className="xifra" style={{ color: 'var(--text)' }}>{respectePar(t.respecte)}</b>} />}
         {an.forats >= 9 && pitjor && pitjor.cops > 0 ? <Fila icona="bandera" titol={tr`On has perdut més: ${textArea(pitjor.area).nom.toLowerCase()}`} detall={tr`${nombre((pitjor.cops * an.forats) / 18, 0)} cops en ${an.forats} forats amb putts apuntats.`} a="/estadistiques" />
           : an.forats < 9 && <Fila icona="bandera" titol={tr`On perds cops`} detall={tr`Apunta els putts de 9 forats o més i t'ho podrem dir.`} />}
@@ -114,8 +118,9 @@ export function Ronda({ id, perfil }: { id: string; perfil: Perfil }) {
       {r.cops.length > 0 && <Grup titol={tr`Cops mesurats`}><Fila icona="diana" titol={tr`Traça de cada forat`} detall={llarg && tr`El més llarg: ${dist(metresCop(llarg), perfil.unitat)}${llarg.palId ? `, ${nomPalDe(pals, llarg.palId)}` : ''}, al forat ${llarg.numeroForat}`} valor={<span className="xifra">{r.cops.length}</span>} onClick={() => setTraca(true)} cap /></Grup>}
       {traca && <Traca r={r} perfil={perfil} canvia={(cops) => void bd.rondes.update(r.id, { cops })} tanca={() => setTraca(false)} />}
       <Grup>
+        {totes.length > 1 && <Fila icona="grafic" titol={tr`Compara-la amb una altra`} a={`/estadistiques/compara?a=${r.id}`} />}
         <Fila icona="baixa" titol={tr`Exporta en CSV`} detall={tr`Per obrir-la amb un full de càlcul`} onClick={() => void envia(async () => new File([csvRonda(r)], `${nomFitxer}.csv`, { type: 'text/csv' }))} />
-        <Fila icona="paperera" perill titol={tr`Esborra la ronda`} onClick={async () => { if (await pregunta({ titol: tr`Esborrar aquesta ronda?`, text: tr`Desapareixerà de les estadístiques i no es podrà recuperar.`, accepta: tr`Esborra`, perill: true })) { await bd.rondes.delete(r.id); torrada(tr`Ronda esborrada`); ves('/', true); } }} />
+        <Fila icona="paperera" perill titol={tr`Esborra la ronda`} onClick={async () => { if (await pregunta({ titol: tr`Esborrar aquesta ronda?`, text: tr`Desapareixerà de les estadístiques i no es podrà recuperar.`, accepta: tr`Esborra`, perill: true })) { await llencaRonda(r); torrada(tr`Ronda esborrada`); ves('/', true); } }} />
       </Grup>
     </Pantalla>
   );

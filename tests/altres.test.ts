@@ -52,7 +52,7 @@ describe('camps', () => {
     expect(i).toBeGreaterThan(15);
     expect(l.slice(i).every((p) => p === null)).toBe(true);
     expect(l.slice(0, i).every((p) => p! > 0)).toBe(true);
-    expect(l.slice(0, i)).toEqual([...l.slice(0, i)].sort((a, b) => a! - b!));
+    expect(l.slice(0, i)).toEqual(l.slice(0, i).sort((a, b) => a! - b!));
   });
   it('preu de referència: green fee general, no reduït', () => {
     const p = (id: string) => preuReferencia(camps.find((c) => c.id === id)!);
@@ -123,7 +123,7 @@ describe('tancament sobtat de l\'app', () => {
     (globalThis as any).localStorage = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k) };
     await esborraTot(); await inicialitza();
   });
-  const nova = () => ambResultat({ ...ronda({ id: 'viva', estat: 'en_curs' }), foratActual: 10 }, 'jo', 9, { cops: 4 });
+  const nova = () => ambResultat({ ...ronda({ id: 'viva', estat: 'en_curs' }), foratActual: 10 }, 'jo', 9, { cops: 4, quan: '2026-10-04T10:00:00.000Z' });
   it('recupera l\'últim toc si IndexedDB no va arribar a escriure', async () => {
     await bd.rondes.add(ronda({ id: 'viva', estat: 'en_curs' }));
     m.set('ronda-pendent', JSON.stringify(nova()));

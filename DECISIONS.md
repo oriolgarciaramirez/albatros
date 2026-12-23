@@ -53,6 +53,29 @@ Detalls que l'encàrrec no fixava, i què s'ha triat.
 - **Canviar d'idioma** torna a muntar la pantalla. El que ja s'ha apuntat no es perd.
 - **Interruptors**: fan servir el control natiu de Safari. En altres navegadors es veu un de dibuixat.
 
+## Partides compartides
+
+- **Primer el telèfon.** Cada mòbil escriu sempre a la seva base de dades i un motor a part ho compara amb el núvol. Sense cobertura es juga igual i, en tornar, es puja el que falta.
+- **Cap conflicte es resol sol.** Cada resultat té un número de versió que puja d'un en un, i les regles del servidor ho exigeixen. Si dues persones han escrit coses diferents al mateix forat, es mostren totes dues i es tria. Els putts que només sap un no són cap conflicte.
+- **Una entrada que falta no és un esborrat.** Esborrar un resultat deixa l'entrada buida. Va sortir d'una prova de tensió: una lectura vella de la targeta podia fer pujar un esborrat i un forat desapareixia a tots els mòbils.
+- **Sense correu.** Qui entra amb un codi fa servir una identitat anònima de Firebase, separada del compte. Si s'esborren les dades del navegador, es perd i cal tornar a entrar.
+- **Codi de vuit caràcters.** Les partides no es poden llistar: només s'hi arriba sabent-ne el codi. Amb l'enllaç es veuen els resultats i els noms; la posició i els cops, mai: les regles només els deixen llegir a qui juga.
+- **La posició va apagada de sortida.** S'envia com a molt cada 30 segons i s'esborra del servidor en apagar-la o en marxar.
+- **Quatre jugadors i 36 hores.** Passat aquest temps no s'hi pot escriure. Qui l'ha creat l'esborra quan vol, i l'app ho fa sola al cap d'una setmana si la torna a obrir.
+- **Consum.** El límit gratuït és de 20.000 escriptures i 50.000 lectures al dia. Càlcul, no mesura: una volta de quatre de quatre hores i mitja, amb tothom compartint posició i sense parar de moure's, faria com a molt unes 2.300 escriptures i 12.000 lectures. Hi cabrien quatre partides així al dia, i unes nou sense posicions. En arribar al límit, el directe s'atura fins l'endemà i les targetes continuen.
+- **L'activitat no necessita núvol.** Temps, ritme, distància i cronologia surten de la targeta. El ritme surt dels forats acabats; en una ronda apuntada un altre dia no se'n diu cap.
+
+### Estadístiques que no hi són
+
+- **Strokes gained.** Calen dues dades que l'app no té: la situació de cada cop (carrer, rough, búnquer, green) amb la distància que quedava, també en els putts, i una taula de referència de cops esperats que es pugui fer servir. Sense això, el número seria inventat.
+- **Densitat de cops.** Surt a partir de 12 cops. Amb menys, es mostren els punts sols.
+
+### Marcador de camps
+
+- És una pàgina a part, no va amb l'app del telèfon i no necessita cap instal·lació.
+- Es parteix del fitxer del repositori i només en canvien les posicions, la seva font i la llista de fonts. Un test ho comprova amb tots els camps.
+- Mentre en quedi alguna posició d'OpenStreetMap, es conserva la seva atribució.
+
 ## Càlculs
 
 La referència és la versió de 2024 de les Regles del Sistema d'Hàndicap publicada per la RFEG.
@@ -113,6 +136,8 @@ Mentrestant, la ronda de 9 forats es desa, surt a les estadístiques i explica p
 ### Bossa
 
 - El catàleg només diu el que deia la pàgina oficial. Les vares són les que ofereix el fabricant, perquè gairebé cap no diu quina és la de sèrie.
+- **Sense logotips**: Callaway prohibeix fer servir els seus logotips sense permís, i el centre de mitjans de Titleist només els cedeix per a ús editorial (consultat el 23/12/2026). Dels altres no s'ha trobat cap permís que cobreixi una app. El nom de la marca, en text, sí que es fa servir per identificar el material. Si un fabricant dona permís per escrit, es poden afegir.
+- La bossa i els pals 3D tenen materials PBR i detalls de construcció reals, però són un disseny propi amb la placa «RG». Imitar un model concret seria copiar-ne el disseny.
 - El coach de material explica buits i solapaments i no recomana mai cap model.
 
 ### Golfista

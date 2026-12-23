@@ -1,3 +1,4 @@
+import { dadesClau, fiabilitat, type Apartat, type Origen } from '../lib/fiabilitat';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useMemo, useState } from 'react';
 import type { Camp, Perfil, Preu, Recorregut } from '../tipus';
@@ -26,6 +27,8 @@ const tel = (t: string) => `tel:+34${t.replace(/\s/g, '')}`;
 /** Cerca pública de Google Maps, sense clau: hi ha les opinions, les fotos i l'hora punta */
 const urlOpinions = (c: Camp) => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${c.nom}, ${c.municipi}`)}&hl=${idioma()}`;
 
+/** Sempre la mateixa llista buida: amb una de nova a cada pintada, es tornaria a calcular tota la fitxa */
+const SENSE_CORR: never[] = [];
 export function FitxaCamp({ id, perfil }: { id: string; perfil: Perfil }) {
   const { camps, error, reintenta } = useCamps();
   const camp = camps?.find((c) => c.id === id);
@@ -37,7 +40,7 @@ export function FitxaCamp({ id, perfil }: { id: string; perfil: Perfil }) {
 
 function Fitxa({ camp: c, perfil }: { camp: Camp; perfil: Perfil }) {
   const preferit = useLiveQuery(async () => !!(await bd.preferits.get(c.id)), [c.id]);
-  const corr = useLiveQuery(() => bd.posicions.toArray()) ?? [];
+  const corr = useLiveQuery(() => bd.posicions.toArray()) ?? SENSE_CORR;
   const { pregunta, torrada } = useAvisos();
   const [part, setPart] = useState<'info' | 'forats' | 'meu'>('info');
   const [recId, setRecId] = useState(c.recorreguts[0]?.id ?? '');
@@ -66,6 +69,7 @@ function Fitxa({ camp: c, perfil }: { camp: Camp; perfil: Perfil }) {
         {c.enllacReserva && <a href={c.enllacReserva} target="_blank" rel="noreferrer"><Icona nom="calendari" />{tr`Reserva`}</a>}
       </div>
       {c.estat !== 'tancat' && <button className="boto" style={{ marginBottom: 20 }} onClick={() => ves(`/jugar?camp=${encodeURIComponent(c.id)}`)}><Icona nom="bandera" mida={20} />{tr`Jugar aquí`}</button>}
+      <Clau camp={c} perfil={perfil} />
       <Segment bloc etiqueta={tr`Apartats de la fitxa`} opcions={[{ v: 'info', t: tr`Informació` }, { v: 'forats', t: tr`Forats` }, { v: 'meu', t: tr`El meu joc` }]} valor={part} onCanvi={setPart} />
 
       {part === 'info' && <>
@@ -90,6 +94,7 @@ function Fitxa({ camp: c, perfil }: { camp: Camp; perfil: Perfil }) {
           {c.correu ? <Fila titol={tr`Correu`} valor={c.correu} href={`mailto:${c.correu}`} /> : <Fila titol={tr`Correu`} valor={nd()} />}
           {c.web ? <Fila titol={tr`Web`} valor={domini(c.web)} href={c.web} /> : <Fila titol={tr`Web`} valor={nd()} />}
         </Grup>
+        {!c.manual && <QueSabem camp={c} />}
         {c.manual && (
           <button className="boto perill" onClick={async () => {
             if (!(await pregunta({ titol: tr`Esborrar aquest camp?`, text: tr`Les rondes que hi has jugat es conserven.`, accepta: tr`Esborra`, perill: true }))) return;
@@ -116,6 +121,16 @@ function Fitxa({ camp: c, perfil }: { camp: Camp; perfil: Perfil }) {
       {part === 'meu' && <ElMeuJoc camp={c} />}
     </Pantalla>
   );
+}
+function Clau({ camp: c, perfil }: { camp: Camp; perfil: Perfil }) {
+  const d = dadesClau(c); if (d.par === null && d.metres === null && d.desde === null) return null;
+  const m = (x: number) => dist(x, perfil.unitat).split('\u00a0')[0], n = [d.par !== null && [String(d.par), tr`par`], d.metres && [d.metres[0] === d.metres[1] ? m(d.metres[1]) : `${m(d.metres[0])}–${m(d.metres[1])}`, perfil.unitat === 'm' ? tr`metres, segons el tee` : tr`iardes, segons el tee`], d.recorreguts > 1 && [String(d.recorreguts), tr`recorreguts`], d.desde !== null && [euros(d.desde), tr`green fee, des de`]].filter((x): x is [string, string] => !!x);
+  return <dl className="clau">{n.map(([v, t]) => <div key={t}><dd>{v}</dd><dt>{t}</dt></div>)}</dl>;
+}
+/** Què hi ha confirmat i què no, amb la data. Les adreces concretes de les fonts són a FONTS.md i als fitxers de dades. */
+function QueSabem({ camp: c }: { camp: Camp }) {
+  const NOM: Record<Apartat['id'], string> = { targeta: tr`Targeta`, valoracio: tr`Course rating i slope`, posicions: tr`Tees i greens al mapa`, preus: tr`Preus`, horaris: tr`Horaris`, requisits: tr`Requisits`, serveis: tr`Serveis`, contacte: tr`Contacte` }, TEXT: Record<Origen, string> = { club: tr`Confirmat pel web del club`, federacio: tr`Confirmat per la federació`, altra: tr`D'una altra font, sense confirmar pel club`, estimat: tr`Estimat, no el publica el club`, no: tr`No disponible` };
+  return <Grup titol={tr`Què sabem d'aquest camp`} peu={tr`Si una dada és important per a tu, confirma-la amb el club abans d'anar-hi.`}>{fiabilitat(c).map((x) => <Fila key={x.id} titol={NOM[x.id]} detall={`${TEXT[x.origen]}${x.verificat ? ` · ${data(x.verificat)}` : ''}`} valor={<span className={`fiable ${x.origen}`}><Icona nom={x.origen === 'club' || x.origen === 'federacio' ? 'fet' : x.origen === 'no' ? 'x' : 'info'} mida={18} /></span>} />)}</Grup>;
 }
 export const nomTee = (t: { nom: string; genere: string }) => `${td(t.nom)}${t.genere === 'home' ? `, ${tr`homes`}` : t.genere === 'dona' ? `, ${tr`dones`}` : ''}`;
 

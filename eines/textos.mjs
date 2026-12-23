@@ -5,7 +5,7 @@ import { readFileSync, globSync } from 'node:fs';
 import ts from 'ts-api';
 
 const claus = new Map(), solts = [];
-const PROPIS = /^(\d+dvh|#[0-9a-f]{6}|ui-rounded.*|GPS|gps|OpenStreetMap|, CC BY 4\.0 · ©|Golf|P&P|Hcp|Riu's Golf|Open-Meteo|ICGC|ICGC, CC BY 4\.0 · © OpenStreetMap|CC BY 4\.0|World Handicap System|© OpenStreetMap|CSV|React|Dexie|MapLibre GL JS|Firebase JS SDK|Three\.js|MediaPipe|Workbox|MIT|,? ?CC BY 4\.0|mm|Català|Castellano|English|Targeta pròpia|Únic|Apache 2\.0|BSD-3-Clause)[.,:/ ]*$/;
+const PROPIS = /^(tee|no|Ctrl Z|\d+dvh|#[0-9a-f]{6}|ui-rounded.*|GPS|gps|OpenStreetMap|, CC BY 4\.0 · ©|Golf|P&P|Hcp|Riu's Golf|Open-Meteo|ICGC|ICGC, CC BY 4\.0 · © OpenStreetMap|CC BY 4\.0|World Handicap System|© OpenStreetMap|CSV|React|Dexie|MapLibre GL JS|Firebase JS SDK|Three\.js|MediaPipe|Workbox|MIT|,? ?CC BY 4\.0|mm|Català|Castellano|English|Targeta pròpia|Únic|Apache 2\.0|BSD-3-Clause)[.,:/ ]*$/;
 const PROPS = new Set(['titol', 'detall', 'valor', 'text', 'peu', 'lloc', 'etiqueta', 'subtitol', 'aria-label', 'placeholder', 'alt', 'accepta', 'cancella', 't', 'nom', 'que', 'exercici', 'origen']);
 for (const f of globSync('src/**/*.{ts,tsx}').filter((f) => !f.includes('textos/') && !f.includes('camps-dades') && !f.includes('src/paisatge') && !f.includes('src/avatar'))) {
   const src = ts.createSourceFile(f, readFileSync(f, 'utf8'), ts.ScriptTarget.Latest, true, f.endsWith('x') ? ts.ScriptKind.TSX : ts.ScriptKind.TS);

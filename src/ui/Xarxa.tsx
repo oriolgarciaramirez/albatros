@@ -5,6 +5,12 @@ import { comparteixFitxer } from '../lib/ganxos';
 import { Icona } from './Icona';
 import { tr } from '../lib/i18n';
 
+/** Una barra o un procés de fons que falla no s'ha d'endur la pantalla que hi ha al darrere. */
+export class XarxaMuda extends Component<{ children: ReactNode }, { mal: boolean }> {
+  state = { mal: false };
+  static getDerivedStateFromError() { return { mal: true }; }
+  render() { return this.state.mal ? null : this.props.children; }
+}
 /** Si una pantalla falla, en lloc de quedar en blanc diu què passa i deixa salvar les dades. */
 export class Xarxa extends Component<{ clau: string; children: ReactNode }, { error: Error | null; clau: string; copia: string }> {
   state = { error: null as Error | null, clau: this.props.clau, copia: '' };
@@ -13,7 +19,7 @@ export class Xarxa extends Component<{ clau: string; children: ReactNode }, { er
   desa = async () => {
     try {
       const r = await comparteixFitxer(new File([JSON.stringify(await exporta())], `rius-golf-${avuiISO()}.json`, { type: 'application/json' }), tr`Còpia de Riu's Golf`);
-      this.setState({ copia: r === 'cancel·lat' ? '' : 'Còpia feta.' });
+      this.setState({ copia: r === 'cancel·lat' ? '' : tr`Còpia feta.` });
     } catch { this.setState({ copia: tr`No s'ha pogut fer la còpia.` }); }
   };
   render() {

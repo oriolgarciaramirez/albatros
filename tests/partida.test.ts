@@ -59,7 +59,7 @@ describe('on perdo cops', () => {
     let r = ronda(); const k = [[4, 2, 0], [6, 2, 1], [5, 1, 0], [8, 3, 1], [3, 1, 0], [7, 2, 0]];
     k.forEach(([cops, putts, penalitats], i) => { r = ambResultat(r, 'jo', i + 1, { cops: cops!, putts: putts!, penalitats: penalitats! }); });
     const x = onPerdoCops([r]); expect(x.forats).toBe(6); expect((x.total / 18) * 6).toBeCloseTo(totals(r, r.jugadors[0]!).respecte, 9);
-    expect(x.perdues.map((p) => p.cops)).toEqual([...x.perdues.map((p) => p.cops)].sort((p, q) => q - p));
+    expect(x.perdues.map((p) => p.cops)).toEqual(x.perdues.map((p) => p.cops).sort((p, q) => q - p));
   });
   it('sense putts no s\'inventa res', () => expect(onPerdoCops([jugaTot(ronda(), 1)])).toMatchObject({ forats: 0, total: 0, carrer: null }));
   it('tendència', () => {

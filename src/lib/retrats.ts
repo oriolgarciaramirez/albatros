@@ -14,7 +14,7 @@ import { ordenaBossa } from './ordreBossa';
  */
 export type Retrat = 'inici' | 'cara' | 'celebra';
 const MENES: Record<Retrat, { pla: Pla; gest: Gest; w: number; h: number }> = { inici: { pla: 'cos', gest: 'repos', w: 560, h: 640 }, cara: { pla: 'bust', gest: 'repos', w: 240, h: 240 }, celebra: { pla: 'sol', gest: 'celebra', w: 480, h: 640 } };
-const VERSIO = 1;
+const VERSIO = 2;
 export const opcionsFigura = (p: Perfil, pals: Pal[]): Opcions => ({ avatar: avatarDe(p), pals, bossa: { c1: p.bossa?.c1 ?? COLORS_BOSSA.c1, c2: p.bossa?.c2 ?? COLORS_BOSSA.c2 }, esquerra: !!p.esquerra });
 export const signatura = (o: Opcions): string => JSON.stringify([VERSIO, o.avatar, o.bossa, o.esquerra, ordenaBossa(o.pals).map((p) => [p.tipus, p.loft, p.colors])]);
 
@@ -53,7 +53,7 @@ export function triaEscena(enCurs: Ronda | undefined, pref: Camp[], camps: Camp[
 const ambGrafica = (() => { let r: boolean | null = null; return () => (r ??= (() => { try { if (localStorage.getItem('portada') === 'sempre') return true; const g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; const x = g.getExtension('WEBGL_debug_renderer_info'), n = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context')?.loseContext(); return !/swiftshader|llvmpipe|software|basic render/i.test(n); } catch { return false; } })()); })();
 const HORES: [number, Llum][] = [[6, 'vespre'], [10, 'mati'], [16, 'dia'], [19, 'tarda'], [24, 'vespre']];
 export const llumAra = (h = new Date().getHours()): Llum => HORES.find(([f]) => h < f)![1];
-const VERSIO_PAISATGE = 1;
+const VERSIO_PAISATGE = 2;
 export const signaturaPaisatge = (e: EscenaPortada, l: Llum) => JSON.stringify([VERSIO_PAISATGE, e.campId, e.pos.tee, e.pos.centre, l]);
 /** La portada es dibuixa un cop per forat i hora del dia, i queda desada al telèfon. */
 async function paisatge(e: EscenaPortada, llum: Llum): Promise<void> {
@@ -63,7 +63,7 @@ async function paisatge(e: EscenaPortada, llum: Llum): Promise<void> {
     const [{ creaForat }, { carregaRelleu, carregaContorns, carregaArbres, liniaJoc }] = await Promise.all([import('../paisatge/forat'), import('./relleu')]);
     const [relleu, contorns, arbres] = await Promise.all([carregaRelleu(e.campId), carregaContorns(e.campId), carregaArbres(e.campId)]);
     if (!relleu) return null;
-    const c = document.createElement('canvas'), f = creaForat(c, { relleu, contorns, arbres, pos: e.pos, linia: liniaJoc(e.pos, contorns, e.par) }, () => {}, { llum, lleuger: justet(), ambLinia: false, ambHerba: true });
+    const c = document.createElement('canvas'), f = creaForat(c, { relleu, contorns, arbres, pos: e.pos, linia: liniaJoc(e.pos, contorns, e.par) }, () => {}, { llum, lleuger: justet(), ambLinia: false, ambHerba: true, verd: true });
     // Sense connexió i sense ortofoto desada, la imatge no valdria la pena
     try { f.mida(900, 1240, 1); if (!(await f.llest)) return null; f.temps.value = 1; f.posaCam(f.vista('portada')); f.dibuixa(); const dades = c.toDataURL('image/jpeg', 0.86); await bd.retrats.put({ clau: 'paisatge', signatura: s, dades }); return dades; } finally { f.llenca(); }
   })().catch(() => null).finally(() => enCurs.delete('paisatge'));

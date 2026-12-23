@@ -8,17 +8,19 @@ import { avuiISO, data, dist, handicap, handicapEnter, nombre, nouId, plural, re
 import { codiTemps, obtePrevisio, puntCardinal, resumJoc, type Previsio } from '../lib/meteo';
 import { faltaRepartir, historialCamp, nomModalitat } from '../lib/partida';
 import { ultimaUbicacio, useCamps } from '../lib/ganxos';
-import { arrodoneix, handicapDeCamp } from '../lib/handicap';
-import { doblaRecorregut, errorHandicaps, handicapJocProposat, indexForat, parForat } from '../lib/ronda';
+import { handicapDeCamp } from '../lib/handicap';
+import { copsDeJoc, doblaRecorregut, errorHandicaps, handicapJocProposat, indexForat, parForat } from '../lib/ronda';
 import { ves } from '../lib/encaminador';
-import { Avis, Carregant, Estat, Fila, FilaInterruptor, FilaQuan, FilaTria, Full, Grup, Pantalla, Pas, PuntTee, Segment } from '../ui/components';
+import { Avis, Carregant, Estat, Fila, FilaInterruptor, FilaQuan, FilaTria, Full, Grup, Pantalla, Pas, PuntTee, Segment, useAvisos } from '../ui/components';
 import { Icona } from '../ui/Icona';
 import { idNota } from '../ui/Nota';
 import { usePartides } from '../ui/Partida';
 import { rondesAcabades } from './Inici';
 import { EditaJugador, habituals, textHi } from './Jugadors';
 import { td, tr } from '../lib/i18n';
+import { directeActiu, motorViu, textErrorViu } from '../lib/viu';
 
+const SENSE: never[] = [];
 const ORDRE = ['negre', 'blanc', 'groc', 'blau', 'vermell', 'rosa', 'taronja', 'verd'];
 export function teePerDefecte(r: Recorregut, p: Perfil): Tee {
   const l = r.tees.filter((t) => t.genere === 'mixt' || t.genere === p.genere);
@@ -50,6 +52,7 @@ function Configura({ perfil, camps, campInicial }: { perfil: Perfil; camps: Camp
   return (
     <Pantalla titol={tr`Jugar`} subtitol={tr`Prepara la targeta i surt.`}>
       {obertes.length > 0 && <Grup titol={obertes.length === 1 ? tr`Tens una partida a mitges` : tr`Tens partides a mitges`} peu={tr`Si en comences una altra, aquesta queda en pausa i la pots reprendre des d'aquí.`}>{obertes.map((r) => <Fila key={r.id} icona="bandera" titol={r.copia.campNom} detall={tr`Forat ${r.foratActual}, començada el ${data(r.data)}`} valor={tr`Continua`} a={`/ronda/${r.id}/joc`} />)}</Grup>}
+      {directeActiu && <Grup><Fila icona="persones" titol={tr`Uneix-te amb un codi`} detall={tr`Entra a la partida d'un company`} a="/directe" /></Grup>}
       <Grup titol={tr`Camp`}><Fila icona="mapa" titol={camp ? camp.nom : tr`Tria un camp`} detall={camp?.municipi} onClick={() => setTriaCamp(true)} cap /></Grup>
       {camp ? (rondes && targetes ? <Detalls key={camp.id} camp={camp} perfil={perfil} rondes={rondes} targeta={targetes.find((t) => t.campId === camp.id) ?? null} /> : <Carregant />) : <button className="boto" onClick={() => setTriaCamp(true)}>{tr`Tria un camp`}</button>}
       {triaCamp && <TriaCamp camps={camps} tanca={() => setTriaCamp(false)} tria={(id) => { setCampId(id); setTriaCamp(false); }} />}
@@ -76,7 +79,7 @@ function TriaCamp({ camps, tria, tanca }: { camps: Camp[]; tria: (id: string) =>
 
 function Detalls({ camp, perfil, rondes, targeta }: { camp: Camp; perfil: Perfil; rondes: Ronda[]; targeta: TargetaPropia | null }) {
   const corr = useLiveQuery(() => bd.posicions.toArray()) ?? [];
-  const guardats = useLiveQuery(habituals) ?? [];
+  const guardats = useLiveQuery(habituals) ?? SENSE;
   const senseTargeta = !camp.recorreguts.length;
   const [t0] = useState(() => (targeta ? { pars: targeta.pars, hcps: targeta.hcps.map((h) => (h === null ? '' : String(h))) } : targetaBuida(camp)));
   const [propi, setPropi] = useState(t0.pars);
@@ -104,6 +107,7 @@ function Detalls({ camp, perfil, rondes, targeta }: { camp: Camp; perfil: Perfil
   const [hora, setHora] = useState(() => `${String(ara.getHours()).padStart(2, '0')}:${String(ara.getMinutes()).padStart(2, '0')}`);
   const [previsio, setPrevisio] = useState<Previsio | null>(null);
   const [error, setError] = useState('');
+  const [compartida, setCompartida] = useState(false), [fent, setFent] = useState(false), { torrada } = useAvisos();
 
   const te18 = base.forats.length === 18;
   const jugats = rec.forats.map((f) => f.numero).filter((n) => !te18 || forats === 'tots' || (forats === '1' ? n <= 9 : n > 9));
@@ -131,30 +135,35 @@ function Detalls({ camp, perfil, rondes, targeta }: { camp: Camp; perfil: Perfil
     if (errHcp) { setError(errHcp); return; }
     const quan = new Date(`${dia}T${hora}`);
     if (Number.isNaN(quan.getTime())) { setError(tr`Revisa el dia i l'hora.`); return; }
-    if (amb === 'colla' && !triats.length) { setError(tr`Tria amb qui jugues, o marca Jugo sol.`); return; }
+    if (amb === 'colla' && !triats.length && !compartida) { setError(directeActiu ? tr`Tria amb qui jugues, comparteix la partida o marca Jugo sol.` : tr`Tria amb qui jugues, o marca Jugo sol.`); return; }
     const js: Jugador[] = [{ id: nouId(), nom: perfil.nom || tr`Jo`, hi: perfil.hi, handicapJoc: hj, jo: true }];
     if (amb === 'colla') for (const h of triats) {
-      const c = handicapDeCamp(h.hi, tee.slope, tee.courseRating, tee.par);
-      js.push({ id: nouId(), nom: h.nom, hi: h.hi, handicapJoc: handicapJocProposat(c, pct, jugats.length) ?? (h.hi === null ? 0 : arrodoneix(jugats.length === 9 ? h.hi / 2 : h.hi)), jo: false });
+      js.push({ id: nouId(), nom: h.nom, hi: h.hi, handicapJoc: copsDeJoc(h.hi, tee, pct, jugats.length), jo: false });
       await bd.jugadors.put({ ...h, quan: new Date().toISOString() });
     }
     const t = previsio?.hores.find((x) => x.hora === inici);
     const ronda: Ronda = {
       id: nouId(), data: quan.toISOString(), campId: camp.id, recorregutId: rec.id, teeId: tee.id, modalitat: mod, percentatge: pct,
       handicapJoc: hj, handicapCamp: hc, hiUsat: perfil.hi, competicio, foratsJugats: jugats, jugadors: js, resultatsPerForat: [], cops: [], notes: '',
-      estat: 'en_curs', foratActual: jugats[0]!, acabada: null, ...(duel ? { ambHandicap } : {}),
+      estat: 'en_curs', foratActual: jugats[0]!, acabada: null, ...(Math.abs(quan.getTime() - Date.now()) < 6 * 36e5 ? { comencada: quan.toISOString() } : {}), ...(duel ? { ambHandicap } : {}),
       temps: t ? { temp: t.temp, vent: t.vent, ratxa: t.ratxa, direccio: t.direccio, codi: t.codi } : null,
       copia: structuredClone({ campNom: camp.nom, tipus: rec.tipus ?? camp.tipus, municipi: camp.municipi, lat: camp.lat, lng: camp.lng, recorregut: aplicaCorreccions(rec, corr), tee }),
     };
     if (duel && faltaRepartir(ronda) && ambHandicap) { setError(tr`Falta l'hàndicap dels forats i no es poden repartir els cops. Jugueu sense hàndicap o completa la targeta.`); return; }
     if (senseTargeta) await bd.targetes.put({ campId: camp.id, pars: propi, hcps: hcps.map(aHcp), quan: avuiISO() });
     await bd.rondes.add(ronda);
+    if (amb === 'colla' && compartida) {
+      setFent(true);
+      try { await (await motorViu()).crea(ronda); ves(`/ronda/${ronda.id}/joc`); ves(`/ronda/${ronda.id}/activitat`); return; }
+      catch (e) { torrada(`${textErrorViu(e)} ${tr`Pots compartir-la més tard des d'Activitat.`}`); } finally { setFent(false); }
+    }
     ves(`/ronda/${ronda.id}/joc`);
   };
   return (
     <>
       <Grup titol={tr`Qui juga`} peu={amb === 'colla' ? (triats.length === 3 ? tr`Sou quatre, el màxim d'un partit.` : tr`Fins a tres més. Tothom juga des del mateix tee i amb el mateix percentatge.`) : undefined}>
         <div className="fila"><span className="fila-cos"><Segment etiqueta={tr`Qui juga`} opcions={[{ v: 'sol', t: tr`Jugo sol` }, { v: 'colla', t: tr`Amb més jugadors` }]} valor={amb} onCanvi={setAmb} /></span></div>
+        {amb === 'colla' && directeActiu && <FilaInterruptor icona="persones" titol={tr`Cadascú amb el seu mòbil`} detall={tr`Rebràs un codi perquè s'hi uneixin`} valor={compartida} onCanvi={(v) => { setCompartida(v); setError(''); }} />}
         {amb === 'colla' && possibles.map((j) => { const si = triats.some((x) => x.id === j.id); return <Fila key={j.id} titol={j.nom} detall={textHi(j.hi)} pressed={si} onClick={() => tria(j)} valor={si ? <span style={{ color: 'var(--accent)' }}><Icona nom="fet" /></span> : undefined} />; })}
         {amb === 'colla' && triats.length < 3 && <Fila icona="mes" titol={tr`Jugador nou`} onClick={() => setNou(true)} />}
       </Grup>
@@ -195,7 +204,7 @@ function Detalls({ camp, perfil, rondes, targeta }: { camp: Camp; perfil: Perfil
       <Grup peu={tr`Amaga la recomanació de pal, els consells i el vent. Consulta sempre les regles locals de la prova.`}><FilaInterruptor icona="trofeu" titol={tr`Mode competició`} valor={competicio} onCanvi={setCompeticio} /></Grup>
       <div className="peu-fix">
         {error && <Avis to="mal">{error}</Avis>}
-        <button className="boto dos-ratlles" onClick={comenca}><Icona nom="bandera" mida={20} /><span>{tr`Començar ronda`}<small>{[td(tee.nom), plural(jugats.length, tr`forat`, tr`forats`), nomModalitat(mod), tr`hàndicap ${handicapEnter(hj)}`].join(' · ')}</small></span></button>
+        <button className="boto dos-ratlles" disabled={fent} onClick={comenca}><Icona nom="bandera" mida={20} /><span>{tr`Començar ronda`}<small>{[td(tee.nom), plural(jugats.length, tr`forat`, tr`forats`), nomModalitat(mod), tr`hàndicap ${handicapEnter(hj)}`].join(' · ')}</small></span></button>
       </div>
     </>
   );

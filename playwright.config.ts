@@ -3,8 +3,8 @@ import { defineConfig, devices } from '@playwright/test';
 const chromium = process.env.CHROMIUM;
 export default defineConfig({
   testDir: 'e2e',
-  // Els comptes es proven contra l'emulador de Firebase: PROVES=1 i `firebase emulators:start --project demo-rius --only auth,firestore`
-  testIgnore: process.env.PROVES ? [] : [/comptes/],
+  // Els comptes i les partides compartides es proven contra l'emulador de Firebase: PROVES=1 i `firebase emulators:start --project demo-rius --only auth,firestore`
+  testIgnore: process.env.PROVES ? [] : [/comptes/, /directe/],
   timeout: 60_000,
   retries: process.env.CI ? 1 : 0,
   reporter: [['list']],

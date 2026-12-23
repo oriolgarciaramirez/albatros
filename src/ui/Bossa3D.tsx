@@ -23,7 +23,7 @@ export default function Bossa3D({ pals, triat, tria, colors, llest, error, lent 
     const { r, s, c } = e, bossa = creaBossa(colors.c1, colors.c2), l = ordenaBossa(pals);
     r.setPixelRatio(Math.min(devicePixelRatio, 2)); s.add(bossa.grup); bossa.grup.rotation.x = -0.1;
     const cs = l.map((p, i) => { const x = creaPal(p.tipus, p.loft, p.colors ?? {}), q = llocVentall(i, l.length); x.grup.position.copy(q.p); x.grup.quaternion.copy(q.q); bossa.grup.add(x.grup); return { id: p.id, x, p0: q.p.clone(), q0: q.q.clone(), u: 0 }; });
-    const k = new OrbitControls(c, canvas); k.enablePan = false; k.minDistance = 14; k.maxDistance = 48; k.minPolarAngle = 0.5; k.maxPolarAngle = 1.62; k.enableDamping = true; k.dampingFactor = 0.12; k.target.set(0, 7.6, 0); c.position.set(9, 14, 27);
+    const k = new OrbitControls(c, canvas); k.enablePan = false; k.minDistance = 14; k.maxDistance = 48; k.minPolarAngle = 0.5; k.maxPolarAngle = 1.62; k.enableDamping = true; k.dampingFactor = 0.12; k.target.set(0, 6.9, 0); c.position.set(9.6, 13.6, 29);
     const amunt = new T.Vector3(), gir = new T.Quaternion(), obj = new T.Vector3();
     let id = 0, viu = 0, t0 = 0, mort = false, lents = 0, mesurats = 0, avisat = false;
     const pas = (t: number) => {
@@ -33,7 +33,7 @@ export default function Bossa3D({ pals, triat, tria, colors, llest, error, lent 
         // Surt pel seu eix i després gira perquè es vegi la cara del pal
         amunt.set(0, -1, 0).applyQuaternion(q.q0); q.x.grup.position.copy(q.p0).addScaledVector(amunt, 4.6 * q.u); q.x.grup.quaternion.copy(q.q0).multiply(gir.setFromAxisAngle(obj.set(0, 1, 0), q.u * q.u * 1.1));
       }
-      const alt = 7.6 + 4 * Math.max(0, ...cs.map((q) => q.u)); if (Math.abs(k.target.y - alt) > 0.01) { const d = (alt - k.target.y) * Math.min(1, dt * 6); k.target.y += d; c.position.y += d * 0.6; mou = true; }
+      const alt = 6.9 + 4 * Math.max(0, ...cs.map((q) => q.u)); if (Math.abs(k.target.y - alt) > 0.01) { const d = (alt - k.target.y) * Math.min(1, dt * 6); k.target.y += d; c.position.y += d * 0.6; mou = true; }
       if (k.update()) mou = true; r.render(s, c); viu = mou ? viu + 1 : 0; if (mou) id = requestAnimationFrame(pas); else t0 = 0;
     };
     const go = () => { if (!id && !mort) id = requestAnimationFrame(pas); }; demana.current = go; k.addEventListener('change', go); k.addEventListener('start', go);

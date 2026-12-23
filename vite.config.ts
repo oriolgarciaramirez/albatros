@@ -35,7 +35,8 @@ export default defineConfig({
   base,
   define: { __VERSIO__: JSON.stringify(version), __PROVES__: JSON.stringify(process.env.PROVES === '1') },
   worker: { format: 'es' },
-  build: { target: 'safari16.4', chunkSizeWarningLimit: 1300 },
+  // El marcador de camps és una pàgina a part, per a ordinador. No va amb l'app del telèfon
+  build: { target: 'safari16.4', chunkSizeWarningLimit: 1300, rolldownOptions: { input: { index: 'index.html', marcador: 'marcador.html' } } },
   plugins: [
     react(),
     arrencada(),
@@ -56,10 +57,11 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globIgnores: ['models/**'],
+        globIgnores: ['models/**', '**/marcador*'],
         globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'cataleg.json', 'limits.json', 'avatar/*.bin', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
+        navigateFallbackDenylist: [/\/marcador\.html/],
         cleanupOutdatedCaches: true,
         runtimeCaching: [{
           // Model del cos: es baixa un sol cop, quan es fa servir l'anàlisi

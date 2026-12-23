@@ -63,6 +63,25 @@ Cada cop es desa a l'instant. Pots mirar qualsevol altra pantalla: la partida es
 
 A la mateixa barra surten els avisos de tempesta, pluja, vent, posta de sol i forats sense apuntar. Només els veus amb l'app oberta.
 
+### Activitat
+
+La tira de sota el número de forat diu quant fa que jugues, quant has caminat i com vas. Toca-la per veure el ritme per forat, a quina hora acabaràs si continueu igual, la classificació, l'ordre de sortida al tee i la cronologia. La distància es compta amb el GPS activat i la targeta oberta.
+
+### Jugar cadascú amb el seu mòbil
+
+Només surt si les partides compartides estan activades al servidor.
+
+1. A Jugar, tria Amb més jugadors i activa Cadascú amb el seu mòbil.
+2. Prem Començar ronda. Surt un codi de vuit lletres i xifres.
+3. Prem Convida i envia'l, o digues-lo en veu alta.
+4. Cada company obre l'app, va a Jugar, prem Uneix-te amb un codi i l'escriu.
+
+Cadascú apunta els seus cops i els veuen tots. També pots apuntar els d'un altre. Si dues persones posen coses diferents al mateix forat, l'app us demana quina val.
+
+Sense cobertura, continua jugant. La tira diu quants canvis falten per pujar, i pugen sols.
+
+Amb l'enllaç, qualsevol pot seguir els resultats sense tenir l'app. La teva posició no la veu ningú si no actives Comparteix la meva posició, i llavors només els de la partida.
+
 ## Distàncies amb GPS
 
 1. A la pantalla del forat, prem **Activa GPS**.
@@ -103,6 +122,12 @@ El botó de les capes canvia entre **Mapa**, **Satèl·lit** i **Relleu**. **3D*
 - **El meu joc**: les teves rondes, el millor resultat, la mitjana, l'evolució i els forats on perds més cops.
 
 L'estrella el posa a preferits i a l'inici. Un preu amb **≈** surt d'una guia de golf, no del club: confirma'l. **No disponible** vol dir que no hem trobat la dada publicada. Si te la diuen al club, prem **Apunta un preu**.
+
+A Informació, Què sabem d'aquest camp diu quines dades ha publicat el club, quines venen de la federació, quines són estimades i quines no hem trobat, amb la data.
+
+## Estadístiques
+
+Objectius: tria què vols millorar i fins on. Es mesura amb les últimes cinc rondes. Compara: dues rondes de costat, i forat a forat si són al mateix camp. Per forats: la teva mitjana a cada forat d'un camp. Mapa de cops: on cauen els cops que has mesurat amb GPS, per forat i per pal.
 
 ## Bossa
 

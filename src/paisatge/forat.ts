@@ -9,7 +9,7 @@ import { creaCel, PALETES, type Llum } from './cel';
 import { atzar, normalAigua, texturaHerba, texturaSoroll } from './textures';
 
 export type DadesForat = { relleu: Relleu; contorns: Contorn[]; arbres: Arbre[]; pos: Posicions; linia: Punt[]; colorTee?: string };
-export type OpcionsForat = { llum?: Llum; /** Mòbils justos: menys arbres, ombres més petites i res d'herba alta */ lleuger?: boolean; ambLinia?: boolean; ambHerba?: boolean };
+export type OpcionsForat = { llum?: Llum; /** Mòbils justos: menys arbres, ombres més petites i res d'herba alta */ lleuger?: boolean; ambLinia?: boolean; ambHerba?: boolean; /** Gespa plena al primer pla, encara que l'ortofoto sigui d'estiu sec */ verd?: boolean };
 export type Pla = 'zenital' | 'aeria' | 'tee' | 'green' | 'portada';
 
 const N = (z: number) => 2 ** z * 256, V = (x = 0, y = 0, z = 0) => new T.Vector3(x, y, z), RAD = Math.PI / 180;
@@ -83,20 +83,20 @@ export function creaForat(canvas: HTMLCanvasElement, d: DadesForat, avisa: () =>
   nodes.forEach((q, i) => { P[i * 3] = q.x; P[i * 3 + 2] = q.z; UV.set(prop.uv(q.p), i * 2); A[i * 2] = (q.c + costat) / W2; A[i * 2 + 1] = (q.l + abans) / L2; });
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i; I.push(a, a + 1, a + nx + 1, a + 1, a + nx + 2, a + nx + 1); }
   g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('uv', new T.BufferAttribute(UV, 2)); g.setAttribute('aA', new T.BufferAttribute(A, 2)); g.setAttribute('aP', new T.BufferAttribute(C, 4)); g.setIndex(I);
-  const U = { uM: { value: m1 }, uK: { value: m2 }, uN: { value: soroll }, uS: { value: new T.Vector2(W2, L2) }, uD: { value: new T.Vector2(1 / mw, 1 / mh) }, uE: { value: new T.Vector4(cd, sd, 0, 0) } };
+  const U = { uM: { value: m1 }, uK: { value: m2 }, uN: { value: soroll }, uS: { value: new T.Vector2(W2, L2) }, uD: { value: new T.Vector2(1 / mw, 1 / mh) }, uE: { value: new T.Vector4(cd, sd, 0, 0) }, uV: { value: op.verd ? 1 : 0 } };
   const GRADUA = 'vec3 gradua(vec3 c){ float l = dot(c, vec3(.3,.59,.11)); c = mix(vec3(l), c, 1.28); c = pow(max(c, 0.0), vec3(.88)) * 1.32; return c * vec3(1.0, 1.03, .92); }';
   const mat = reg(new T.MeshStandardMaterial({ map: prop.tex, roughness: 0.95, metalness: 0, envMapIntensity: 0.7 }));
   mat.onBeforeCompile = (q) => {
     Object.assign(q.uniforms, U);
     q.vertexShader = 'attribute vec2 aA; attribute vec4 aP; varying vec2 vA; varying vec4 vP; varying vec3 vW;\n' + q.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vA = aA; vP = aP; vW = position;');
-    q.fragmentShader = `uniform sampler2D uM, uK, uN; uniform vec2 uS, uD; uniform vec4 uE; varying vec2 vA; varying vec4 vP; varying vec3 vW; vec4 gM, gK; float gF, gB; ${GRADUA}\n` + q.fragmentShader
+    q.fragmentShader = `uniform sampler2D uM, uK, uN; uniform vec2 uS, uD; uniform vec4 uE; uniform float uV; varying vec2 vA; varying vec4 vP; varying vec3 vW; vec4 gM, gK; float gF, gB; ${GRADUA}\n` + q.fragmentShader
       .replace('#include <map_fragment>', /* glsl */ `
         gM = texture2D(uM, vA); gK = texture2D(uK, vA); float dd = length(vViewPosition); gF = smoothstep(170.0, 14.0, dd);
         vec2 al = vA * uS; vec4 n0 = texture2D(uN, vW.xz * 0.47), n1 = texture2D(uN, vW.xz * 0.083), n2 = texture2D(uN, vW.xz * 0.0119);
         vec3 orto = gradua(texture2D(map, vMapUv).rgb); float gra = mix(1.0, 0.52 + 0.96 * n0.r, gF * 0.8), clap = 0.86 + 0.28 * n2.g;
         vec3 col = orto * gra * (0.93 + 0.14 * n1.a);
         // Rough: una mica més dens i menys pla que la foto
-        float verd = smoothstep(0.0, 0.09, orto.g - max(orto.r * 0.93, orto.b)); col = mix(col, vec3(0.115, 0.185, 0.045) * gra * (0.55 + 0.9 * n1.a) * clap * 1.15, 0.42 * verd * gF);
+        float verd = smoothstep(0.0, 0.09, orto.g - max(orto.r * 0.93, orto.b)); verd = max(verd, uV * 1.7 * smoothstep(0.42, 0.26, dot(orto, vec3(.33)))); col = mix(col, vec3(0.115, 0.185, 0.045) * gra * (0.55 + 0.9 * n1.a) * clap * 1.15, 0.42 * verd * gF);
         // Carrer: segat a franges, seguint el forat
         float fr = smoothstep(-0.22, 0.22, sin((al.x + al.y * 0.16) * 0.4488)), seg = 0.88 + 0.24 * fr; vec3 carrer = vec3(0.168, 0.295, 0.066) * seg * (0.86 + 0.28 * n1.a) * mix(1.0, 0.78 + 0.44 * n0.r, gF) * clap;
         col = mix(col, mix(col * vec3(0.95, 1.06, 0.86), carrer, 0.72), gM.r);

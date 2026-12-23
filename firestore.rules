@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Cada usuari només pot llegir i escriure les seves dades. Tota la resta queda tancada.
+// Cada usuari només pot llegir i escriure les seves dades. Les partides en directe només es troben sabent-ne el codi.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -26,6 +26,81 @@ service cloud.firestore {
       allow create: if esMeu(uid) && valid(id) && request.resource.data.v == 1;
       // La versió ha de pujar d'un en un: així dos telèfons no es trepitgen els canvis
       allow update: if esMeu(uid) && valid(id) && request.resource.data.v == resource.data.v + 1;
+    }
+
+    // ---------- Partides en directe
+    // js: jugadors que hi són ara (4 com a màxim). vetats: trets per qui l'ha creat. d: camp i condicions (JSON)
+    match /partides/{codi} {
+      function jo() { return request.auth.uid; }
+      function partida() { return get(/databases/$(database)/documents/partides/$(codi)).data; }
+      function despres() { return getAfter(/databases/$(database)/documents/partides/$(codi)).data; }
+      function dedins() { return request.auth != null && jo() in partida().js; }
+      function amo() { return request.auth != null && jo() == partida().amo; }
+      // Una partida vella ja no es pot tocar
+      function oberta() { return request.time < partida().creada + duration.value(36, 'h'); }
+      function nomesCanvia(camps) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(camps); }
+
+      // Es pot obrir sabent-ne el codi, però no es poden llistar
+      allow get: if true;
+      allow create: if request.auth != null && codi.matches('^[A-HJKMNP-Z2-9]{8}$')
+        && request.resource.data.keys().hasOnly(['amo', 'js', 'vetats', 'd', 'creada']) && request.resource.data.keys().hasAll(['amo', 'js', 'vetats', 'd', 'creada'])
+        && request.resource.data.amo == jo() && jo() in request.resource.data.js && request.resource.data.js.size() <= 4 && request.resource.data.vetats == []
+        && request.resource.data.d is string && request.resource.data.d.size() <= 200000 && request.resource.data.creada == request.time;
+      allow update: if request.auth != null && request.time < resource.data.creada + duration.value(36, 'h') && (
+        // Entrar-hi o sortir-ne: cadascú només es mou a si mateix
+        (nomesCanvia(['js']) && request.resource.data.js.size() <= 4 && !(jo() in resource.data.vetats)
+          && request.resource.data.js.toSet().difference(resource.data.js.toSet()) == [jo()].toSet() && resource.data.js.toSet().difference(request.resource.data.js.toSet()).size() == 0)
+        || (nomesCanvia(['js']) && jo() in resource.data.js
+          && resource.data.js.toSet().difference(request.resource.data.js.toSet()) == [jo()].toSet() && request.resource.data.js.toSet().difference(resource.data.js.toSet()).size() == 0)
+        // Qui l'ha creat posa i treu gent
+        || (resource.data.amo == jo() && nomesCanvia(['js', 'vetats']) && request.resource.data.js is list && request.resource.data.js.size() <= 4 && request.resource.data.vetats is list && request.resource.data.vetats.size() <= 50));
+      allow delete: if request.auth != null && resource.data.amo == jo();
+
+      match /jugadors/{id} {
+        function be() {
+          let r = request.resource.data;
+          return r.keys().hasOnly(['nom', 'hi', 'hj', 'fora', 'sense', 'ordre', 'm']) && r.keys().hasAll(['nom', 'hi', 'hj', 'fora', 'sense', 'ordre', 'm'])
+            && r.nom is string && r.nom.size() <= 40 && (r.hi == null || r.hi is number) && r.hj is int && r.hj >= -20 && r.hj <= 90
+            && r.fora is bool && r.sense is bool && r.ordre is int && r.m == request.time;
+        }
+        allow read: if true;
+        allow create, update: if request.auth != null && be() && request.time < despres().creada + duration.value(36, 'h')
+          && ((id == jo() && !request.resource.data.sense && (id in despres().js || request.resource.data.fora))
+            || despres().amo == jo());
+        allow delete: if amo();
+      }
+
+      // Un resultat per jugador i forat. L'apunta qualsevol de la partida, sempre signat i amb la versió següent
+      match /resultats/{id} {
+        function be() {
+          let r = request.resource.data;
+          return r.keys().hasOnly(['j', 'f', 'c', 'a', 'p', 'per', 'v', 'q', 'm']) && r.keys().hasAll(['j', 'f', 'c', 'a', 'p', 'per', 'v', 'q', 'm'])
+            && r.j is string && r.f is int && r.f >= 1 && r.f <= 36 && id == r.j + '_' + string(r.f)
+            && (r.c == null || (r.c is int && r.c >= 1 && r.c <= 30)) && r.a is bool && !(r.a && r.c != null) && (r.p == null || (r.p is int && r.p >= 0 && r.p <= 30))
+            && (r.q == null || (r.q is string && r.q.size() <= 30)) && r.per == jo() && r.v is int && r.m == request.time;
+        }
+        allow read: if true;
+        allow create: if dedins() && oberta() && be() && request.resource.data.v == 1 && request.resource.data.j in partida().js;
+        allow update: if dedins() && oberta() && be() && request.resource.data.v == resource.data.v + 1;
+        allow delete: if amo();
+      }
+
+      // On és cadascú i els seus cops: només ho veu qui juga la partida, i només ho escriu cadascú
+      match /posicions/{uid} {
+        allow read: if dedins();
+        allow create, update: if dedins() && uid == jo() && oberta()
+          && request.resource.data.keys().hasOnly(['lat', 'lng', 'p', 'f', 't']) && request.resource.data.f is int && request.resource.data.t == request.time
+          && (request.resource.data.lat == null || (request.resource.data.lat is number && request.resource.data.lat >= -90 && request.resource.data.lat <= 90))
+          && (request.resource.data.lng == null || (request.resource.data.lng is number && request.resource.data.lng >= -180 && request.resource.data.lng <= 180))
+          && (request.resource.data.p == null || request.resource.data.p is number);
+        allow delete: if esMeu(uid) || amo();
+      }
+      match /cops/{uid} {
+        allow read: if dedins();
+        allow create, update: if dedins() && uid == jo() && oberta()
+          && request.resource.data.keys().hasOnly(['d', 'm']) && request.resource.data.d is string && request.resource.data.d.size() <= 60000 && request.resource.data.m == request.time;
+        allow delete: if esMeu(uid) || amo();
+      }
     }
   }
 }

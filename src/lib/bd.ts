@@ -3,6 +3,8 @@ import type { Camp, CorreccioPosicions, CorreccioPreu, Habitual, Material, Nota,
 export { nomPal, nomPalDe, nomTipusPal, TIPUS_PAL } from './pals';
 import { clauUsuari, nomBd, sessio } from './sessio';
 import type { Previsio } from './meteo';
+import type { Rastre } from './activitat';
+import type { Base } from './directe';
 
 /** Última versió de cada registre que coneix el núvol. No surt mai del telèfon. */
 export type Sinc = { clau: string; v: number; base: string };
@@ -27,9 +29,14 @@ export class Bd extends Dexie {
   /** Retrats del golfista. Es refan sols: ni se sincronitzen ni entren a la còpia */
   retrats!: EntityTable<{ clau: string; signatura: string; dades: string }, 'clau'>;
 
+  /** Per on s'ha caminat a cada volta. Només en aquest telèfon */
+  rastres!: EntityTable<Rastre, 'rondaId'>;
+  /** Últim valor comú de cada partida en directe */
+  directes!: EntityTable<{ codi: string; base: Base }, 'codi'>;
+
   constructor(nom = nomBd(sessio?.uid ?? null)) {
     super(nom);
-    // Per canviar l'esquema: afegeix version(7) amb el seu upgrade i no toquis les anteriors.
+    // Per canviar l'esquema: afegeix version(8) amb el seu upgrade i no toquis les anteriors.
     this.version(1).stores({
       perfil: 'id', pals: 'id, ordre', material: 'id, categoria', rondes: 'id, data, estat, campId',
       campsManuals: 'id', preferits: 'campId', posicions: 'clau, recorregutId', preus: 'id, campId',
@@ -39,6 +46,7 @@ export class Bd extends Dexie {
     this.version(4).stores({ jugadors: 'id', notes: 'id, campId', sinc: 'clau' });
     this.version(5).stores({ practiques: 'id, joc', reptes: 'id', videos: 'id, quan' });
     this.version(6).stores({ retrats: 'clau' });
+    this.version(7).stores({ rastres: 'rondaId', directes: 'codi' });
   }
 }
 export const bd = new Bd();

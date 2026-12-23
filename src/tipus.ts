@@ -108,6 +108,8 @@ export type ResultatForat = {
   bunker: boolean | null;
   penalitats: number | null;
   palSortida: string | null;
+  /** Quan es va acabar el forat */
+  quan?: string;
 };
 export type Cop = {
   id: string;
@@ -150,6 +152,10 @@ export type Ronda = {
   estat: 'en_curs' | 'acabada';
   foratActual: number;
   acabada: string | null;
+  /** Hora real de començar. `data` és la prevista */
+  comencada?: string;
+  /** Partida compartida amb altres telèfons */
+  directe?: { codi: string; uid: string; amo: boolean; posicio: boolean };
   /** Match play i skins: amb els cops d'hàndicap (per defecte) o a cops bruts */
   ambHandicap?: boolean;
   /** Temps previst en començar, per al resum */
@@ -211,7 +217,11 @@ export type Perfil = {
   bossa?: { c1: string; c2: string; vista?: '3d' | '2d' };
   /** El golfista. Sense valor, el de sortida */
   avatar?: Avatar;
+  objectius?: Objectiu[];
 };
+/** Una meta de l'usuari sobre un indicador, amb el punt de partida real del dia que se la va posar */
+export type MetricaObjectiu = 'respecte18' | 'puttsRonda' | 'gir' | 'carrers' | 'scrambling' | 'tresPutts' | 'penalitats';
+export type Objectiu = { id: string; metrica: MetricaObjectiu; tipus: TipusCamp; meta: number; inici: number; creat: string };
 export type Avatar = {
   sexe: 'h' | 'd'; /** -1 prim, 1 robust */ pes: number; /** 0 a 1 */ muscul: number;
   pell: string; ulls: string; cabell: 'cap' | 'rapat' | 'curt' | 'pentinat' | 'arrissat' | 'llarg' | 'cua'; colorCabell: string; barba: 'cap' | 'ombra' | 'curta' | 'plena' | 'bigoti' | 'perilla';

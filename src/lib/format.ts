@@ -59,3 +59,4 @@ export const mesosDes = (iso: string, ara = new Date()) => {
   return (ara.getFullYear() - d.getFullYear()) * 12 + ara.getMonth() - d.getMonth() - (ara.getDate() < d.getDate() ? 1 : 0);
 };
 export const nouId = () => (typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`);
+export const inicials = (nom: string) => nom.trim().split(/\s+/).slice(0, 2).map((x) => x[0]!.toUpperCase()).join('') || '?';

@@ -25,6 +25,7 @@ export function Ajuda() {
         <Fila titol={tr`Com apunto un cop?`} detall={tr`Prem el número gran si has fet el par, o el teu resultat. Per a xifres més altes, Altres cops.`} />
         <Fila titol={tr`Puc sortir a mitja partida?`} detall={tr`Sí. Es desa sola. Amb la barra de baix hi tornes, l'acabes o la descartes.`} />
         <Fila titol={tr`Com mesuro un cop?`} detall={tr`Activa el GPS i prem Pico aquí on tens la bola. Camina fins on ha anat, prem La bola és aquí i tria el pal. El cop següent ja surt d'aquell punt.`} />
+        <Fila titol={tr`Com se sap quant he caminat?`} detall={tr`Amb el GPS activat i la targeta oberta. Si el telèfon es bloqueja, aquell tros no es compta.`} />
         <Fila titol={tr`El Coach és un professor?`} detall={tr`No. És un programa amb regles fixes. Mira la silueta del vídeo i les teves estadístiques, i diu fins on se'n pot refiar.`} />
         <Fila titol={tr`On surten els vídeos del swing si canvio de telèfon?`} detall={tr`Enlloc: només són en aquest telèfon i no entren a la còpia. Si en vols guardar un, grava'l amb l'app Càmera.`} />
         <Fila titol={tr`L'hàndicap que surt és l'oficial?`} detall={tr`No. És una estimació. L'oficial és el de la federació.`} />
@@ -43,7 +44,8 @@ export function Privacitat() {
       <Grup titol={tr`Què es desa i on`}>
         <Fila icona="pany" titol={tr`Sense compte`} detall={tr`Tot es queda en aquest telèfon.`} />
         {comptesActius && <Fila icona="nuvolfet" titol={tr`Amb compte`} detall={tr`També es desa una còpia a Firebase, un servei de Google, amb el teu correu, el perfil, la foto, la bossa, les rondes, els jugadors habituals i les notes. Només hi pot entrar qui té el teu correu i la contrasenya.`} />}
-        <Fila icona="mira" titol={tr`Ubicació`} detall={tr`Es fa servir dins del telèfon per calcular distàncies. Només es desa a les rondes on mesures cops.`} />
+        <Fila icona="mira" titol={tr`Ubicació`} detall={tr`Es fa servir dins del telèfon per calcular distàncies. Amb el GPS activat, es desen els cops que mesures i el recorregut que camines. El recorregut no surt mai d'aquest telèfon.`} />
+        {comptesActius && <Fila icona="persones" titol={tr`Partides compartides`} detall={tr`El teu nom, l'hàndicap i els resultats pugen a Firebase i els veu qui té el codi o l'enllaç. La posició i els cops mesurats només si ho actives, i només els de la partida. Qui l'ha creat la pot esborrar del servidor.`} />}
         <Fila icona="video" titol={tr`Vídeos del swing`} detall={tr`Es graven, es desen i s'analitzen en aquest telèfon. No es pugen enlloc, tampoc amb compte.`} />
         <Fila icona="diana" titol={tr`Reptes`} detall={tr`Quan reptes un amic, el teu nom i la marca van dins de l'enllaç. Els veu qui el rep.`} />
         <Fila icona="web" titol={tr`Serveis externs`} detall={tr`Per ensenyar el temps i els mapes, l'app demana dades d'aquell camp a Open-Meteo i a l'ICGC. Reben l'adreça d'Internet del telèfon, com qualsevol web.`} />

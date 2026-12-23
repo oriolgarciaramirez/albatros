@@ -13,6 +13,10 @@ import { desaMesura, llegeixMesura, mesuraSenseCops, type Mesura } from '../lib/
 import { obtePrevisio, type HoraMeteo } from '../lib/meteo';
 import { vibraSiPot } from '../lib/resposta';
 import { ambResultat, foratsDeRonda, gir, indexForat, jugat, NOM_RESULTAT, totals, troba, type ForatJugat } from '../lib/ronda';
+import { afegeixPas, desfaPas, posaAlDia } from '../lib/activitat';
+import { obreRonda } from '../lib/rondaViva';
+import { informaPosicio, useViu } from '../lib/viu';
+import { Discrepancies, TiraViva } from '../ui/Directe';
 import { enrere, ves } from '../lib/encaminador';
 import { historialForat, textPartida } from '../lib/partida';
 import { foratReal, HistorialForat } from '../ui/LlibreForats';
@@ -34,7 +38,7 @@ const LLUNY = 1500;
 /** Distància a la bandera escrita des d'un làser. Val mentre no et moguis */
 type Laser = { forat: number; metres: number; des: Punt | null };
 /** Un pas enrere: la ronda i el punt de sortida, que sempre van junts */
-type Pas = { r: Ronda; mesura: Mesura | null };
+type Pas = { r: Ronda; despres: Ronda; mesura: Mesura | null };
 
 export function Joc({ id, perfil }: { id: string; perfil: Perfil }) {
   const [r, setR] = useState<Ronda | null | undefined>(undefined);
@@ -64,6 +68,9 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
   const gps = useGps(gpsActiu);
   const llum = usePantallaEncesa(perfil.pantallaEncesa);
   const setMesura = (m: Mesura | null) => { mesuraAra.current = m; desaMesura(m); setMesura_(m); };
+  // Recorregut caminat: es guarda en aquest telèfon i, si s'ha activat, la posició va a la partida
+  const p0 = gps.punt; useEffect(() => { informaPosicio(p0); if (!p0 || inicial.estat === 'acabada') return; void bd.transaction('rw', bd.rastres, async () => { const n = afegeixPas((await bd.rastres.get(inicial.id)) ?? { rondaId: inicial.id, punts: [], metres: 0 }, p0); if (n) await bd.rastres.put(n); }).catch(() => {}); }, [p0?.quan]);
+  useEffect(() => () => informaPosicio(null), []);
   const acabades = useLiveQuery(() => bd.rondes.where('estat').equals('acabada').toArray());
   const [vistos, setVistos] = useState<string[]>([]);
   const avisos = useAvisosPartida(r, perfil.avisos && inicial.estat !== 'acabada').filter((a) => !vistos.includes(a.id));
@@ -78,21 +85,25 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
     return () => removeEventListener('ronda-remota', f);
   }, [inicial.id]);
 
-  const recorda = useCallback(() => { historia.current = [...historia.current.slice(-39), { r: actual.current, mesura: mesuraAra.current }]; setNHist(historia.current.length); }, []);
+  const recorda = useCallback((despres = actual.current) => { historia.current = [...historia.current.slice(-39), { r: actual.current, despres, mesura: mesuraAra.current }]; setNHist(historia.current.length); }, []);
   // Cada canvi s'escriu a l'instant. L'estat en memòria mana, perquè la targeta respongui sempre.
   const desa = useCallback((nova: Ronda, amaga = false) => {
-    if (!amaga) recorda();
+    if (!amaga) recorda(nova);
     actual.current = nova;
     setR(nova);
-    desaRonda(nova).then(() => setErrDesa(false), () => setErrDesa(true));
+    return desaRonda(nova).then(() => setErrDesa(false), () => setErrDesa(true));
   }, []);
+  // El que arriba dels altres passa per la mateixa memòria: un toc alhora no el pot trepitjar
+  useEffect(() => obreRonda(inicial.id, async (f) => { const n = f(actual.current); if (n !== actual.current) await desa(n, true); }), [inicial.id]);
+  // Entre llegir la ronda i obrir-la pot haver arribat el resultat d'algú
+  useEffect(() => { if (inicial.directe) void bd.rondes.get(inicial.id).then((x) => { if (x && JSON.stringify(x) !== JSON.stringify(inicial)) void desa(posaAlDia(actual.current, inicial, x), true); }); }, [inicial.id]);
+  const viu = useViu(inicial.id);
   const desfes = () => {
     const h = historia.current.pop();
     if (!h) return;
     setNHist(historia.current.length);
-    // El que no passa per l'historial (notes, mode competició, posicions corregides) es queda com és ara
-    const { notes, competicio, copia } = actual.current;
-    desa({ ...h.r, notes, competicio, copia }, true);
+    // Només es desfà aquell pas: ni les notes, ni el que han apuntat els altres mentrestant
+    void desa(desfaPas(actual.current, h.r, h.despres), true);
     setMesura(h.mesura);
     setCopPendent(null);
     torrada(tr`S'ha desfet l'últim canvi`);
@@ -201,6 +212,8 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
         </div>
       </div>
       {errDesa && <Avis to="mal">{tr`No s'ha pogut desar l'últim canvi. Allibera espai al telèfon i torna a apuntar el forat.`}</Avis>}
+      {inicial.estat !== 'acabada' && <TiraViva r={r} />}
+      {viu && viu.discrepancies.length > 0 && <Discrepancies r={r} l={viu.discrepancies} />}
       {/* D'un en un: la targeta ha de quedar a mà */}
       {avisos.slice(0, 1).map((a) => <Avis key={a.id} to={a.to}>{a.text} <button className="tanca-avis" onClick={() => setVistos([...vistos, a.id])}>{avisos.length > 1 ? tr`Entesos, en queden ${avisos.length - 1}` : tr`Entesos`}</button></Avis>)}
       {textPartida(r) && <p className="marcador" aria-live="polite">{textPartida(r)}</p>}
