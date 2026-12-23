@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { creaFigura, type FiguraViva, type Gest, type Opcions, type Pla } from '../avatar/figura';
-import type { TipusCop } from '../avatar/swing';
 import { signatura } from '../lib/retrats';
 import { tr } from '../lib/i18n';
 
@@ -9,8 +8,8 @@ import { tr } from '../lib/i18n';
  * El golfista en viu. L'escena es crea un sol cop: en canviar-li l'aspecte es vesteix la mateixa figura, sense tornar a començar cap gest.
  * En repòs va a 30 imatges per segon i s'atura al cap de poc. Si el telèfon no arriba, baixa la resolució i, si encara va just, en repòs es queda quiet.
  */
-export default function Golfista3D({ opcions, pla, gest, llest, error }: { opcions: Opcions; pla: Pla; gest: { g: Gest; n: number; cop?: TipusCop }; llest: () => void; error: () => void }) {
-  const cv = useRef<HTMLCanvasElement>(null), viva = useRef<{ f: FiguraViva; va: (g: Gest, cop?: TipusCop) => void; pinta: () => void; enquadra: () => void } | null>(null), fn = useRef({ llest, error, pla, opcions }); fn.current = { llest, error, pla, opcions };
+export default function Golfista3D({ opcions, pla, gest, llest, error }: { opcions: Opcions; pla: Pla; gest: { g: Gest; n: number }; llest: () => void; error: () => void }) {
+  const cv = useRef<HTMLCanvasElement>(null), viva = useRef<{ f: FiguraViva; va: (g: Gest) => void; pinta: () => void; enquadra: () => void } | null>(null), fn = useRef({ llest, error, pla, opcions }); fn.current = { llest, error, pla, opcions };
   const aspecte = signatura(opcions), fix = JSON.stringify([opcions.bossa, opcions.pals.map((p) => [p.id, p.tipus, p.loft, p.colors, p.actiu]), opcions.ambBossa ?? true]), vista = useRef<{ p: [number, number, number]; pla: Pla } | null>(null), vestit = useRef('');
   useEffect(() => {
     const c = cv.current!, caixa = c.parentElement!; let mort = false, neteja = () => {}; vestit.current = signatura(fn.current.opcions);
@@ -29,7 +28,7 @@ export default function Golfista3D({ opcions, pla, gest, llest, error }: { opcio
         if ((viu && !(quiet && gestAra === 'repos')) || gira || toca) id = requestAnimationFrame(pas);
       };
       const go = () => { if (!id && !mort) { abans = 0; id = requestAnimationFrame(pas); } };
-      viva.current = { f, enquadra: () => { vista.current = null; enquadra(); go(); }, va: (g, cop) => { if (cop) { f.cop(cop); caixa.dataset.cop = cop; } gestAra = g; caixa.dataset.gest = g; f.gest(g); t0 = 0; go(); }, pinta: () => { if (!id) go(); } };
+      viva.current = { f, enquadra: () => { vista.current = null; enquadra(); go(); }, va: (g) => { gestAra = g; caixa.dataset.gest = g; f.gest(g); t0 = 0; go(); }, pinta: () => { if (!id) go(); } };
       k.addEventListener('start', () => { toca = true; go(); }); k.addEventListener('end', () => { toca = false; vista.current = { p: f.camera.position.toArray(), pla: fn.current.pla }; }); k.addEventListener('change', go);
       const ob = new ResizeObserver(() => { enquadra(); go(); }); ob.observe(caixa); const io = new IntersectionObserver(([x]) => { visible = !!x?.isIntersecting; if (visible) go(); }); io.observe(c);
       const perd = (ev: Event) => { ev.preventDefault(); fn.current.error(); }; c.addEventListener('webglcontextlost', perd);
@@ -43,7 +42,7 @@ export default function Golfista3D({ opcions, pla, gest, llest, error }: { opcio
     // Un respir curt: arrossegant la complexió no es refà la figura a cada mil·límetre
     const id = setTimeout(() => { vestit.current = aspecte; const w = viva.current; if (w) void w.f.vesteix(fn.current.opcions).then(() => { const b = cv.current?.parentElement; if (b) b.dataset.vestits = String(Number(b.dataset.vestits ?? 0) + 1); w.pinta(); }, () => fn.current.error()); }, 30); return () => clearTimeout(id);
   }, [aspecte]);
-  useEffect(() => { if (gest.n) viva.current?.va(gest.g, gest.cop); }, [gest.n, gest.g, gest.cop]);
+  useEffect(() => { if (gest.n) viva.current?.va(gest.g); }, [gest.n, gest.g]);
   useEffect(() => { viva.current?.enquadra(); }, [pla]);
   return <canvas ref={cv} role="img" aria-label={tr`El teu golfista en 3D. Gira amb un dit i amplia amb dos`} />;
 }

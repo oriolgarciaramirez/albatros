@@ -118,6 +118,6 @@ function Marcador() {
     </>
   );
 }
-await carregaIdioma(idiomaDesat()).catch(() => {});
+await carregaIdioma(idiomaDesat(), false).catch(() => {});
 const fosc = matchMedia('(prefers-color-scheme: dark)').matches; document.documentElement.dataset.tema = fosc ? 'fosc' : 'clar';
 createRoot(document.getElementById('arrel')!).render(<StrictMode><Marcador /></StrictMode>);

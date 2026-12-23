@@ -225,3 +225,16 @@ Mentrestant, la ronda de 9 forats es desa, surt a les estadístiques i explica p
 - **Menys dibuixos.** La bossa i els pals del golfista s'ajunten per material (`src/avatar/fusiona.ts`): de 775 a 117 dibuixos per imatge, amb els mateixos triangles.
 - **Pantalla de forat**: l'avís d'ubicació és una barra d'una línia que es pot tancar, i el resultat va abans que les eines.
 - **Vídeo** també apaïsat, i a 1080 × 1920 o 1920 × 1080 si el telèfon té WebCodecs i va sobrat.
+
+## 2.15.0 · Menys opcions, mans de debò i mapa ràpid (23/12/2026)
+
+Tot surt d'un encàrrec de l'usuari, i mana sobre les decisions anteriors que el contradiuen.
+
+- **Mans.** Els dits es doblegaven sobre un eix que es tornava a calcular a cada articulació, i a partir de 90° es tornaven a obrir: per això la mà semblava una manyopla. Ara l'eix és fix, el puny tanca i cada dit porta la seva ombra (`eines/avatar/fes.py`, `public/avatar/v4`).
+- **Pal a terra.** En repòs i celebrant, el cap del driver toca a terra i la mà envolta la punta del grip. L'altra mà fa el puny.
+- **Menys opcions.** Fora complexió i musculatura: tothom té les de sèrie, també qui les havia canviat. Queden figura, pell, cabell, barba, polo, pantalons i gorra.
+- **Simulació dels cops fora**: els dotze tipus de swing d'El meu golfista i el vol previst del forat en 3D. Els cops marcats per l'usuari es continuen dibuixant. El swing del driver queda només dins del vídeo.
+- **Sempre verd.** Sense tria de color ni de tema. El clar i el fosc segueixen el telèfon.
+- **Castellà per defecte**, digui el que digui l'idioma del telèfon. Les versions anteriors desaven «ca» encara que ningú no l'hagués triat, i no es pot saber qui el va triar: tots passen a castellà un cop. Una tria feta a partir d'ara es conserva (`idioma-triat`).
+- **Bossa només en 3D.** Mentre es prepara surt l'última imatge 3D que se'n va fer, mai un dibuix pla. Els pals van per tipus.
+- **Mapa.** Els mosaics de l'ICGC dels zooms 11 a 13 pesen uns 230 kB cadascun, i són els que es travessen en acostar-se. Ara, fins al zoom 14 es fa servir el mapa propi (un zoom més, 16 MB al servidor, es baixa per trossos), i cada camp té una imatge d'uns 130 kB que surt mentre arriba el detall. Mesurat amb el mateix gest fins a Terramar: de 26 fitxers i 7,2 MB de l'ICGC a 4 fitxers i 0,17 MB. En tocar una bandera el mapa s'hi acosta directament. «Vola-hi» desapareix.

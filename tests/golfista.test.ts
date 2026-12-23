@@ -27,7 +27,7 @@ describe('golfista', () => {
     expect(signatura(opcionsFigura(perfil, [pal('a', 'driver', { colors: { cap: '#ff0000' } } as unknown as Partial<Pal>), pals[1]!]))).not.toBe(s);
   });
   it('cada figura té la malla, les textures i un fitxer per a cada cabell, i vestir-la baixa poc més de 1 MB', () => {
-    const d = 'public/avatar/v3/', mida = (f: string) => { expect(existsSync(d + f), f).toBe(true); return readFileSync(d + f).length; };
+    const d = 'public/avatar/v4/', mida = (f: string) => { expect(existsSync(d + f), f).toBe(true); return readFileSync(d + f).length; };
     for (const f of ['h', 'd']) {
       const b = readFileSync(`${d}${f}.bin`); expect(gunzipSync(b).length).toBeGreaterThan(b.length);
       const comu = [`${f}.bin`, `pell-${f}.webp`, `roba-${f}.webp`, `celles-${f}.webp`, 'pestanyes.webp', 'ull.webp', 'sabata.webp'].reduce((s, x) => s + mida(x), 0);

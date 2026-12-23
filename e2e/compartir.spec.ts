@@ -53,11 +53,10 @@ test('compartir: foto aèria i forat en 3D amb els cops marcats, també apaïsat
   await tresD.tap(); await expect(page.locator('.previa canvas')).toHaveAttribute('data-estat', /llest|error/, { timeout: 150_000 }); await expect(page.locator('.previa canvas')).toHaveAttribute('data-plantilla', 'forat3d'); await llest(page); await page.getByRole('radio', { name: 'Quadrat' }).tap(); i = await baixa(page); expect([i.w, i.h]).toEqual([1080, 1080]); expect(i.plens).toBe(1);
 });
 
-test('forat en 3D: cops marcats i vol previst es distingeixen, i en competició no hi ha previsió', async ({ page }) => {
+test('forat en 3D: hi surten els cops marcats i cap de simulat', async ({ page }) => {
   test.setTimeout(180_000); await simulaXarxa(page); await configura(page); const id = await rondaFeta(page, 'fontanals'); await page.goto(`./#/ronda/${id}/joc`); await expect(page.locator('.forat-num')).toBeVisible();
   for (let k = 0; k < 20 && (await page.locator('.forat-num').textContent()) !== '2'; k++) await page.getByRole('button', { name: /Forat (següent|anterior)/ }).last().tap();
-  await page.getByRole('button', { name: /Mapa/ }).first().tap(); await page.getByRole('radio', { name: '3D' }).tap(); const c = page.locator('.tres-d'); await expect(c).toHaveClass(/llest/, { timeout: 90_000 }); await expect(c).toHaveAttribute('data-traces', 'fet', { timeout: 60_000 }); await expect(c).toHaveAttribute('data-marcats', '2'); await expect(c).toHaveAttribute('data-previst', '0');
-  await page.getByLabel('Vol previst des del tee').selectOption({ index: 1 }); await expect(c).toHaveAttribute('data-previst', '1'); await expect(page.getByText(/És una previsió calculada/)).toBeVisible();
+  await page.getByRole('button', { name: /Mapa/ }).first().tap(); await page.getByRole('radio', { name: '3D' }).tap(); const c = page.locator('.tres-d'); await expect(c).toHaveClass(/llest/, { timeout: 90_000 }); await expect(c).toHaveAttribute('data-traces', 'fet', { timeout: 60_000 }); await expect(c).toHaveAttribute('data-marcats', '2'); await expect(page.getByText(/Vol previst/)).toHaveCount(0); await expect(page.getByRole('button', { name: 'Torna a veure els cops' })).toBeVisible();
 });
 
 test.describe('pantalla de forat: el selector de par es veu sense desplaçar', () => {

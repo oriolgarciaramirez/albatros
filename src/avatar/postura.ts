@@ -47,7 +47,7 @@ export class Esquelet {
       const ma = p.mans[i]!, g = this.c.f.meta.grip[i]!, can = this.r(`ma.${s}`), gc = V(...g.c).sub(can), ge = V(...g.eix), gd = gc.clone().addScaledVector(ge, -gc.dot(ge)).normalize();
       const mq = alinea(ge, gd, ma.eix, ma.dits), W = ma.punt.clone().sub(gc.clone().applyQuaternion(mq));
       const cl = this.on(`clav.${s}`), rep = this.r(`bra.${s}`).clone().sub(this.r(`clav.${s}`)).normalize(), ves = W.clone().sub(cl).normalize(), cq = this.q.col3!.clone();
-      const ara = rep.clone().applyQuaternion(cq), qc = new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(ara, ves), 0.13); this.posa(`clav.${s}`, qc.multiply(cq));
+      const ara = rep.clone().applyQuaternion(cq), qc = new T.Quaternion().slerp(new T.Quaternion().setFromUnitVectors(ara, ves), 0.17); this.posa(`clav.${s}`, qc.multiply(cq));
       const r1 = this.r(`avant.${s}`).clone().sub(this.r(`bra.${s}`)), r2 = can.clone().sub(this.r(`avant.${s}`));
       this.dosOssos(`bra.${s}`, `avant.${s}`, `ma.${s}`, W, ma.colze ?? V(k * 0.6, -0.8, -0.6), r1.clone().cross(r2).normalize());
       // El canell reparteix la torsió

@@ -22,7 +22,7 @@ Fes-ho abans de res. El que apuntis a Safari no passa a l'app instal·lada.
 4. Baixa per la llista i prem **Afegeix a la pantalla d'inici**.
 5. Prem **Afegeix**.
 6. Tanca Safari i obre Riu's Golf des de la icona nova.
-7. Tria l'idioma i posa el teu nom, l'hàndicap i el tee des d'on sols jugar.
+7. L'app s'obre en castellà. Si vols, canvia-la a català o anglès allà mateix. Després posa el teu nom, l'hàndicap i el tee des d'on sols jugar.
 
 Obre-la un cop amb connexió abans d'anar al camp. A partir d'aquí funciona sense cobertura. Aquests passos també són a Ajustos, Ajuda i instal·lació.
 
@@ -127,11 +127,11 @@ Al mapa del forat hi ha quatre vistes: **Mapa**, **Perfil**, **3D** i **Green**.
 - Les fletxes del green només surten on les dades són prou bones.
 - En mode competició tot això s'amaga.
 
-A la vista 3D del forat, els cops marcats surten amb línia plena. Si tens distàncies als pals, tria'n un a **Vol previst** i el veuràs amb línia de punts.
+A la vista 3D del forat, els cops marcats surten amb línia plena. **Torna a veure els cops** els repeteix.
 
 ## Mapes
 
-El botó de les capes canvia entre **Mapa**, **Satèl·lit** i **Relleu**. **3D** aixeca el terreny: gira'l i inclina'l amb dos dits. Al mapa de camps, toca una bandera i prem **Vola-hi**.
+El botó de les capes canvia entre **Mapa**, **Satèl·lit** i **Relleu**. **3D** aixeca el terreny: gira'l i inclina'l amb dos dits. Al mapa de camps, toca una bandera i el mapa s'hi acosta. **Obre la fitxa** hi entra i el botó del globus torna a tot Catalunya.
 
 ## Camps
 
@@ -151,17 +151,17 @@ Objectius: tria què vols millorar i fins on. Es mesura amb les últimes cinc ro
 
 ## Bossa
 
-- Toca un pal i surt de la bossa amb la marca, el model, el loft, la vara i la teva distància. **Plana** ensenya el mateix sense 3D i gasta menys.
+- Toca un pal i surt de la bossa amb la marca, el model, el loft, la vara i la teva distància. La gota li canvia els colors.
+- A sota tens els pals agrupats: driver, fustes, híbrids, ferros, wedges i putter. El **+** de cada grup n'hi afegeix un. La barra compara les distàncies.
 - Per posar-hi un model, obre el pal i prem **Busca'l al catàleg**. Si no hi és, escriu-lo a mà. Tot es pot canviar: és el teu pal.
 - **Distàncies de la bossa** explica els buits i els solapaments.
 
 ## El meu golfista
 
-Toca la figura de l'inici, o entra per Ajustos. Hi pots canviar la cara, el cabell, la barba, les ulleres, la gorra, la roba, la complexió i el guant, i dir si jugues amb l'esquerra. Es desa sol.
+Toca la figura de l'inici, o entra per Ajustos. A **Cara** tries figura, to de pell, cabell i barba. A **Roba**, polo, pantalons i gorra, i si jugues amb l'esquerra. Es desa sol.
 
-- Gira'l amb el dit i amplia'l amb dos dits. **Swing** i **Birdie!** el fan moure.
+- Gira'l amb el dit i amplia'l amb dos dits. **Birdie!** el fa celebrar.
 - Porta la teva bossa, amb els teus pals i els seus colors.
-- **Swing**: tria el tipus de cop, del driver al putt, i mira'l de prop. Gira'l amb un dit.
 - Surt a l'inici, al perfil si no hi tens foto, al resum de la ronda, a la targeta per compartir i al vídeo. A la pantalla de forat no hi és mai.
 - Si el telèfon va just, es veu com una imatge. **Veure'l en 3D** el posa en moviment.
 
@@ -190,7 +190,7 @@ Les tres primeres tenen el fons transparent. A Instagram, obre una història amb
 
 ## Personalitzar
 
-A Ajustos, **Personalitza**: tema clar o fosc, color, què s'apunta a cada forat (ràpid, normal o detallat), l'ordre de l'inici i quines estadístiques veus. L'idioma i les unitats són a Ajustos.
+A Ajustos, **Personalitza**: què s'apunta a cada forat (ràpid, normal o detallat), l'ordre de l'inici i quines estadístiques veus. L'idioma i les unitats són a Ajustos. El clar i el fosc segueixen el telèfon.
 
 ## Còpies de seguretat
 

@@ -46,8 +46,8 @@ export default defineConfig({
       injectRegister: null,
       includeAssets: ['icona.svg', 'apple-touch-icon.png', 'icona-192.png'],
       manifest: {
-        id: base, name: "Riu's Golf", short_name: "Riu's Golf", description: 'Targeta, camps i estadístiques de golf i pitch and putt de Catalunya.',
-        lang: 'ca', dir: 'ltr', start_url: base, scope: base, display: 'standalone', orientation: 'portrait',
+        id: base, name: "Riu's Golf", short_name: "Riu's Golf", description: 'Tarjeta, campos y estadísticas de golf y pitch and putt de Cataluña.',
+        lang: 'es', dir: 'ltr', start_url: base, scope: base, display: 'standalone', orientation: 'portrait',
         background_color: '#0b3d25', theme_color: '#f1f3ef', categories: ['sports'],
         icons: [
           { src: 'icona-192.png', sizes: '192x192', type: 'image/png' },
@@ -87,9 +87,9 @@ export default defineConfig({
           options: { cacheName: 'fotos-1', expiration: { maxEntries: 160, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
         }, {
           // Mapa general propi: els mosaics no canvien mai de contingut dins d'una mateixa versió
-          urlPattern: /\/mapa\/\d+\/\d+\/\d+\.webp$/,
+          urlPattern: /\/mapa\/(\d+\/\d+\/\d+|camps\/[\w-]+)\.webp$/,
           handler: 'CacheFirst',
-          options: { cacheName: 'mapa-general-1', expiration: { maxEntries: 400, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+          options: { cacheName: 'mapa-general-1', expiration: { maxEntries: 600, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
         }, {
           // Només els mosaics que l'usuari ja ha vist. Cap descàrrega en massa.
           urlPattern: /^https:\/\/geoserveis\.icgc\.cat\/(servei\/catalunya\/(mapa-base\/wmts|mapa-base2\/vt|contextmaps-terreny-5m-rgb)|vector-tiles\/simbologia\/glyphs)\/.*\.(png|pbf)$/,

@@ -1,6 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie';
 import type { Camp, CorreccioPosicions, CorreccioPreu, Habitual, Material, Nota, Pal, Perfil, Practica, Repte, Ronda, TargetaPropia, VideoSwing } from '../tipus';
-export { nomPal, nomPalDe, nomTipusPal, TIPUS_PAL } from './pals';
+export { nomGrupPals, nomPal, nomPalDe, nomTipusPal, TIPUS_PAL, xapaPal } from './pals';
 import { clauUsuari, nomBd, sessio } from './sessio';
 import type { Previsio } from './meteo';
 import type { Rastre } from './activitat';
@@ -56,9 +56,9 @@ export class Bd extends Dexie {
 export const bd = new Bd();
 
 export const PERFIL_INICIAL: Perfil = {
-  id: 'jo', nom: '', hi: null, teeColor: 'groc', genere: 'home', unitat: 'm', tema: 'auto',
+  id: 'jo', nom: '', hi: null, teeColor: 'groc', genere: 'home', unitat: 'm',
   competicio: false, pantallaEncesa: true, configurat: false, rondesDesDeCopia: 0, ultimaCopia: null,
-  foto: null, accent: 'verd', inici: ['jugar', 'preferits', 'temps', 'handicap', 'coach', 'rondes'], statsAmagades: [], detall: 'normal' as const, avisos: true,
+  foto: null, inici: ['jugar', 'preferits', 'temps', 'handicap', 'coach', 'rondes'], statsAmagades: [], detall: 'normal' as const, avisos: true,
 };
 /** Els perfils de versions anteriors no tenen els camps nous. */
 export const completaPerfil = (p: Partial<Perfil>): Perfil => ({ ...PERFIL_INICIAL, ...p });

@@ -20,7 +20,9 @@ La base de dades de posicions és una obra derivada d'OpenStreetMap i es distrib
 
 Institut Cartogràfic i Geològic de Catalunya, servei WMTS Mapa Base (`https://geoserveis.icgc.cat/servei/catalunya/mapa-base/wmts`), capes `topografic` i `orto`, llicència CC BY 4.0. Les capes i els nivells de zoom surten del document de capacitats del mateix servei. El mapa mostra l'atribució, i no es fan descàrregues massives.
 
-Mapa general propi (`public/mapa`, zooms 7 a 11, sense textos) i noms (`public/mapa/llocs.json`): fets amb `eines/mapa` el 23/12/2026 a partir de la base vectorial i el terreny de l'ICGC descrits aquí sota. Es regeneren amb `node eines/mapa/genera.mjs 7 11` i, per als voltants, `CAIXA=-5,8,37.5,45.8 node eines/mapa/genera.mjs 7 7`.
+Mapa general propi (`public/mapa`, zooms 7 a 12, sense textos) i noms (`public/mapa/llocs.json`): fets amb `eines/mapa` el 23/12/2026 a partir de la base vectorial i el terreny de l'ICGC descrits aquí sota. Es regeneren amb `node eines/mapa/genera.mjs 7 11` i, per als voltants, `CAIXA=-5,8,37.5,45.8 node eines/mapa/genera.mjs 7 7`.
+
+Imatges dels 78 camps (`public/mapa/camps`), amb els seus límits a `dades/mapes-camps.json`: fetes amb `eines/mapa/camps.mjs` el 23/12/2026 de les mateixes fonts, amb els contorns d'OpenStreetMap.
 
 Mapa base vectorial (`mapa-base2`), tipografies i terreny de 5 m en RGB (`contextmaps-terreny-5m-rgb`) del mateix ICGC, CC BY 4.0, amb l'esquema OpenMapTiles. Adreces comprovades el 22/12/2026 als estils que publica l'ICGC a `geoserveis.icgc.cat/contextmaps/`.
 

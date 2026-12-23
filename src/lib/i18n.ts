@@ -2,11 +2,14 @@
  * Textos en tres idiomes. La clau és el text en català, escrit tal qual al codi amb l'etiqueta tr`…`.
  * Els valors variables queden com {0}, {1}… `npm run textos` comprova que no en falti cap.
  */
+import * as ES from '../textos/es';
+
 export type Idioma = 'ca' | 'es' | 'en';
 export const IDIOMES: { v: Idioma; t: string }[] = [{ v: 'ca', t: 'Català' }, { v: 'es', t: 'Castellano' }, { v: 'en', t: 'English' }];
-const CLAU = 'idioma';
+const CLAU = 'idioma', TRIAT = 'idioma-triat';
 type Dic = Record<string, string>;
-const CARREGA: Record<Exclude<Idioma, 'ca'>, () => Promise<{ default: Dic; DADES: Dic }>> = { es: () => import('../textos/es'), en: () => import('../textos/en') };
+// El castellà és l'idioma de sortida: va amb l'app i no s'ha d'esperar
+const CARREGA: Record<Exclude<Idioma, 'ca'>, () => Promise<{ default: Dic; DADES: Dic }>> = { es: () => Promise.resolve(ES), en: () => import('../textos/en') };
 
 let actual: Idioma = 'ca';
 let dic: Dic = {}, dades: Dic = {};
@@ -17,18 +20,19 @@ export const idioma = () => actual;
 /** Format de números i dates de cada idioma */
 export const local = () => ({ ca: 'ca-ES', es: 'es-ES', en: 'en-GB' })[actual];
 export function idiomaDesat(): Idioma {
-  try { const v = localStorage.getItem(CLAU); if (v === 'es' || v === 'en' || v === 'ca') return v; } catch { /* mode privat */ }
-  return 'ca';
+  // Fins a la 2.14 el català es desava encara que ningú no l'hagués triat: només compta si s'ha triat de debò
+  try { const v = localStorage.getItem(CLAU); if (v === 'es' || v === 'en' || (v === 'ca' && localStorage.getItem(TRIAT))) return v; } catch { /* mode privat */ }
+  return 'es';
 }
 let demanat = 0;
 /** Amb mala cobertura, un idioma pot arribar després d'haver-ne triat un altre: sempre mana l'últim toc. */
-export async function carregaIdioma(i: Idioma) {
+export async function carregaIdioma(i: Idioma, triat = true) {
   const torn = ++demanat;
   const m = i === 'ca' ? { default: {}, DADES: {} } : await CARREGA[i]();
   if (torn !== demanat) return;
   dic = m.default; dades = m.DADES;
   actual = i;
-  try { localStorage.setItem(CLAU, i); } catch { /* mode privat */ }
+  if (triat) try { localStorage.setItem(CLAU, i); localStorage.setItem(TRIAT, '1'); } catch { /* mode privat */ }
   document.documentElement.lang = i;
 }
 /** Els baixa abans que es demanin, perquè el canvi sigui immediat. */

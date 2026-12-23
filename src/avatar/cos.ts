@@ -7,6 +7,7 @@ export type Cos = {
   grup: T.Group; ossos: Record<string, T.Bone>; repos: Record<string, T.Vector3>; f: Figura; llenca: () => void;
   /** Canvia només els colors: cap malla ni cap textura no es torna a fer */ pinta: (a: Avatar) => void;
   /** Cap on miren els ulls, en radians: costat (positiu, cap a +X) i alçada */ mirada: (costat: number, alt: number) => void;
+  /** Mà esquerra: 0 agafa un pal, `puny` la tanca del tot i `relax` la deixa penjar oberta. La dreta sempre agafa. */ mans: (puny: number, relax: number) => void;
   /** 0 a 1: parpelles tancades i somriure */ cara: (tanca: number, somriu: number) => void;
 };
 const PENGEN = new Set(['llarg', 'cua', 'mitja']);
@@ -47,10 +48,10 @@ export async function creaCos(a: Avatar): Promise<Cos> {
   // Pell: la textura porta porus, ombres, llavis i galtes; el to el posa l'usuari
   const uPel = { value: lin(a.colorCabell) }, uClosca = { value: teCabell ? (a.cabell === 'rapat' ? 0.78 : 0.86) : 0 }, uBarba = { value: { cap: 0, ombra: 0.34, curta: 0.86, plena: 0.9, bigoti: 0.12, perilla: 0.12 }[a.barba] };
   const pell = mat(a.pell, { roughness: 0.56, map: tPell, sheen: 0.3, sheenRoughness: 0.5, specularIntensity: 0.6 });
-  retoca(pell, `pell2-${a.sexe}`, { uPel, uClosca, uBarba }, { tint: true, color: `
+  retoca(pell, `pell3-${a.sexe}`, { uPel, uClosca, uBarba }, { tint: true, color: `
     { vec3 q = texture2D(map, vMapUv).rgb * 1.7; float calb = vTint.r * (1. - step(.01, uClosca)); q = mix(q, vec3(dot(q, vec3(.34)) * .25 + .74), calb); diffuseColor.rgb *= pow(q, vec3(2.2));
       diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * ${a.sexe === 'd' ? 'vec3(.92, .52, .54)' : 'vec3(.95, .74, .73)'}, vTint.b * ${a.sexe === 'd' ? '.75' : '.5'});
-      float gra = .72 + .28 * smoothstep(.25, .75, ns(vRep * 46.)); diffuseColor.rgb = mix(diffuseColor.rgb, uPel, clamp(vTint.r * uClosca + vTint.g * uBarba * gra, 0., .9)); }` });
+      float gra = .72 + .28 * smoothstep(.25, .75, ns(vRep * 46.)); diffuseColor.rgb = mix(diffuseColor.rgb, uPel, clamp(vTint.r * uClosca + vTint.g * uBarba * gra, 0., .9)); diffuseColor.rgb *= 1. - .45 * vTint.a; }` });
   pell.normalMap = tex('pell', 9); pell.normalScale = new T.Vector2(0.12, 0.12);
 
   // Cabell: clapes amb transparència i un reflex que segueix la corba del cap
@@ -76,13 +77,15 @@ export async function creaCos(a: Avatar): Promise<Cos> {
   retoca(sab, 'sab2', { uSola }, { color: `{ vec2 q = vNormalMapUv; float ll = texture2D(normalMap, q).b / .745; float mitjo = step(.832, q.x) * step(.74, q.y), so = step(.735, q.y) * (1. - mitjo), vora = smoothstep(.70, .76, length((q - vec2(.36, .36)) * vec2(1.05, 1.1)) * 1.9) * (1. - so) * (1. - mitjo) * step(q.x, .62); diffuseColor.rgb = mix(mix(diffuseColor.rgb, uSola, so), vec3(.86), mitjo) * mix(1., ll, .8 - .5 * mitjo); }`,
     normal: '{ vec3 mapN; mapN.xy = (texture2D(normalMap, vNormalMapUv).xy * 2. - 1.) * normalScale * .8; mapN.z = sqrt(max(.05, 1. - dot(mapN.xy, mapN.xy))); normal = normalize(tbn * mapN); }' });
   const guant = mat(a.colors.guant, { roughness: 0.62, side: T.DoubleSide, sheen: 0.3 });
+  // Les ombres entre els dits són el que fa que sembli una mà i no una manyopla
+  retoca(guant, 'guant2', {}, { tint: true, color: '{ float so = smoothstep(.05, .55, vTint.r); diffuseColor.rgb *= mix(vec3(.86, .865, .87), vec3(.30, .32, .36), so); float punt = .5 + .5 * sin(vRep.x * 95.) * sin(vRep.y * 95.); diffuseColor.rgb *= .955 + .045 * punt; }' });
   // Ulls: esclera i iris de la textura. L'iris és gris i pren el color triat
   const uIris = { value: lin(a.ulls) }, uMirada = { value: new T.Vector3() }, ull = mat('#ffffff', { map: tUll, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.4 });
   retoca(ull, 'ull3', { uIris, uUll, uUllR, uMirada }, { vertex: `{ vec3 cu = vec3(sign(position.x) * uUll.x, uUll.yz), qu = transformed - cu; float ca = cos(uMirada.x), sa = sin(uMirada.x), cb = cos(uMirada.y), sb = sin(uMirada.y); qu = vec3(qu.x, cb * qu.y + sb * qu.z, -sb * qu.y + cb * qu.z); qu = vec3(ca * qu.x + sa * qu.z, qu.y, -sa * qu.x + ca * qu.z); transformed = cu + qu; }`, color: `{ vec4 q = texture2D(map, vMapUv); float d = min(distance(vMapUv, vec2(.2925, .29)), distance(vMapUv, vec2(.7075, .7025))), m = smoothstep(.121, .106, d), l = dot(q.rgb, vec3(.5, .4, .1)); float nina = smoothstep(.034, .040, d); q.rgb = mix(q.rgb * vec3(1.02, .99, .97), uIris * (.35 + l * 9.) * (.55 + .45 * smoothstep(.115, .085, d)), m); q.rgb *= mix(1., nina, step(d, .06)); float ombraP = 1. - smoothstep(uUll.y - uUllR * .1, uUll.y + uUllR * .75, vRep.y); diffuseColor.rgb *= q.rgb * mix(.34, .8, ombraP); }` });
   const cornia = mat('#ffffff', { transparent: true, opacity: 0.02, roughness: 0.03, clearcoat: 0.6, clearcoatRoughness: 0.02, depthWrite: false, envMapIntensity: 0.6 });
 
-  const M: Record<string, T.Material | null> = { pell, polo, coll, pantalo: pant, sabates: sab, guantL: guant, celles, pestanyes, ulls: ull, pel: null }, gestos: T.SkinnedMesh[] = [];
-  const penja = (g: T.BufferGeometry, m: T.Material, nom: string, ombra = true) => { const x = new T.SkinnedMesh(g, m); x.bind(esq, new T.Matrix4()); x.castShadow = ombra; x.receiveShadow = true; x.frustumCulled = false; x.name = nom; grup.add(x); if (g.morphAttributes.position) gestos.push(x); return x; };
+  const M: Record<string, T.Material | null> = { pell, polo, coll, pantalo: pant, sabates: sab, guantL: guant, celles, pestanyes, ulls: ull, pel: null }, gestos: T.SkinnedMesh[] = [], dits: { m: T.SkinnedMesh; i: number }[] = [];
+  const penja = (g: T.BufferGeometry, m: T.Material, nom: string, ombra = true) => { const x = new T.SkinnedMesh(g, m); x.bind(esq, new T.Matrix4()); x.castShadow = ombra; x.receiveShadow = true; x.frustumCulled = false; x.name = nom; grup.add(x); const nm = g.morphAttributes.position?.length ?? 0; if (nm && nom !== 'guantL') gestos.push(x); if (nom === 'guantL' || nm > 2) dits.push({ m: x, i: nm - 2 }); return x; };
   if (f.parts.pell && f.parts.polo) amaga(f.parts.pell, f.parts.polo, f);
   if (f.parts.sabates && f.parts.pantalo) mitjons(f.parts.sabates, f.parts.pantalo, f);
   const y0 = cap.ulls[1] + 0.34 * u;
@@ -117,7 +120,7 @@ export async function creaCos(a: Avatar): Promise<Cos> {
   for (const b of f.meta.botons) { const m = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.03, 14), boto); m.rotation.x = Math.PI / 2 - 0.25; m.position.set(...b); enganxa(m, 'col3'); }
   const telaB = mat(a.colors.barret, { side: T.DoubleSide, roughness: 0.82, normalMap: tex('sarja', 7, 4), normalScale: new T.Vector2(0.4, 0.4), sheen: 0.4, sheenColor: lin(a.colors.barret).lerp(lin('#fff'), 0.4) }), foscB = mat('#000', { roughness: 0.9 });
   // Farciment a l'aixella: la samarreta hi té una costura oberta que, amb el braç endavant, deixava veure-hi a través
-  if (f.parts.polo) { const folre = mat(a.colors.polo, { roughness: 0.9 }); folres.push(folre); const p = f.parts.polo.attributes.position!, v = new T.Vector3(); for (const s of ['L', 'R']) { const A = repos[`bra.${s}`]!, c = A.clone().add(new T.Vector3((s === 'L' ? -1 : 1) * 0.12, -0.35, 0)); const d: number[] = []; for (let i = 0; i < p.count; i++) { const q = v.fromBufferAttribute(p, i).distanceTo(c); if (q < 1.6) d.push(q); } d.sort((x, y) => x - y); const m = new T.Mesh(new T.SphereGeometry((d[Math.floor(d.length * 0.06)] ?? 0.7) * 0.97, 20, 14), folre); m.position.copy(c); enganxa(m, `clav.${s}`); m.castShadow = false; } }
+  if (f.parts.polo) { const folre = mat(a.colors.polo, { roughness: 0.9 }); folres.push(folre); const p = f.parts.polo.attributes.position!, v = new T.Vector3(); for (const s of ['L', 'R']) { const A = repos[`bra.${s}`]!, c = A.clone().add(new T.Vector3((s === 'L' ? -1 : 1) * 0.12, -0.35, 0)); const d: number[] = []; for (let i = 0; i < p.count; i++) { const q = v.fromBufferAttribute(p, i).distanceTo(c); if (q < 1.6) d.push(q); } d.sort((x, y) => x - y); const m = new T.Mesh(new T.SphereGeometry((d[Math.floor(d.length * 0.03)] ?? 0.7) * 0.86, 20, 14), folre); m.position.copy(c); enganxa(m, `clav.${s}`); m.castShadow = false; } }
   if (ambBarret) enganxa(barret(a, cap, telaB, foscB), 'cap');
   if (a.ulleres !== 'cap') enganxa(ulleres(a, cap, ulls, mat), 'cap');
   const pinta = (b: Avatar) => {
@@ -126,7 +129,7 @@ export async function creaCos(a: Avatar): Promise<Cos> {
     for (const m of folres) m.color.set(b.colors.polo).multiplyScalar(0.8); sab.color.set(b.colors.sabata); guant.color.set(b.colors.guant); for (const m of [cabell, cabellVel]) m?.sheenColor.set(b.colorCabell).lerp(lin('#fff'), 0.3);
   };
   pinta(a);
-  return { grup, ossos, repos, f, pinta, mirada: (x, y) => { uMirada.value.set(x, y, 0); }, cara: (tanca, somriu) => { for (const m of gestos) { m.morphTargetInfluences![0] = tanca; m.morphTargetInfluences![1] = somriu; } }, llenca: () => llença.forEach((x) => x.dispose()) };
+  return { grup, ossos, repos, f, pinta, mirada: (x, y) => { uMirada.value.set(x, y, 0); }, mans: (puny, relax) => { for (const { m, i } of dits) { m.morphTargetInfluences![i] = puny; m.morphTargetInfluences![i + 1] = relax; } }, cara: (tanca, somriu) => { for (const m of gestos) { m.morphTargetInfluences![0] = tanca; m.morphTargetInfluences![1] = somriu; } }, llenca: () => llença.forEach((x) => x.dispose()) };
 }
 
 /** Sota la màniga i a l'espatlla, la pell s'enfonsa una mica: en aixecar els braços no ha de travessar la roba */

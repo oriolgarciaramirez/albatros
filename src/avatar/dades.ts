@@ -9,7 +9,7 @@ export async function descomprimeix(r: Response): Promise<ArrayBuffer> {
   if (!r.ok || !r.body) throw new Error(String(r.status));
   return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 }
-export const URL_AVATAR = `${import.meta.env.BASE_URL}avatar/v3/`;
+export const URL_AVATAR = `${import.meta.env.BASE_URL}avatar/v4/`;
 const cau = new Map<string, Promise<ArrayBuffer>>();
 const baixa = (nom: string) => { let p = cau.get(nom); if (!p) { p = fetch(`${URL_AVATAR}${nom}.bin`).then(descomprimeix); p.catch(() => cau.delete(nom)); cau.set(nom, p); } return p; };
 export const avancaFigura = (nom: string) => void baixa(nom).catch(() => {});

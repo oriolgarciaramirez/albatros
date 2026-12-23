@@ -1,6 +1,6 @@
 # Estat dels requisits
 
-Versió 2.14.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
+Versió 2.15.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
 
 | Requisit | Estat | Notes |
 | --- | --- | --- |
@@ -9,8 +9,8 @@ Versió 2.14.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat
 | Actualitzar des de la 1.1.1 sense perdre dades | Fet | Perfil, bossa, ronda acabada, ronda a mitges, preferit i preu, amb els dos motors |
 | Comptes, sincronització i mode convidat | **Pendent d'activar** | Fet i provat contra l'emulador oficial de Firebase. Falta crear el projecte (passos al README) |
 | Regles de Firestore | Fet | 12 tests contra l'emulador. Falta publicar-les al projecte |
-| Català, castellà i anglès | Fet | Recorregut de l'app sense cap text per traduir |
-| Tema, color, unitats, ordre de l'inici, què s'apunta | Fet | |
+| Català, castellà i anglès | Fet | Castellà per defecte. Recorregut de l'app sense cap text per traduir |
+| Unitats, ordre de l'inici, què s'apunta | Fet | |
 | Contrast i accessibilitat | Fet | 40 pantalles amb axe, clar i fosc, cap incidència |
 | Preferits i filtres visibles | Fet | |
 | Jugadors, targeta conjunta, cops, Stableford, match play, skins | Fet | |
@@ -27,21 +27,21 @@ Versió 2.14.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat
 | Vídeo de la ronda | Parcial | MP4 H.264 de 15 s, amb el forat real en 3D, el golfista i les xifres, creat amb Chromium. Falta crear-ne un a l'iPhone |
 | Compartir activitat: PNG transparent, tres plantilles, tres formats, xifres triables, text blanc o negre | Fet | El fitxer es compara píxel a píxel amb la vista prèvia, amb els dos motors. Falta enganxar-lo a Instagram des d'un iPhone |
 | Foto aèria i forat en 3D amb les xifres | Fet | També apaïsats, 1920 × 1080 |
-| Swing: cadena cinemàtica, fases i dotze tipus de cop | Fet | 148 proves amb quatre cossos: impacte, mans al grip, peus quiets, ordre malucs, pit, braços i pal |
+| Swing del driver, només al vídeo de la ronda | Fet | Proves amb quatre cossos: impacte, mans al grip, peus quiets, ordre malucs, pit, braços i pal |
 | Vol de la bola: una sola física per al mapa, el 3D i el vídeo | Fet | Comprovat amb les mitjanes publicades de TrackMan. El bot i el rodolament són la part menys exacta |
 | Selector de par visible sense desplaçar | Fet | 375 × 667, 390 × 844 i 1280 × 800, amb la ubicació apagada i encesa |
 | Fotos reals dels clubs, amb autor i llicència, i fotos pròpies | Parcial | 12 de 78 clubs tenen fotos lliures. Als altres se'n poden posar de pròpies |
 | Rècords i reptes | Fet | |
 | Catàleg de material | Parcial | 86 pals, 7 boles i 2 guants. Cap accessori. 15 pals amb lofts |
 | Bossa 3D amb teixits, cremalleres, corretges i potes; pals amb coll, cavitat i ranures | Fet | Disseny propi, sense cap marca |
-| Bossa plana, colors, coach de material | Fet | |
+| Pals agrupats per tipus, colors de la bossa, coach de material | Fet | |
 | Logotips de marques | **No es posen** | Els fabricants no en permeten l'ús sense autorització. Vegeu DECISIONS |
-| Golfista: figura, personalització, swing i celebració | Fet | Estil 2. Falta veure com va de fluid a l'iPhone |
+| Golfista: figura, personalització, pal recolzat a terra i celebració | Fet | Estil 2. Falta veure com va de fluid a l'iPhone |
 | Golfista a l'inici, perfil, resum, targeta i vídeo, amb la bossa | Fet | Mai a la pantalla de forat, comprovat amb un test |
 | Fotos amb llicència | Pendent | Cap foto comprovada. Es mostra l'ortofoto |
 | Forats en 3D: terreny, arbres, aigua, búnquers, quatre vistes i vol | Fet | 18 recorreguts amb forats situats. Falta mesurar la fluïdesa a l'iPhone |
 | Portada amb un forat real a la llum de cada hora | Fet | Necessita connexió la primera vegada |
-| Mapa vectorial propi: clar, fosc, satèl·lit, relleu i 3D | Fet | 73 de 78 límits de camp |
+| Mapa vectorial propi: clar, fosc, satèl·lit, relleu i 3D | Fet | 73 de 78 límits de camp. En tocar un camp s'hi acosta amb una imatge ja feta |
 | Començar, compartir i canviar de forat amb menys passos | Fet | |
 | Posició nova en marcar, desfer amb punt de sortida, punt per usuari, resposta als tocs | Fet | Cada prova fallava abans del canvi |
 | Activitat: temps, distància caminada, ritme, final previst, progrés, cronologia i ordre de sortida | Fet | La distància, provada amb ubicació simulada. Falta el camp |
@@ -98,7 +98,7 @@ Proves: 217 unitàries, 12 de regles i 132 fluxos entre els dos motors, comptes 
 6. Grava un swing de cara i un des de darrere amb l'app Càmera a 60 fotogrames, i analitza'ls. Apunta quant triga.
 7. Crea el vídeo d'una ronda i envia'l per WhatsApp.
 8. Mira quina bateria gasta una volta de 18 amb el GPS encès.
-9. Obre El meu golfista, gira'l i prem Swing. Mira si va fluid.
+9. Obre El meu golfista, gira'l i prem Birdie!. Mira si va fluid.
 10. Deixa la pantalla quieta tres minuts durant una ronda. No s'ha d'apagar.
 11. Llegeix la targeta a ple sol, en mode clar i en mode fosc.
 12. Comparteix la targeta d'una ronda i obre Com arribar-hi en dos camps.

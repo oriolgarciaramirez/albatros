@@ -78,23 +78,21 @@ export function App() {
   const [llengua, setLlengua] = useState(idioma);
   useEffect(() => { const f = () => setLlengua(idioma()); addEventListener('idioma', f); return () => removeEventListener('idioma', f); }, []);
   const partides = usePartides();
-  const accent = perfil?.accent ?? 'verd';
-  useEffect(() => { document.documentElement.dataset.accent = accent; }, [accent]);
   const { parts, consulta, ruta } = useRuta();
   const configurat = perfil?.configurat;
   useEffect(() => { scrollTo(0, 0); }, [configurat]);
-  const tema = perfil?.tema ?? 'auto';
+  // Clar o fosc, el que tingui el telèfon
   useEffect(() => {
     const m = matchMedia('(prefers-color-scheme: dark)');
     const f = () => {
-      const fosc = tema === 'fosc' || (tema === 'auto' && m.matches);
+      const fosc = m.matches;
       document.documentElement.dataset.tema = fosc ? 'fosc' : 'clar';
       document.querySelectorAll('meta[name="theme-color"]').forEach((x) => x.setAttribute('content', fosc ? '#000000' : '#f1f3ef'));
     };
     f();
     m.addEventListener('change', f);
     return () => m.removeEventListener('change', f);
-  }, [tema]);
+  }, []);
 
   if (estat === 'error') return <Pantalla titol="Riu's Golf"><Estat icona="avis" titol={tr`No es poden obrir les dades`} text={tr`Potser el telèfon no té espai o el navegador és en mode privat. Tanca l'app i torna-la a obrir.`}><button className="boto petit" onClick={() => location.reload()}>{tr`Torna-ho a provar`}</button></Estat></Pantalla>;
   if (estat === 'carregant' || !perfil) return <main className="pantalla"><div style={{ height: '38dvh' }} /><Carregant text={tr`Obrint…`} /></main>;

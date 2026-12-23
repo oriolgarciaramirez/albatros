@@ -191,14 +191,12 @@ export type Perfil = {
   teeColor: string;
   genere: 'home' | 'dona';
   unitat: Unitat;
-  tema: 'auto' | 'clar' | 'fosc';
   competicio: boolean;
   pantallaEncesa: boolean;
   configurat: boolean;
   rondesDesDeCopia: number;
   ultimaCopia: string | null;
   foto: string | null;
-  accent: Accent;
   /** Targetes d'Inici en l'ordre triat. Les que no hi surten estan amagades */
   inici: TargetaInici[];
   /** Passa sol al forat següent quan tothom té resultat. Sense triar: només en mode ràpid */
@@ -214,7 +212,7 @@ export type Perfil = {
   /** Repartiment del metrònom, en segons */
   tempo?: { pujada: number; baixada: number };
   /** Colors de la bossa dibuixada, i si es veu en 3D o plana */
-  bossa?: { c1: string; c2: string; vista?: '3d' | '2d' };
+  bossa?: { c1: string; c2: string };
   /** El golfista. Sense valor, el de sortida */
   avatar?: Avatar;
   objectius?: Objectiu[];
@@ -228,7 +226,6 @@ export type Avatar = {
   ulleres: 'cap' | 'vista' | 'sol'; barret: 'cap' | 'gorra' | 'visera'; guant: boolean;
   colors: { polo: string; coll: string; pantalo: string; sabata: string; sola: string; barret: string; guant: string; cinturo: string };
 };
-export type Accent = 'verd' | 'blau' | 'marina' | 'lila' | 'magenta' | 'taronja';
 export type TargetaInici = 'jugar' | 'preferits' | 'temps' | 'handicap' | 'rondes' | 'coach';
 /** Jugador habitual, per no haver-lo d'escriure cada vegada */
 export type Habitual = { id: string; nom: string; hi: number | null; quan: string };

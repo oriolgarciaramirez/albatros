@@ -25,10 +25,10 @@ _d,_i=cKDTree(V0[_b]).query(V0[_s],k=4); _q=1/(_d+.02); W[_s]=(W[_b[_i]]*_q[...,
 W/=W.sum(1,keepdims=True)
 def rot(e,a):
     e=e/np.linalg.norm(e); K=np.array([[0,-e[2],e[1]],[e[2],0,-e[0]],[-e[1],e[0],0]]); return np.eye(3)+np.sin(a)*K+(1-np.cos(a))*K@K
-def dits(V,curl=(52,62,38),polze=(18,22,22)):
-    "Tanca els dits com si agafessin un pal"
+def dits(V,curl=(52,62,38),polze=(18,22,22),dit=(1,1,1,1),mans='LR',on=(.6,.3)):
+    "Tanca els dits com si agafessin un pal. `dit`: quant es tanca cada un, de l'índex al menovell"
     V=V.copy()
-    for s in 'LR':
+    for s in mans:
         w=joint(V,f'wrist.{s}____head'); a=joint(V,f'finger2-1.{s}____head'); b=joint(V,f'finger5-1.{s}____head'); m=joint(V,f'finger3-1.{s}____head')
         pal=np.cross(a-w,b-w); pal/=np.linalg.norm(pal); 
         th=joint(V,f'finger1-3.{s}____head')
@@ -36,8 +36,11 @@ def dits(V,curl=(52,62,38),polze=(18,22,22)):
         for f in range(1,6):
             for k in (1,2,3):
                 nom=f'finger{f}-{k}.{s}'; h=joint(V,nom+'____head'); t=joint(V,nom+'____tail'); d=(t-h)/np.linalg.norm(t-h)
-                if f==1: eix=np.cross(d,(a*.6+m*.4)-h+pal*.3); ang=np.radians(polze[k-1])
-                else: eix=np.cross(d,pal); ang=np.radians(curl[k-1])
+                if f==1: ob=(a*on[0]+m*(1-on[0]))-h+pal*on[1] if k==1 or len(on)<3 else (b*.55+m*.45)+(w-a)*on[2]+pal*on[1]*.8-h; eix=np.cross(d,ob); ang=np.radians(polze[k-1])
+                else:
+                    # L'eix del dit és sempre el mateix: si es tornés a calcular, passats els noranta graus el dit es desdoblegaria
+                    if k==1: eix1=np.cross(d,pal)
+                    eix=eix1; ang=np.radians(curl[k-1]*dit[f-2])
                 R=rot(eix,ang); q=np.zeros(n)
                 for kk in range(k,4):
                     for v,x in WE[f'finger{f}-{kk}.{s}']: q[v]+=x

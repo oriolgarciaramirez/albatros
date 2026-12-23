@@ -100,8 +100,16 @@ SEC={}
 def mira(k,f):
     if k not in SEC: SEC[k]=f()
     return SEC[k]
-def figura3(sexe,mus,pes,extra):
-    V=dits(cos(sexe,mus,pes,ideal=.8,extra=extra)); Js={b:joint(V,J[b]) for b in B}; R={}; Nh=normals(V,body)
+# Les altres dues mans que calen: el puny de celebrar i la mà que penja relaxada
+MANS=(dict(curl=(78,98,62),polze=(36,46,46),dit=(1,1,1,1),on=(.35,.62,.22)),dict(curl=(16,24,16),polze=(4,6,8),dit=(.7,.95,1.2,1.4)))
+def solcs(V,N):
+    "Ombra que queda entre els dits i als plecs: quanta mà hi ha a prop per davant de cada punt"
+    k=np.unique(np.array([f for f in body if all(ma[f]>.3)])); t=cKDTree(V[k]); h=np.zeros(len(V)); R_=.42
+    for i in k:
+        q=np.array(t.query_ball_point(V[i]+N[i]*.02,R_)); d=V[k[q]]-V[i]; l=np.linalg.norm(d,axis=1)+1e-6; c=(d@N[i])/l; m=(c>.22)&(l>.03); h[i]=(c[m]*(1-l[m]/R_)).sum()
+    g=h[k]; return np.where(np.isin(np.arange(len(V)),k),np.clip((h-np.percentile(g,35))/(np.percentile(g,93)-np.percentile(g,35)+1e-9),0,1),0)
+def figura3(sexe,mus,pes,extra,mans={}):
+    V=dits(cos(sexe,mus,pes,ideal=.8,extra=extra)) if not mans else dits(dits(cos(sexe,mus,pes,ideal=.8,extra=extra),mans='R'),mans='L',**mans); Js={b:joint(V,J[b]) for b in B}; R={}; Nh=normals(V,body)
     # Roba: la peça gran es parteix en samarreta i pantalons
     r=peca(ROBA[sexe]); PR=r.posa(V); wr=r.pesos(); cs=mira('cs',lambda:components(r.F))
     alt_=[PR[np.unique([v for i in c for v,_ in r.F[i]]),1].mean() for c in cs]; mig=Js['arrel'][1]
@@ -113,7 +121,7 @@ def figura3(sexe,mus,pes,extra):
     # Queda només la part connectada amb el cap i els braços
     R['pell']=ambuv(V,W,fp,UVA)
     Nb=normals(V,body)
-    g=mira('gL',lambda:[f for f in body if all(ma[f]>.5) and all(V[f,0]>0)]); M=Malla(); P=V+Nb*.022; M.posa(*tros(P,W,g)); gruix(M,P,W,g,Nb,.04); R['guantL']=simple(M.fi())
+    g=mira('gL',lambda:[f for f in body if all(ma[f]>.5) and all(V[f,0]>0)]); M=Malla(); P=V+Nb*.022; M.posa(*tros(P,W,g)); gruix(M,P,W,g,Nb,.04); R['guantL']=simple(M.fi()); so=mira('so',lambda:solcs(V,Nb)); ug=np.unique(np.array(g)); R['guantL']['tint']=np.c_[[so[ug[np.argmin(((P[ug]-q)**2).sum(1))]] for q in R['guantL']['P']]]*[1,0,0,0] if not mans else mira('tg',lambda:0)
     # Coll del polo: el teixit puja fins al coll i l'ala s'hi doblega a sobre
     cl=Js['coll'][1]-.08; q=V[np.unique(np.array(body))]; q=q[(abs(q[:,1]-cl-.2)<.25)&(abs(q[:,0])<.9)]; cz=(q[:,2].max()+q[:,2].min())/2
     (Q,F2),(Q3,F3)=coll_polo([(R['polo']['P'],R['polo']['T']),(V,np.array(tri(body)))],cl,cz)
@@ -144,7 +152,7 @@ def figura3(sexe,mus,pes,extra):
     llavi=ss(1,.55,np.hypot(X/.27,(Y-my)/(.125-.05*np.clip(ax/.27,0,1))))*(Z>-.3)
     capa=mira('capa',lambda:[f for f,g in zip(FB,GB) if g=='body' and all((capw+collw)[v]>.75 for v,_ in f) and max(max(closca[v],ple[v]) for v,_ in f)>-.05])
     e=lambda m:ss(-.015,.10,m); R['pel']=ambuv(V,W,capa,UVA); i=R['pel']['v']; R['pel']['tint']=np.c_[closca,e(ple),e(big),e(per)][i]
-    i=R['pell']['v']; R['pell']['tint']=np.c_[closca,e(ple),llavi,0*X][i]
+    i=R['pell']['v']; R['pell']['tint']=np.c_[closca,e(ple),llavi,mira('so',lambda:0*X)][i]
     for s_ in 'LR':
         q=V[np.unique(np.array(quads(f'helper-{s_.lower()}-eye')))]; R['_ull'+s_]=dict(c=((q.max(0)+q.min(0))/2).tolist(),r=float((q.max(0)-q.min(0))[1]/2))
         a,b=joint(V,f'finger2-1.{s_}____head'),joint(V,f'finger5-1.{s_}____head'); c=sum(joint(V,f'finger{k}-2.{s_}____head')+joint(V,f'finger{k}-3.{s_}____tail') for k in(2,3,4,5))/8; R['_grip'+s_]=dict(c=c.tolist(),eix=((a-b)/np.linalg.norm(a-b)).tolist())
@@ -170,12 +178,12 @@ GEST=('pell','pel','pestanyes','celles')
 def fes3(nom,sexe,extra,dest):
     SEC.clear(); SEL.clear(); vs=[figura3(sexe,m,p,extra) for m,p in(('avg','avg'),('avg','min'),('avg','max'),('max','avg'))]; a=vs[0]; y0=a['_y']
     cl=[(f'expression/units/caucasian/eye-{s}-closure.target',1) for s in('left','right')]; som=[('expression/units/caucasian/mouth-corner-puller.target',.75)]+[(f'expression/units/caucasian/eye-{s}-slit.target',.25) for s in('left','right')]
-    gs=[figura3(sexe,'avg','avg',extra+x) for x in(cl,som)]
+    gs=[figura3(sexe,'avg','avg',extra+x) for x in(cl,som)]; ms=[figura3(sexe,'avg','avg',extra,m) for m in MANS]
     def meta(r): q=lambda p:[round(p[0],4),round(p[1]-y0,4),round(p[2],4)]; return dict(j=[q(r['_J'][b]) for b in B],ulls=[dict(c=q(r['_ull'+s]['c']),r=round(r['_ull'+s]['r'],4)) for s in 'LR'],grip=[dict(c=q(r['_grip'+s]['c']),eix=[round(x,4) for x in r['_grip'+s]['eix']]) for s in 'LR'],cap={**{k:round(v,4) for k,v in r['_cap'].items() if k not in('ulls','alt')},'ulls':q(r['_cap']['ulls']),'alt':round(r['_cap']['alt']-y0,4)},botons=[q(b) for b in r['_botons']])
     base=dict(v=2,ossos=B,pare=[B.index(PARE[b]) if b in PARE else -1 for b in B],unitat=U)
     cap=dict(**base,meta=[meta(r) for r in vs],parts=[]); bufs=[]
     for k in [k for k in a if k[0]!='_']:
-        d,b=part(k,vs,y0,gs if k in GEST else None)
+        d,b=part(k,vs,y0,{'pell':gs+ms,'guantL':ms}.get(k,gs if k in GEST else None))
         if k.startswith('cab_'): escriu(f"{nom}-{k[4:]}",dict(v=2,unitat=U,parts=[d]),b,dest)
         else: cap['parts'].append(d); bufs+=b
     escriu(nom,cap,bufs,dest)

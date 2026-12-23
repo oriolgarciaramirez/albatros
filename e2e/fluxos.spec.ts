@@ -418,11 +418,10 @@ test('preferits i filtres: estrella, accés des d\'Inici i filtre visible que es
   await expect(page.getByRole('heading', { name: 'Club de Golf Terramar' })).toBeVisible();
 });
 
-test('personalització: color, ordre d\'Inici i què s\'apunta', async ({ page }) => {
+test('personalització: ordre d\'Inici i què s\'apunta, sense tria de tema', async ({ page }) => {
   await configura(page);
   await page.goto('./#/ajustos/personalitza');
-  await page.getByRole('radio', { name: 'Blau' }).click();
-  await expect(page.locator('html')).toHaveAttribute('data-accent', 'blau');
+  await expect(page.getByRole('heading', { name: 'Tema' })).toHaveCount(0); await expect(page.getByRole('radiogroup', { name: 'Color' })).toHaveCount(0);
   await page.getByRole('switch', { name: 'Últimes rondes' }).click();
   await page.getByRole('radio', { name: 'Ràpid' }).click();
   await page.goto('./#/');
@@ -616,11 +615,10 @@ test('vídeo de la ronda i rècords', async ({ page, browserName }) => {
 test('bossa: es tria un pal, s\'omple des del catàleg i es pot personalitzar sense perdre res', async ({ page }) => {
   await configura(page);
   await page.goto('./#/bossa');
-  await page.getByRole('radio', { name: 'Plana' }).tap();
-  const pal = page.locator('.bossa-plana [role=button]').filter({ has: page.locator('path') }).nth(6);
-  await pal.focus(); await page.keyboard.press('Enter');
-  await expect(page.locator('.fitxa-pal')).toContainText('Ferro 7');
-  await page.locator('.fitxa-pal').tap();
+  // Agrupats per tipus, amb els que toquen a cada grup, i cap vista plana
+  await expect(page.locator('.grup-pals h3')).toHaveText(['Driver', 'Fustes', 'Híbrids', 'Ferros', 'Wedges', 'Putter']); await expect(page.getByRole('region', { name: 'Ferros' }).locator('.pal')).toHaveCount(5); await expect(page.getByRole('region', { name: 'Wedges' }).locator('.pal')).toHaveCount(4); await expect(page.getByRole('radio', { name: 'Plana' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Afegeix a Híbrids' }).tap(); await expect(page.getByLabel('Tipus', { exact: true })).toHaveValue('hibrid'); await page.getByRole('dialog').getByRole('button', { name: 'Tanca' }).tap();
+  await page.getByRole('region', { name: 'Ferros' }).locator('.pal', { hasText: 'Ferro 7' }).tap();
   await page.getByLabel('Vara', { exact: true }).fill('Meva, a mida');
   await page.getByRole('button', { name: /Busca'l al catàleg/ }).tap();
   await page.getByLabel('Cerca marca o model').fill('t150');
@@ -630,12 +628,12 @@ test('bossa: es tria un pal, s\'omple des del catàleg i es pot personalitzar se
   await page.getByLabel('Loft en graus').fill('31');
   await expect(page.getByText('El de sèrie fa 32,0°')).toBeVisible();
   await page.getByRole('button', { name: 'Desa', exact: true }).tap();
-  const fila = page.locator('.fila', { hasText: 'Ferro 7' });
-  await expect(fila).toContainText('Titleist · T150 · 31°');
+  const fila = page.locator('.pal', { hasText: 'Ferro 7' });
+  await expect(fila).toContainText('Titleist T150 · 31°');
   await page.reload();
-  await expect(fila).toContainText('Titleist · T150 · 31°');
+  await expect(fila).toContainText('Titleist T150 · 31°');
   // Un model que no hi és
-  await page.locator('.fila', { hasText: 'Putter' }).tap();
+  await page.locator('.pal', { hasText: 'Putter' }).tap();
   await page.getByRole('button', { name: /Busca'l al catàleg/ }).tap();
   await page.getByLabel('Cerca marca o model').fill('El meu putter artesà');
   await expect(page.getByText('No és al catàleg')).toBeVisible();
@@ -643,17 +641,18 @@ test('bossa: es tria un pal, s\'omple des del catàleg i es pot personalitzar se
   await expect(page.getByLabel('Model', { exact: true })).toHaveValue('El meu putter artesà');
 });
 
-test('bossa 3D: es dibuixa, es toca un pal i surt', async ({ page }) => {
+test('bossa: surt en 3D des del primer moment, es toca un pal i surt', async ({ page }) => {
   await configura(page);
   await page.goto('./#/bossa');
-  await page.getByRole('radio', { name: '3D' }).tap();
   const c = page.locator('.bossa-3d canvas'), fora = page.getByText('no pot dibuixar la bossa en 3D');
   await expect(page.locator('.bossa-3d[data-llest]').or(fora)).toBeVisible({ timeout: 20_000 });
-  if (await fora.isVisible()) return; // sense WebGL queda la vista plana
+  if (await fora.isVisible()) return; // sense WebGL queda la llista
   await page.waitForTimeout(800); await page.evaluate(() => scrollTo(0, 0));
   const q = (await c.boundingBox())!;
   for (const x of [0.5, 0.45, 0.55, 0.6]) { await page.touchscreen.tap(q.x + q.width * x, q.y + q.height * 0.22); await page.waitForTimeout(500); if (await page.locator('.fitxa-pal').isVisible()) break; }
   await expect(page.locator('.fitxa-pal')).toBeVisible();
+  // La segona vegada hi ha la foto de l'última, també en 3D, mentre es prepara
+  await page.goto('./#/'); await page.goto('./#/bossa'); await expect(page.locator('.bossa-foto').or(page.locator('.bossa-caixa[data-3d=llest]')).first()).toBeVisible({ timeout: 1500 });
 });
 
 test('golfista: surt a l\'inici, es personalitza, es desa i mai no és a la pantalla de forat', async ({ page }) => {
@@ -663,12 +662,10 @@ test('golfista: surt a l\'inici, es personalitza, es desa i mai no és a la pant
   const abans = await inici.getAttribute('src');
   await page.getByRole('button', { name: 'El meu golfista' }).tap();
   await expect(page.getByRole('heading', { name: 'El meu golfista' }).first()).toBeVisible();
-  await page.getByRole('radio', { name: 'Cabell', exact: true }).tap();
+  await expect(page.getByText('Complexió')).toHaveCount(0); await expect(page.getByText('Musculatura')).toHaveCount(0); await expect(page.getByRole('button', { name: 'Swing' })).toHaveCount(0);
   const plena = page.getByRole('radio', { name: 'Plena' }); await plena.tap(); await expect(plena).toHaveAttribute('aria-checked', 'true');
-  await page.getByRole('radio', { name: 'Cos', exact: true }).tap();
   const esquerra = page.getByRole('switch', { name: /Jugo amb l'esquerra/ }); await esquerra.tap(); await expect(esquerra).toBeChecked();
   await page.reload();
-  await page.getByRole('radio', { name: 'Cabell', exact: true }).tap();
   await expect(plena).toHaveAttribute('aria-checked', 'true');
   await page.goto('./#/');
   await expect.poll(() => inici.getAttribute('src'), { timeout: 40_000 }).not.toBe(abans);
@@ -679,18 +676,14 @@ test('golfista: surt a l\'inici, es personalitza, es desa i mai no és a la pant
   expect(await page.locator('img[src^="data:image"], .escenari, .golfista').count()).toBe(0);
 });
 
-test('golfista: canviar-li l\'aspecte no repeteix el swing ni torna a muntar l\'escena', async ({ page }) => {
+test('golfista: canviar-li l\'aspecte no repeteix cap gest ni torna a muntar l\'escena', async ({ page }) => {
   test.setTimeout(150_000);
   await configura(page); await page.goto('./#/golfista');
   const e = page.locator('.escenari-3d'), tresD = page.getByRole('button', { name: "Veure'l en 3D" }); await expect(page.locator('.escenari')).toBeVisible(); if (await tresD.isVisible()) await tresD.tap(); await expect(e).toHaveAttribute('data-llest', 'golfista', { timeout: 40_000 }); await expect(e).toHaveAttribute('data-gest', 'repos');
-  await page.getByRole('button', { name: 'Swing' }).tap(); await expect(e).toHaveAttribute('data-gest', 'swing');
-  await expect(e).toHaveAttribute('data-gest', 'repos', { timeout: 60_000 });
-  // Cada tipus de cop canvia el pal i el moviment
-  await page.getByRole('radio', { name: 'Chip', exact: true }).tap(); await expect(e).toHaveAttribute('data-cop', 'chip'); await expect(e).toHaveAttribute('data-gest', 'swing'); await expect(e).toHaveAttribute('data-gest', 'repos', { timeout: 60_000 });
-  await page.getByRole('radio', { name: 'Roba', exact: true }).tap();
+  await page.getByRole('button', { name: 'Birdie!' }).tap(); await expect(e).toHaveAttribute('data-gest', 'celebra'); await expect(e).toHaveAttribute('data-gest', 'repos', { timeout: 60_000 });
   const gestos = await page.evaluate(() => { const c = document.querySelector('.escenari-3d')! as HTMLElement, l: string[] = []; new MutationObserver(() => l.push(c.dataset.gest!)).observe(c, { attributeFilter: ['data-gest'] }); (window as unknown as { gestos: string[] }).gestos = l; return l.length; }); expect(gestos).toBe(0);
   const toca = async (g: string, n: number) => { const abans = Number((await e.getAttribute('data-vestits')) ?? 0); await page.getByRole('radiogroup', { name: g }).getByRole('radio').nth(n).tap(); await expect.poll(async () => Number(await e.getAttribute('data-vestits')), { timeout: 30_000 }).toBeGreaterThan(abans); };
-  await toca('Polo', 3); await toca('Pantalons', 2); await page.getByRole('radio', { name: 'Cabell', exact: true }).tap(); await toca('Cabell', 5); await toca('Barba', 3);
+  await toca('Polo', 3); await toca('Pantalons', 2); await page.getByRole('radio', { name: 'Cara', exact: true }).tap(); await toca('Cabell', 3); await toca('Barba', 2);
   expect(await page.evaluate(() => (window as unknown as { gestos: string[] }).gestos)).toEqual([]); await expect(e).toHaveAttribute('data-escenes', '1');
 });
 
@@ -740,5 +733,18 @@ test('mapa: tres capes, terreny en 3D i fitxa del camp', async ({ page }) => {
   for (const [nom, capa] of [['Relleu', 'relleu'], ['Satèl·lit', 'satellit']] as const) { await page.getByRole('button', { name: 'Capes del mapa' }).tap(); await page.getByRole('radio', { name: nom }).tap(); await expect(m).toHaveAttribute('data-capa', capa); }
   await page.getByRole('button', { name: 'Terreny en 3D' }).tap(); await expect(page.getByRole('button', { name: 'Terreny en 3D' })).toHaveAttribute('aria-pressed', 'true');
   await page.getByPlaceholder('Nom o municipi').fill('terramar'); await page.getByRole('button', { name: 'Club de Golf Terramar' }).first().dispatchEvent('click');
-  await expect(page.locator('.fitxa-mapa')).toContainText('Club de Golf Terramar'); await expect(page.getByRole('button', { name: 'Vola-hi' })).toBeVisible();
+  await expect(page.locator('.fitxa-mapa')).toContainText('Club de Golf Terramar'); await expect(page.getByRole('button', { name: 'Vola-hi' })).toHaveCount(0); await expect(page.getByRole('button', { name: 'Obre la fitxa' })).toBeVisible();
+});
+
+test('la primera vegada l\'app surt en castellà, i qui havia triat un altre idioma el conserva', async ({ browser }) => {
+  for (const [desat, codi] of [[{}, 'es'], [{ idioma: 'ca' }, 'es'], [{ idioma: 'ca', 'idioma-triat': '1' }, 'ca'], [{ idioma: 'en' }, 'en']] as const) {
+    const c = await browser.newContext({ storageState: { cookies: [], origins: [{ origin: 'http://localhost:4173', localStorage: Object.entries(desat).map(([name, value]) => ({ name, value })) }] } }), p = await c.newPage(); await p.goto('http://localhost:4173/albatros/'); await expect(p.locator('html')).toHaveAttribute('lang', codi); await expect(p.locator('h1').first()).toContainText({ es: 'Pon', ca: 'Posa', en: 'Riu' }[codi]); await c.close();
+  }
+});
+
+test('mapa: tocar un camp hi acosta, amb la seva imatge i sense mosaics pesats', async ({ page, browserName }) => {
+  test.skip(browserName !== 'chromium', 'el recompte de peticions només es mira en un motor'); await simulaXarxa(page); await configura(page); const vt: string[] = [], imatges: string[] = []; page.on('request', (r) => { const u = r.url(); if (/mapa-base2\/vt\//.test(u)) vt.push(u); if (/mapa\/camps\//.test(u)) imatges.push(u); });
+  await page.goto('./#/camps'); await page.getByRole('radio', { name: 'Mapa' }).tap(); await expect(page.locator('.mapa-botons')).toBeVisible({ timeout: 30_000 }); await page.getByPlaceholder('Nom o municipi').fill('terramar'); await page.getByRole('button', { name: 'Club de Golf Terramar' }).first().dispatchEvent('click');
+  await expect.poll(() => imatges.some((u) => u.endsWith('/terramar.webp'))).toBe(true); await page.waitForTimeout(2500); expect(vt.length).toBeGreaterThan(0); expect(vt.filter((u) => Number(u.match(/vt\/(\d+)\//)![1]) < 14)).toEqual([]);
+  await page.getByRole('button', { name: 'Tot Catalunya' }).tap(); await expect(page.locator('.fitxa-mapa')).toHaveCount(0);
 });
