@@ -177,3 +177,10 @@ Mentrestant, la ronda de 9 forats es desa, surt a les estadístiques i explica p
 - **Política de seguretat (CSP)**: l'app només pot connectar amb l'ICGC, Open-Meteo i els tres servidors de Firebase que fan falta per als comptes.
 - **Avisos de `npm audit`**: 4 de gravetat moderada a `glob` i `minimatch`, dins de `vite-plugin-pwa`. Només s'executen en construir i no arriben al telèfon. L'arranjament automàtic proposa tornar a una versió antiga, i no s'ha aplicat.
 - **WebKit al desplegament**: s'executa a part i no bloqueja, perquè la versió per a Linux no és exactament la de l'iPhone.
+
+## 2.10.0 · Mapa de Catalunya (23/12/2026)
+
+- **Mapa general propi.** Les tessel·les vectorials de l'ICGC pesen entre 0,7 i 2 MB cadascuna quan es veu tot el país: tardaven i deixaven el mapa buit. Ara, per sota del zoom 11, el mapa és una imatge feta per nosaltres amb les mateixes dades (relleu, boscos, rius, carreteres i comarques) i els noms van a part, en un fitxer de 38 KB. A partir del zoom 11 tornen les tessel·les vectorials, que ja són lleugeres.
+- **Sempre clar.** El mapa ja no s'enfosqueix amb el tema fosc: els controls sí.
+- **Pantalla sencera.** La cerca i els filtres suren a sobre. Els noms s'aparten de les marques.
+- **El golfista ja no repeteix el swing** a cada canvi: només quan es prem el botó.

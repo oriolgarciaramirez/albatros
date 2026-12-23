@@ -58,7 +58,7 @@ export default defineConfig({
       },
       workbox: {
         globIgnores: ['models/**', '**/marcador*'],
-        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'cataleg.json', 'limits.json', 'avatar/*.bin', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'cataleg.json', 'limits.json', 'avatar/*.bin', 'mapa/llocs.json', 'mapa/{7,8}/**/*.webp', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/\/marcador\.html/],
@@ -72,6 +72,11 @@ export default defineConfig({
           urlPattern: /\/(relleu|contorns|arbres|avatar)\/[^/]+$/,
           handler: 'StaleWhileRevalidate',
           options: { cacheName: 'dades-camps', expiration: { maxEntries: 120, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+        }, {
+          // Mapa general propi: els mosaics no canvien mai de contingut dins d'una mateixa versió
+          urlPattern: /\/mapa\/\d+\/\d+\/\d+\.webp$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'mapa-general-1', expiration: { maxEntries: 400, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
         }, {
           // Només els mosaics que l'usuari ja ha vist. Cap descàrrega en massa.
           urlPattern: /^https:\/\/geoserveis\.icgc\.cat\/(servei\/catalunya\/(mapa-base\/wmts|mapa-base2\/vt|contextmaps-terreny-5m-rgb)|vector-tiles\/simbologia\/glyphs)\/.*\.(png|pbf)$/,

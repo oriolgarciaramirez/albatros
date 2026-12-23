@@ -24,7 +24,7 @@ export default function Golfista3D({ opcions, pla, gest, llest, error }: { opcio
       const ob = new ResizeObserver(() => { enquadra(); go(); }); ob.observe(caixa); const io = new IntersectionObserver(([x]) => { visible = !!x?.isIntersecting; if (visible) go(); }); io.observe(c);
       const perd = (ev: Event) => { ev.preventDefault(); fn.current.error(); }; c.addEventListener('webglcontextlost', perd);
       enquadra(); f.pinta(1); neteja = () => { cancelAnimationFrame(id); ob.disconnect(); io.disconnect(); c.removeEventListener('webglcontextlost', perd); k.dispose(); f.llenca(); fig.current = null; va.current = () => {}; reenquadra.current = () => {}; };
-      caixa.dataset.llest = 'golfista'; fn.current.llest(); va.current(fn.current.gest.n ? fn.current.gest.g : 'repos');
+      caixa.dataset.llest = 'golfista'; fn.current.llest(); va.current('repos');
     }, () => { if (!mort) fn.current.error(); }), fig.current ? 180 : 0);
     return () => { mort = true; clearTimeout(espera); neteja(); };
     // eslint-disable-next-line react-hooks/exhaustive-deps

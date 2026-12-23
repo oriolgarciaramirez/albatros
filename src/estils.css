@@ -196,7 +196,14 @@ input::placeholder, textarea::placeholder { color: var(--text3); opacity: 1; }
 .eines { display: flex; gap: 8px; margin-bottom: 14px; align-items: center; }
 .eines .segment { flex: 1; }
 .mapa-caixa { position: relative; border-radius: var(--r); overflow: hidden; background: var(--carta2); }
-.mapa-caixa.gran { height: calc(100dvh - var(--sat) - var(--sab) - 316px); min-height: 330px; border-radius: 26px; }
+.mapa-caixa.gran { position: fixed; inset: 0; border-radius: 0; z-index: 0; background: #b9dff0; }
+/* Mapa a tota la pantalla: la cerca i els filtres hi suren a sobre */
+.pantalla:has(.mapa-caixa.gran) { animation: none; }
+.pantalla:has(.mapa-caixa.gran) > .titol-gran { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } .pantalla:has(.mapa-caixa.gran) > .nav { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; border: 0; pointer-events: none; margin-bottom: -46px; } .pantalla:has(.mapa-caixa.gran) > .nav button { pointer-events: auto; } .pantalla:has(.mapa-caixa.gran) > .nav .nav-titol { visibility: hidden; }
+.pantalla:has(.mapa-caixa.gran) > :is(.cerca, .eines, .xips, .avis-caixa) { position: relative; z-index: 4; } .pantalla:has(.mapa-caixa.gran) > .cerca { margin-right: 60px; } .pantalla:has(.mapa-caixa.gran) > .cerca, .pantalla:has(.mapa-caixa.gran) .segment, .pantalla:has(.mapa-caixa.gran) > .eines > .rodo { background: var(--vidre); -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6); box-shadow: var(--ombra); }
+.mapa-caixa.gran .mapa-botons { top: auto; bottom: calc(var(--sab) + 132px); transition: opacity 0.2s; } body:has(.partida) .mapa-caixa.gran .mapa-botons { bottom: calc(var(--sab) + 202px); } .mapa-caixa.gran:has(.fitxa-mapa) :is(.mapa-botons, .llegenda-mapa) { opacity: 0; pointer-events: none; } .mapa-caixa.gran .fitxa-mapa { bottom: calc(var(--sab) + 96px); } body:has(.partida) .mapa-caixa.gran .fitxa-mapa { bottom: calc(var(--sab) + 166px); }
+.llegenda-mapa { position: absolute; left: 12px; bottom: calc(var(--sab) + 132px); z-index: 2; margin: 0; padding: 6px 12px; border-radius: 16px; display: flex; align-items: center; gap: 6px; background: var(--vidre); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); font-size: 0.8rem; font-weight: 600; } .llegenda-mapa i { width: 10px; height: 10px; border-radius: 50%; background: #1f9a58; } .llegenda-mapa i.p { background: #3f8be0; margin-left: 6px; } .llegenda-mapa b { margin-left: 6px; color: var(--text2); font-variant-numeric: tabular-nums; } body:has(.partida) .llegenda-mapa { bottom: calc(var(--sab) + 202px); }
+.mapa-caixa.gran .maplibregl-ctrl-bottom-right { bottom: calc(var(--sab) + 92px); } body:has(.partida) .mapa-caixa.gran .maplibregl-ctrl-bottom-right { bottom: calc(var(--sab) + 162px); }
 /* Dues classes: el CSS de MapLibre arriba després i posa position: relative */
 .mapa-caixa > .mapa { position: absolute; inset: 0; width: 100%; height: 100%; }
 .mapa-botons { position: absolute; right: 10px; top: 10px; display: grid; gap: 8px; z-index: 2; }

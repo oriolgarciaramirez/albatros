@@ -14,20 +14,22 @@ export const normalitzaCapa = (c: string): Capa => (ANTIC[c] ?? c) as Capa;
 export const ATRIBUCIO = '© <a href="https://www.icgc.cat" target="_blank" rel="noreferrer">ICGC</a>, CC BY 4.0 · © <a href="https://openmaptiles.org/" target="_blank" rel="noreferrer">OpenMapTiles</a> © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>';
 
 const CLAR = { terra: '#f3f1ea', bosc: '#d5e5c5', herba: '#e3edd3', urba: '#e9e6df', aigua: '#a4d3ec', aiguaT: '#3f7fa3', edifici: '#e0dbd0', edificiV: '#d0c9bb', cami: '#ffffff', camiV: '#ddd6c8', via: '#ffffff', viaV: '#cfc7b6', gran: '#ffe3a1', granV: '#e6bd62', auto: '#ffcb77', autoV: '#dd9a3c', limit: '#b6ab98', text: '#303a33', text2: '#6d766f', halo: '#ffffffe0', corba: '#b89f74', ombra: '#5d5a48', llum: '#ffffff', golf: '#b9dc9a', golfV: '#4c8f4a', carrer: '#9fd07c', green: '#6fbf62', tee: '#8ccb74', sorra: '#f3e2b2', sorraV: '#d8c083' };
-const FOSC: typeof CLAR = { terra: '#1c211e', bosc: '#22332a', herba: '#25362b', urba: '#262a28', aigua: '#17384a', aiguaT: '#7fb7d6', edifici: '#303633', edificiV: '#3c4440', cami: '#39403c', camiV: '#262b28', via: '#48504b', viaV: '#232826', gran: '#6d5c33', granV: '#2a2619', auto: '#8a6a2c', autoV: '#2f2715', limit: '#5b645e', text: '#e6ece7', text2: '#a3aea6', halo: '#141816e6', corba: '#6d6350', ombra: '#000000', llum: '#8c9a90', golf: '#2c5a37', golfV: '#7cc47e', carrer: '#3b7a43', green: '#58a95b', tee: '#4a8f4f', sorra: '#c9b27c', sorraV: '#8f7d52' };
 const zoom = (...p: number[]): Ex => ['interpolate', ['exponential', 1.5], ['zoom'], ...p] as Ex, es = (camp: string, ...v: string[]): Ex => ['match', ['get', camp], v, true, false] as Ex;
 const NOM: Ex = ['coalesce', ['get', 'name:latin'], ['get', 'name']];
 
-export const mapaFosc = () => document.documentElement.dataset.tema === 'fosc';
-export function estil(capa: Capa, fosc = mapaFosc()): StyleSpecification {
-  const sat = capa === 'satellit', C = sat ? { ...FOSC, text: '#ffffff', halo: '#0b140fcc', text2: '#e2ece4', limit: '#ffffff' } : fosc ? FOSC : CLAR, vec = (id: string, l: string, x: object): LayerSpecification => ({ id, source: 'icgc', 'source-layer': l, ...x }) as LayerSpecification;
+/** Per sota d'aquest zoom es fa servir el mapa general propi (eines/mapa): una imatge lleugera. Les tessel·les vectorials d'un país sencer pesen un mega cadascuna i encallen el telèfon. */
+const DETALL = 11;
+export function estil(capa: Capa): StyleSpecification {
+  const sat = capa === 'satellit', C = sat ? { ...CLAR, text: '#ffffff', halo: '#0b140fcc', text2: '#e2ece4', limit: '#ffffff' } : CLAR, vec = (id: string, l: string, x: object): LayerSpecification => ({ id, source: 'icgc', 'source-layer': l, ...x }) as LayerSpecification;
   // Vies de menys a més importants: primer la vora i després l'interior, perquè les cruïlles quedin netes
   const vies: [string, string[], string, string, number[], number][] = [['cami', ['path', 'track', 'pedestrian'], C.cami, C.camiV, [13, 0.4, 16, 2, 19, 7], 13], ['minor', ['minor', 'service'], C.via, C.viaV, [12, 0.3, 14, 1.6, 17, 9, 19, 20], 12.5], ['terc', ['tertiary'], C.via, C.viaV, [10, 0.5, 13, 2.2, 17, 12, 19, 26], 10], ['secu', ['secondary'], C.gran, C.granV, [9, 0.6, 13, 3, 17, 14, 19, 30], 9], ['prim', ['primary', 'trunk'], C.gran, C.granV, [7, 0.6, 12, 3, 17, 17, 19, 36], 7], ['auto', ['motorway'], C.auto, C.autoV, [6, 0.8, 11, 3.2, 17, 20, 19, 42], 6]];
   const v = vies.flatMap(([id, cl, , vora, w, z]) => [vec(`${id}-vora`, 'transportation', { type: 'line', minzoom: z, filter: ['all', es('class', ...cl), ['==', ['geometry-type'], 'LineString']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': vora, 'line-width': zoom(...w.map((n, i) => (i % 2 ? n + Math.min(2, 0.6 + n * 0.14) : n))) } })]).concat(vies.map(([id, cl, col, , w, z]) => vec(id, 'transportation', { type: 'line', minzoom: z, filter: ['all', es('class', ...cl), ['==', ['geometry-type'], 'LineString']], layout: { 'line-cap': 'round', 'line-join': 'round' }, paint: { 'line-color': col, 'line-width': zoom(...w) } })));
-  const base: LayerSpecification[] = sat ? [{ id: 'orto', type: 'raster', source: 'orto', paint: { 'raster-saturation': 0.12, 'raster-contrast': 0.06, 'raster-fade-duration': 250 } }] : [
+  const base: LayerSpecification[] = sat ? [{ id: 'orto', type: 'raster', source: 'orto', paint: { 'raster-saturation': 0.1, 'raster-brightness-min': 0.07, 'raster-fade-duration': 180 } }] : [
+    { id: 'lluny', type: 'raster', source: 'lluny', maxzoom: DETALL, paint: { 'raster-fade-duration': 0 } },
+    { id: 'general', type: 'raster', source: 'general', maxzoom: DETALL + 0.6, paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], DETALL, 1, DETALL + 0.6, 0], 'raster-fade-duration': 120 } },
     vec('bosc', 'landcover', { type: 'fill', filter: es('class', 'wood'), paint: { 'fill-color': C.bosc } }), vec('herba', 'landcover', { type: 'fill', filter: es('class', 'grass', 'parterre', 'wetland'), paint: { 'fill-color': C.herba } }),
     vec('urba', 'landuse', { type: 'fill', filter: ['all', es('class', 'residential', 'urban_area', 'commercial', 'industrial'), ['==', ['geometry-type'], 'Polygon']] as Ex, paint: { 'fill-color': C.urba, 'fill-opacity': 0.7 } }),
-    { id: 'ombres', type: 'hillshade', source: 'dem', paint: { 'hillshade-exaggeration': capa === 'relleu' ? 0.62 : 0.26, 'hillshade-shadow-color': C.ombra, 'hillshade-highlight-color': C.llum, 'hillshade-accent-color': C.ombra, 'hillshade-illumination-direction': 320 } },
+    { id: 'ombres', type: 'hillshade', source: 'dem', minzoom: DETALL, paint: { 'hillshade-exaggeration': capa === 'relleu' ? 0.62 : 0.26, 'hillshade-shadow-color': C.ombra, 'hillshade-highlight-color': C.llum, 'hillshade-accent-color': C.ombra, 'hillshade-illumination-direction': 320 } },
     ...(capa === 'relleu' ? [vec('corbes', 'contour', { type: 'line', minzoom: 11.5, filter: es('class', 'mes', 'sen'), paint: { 'line-color': C.corba, 'line-opacity': ['match', ['get', 'class'], 'mes', 0.75, 0.38], 'line-width': ['match', ['get', 'class'], 'mes', 1, 0.6] } })] : []),
     vec('aigua', 'water', { type: 'fill', paint: { 'fill-color': C.aigua } }), vec('rius', 'waterway', { type: 'line', minzoom: 9, paint: { 'line-color': C.aigua, 'line-width': zoom(9, 0.6, 14, 1.6, 18, 5) } }),
     vec('limits-m', 'boundary', { type: 'line', minzoom: 7, filter: es('class', 'comarca', 'country'), paint: { 'line-color': C.limit, 'line-width': 1, 'line-dasharray': [3, 2], 'line-opacity': 0.6 } }),
@@ -35,14 +37,19 @@ export function estil(capa: Capa, fosc = mapaFosc()): StyleSpecification {
   return {
     version: 8, glyphs: `${G}/vector-tiles/simbologia/glyphs/{fontstack}/{range}.pbf`,
     sources: {
-      icgc: { type: 'vector', tiles: [`${G}/servei/catalunya/mapa-base2/vt/{z}/{x}/{y}.pbf`], maxzoom: 15, attribution: ATRIBUCIO },
+      general: { type: 'raster', tiles: [`${location.origin}${import.meta.env.BASE_URL}mapa/{z}/{x}/{y}.webp`], tileSize: 256, minzoom: 7, maxzoom: 11, bounds: [-0.05, 40.38, 3.5, 42.98], attribution: ATRIBUCIO },
+      // Els voltants, amb poc detall: així el mapa no s'acaba mai de cop
+      lluny: { type: 'raster', tiles: [`${location.origin}${import.meta.env.BASE_URL}mapa/{z}/{x}/{y}.webp`], tileSize: 256, minzoom: 7, maxzoom: 7, bounds: [-5.6, 37.1, 8.4, 45.9] },
+      tapes: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+      llocs: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+      icgc: { type: 'vector', tiles: [`${G}/servei/catalunya/mapa-base2/vt/{z}/{x}/{y}.pbf`], minzoom: DETALL, maxzoom: 15, attribution: ATRIBUCIO },
       orto: { type: 'raster', tiles: [`${TESSELES}/orto/MON3857NW/{z}/{x}/{y}.png`], tileSize: 256, minzoom: 6, maxzoom: 20, attribution: ATRIBUCIO },
       dem: { type: 'raster-dem', tiles: [`${G}/servei/catalunya/contextmaps-terreny-5m-rgb/wmts/{z}/{x}/{y}.png`], tileSize: 512, bounds: [0, 40.5, 4.2, 42.86], minzoom: 7, maxzoom: 14 },
       camps: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } }, forats: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
     },
-    sky: { 'sky-color': fosc && !sat ? '#0f1a22' : '#6aa5d8', 'horizon-color': fosc && !sat ? '#26323a' : '#dcebf3', 'fog-color': fosc && !sat ? '#1c2420' : '#e6eef0', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.75 },
+    sky: { 'sky-color': '#6aa5d8', 'horizon-color': '#dcebf3', 'fog-color': '#e6eef0', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.75 },
     layers: [
-      { id: 'fons', type: 'background', paint: { 'background-color': sat ? '#2c3a2c' : C.terra } }, ...base,
+      { id: 'fons', type: 'background', paint: { 'background-color': sat ? '#4a5a48' : '#ecebe0' } }, ...base,
       ...(sat ? [] : [{ id: 'golf', type: 'fill', source: 'camps', paint: { 'fill-color': C.golf, 'fill-opacity': ['interpolate', ['linear'], ['zoom'], 9, 0.95, 15, 0.62] } } as LayerSpecification,
         ...([['c', C.carrer], ['t', C.tee], ['a', C.aigua], ['b', C.sorra], ['g', C.green]] as const).map(([t, c]) => ({ id: `forat-${t}`, type: 'fill', source: 'forats', minzoom: 12.5, filter: ['==', ['get', 't'], t], paint: { 'fill-color': c, 'fill-outline-color': t === 'b' ? C.sorraV : c } }) as LayerSpecification)]),
       { id: 'golf-vora', type: 'line', source: 'camps', minzoom: 11, paint: { 'line-color': sat ? '#d7f56c' : C.golfV, 'line-width': zoom(11, 1, 16, 2.2), 'line-opacity': sat ? 0.85 : 0.6, ...(sat ? { 'line-dasharray': [2, 1.6] } : {}) } },
@@ -51,9 +58,14 @@ export function estil(capa: Capa, fosc = mapaFosc()): StyleSpecification {
       vec('t-carrers', 'transportation_name', { type: 'symbol', minzoom: 13.5, filter: ['has', 'name'], layout: { 'symbol-placement': 'line', 'text-font': ['FiraSans-Regular'], 'text-field': NOM, 'text-size': 11.5, 'text-max-angle': 30, 'symbol-spacing': 380 }, paint: { 'text-color': C.text2, 'text-halo-color': C.halo, 'text-halo-width': 1.4 } }),
       vec('t-aigua', 'water_name', { type: 'symbol', minzoom: 12, filter: ['==', ['geometry-type'], 'Point'], layout: { 'text-font': ['FiraSans-Italic'], 'text-field': NOM, 'text-size': 11, 'text-max-width': 7 }, paint: { 'text-color': sat ? '#cfeaf8' : C.aiguaT, 'text-halo-color': C.halo, 'text-halo-width': 1.2 } }),
       vec('t-llocs', 'place', { type: 'symbol', minzoom: 11, filter: es('class', 'village', 'hamlet', 'neighbourhood', 'suburb'), layout: { 'text-font': ['FiraSans-Regular'], 'text-field': NOM, 'text-size': zoom(11, 11, 16, 14), 'text-max-width': 8, 'text-padding': 8 }, paint: { 'text-color': C.text2, 'text-halo-color': C.halo, 'text-halo-width': 1.5 } }),
-      vec('t-viles', 'place', { type: 'symbol', minzoom: 8.6, filter: es('class', 'town', 'municipality'), layout: { 'text-font': ['FiraSans-Regular'], 'text-field': NOM, 'text-size': zoom(8, 11, 13, 16), 'text-max-width': 8, 'text-padding': 10 }, paint: { 'text-color': C.text, 'text-halo-color': C.halo, 'text-halo-width': 1.6 } }),
-      vec('t-ciutats', 'place', { type: 'symbol', minzoom: 5.5, filter: es('class', 'city'), layout: { 'text-font': ['FiraSans-Bold'], 'text-field': NOM, 'text-size': zoom(6, 11.5, 11, 20), 'text-max-width': 8, 'text-padding': 12 }, paint: { 'text-color': C.text, 'text-halo-color': C.halo, 'text-halo-width': 1.8 } }),
-      { id: 't-golf', type: 'symbol', source: 'camps', minzoom: 12.2, filter: ['==', ['geometry-type'], 'Point'], layout: { 'text-font': ['FiraSans-Bold'], 'text-field': ['get', 'nom'], 'text-size': 13, 'text-max-width': 9, 'text-offset': [0, 1.9], 'text-anchor': 'top' }, paint: { 'text-color': sat ? '#eaffb0' : fosc ? '#a9e6a5' : '#23602f', 'text-halo-color': C.halo, 'text-halo-width': 1.8 } },
+      vec('t-viles', 'place', { type: 'symbol', minzoom: DETALL, filter: es('class', 'town', 'municipality', 'city'), layout: { 'text-font': ['FiraSans-Bold'], 'text-field': NOM, 'text-size': zoom(11, 14, 15, 19), 'text-max-width': 8, 'text-padding': 10 }, paint: { 'text-color': C.text, 'text-halo-color': C.halo, 'text-halo-width': 1.7 } }),
+      // Mapa general: noms propis, amb l'ordre d'importància que toca a cada zoom
+      { id: 't-comarques', type: 'symbol', source: 'llocs', minzoom: 7.7, maxzoom: 10.2, filter: ['==', ['get', 'k'], 'c'], layout: { 'text-font': ['FiraSans-Regular'], 'text-field': ['upcase', ['get', 'n']], 'text-size': zoom(7.7, 9.5, 10, 14), 'text-letter-spacing': 0.18, 'text-max-width': 7, 'symbol-sort-key': 9 }, paint: { 'text-color': sat ? '#f3ead2' : '#7a6a57', 'text-opacity': 0.85, 'text-halo-color': C.halo, 'text-halo-width': 1.2 } },
+      { id: 't-cims', type: 'symbol', source: 'llocs', minzoom: 8, maxzoom: DETALL, filter: ['==', ['get', 'k'], 'm'], layout: { 'text-font': ['FiraSans-Italic'], 'text-field': ['concat', '▲ ', ['get', 'n'], '\n', ['to-string', ['get', 'r']], ' m'], 'text-size': 10.5, 'symbol-sort-key': 8 }, paint: { 'text-color': sat ? '#ffffff' : '#6b4b2e', 'text-halo-color': C.halo, 'text-halo-width': 1.3 } },
+      ...([[0, 5, 'FiraSans-Bold', [6, 14.5, 10.8, 22]], [1, 6.9, 'FiraSans-Bold', [6.9, 11.5, 10.8, 17]], [2, 7.9, 'FiraSans-Regular', [7.9, 11, 10.8, 15.5]], [3, 9.3, 'FiraSans-Regular', [9.3, 10.5, 10.8, 13.5]]] as const).map(([k, min, font, mida]) => ({ id: `t-general-${k}`, type: 'symbol', source: 'llocs', minzoom: min, maxzoom: DETALL, filter: ['all', ['==', ['get', 'k'], 'v'], ['==', ['get', 'r'], k]], layout: { 'text-font': [font], 'text-field': ['get', 'n'], 'text-size': zoom(...mida), 'text-max-width': 8, 'text-padding': 5, 'text-variable-anchor': ['center', 'top', 'bottom', 'left', 'right'], 'text-radial-offset': k ? 0.9 : 1.5, 'text-justify': 'auto', 'symbol-sort-key': k }, paint: { 'text-color': C.text, 'text-halo-color': C.halo, 'text-halo-width': 1.7 } }) as LayerSpecification),
+      { id: 't-golf', type: 'symbol', source: 'camps', minzoom: 10.4, filter: ['==', ['geometry-type'], 'Point'], layout: { 'text-font': ['FiraSans-Bold'], 'text-field': ['get', 'nom'], 'text-size': 13, 'text-max-width': 9, 'text-offset': [0, 1.9], 'text-anchor': 'top' }, paint: { 'text-color': sat ? '#eaffb0' : '#23602f', 'text-halo-color': C.halo, 'text-halo-width': 1.8 } },
+      // Les marques són botons HTML: aquí es reserva el seu espai perquè cap nom no hi quedi a sota
+      { id: 'tapes', type: 'symbol', source: 'tapes', maxzoom: DETALL + 1, layout: { 'text-font': ['FiraSans-Bold'], 'text-field': 'OO', 'text-size': 26, 'text-allow-overlap': true, 'text-ignore-placement': false }, paint: { 'text-opacity': 0 } },
     ],
   };
 }
@@ -63,6 +75,15 @@ export async function carregaGL() {
   gl.setWorkerUrl(urlWorker);
   return gl;
 }
+
+type Lloc = [nom: string, lng: number, lat: number, tipus: string, rang: number];
+let llocs: Promise<Lloc[]> | undefined;
+const carregaLlocs = () => (llocs ??= fetch(`${import.meta.env.BASE_URL}mapa/llocs.json`).then((r): Promise<Lloc[]> | Lloc[] => (r.ok ? r.json() as Promise<Lloc[]> : [])).catch(() => { llocs = undefined; return []; }));
+/** Noms del mapa general. Només cal on es pot allunyar fins a veure mig país. */
+export async function posaLlocs(m: MapaGL) { const l = await carregaLlocs(); (m.getSource('llocs') as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: l.map(([n, lng, lat, k, r]) => ({ type: 'Feature' as const, properties: { n, k, r }, geometry: { type: 'Point' as const, coordinates: [lng, lat] } })) }); }
+
+/** Espai que ocupen les marques, perquè els noms del mapa se n'apartin */
+export const posaTapes = (m: MapaGL, p: [number, number][]) => (m.getSource('tapes') as GeoJSONSource | undefined)?.setData({ type: 'FeatureCollection', features: p.map((coordinates) => ({ type: 'Feature' as const, properties: {}, geometry: { type: 'Point' as const, coordinates } })) });
 
 type Limits = { camps: Record<string, number[][]> };
 let limits: Promise<Limits | null> | undefined;
@@ -100,7 +121,7 @@ export const localMapa = () => ({
 export function canviaCapa(m: MapaGL, capa: Capa) {
   const t = m.getTerrain();
   m.setStyle(estil(capa), { diff: false, transformStyle: (abans, nou) => {
-    if (!abans) return nou; const propies = Object.fromEntries(Object.entries(abans.sources).filter(([k]) => !(k in nou.sources))), dades = Object.fromEntries((['camps', 'forats'] as const).map((k) => [k, abans.sources[k] ?? nou.sources[k]!]));
+    if (!abans) return nou; const propies = Object.fromEntries(Object.entries(abans.sources).filter(([k]) => !(k in nou.sources))), dades = Object.fromEntries((['camps', 'forats', 'llocs', 'tapes'] as const).map((k) => [k, abans.sources[k] ?? nou.sources[k]!]));
     return { ...nou, sources: { ...nou.sources, ...dades, ...propies }, layers: [...nou.layers, ...abans.layers.filter((l) => 'source' in l && typeof l.source === 'string' && l.source in propies)], ...(t ? { terrain: t } : {}) };
   } });
 }

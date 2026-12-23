@@ -211,9 +211,12 @@ test('els mapes es veuen: tessel·les, marques i forat', async ({ page }) => {
   page.on('pageerror', (e) => errors.push(e.message));
   await configura(page);
   await page.goto('./#/camps');
-  const tessela = page.waitForRequest(/mapa-base2\/vt\//);
+  // El mapa de tot Catalunya surt del mapa general propi: cap tessel·la vectorial d'un mega per veure la primera imatge
+  const pesades: string[] = []; page.on('request', (q) => { if (/mapa-base2\/vt\//.test(q.url())) pesades.push(q.url()); });
+  const tessela = page.waitForResponse((r) => /\/mapa\/\d+\/\d+\/\d+\.webp$/.test(r.url()) && r.ok()), noms = page.waitForResponse((r) => r.url().endsWith('/mapa/llocs.json') && r.ok());
   await page.getByRole('radio', { name: 'Mapa' }).click();
-  await tessela;
+  await Promise.all([tessela, noms]); await expect(page.locator('.marca').first()).toBeVisible(); await page.waitForTimeout(1200); expect(pesades).toEqual([]);
+  await expect(page.locator('.llegenda-mapa')).toContainText('78');
   expect((await page.locator('.maplibregl-canvas').boundingBox())!.height).toBeGreaterThan(280);
   await expect(page.locator('.marca').first()).toBeVisible();
   await comencaRonda(page, 'terramar');

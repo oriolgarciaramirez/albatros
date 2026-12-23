@@ -10,9 +10,11 @@ import { tr } from '../lib/i18n';
 import { Carregant, Estat } from './components';
 import { ControlsMapa } from './ControlsMapa';
 import { Icona } from './Icona';
-import { canviaCapa, carregaGL, estil, localMapa, posa3D, posaGolf, vigilaForats, type Capa } from './mapes';
+import { canviaCapa, carregaGL, estil, localMapa, posa3D, posaGolf, posaLlocs, posaTapes, vigilaForats, type Capa } from './mapes';
 
-const RADI = 44, BANDERA = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 20V4l9 3.6L8 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const RADI = 38, BANDERA = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M8 20V4l9 3.6L8 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/** El que tapen la cerca, els botons i la barra de sota: el mapa ocupa tota la pantalla */
+const MARGES = { top: 175, left: 26, bottom: 150, right: 26 };
 const quiet = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; jo: Punt | null; onUbica: () => void }) {
   const caixa = useRef<HTMLDivElement>(null);
@@ -25,9 +27,9 @@ export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; j
     let mort = false, m: MapaGL | undefined;
     carregaGL().then((gl) => {
       if (mort || !caixa.current) return;
-      m = new gl.Map({ container: caixa.current, style: estil('mapa'), bounds: [[0.2, 40.55], [3.3, 42.75]], fitBoundsOptions: { padding: { top: 14, left: 14, bottom: 30, right: 66 } }, minZoom: 5.5, maxZoom: 19, maxPitch: 72, maxBounds: [[-1.4, 39.8], [4.9, 43.6]], locale: localMapa(), attributionControl: { compact: true } });
+      m = new gl.Map({ container: caixa.current, style: estil('mapa'), bounds: [[0.25, 40.6], [3.25, 42.82]], fitBoundsOptions: { padding: MARGES }, minZoom: 5.6, fadeDuration: 120, pixelRatio: Math.min(2, devicePixelRatio), maxZoom: 19, maxPitch: 72, maxBounds: [[-5, 37.6], [7.8, 45.6]], locale: localMapa(), attributionControl: { compact: true } });
       m.on('click', () => setTriat(null));
-      m.on('load', () => { if (mort) return; mapa.current = { m: m!, gl }; setEstat('llest'); });
+      m.on('load', () => { if (mort) return; mapa.current = { m: m!, gl }; void posaLlocs(m!); setEstat('llest'); });
     }).catch(() => !mort && setEstat('error'));
     return () => { mort = true; mapa.current = null; m?.remove(); };
   }, []);
@@ -63,10 +65,11 @@ export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; j
           if (un) { setTriat(un.camp.id); m.easeTo({ center: [un.camp.lng, un.camp.lat], offset: [0, -50], duration: quiet() ? 0 : 500 }); return; }
           const b = new gl.LngLatBounds();
           g.fs.forEach((f) => b.extend([f.camp.lng, f.camp.lat]));
-          m.fitBounds(b, { padding: 70, maxZoom: 14 });
+          m.fitBounds(b, { padding: { top: 235, left: 46, bottom: 140, right: 70 }, maxZoom: 14, duration: quiet() ? 0 : 650 });
         });
         marques.push(new gl.Marker({ element: el, anchor: un ? 'bottom' : 'center' }).setLngLat([lng, lat]).addTo(m));
       }
+      posaTapes(m, marques.map((x) => { const l = x.getLngLat(); return [l.lng, l.lat]; }));
     };
     pinta();
     m.on('zoomend', pinta);
@@ -95,6 +98,7 @@ export default function MapaCamps({ files, jo, onUbica }: { files: FilaCamp[]; j
           <button type="button" onClick={onUbica} aria-label={tr`La meva ubicació`}><Icona nom="mira" /></button>
         </ControlsMapa>
       )}
+      {estat === 'llest' && !f && <p className="llegenda-mapa"><i className="g" />{tr`Golf`}<i className="p" />{tr`Pitch and putt`}<b>{files.length}</b></p>}
       {f && <div className="fitxa-mapa" key={f.camp.id}>
         <button className="cos" onClick={() => ves(`/camps/${f.camp.id}`)}><span><b>{f.camp.nom}</b><small>{[f.camp.municipi, f.metres !== null && km(f.metres), f.preu !== null && tr`des de ${euros(f.preu)}`].filter(Boolean).join(' · ')}</small></span><Icona nom="cap" mida={18} /></button>
         <div className="botons"><button className="boto petit suau" onClick={() => vola(f.camp)}><Icona nom="muntanya" mida={18} />{tr`Vola-hi`}</button><a className="boto petit suau" href={urlComArribarHi(f.camp)} target="_blank" rel="noreferrer"><Icona nom="ruta" mida={18} />{tr`Arribar-hi`}</a></div>

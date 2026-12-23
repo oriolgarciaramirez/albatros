@@ -1,7 +1,7 @@
 {
   "name": "rius-golf",
   "private": true,
-  "version": "2.9.0",
+  "version": "2.10.0",
   "type": "module",
   "description": "PWA de golf i pitch and putt de Catalunya, en català, castellà i anglès",
   "scripts": {

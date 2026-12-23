@@ -1675,7 +1675,6 @@ const UI: Record<string, string> = {
   "Capes del mapa": "Capas del mapa",
   "Terreny en 3D": "Terreno en 3D",
   "Vola-hi": "Volar allí",
-  "Verd: golf. Blau: pitch and putt. Gris: tancat o sense confirmar.": "Verde: golf. Azul: pitch and putt. Gris: cerrado o sin confirmar.",
   "loft {0}": "loft {0}",
   "vara": "varilla",
   "vares": "varillas",
