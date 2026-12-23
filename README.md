@@ -133,7 +133,7 @@ La ruta base surt del nom del repositori. Si canvies el nom, l'adreça canvia, i
 ```
 dades/camps/      una fitxa per camp
 public/cataleg.json   models de pals, boles i guants, amb la font oficial
-public/avatar/    figura d'home i de dona, fetes amb eines/avatar/
+public/avatar/    figura d'home i de dona, cabells i textures, fets amb eines/avatar/ (la carpeta porta la versió)
 public/relleu/    alçades de cada camp, fetes amb eines/relleu.py
 public/contorns/  carrers, greens, búnquers i aigua d'OpenStreetMap
 public/models/    model que troba el cos al vídeo (MediaPipe)

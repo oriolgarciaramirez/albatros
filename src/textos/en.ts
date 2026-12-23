@@ -1618,7 +1618,6 @@ const UI: Record<string, string> = {
   "Polo": "Polo shirt",
   "Coll": "Collar",
   "Pantalons": "Trousers",
-  "Cinturó": "Belt",
   "Sabates": "Shoes",
   "Guant": "Glove",
   "Figura": "Figure",
@@ -1643,7 +1642,6 @@ const UI: Record<string, string> = {
   "golfista": "golfer",
   "Ronda desada.": "Round saved.",
   "Figura del golfista": "Golfer figure",
-  "Cos, cara i cabell de partida, CC0. La roba, la bossa i els pals són propis": "Base body, face and hair, CC0. Clothes, bag and clubs are our own",
   "No s'ha pogut marcar": "Couldn't mark the spot",
   "Posició poc precisa": "Low accuracy position",
   "El GPS pot anar errat fins a ±{0} m. Si esperes uns segons a cel obert, millorarà. Un cop mesurat així no comptarà per a la distància del pal.": "The GPS could be off by up to ±{0} m. Wait a few seconds in the open and it will improve. A shot measured this way won't count towards the club's distance.",
@@ -1913,6 +1911,10 @@ const UI: Record<string, string> = {
   "Es fa servir dins del telèfon per calcular distàncies. Amb el GPS activat, es desen els cops que mesures i el recorregut que camines. El recorregut no surt mai d'aquest telèfon.": "Your name, handicap and scores are uploaded to Firebase and seen by anyone with the code or link. Your position and measured shots only if you turn it on, and only by people in the game. Whoever created it can delete it from the server.",
   "Partides compartides": "How does it know how far I walked?",
   "El teu nom, l'hàndicap i els resultats pugen a Firebase i els veu qui té el codi o l'enllaç. La posició i els cops mesurats només si ho actives, i només els de la partida. Qui l'ha creat la pot esborrar del servidor.": "With GPS on and the scorecard open. If the phone locks, that stretch isn't counted.",
+  "Ondulat": "Wavy",
+  "Mitja melena": "Bob",
+  "Sola de les sabates": "Shoe soles",
+  "Cos, pell, ulls, cabells i patrons de roba i sabates, CC0. La bossa i els pals són propis": "Body, skin, eyes, hair, and clothing and shoe patterns, CC0. The bag and clubs are our own",
 };
 /** Textos de les fitxes dels camps */
 export const DADES: Record<string, string> = {

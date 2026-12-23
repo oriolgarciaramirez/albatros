@@ -1,6 +1,6 @@
 # Estat dels requisits
 
-Versió 2.10.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
+Versió 2.11.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
 
 | Requisit | Estat | Notes |
 | --- | --- | --- |

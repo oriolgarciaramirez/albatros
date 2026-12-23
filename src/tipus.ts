@@ -224,7 +224,7 @@ export type MetricaObjectiu = 'respecte18' | 'puttsRonda' | 'gir' | 'carrers' | 
 export type Objectiu = { id: string; metrica: MetricaObjectiu; tipus: TipusCamp; meta: number; inici: number; creat: string };
 export type Avatar = {
   sexe: 'h' | 'd'; /** -1 prim, 1 robust */ pes: number; /** 0 a 1 */ muscul: number;
-  pell: string; ulls: string; cabell: 'cap' | 'rapat' | 'curt' | 'pentinat' | 'arrissat' | 'llarg' | 'cua'; colorCabell: string; barba: 'cap' | 'ombra' | 'curta' | 'plena' | 'bigoti' | 'perilla';
+  pell: string; ulls: string; cabell: 'cap' | 'rapat' | 'curt' | 'pentinat' | 'ondulat' | 'arrissat' | 'mitja' | 'llarg' | 'cua'; colorCabell: string; barba: 'cap' | 'ombra' | 'curta' | 'plena' | 'bigoti' | 'perilla';
   ulleres: 'cap' | 'vista' | 'sol'; barret: 'cap' | 'gorra' | 'visera'; guant: boolean;
   colors: { polo: string; coll: string; pantalo: string; sabata: string; sola: string; barret: string; guant: string; cinturo: string };
 };

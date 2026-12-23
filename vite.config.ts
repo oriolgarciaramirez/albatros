@@ -58,7 +58,7 @@ export default defineConfig({
       },
       workbox: {
         globIgnores: ['models/**', '**/marcador*'],
-        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'cataleg.json', 'limits.json', 'avatar/*.bin', 'mapa/llocs.json', 'mapa/{7,8}/**/*.webp', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
+        globPatterns: ['**/*.{js,mjs,css,html,svg,webmanifest}', 'cataleg.json', 'limits.json', 'mapa/llocs.json', 'mapa/{7,8}/**/*.webp', 'icona-*.png', ...AMB_FORATS.flatMap((c) => [`relleu/${c}.bin`, `contorns/${c}.json`, `arbres/${c}.bin`])],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/\/marcador\.html/],
@@ -69,9 +69,14 @@ export default defineConfig({
           handler: 'CacheFirst',
           options: { cacheName: 'model-cos', expiration: { maxEntries: 6 }, cacheableResponse: { statuses: [200] } },
         }, {
-          urlPattern: /\/(relleu|contorns|arbres|avatar)\/[^/]+$/,
+          urlPattern: /\/(relleu|contorns|arbres)\/[^/]+$/,
           handler: 'StaleWhileRevalidate',
           options: { cacheName: 'dades-camps', expiration: { maxEntries: 120, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
+        }, {
+          // Golfista: la carpeta porta la versió, i el contingut d'una versió no canvia mai
+          urlPattern: /\/avatar\/v\d+\/[^/]+$/,
+          handler: 'CacheFirst',
+          options: { cacheName: 'golfista', expiration: { maxEntries: 60, purgeOnQuotaError: true }, cacheableResponse: { statuses: [200] } },
         }, {
           // Mapa general propi: els mosaics no canvien mai de contingut dins d'una mateixa versió
           urlPattern: /\/mapa\/\d+\/\d+\/\d+\.webp$/,

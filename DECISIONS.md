@@ -184,3 +184,12 @@ Mentrestant, la ronda de 9 forats es desa, surt a les estadístiques i explica p
 - **Sempre clar.** El mapa ja no s'enfosqueix amb el tema fosc: els controls sí.
 - **Pantalla sencera.** La cerca i els filtres suren a sobre. Els noms s'aparten de les marques.
 - **El golfista ja no repeteix el swing** a cada canvi: només quan es prem el botó.
+
+## 2.11.0 · Golfista realista (23/12/2026)
+
+- **Proporcions i cara de persona.** La figura anterior era una caricatura. Ara la pell, els ulls, les celles, el cabell, la roba i les sabates surten del paquet de recursos CC0 de MakeHuman. Les textures es guarden sense color propi: el to de pell, de cabell i de roba els posa l'usuari.
+- **Pesa menys.** De 1,3 MB de malles a uns 400 kB per figura, amb cada cabell en un fitxer a part que només es baixa si es tria. Ja no es baixa res del golfista en instal·lar l'app.
+- **Vestir no és tornar a crear.** Un canvi de color no toca cap malla. Un canvi de cabell, barba o complexió refà només el cos, dins de la mateixa escena i sense començar cap gest.
+- **Es mou com una persona:** respira, canvia el pes de cama, mira el camp, parpelleja i somriu quan ho celebra.
+- **Sense targeta gràfica** la pantalla comença amb la imatge fixa. Si el telèfon va just, baixa la resolució i, si cal, es queda quiet en repòs.
+- El cinturó ja no es tria: el polo el tapa. En lloc seu es tria la sola de les sabates.

@@ -38,7 +38,7 @@ Models d'elevacions del mateix servei (LiDAR 2021-2023, CC BY 4.0), alçada de l
 
 ## Figura 3D
 
-Malla, variacions i pesos de [MakeHuman](http://www.makehumancommunity.org/), CC0. La bossa, els pals i la roba són propis.
+Malla, variacions, pesos, textures de pell i d'ulls, cabells, celles, pestanyes, samarreta, pantalons i sabates de [MakeHuman](http://www.makehumancommunity.org/) i del seu paquet oficial de recursos (`makehuman_system_assets_cc0.zip`), CC0, comprovat el 23/12/2026. El coll del polo, la barba, les gorres, les ulleres, la bossa i els pals són propis. Es regenera amb `eines/avatar/realista.py` i `eines/avatar/textures.py`.
 
 ## Temps
 

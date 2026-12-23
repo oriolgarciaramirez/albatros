@@ -483,14 +483,14 @@ input[type='date'], input[type='time'] { min-height: 44px; border: 0; background
 .heroi.amb-golfista h2, .heroi.amb-golfista p { max-width: 52%; }
 @keyframes puja-suau { from { opacity: 0; transform: translateY(14px); } }
 .lema { position: relative; overflow: hidden; display: flex; align-items: center; min-height: 168px; padding: 18px; margin-bottom: 16px; border-radius: var(--r); background: linear-gradient(170deg, #14643a, #0b3d25); color: #fff; } .lema > div { max-width: 58%; } .lema h2 { margin: 0; font-size: 1.7rem; line-height: 1.12; color: #d7f56c; } .lema p { margin: 6px 0 0; color: #cfe6d6; } .lema img { position: absolute; right: 4px; bottom: -8px; height: 104%; animation: apareix 0.5s ease both; }
-.escenari { position: sticky; top: calc(var(--sat) + 56px); z-index: 5; height: min(36dvh, 330px); margin-bottom: 14px; border-radius: var(--r); overflow: hidden; display: grid; place-items: center; background: radial-gradient(120% 85% at 50% 10%, #f7faf6, #c7d8c9 80%); box-shadow: 0 6px 18px rgba(10, 30, 18, 0.12); }
+.escenari { position: sticky; top: calc(var(--sat) + 56px); z-index: 5; height: min(42dvh, 400px); margin-bottom: 14px; border-radius: var(--r); overflow: hidden; display: grid; place-items: center; background: radial-gradient(120% 85% at 50% 10%, #f7faf6, #c7d8c9 80%); box-shadow: 0 6px 18px rgba(10, 30, 18, 0.12); }
 [data-tema='fosc'] .escenari { background: radial-gradient(120% 85% at 50% 10%, #3b4d41, #141c17 80%); }
 .escenari > img { position: absolute; inset: 8px 0 0; width: 100%; height: calc(100% - 8px); object-fit: contain; } .escenari-3d { position: absolute; inset: 0; transition: opacity 0.3s; } .escenari-3d canvas { width: 100%; height: 100%; display: block; touch-action: pan-y; }
 .escenari-peu { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; } .rodo.ample { width: auto; padding: 0 14px; gap: 6px; font-size: 0.9rem; font-weight: 600; }
 .tria-avatar { padding: 10px 0; } .tria-avatar > b { display: block; font-weight: 500; margin-bottom: 8px; } .tria-avatar .opcions { flex-wrap: wrap; } .tria-avatar .opcions button { flex: 0 1 auto; padding: 0 14px; } .opcions button[aria-checked='true'] { background: var(--accent-fons); color: var(--sobre-accent); }
 .regla { display: block; padding: 10px 0; } .regla b { font-weight: 500; } .regla input { width: 100%; height: 44px; accent-color: var(--accent); } .regla span { display: flex; justify-content: space-between; color: var(--text2); }
 @media (prefers-reduced-motion: reduce) { .heroi .golfista img, .lema img { animation: none; } }
-.escenari ~ * button, .escenari ~ * input, .escenari ~ * label { scroll-margin: calc(min(36dvh, 330px) + var(--sat) + 76px) 0 calc(var(--barra) + var(--sab) + 40px); }
+.escenari ~ * button, .escenari ~ * input, .escenari ~ * label { scroll-margin: calc(min(42dvh, 400px) + var(--sat) + 76px) 0 calc(var(--barra) + var(--sab) + 40px); }
 /* Resposta als tocs. L'atribut alterna perquè l'animació torni a començar */
 [data-resposta='a'] { animation: pols-a 0.22s ease-out; } [data-resposta='b'] { animation: pols-b 0.22s ease-out; }
 @keyframes pols-a { 40% { scale: 0.93; filter: brightness(1.12); } } @keyframes pols-b { 40% { scale: 0.93; filter: brightness(1.12); } }

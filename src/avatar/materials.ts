@@ -24,17 +24,3 @@ export function relleuTeixit(m: Mena): T.DataTexture {
 }
 /** Còpia lleugera amb la seva pròpia repetició. La imatge es comparteix. */
 export const teixit = (m: Mena, u: number, v = u) => { const t = relleuTeixit(m).clone(); t.repeat.set(u, v); t.needsUpdate = true; return t; };
-
-/** Plecs de roba: ondulacions de la superfície que segueixen el cos, només per a la llum. `on` diu on se'n fan. */
-export function ambPlecs(m: T.MeshPhysicalMaterial, on: string, força = 0.5) {
-  m.onBeforeCompile = (s) => {
-    s.vertexShader = 'varying vec3 vRep;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vRep = position;');
-    s.fragmentShader = `varying vec3 vRep;
-      float hh(vec3 p){ return fract(sin(dot(p, vec3(12.99, 78.23, 37.72))) * 43758.55); }
-      float nn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z); }
-      float ona(float a){ return .5 - .5 * cos(6.2832 * a); }
-      float plec(vec3 p){ float a = nn(vec3(p.x*.55+p.y*.3, p.y*1.25-abs(p.x)*.45, p.z*.6)), b = nn(vec3(p.x*1.1-p.y*.5, p.y*2.2+abs(p.x)*.8, p.z*1.1)+7.); return ona(a * 1.6) * .7 + ona(b * 1.3) * .3; }\n` + s.fragmentShader.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
-      { vec3 p = vRep; float on = ${on}; const vec2 e = vec2(.06, 0.); vec3 g = vec3(plec(p + e.xyy) - plec(p - e.xyy), plec(p + e.yxy) - plec(p - e.yxy), plec(p + e.yyx) - plec(p - e.yyx)) / .12; g = normalMatrix * g; g -= normal * dot(normal, g); normal = normalize(normal - g * on * ${força.toFixed(2)}); }`).replace('uniform vec3 diffuse;', 'uniform vec3 diffuse; uniform mat3 normalMatrix;');
-  };
-  m.customProgramCacheKey = () => `plecs-${on}-${força}`; return m;
-}

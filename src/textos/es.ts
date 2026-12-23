@@ -1618,7 +1618,6 @@ const UI: Record<string, string> = {
   "Polo": "Polo",
   "Coll": "Cuello",
   "Pantalons": "Pantalones",
-  "Cinturó": "Cinturón",
   "Sabates": "Zapatos",
   "Guant": "Guante",
   "Figura": "Figura",
@@ -1643,7 +1642,6 @@ const UI: Record<string, string> = {
   "golfista": "golfista",
   "Ronda desada.": "Ronda guardada.",
   "Figura del golfista": "Figura del golfista",
-  "Cos, cara i cabell de partida, CC0. La roba, la bossa i els pals són propis": "Cuerpo, cara y pelo de partida, CC0. La ropa, la bolsa y los palos son propios",
   "No s'ha pogut marcar": "No se ha podido marcar",
   "Posició poc precisa": "Posición poco precisa",
   "El GPS pot anar errat fins a ±{0} m. Si esperes uns segons a cel obert, millorarà. Un cop mesurat així no comptarà per a la distància del pal.": "El GPS puede fallar hasta ±{0} m. Si esperas unos segundos a cielo abierto, mejorará. Un golpe medido así no contará para la distancia del palo.",
@@ -1913,6 +1911,10 @@ const UI: Record<string, string> = {
   "Es fa servir dins del telèfon per calcular distàncies. Amb el GPS activat, es desen els cops que mesures i el recorregut que camines. El recorregut no surt mai d'aquest telèfon.": "Tu nombre, el hándicap y los resultados suben a Firebase y los ve quien tiene el código o el enlace. La posición y los golpes medidos solo si lo activas, y solo los de la partida. Quien la ha creado puede borrarla del servidor.",
   "Partides compartides": "¿Cómo se sabe cuánto he caminado?",
   "El teu nom, l'hàndicap i els resultats pugen a Firebase i els veu qui té el codi o l'enllaç. La posició i els cops mesurats només si ho actives, i només els de la partida. Qui l'ha creat la pot esborrar del servidor.": "Con el GPS activado y la tarjeta abierta. Si el teléfono se bloquea, ese tramo no se cuenta.",
+  "Ondulat": "Ondulado",
+  "Mitja melena": "Media melena",
+  "Sola de les sabates": "Suela de los zapatos",
+  "Cos, pell, ulls, cabells i patrons de roba i sabates, CC0. La bossa i els pals són propis": "Cuerpo, piel, ojos, pelo y patrones de ropa y zapatos, CC0. La bolsa y los palos son propios",
 };
 /** Textos de les fitxes dels camps */
 export const DADES: Record<string, string> = {

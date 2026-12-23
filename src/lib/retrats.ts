@@ -14,7 +14,7 @@ import { ordenaBossa } from './ordreBossa';
  */
 export type Retrat = 'inici' | 'cara' | 'celebra';
 const MENES: Record<Retrat, { pla: Pla; gest: Gest; w: number; h: number }> = { inici: { pla: 'cos', gest: 'repos', w: 560, h: 640 }, cara: { pla: 'bust', gest: 'repos', w: 240, h: 240 }, celebra: { pla: 'sol', gest: 'celebra', w: 480, h: 640 } };
-const VERSIO = 2;
+const VERSIO = 3;
 export const opcionsFigura = (p: Perfil, pals: Pal[]): Opcions => ({ avatar: avatarDe(p), pals, bossa: { c1: p.bossa?.c1 ?? COLORS_BOSSA.c1, c2: p.bossa?.c2 ?? COLORS_BOSSA.c2 }, esquerra: !!p.esquerra });
 export const signatura = (o: Opcions): string => JSON.stringify([VERSIO, o.avatar, o.bossa, o.esquerra, ordenaBossa(o.pals).map((p) => [p.tipus, p.loft, p.colors])]);
 
@@ -50,7 +50,7 @@ export function triaEscena(enCurs: Ronda | undefined, pref: Camp[], camps: Camp[
 }
 
 /** Sense targeta gràfica, dibuixar un paisatge encallaria l'aparell: es queda el fons senzill. `portada=sempre` ho força a les proves. */
-const ambGrafica = (() => { let r: boolean | null = null; return () => (r ??= (() => { try { if (localStorage.getItem('portada') === 'sempre') return true; const g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; const x = g.getExtension('WEBGL_debug_renderer_info'), n = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context')?.loseContext(); return !/swiftshader|llvmpipe|software|basic render/i.test(n); } catch { return false; } })()); })();
+export const ambGrafica = (() => { let r: boolean | null = null; return () => (r ??= (() => { try { if (localStorage.getItem('portada') === 'sempre') return true; const g = document.createElement('canvas').getContext('webgl2'); if (!g) return false; const x = g.getExtension('WEBGL_debug_renderer_info'), n = String(g.getParameter(x ? x.UNMASKED_RENDERER_WEBGL : g.RENDERER)); g.getExtension('WEBGL_lose_context')?.loseContext(); return !/swiftshader|llvmpipe|software|basic render/i.test(n); } catch { return false; } })()); })();
 const HORES: [number, Llum][] = [[6, 'vespre'], [10, 'mati'], [16, 'dia'], [19, 'tarda'], [24, 'vespre']];
 export const llumAra = (h = new Date().getHours()): Llum => HORES.find(([f]) => h < f)![1];
 const VERSIO_PAISATGE = 2;

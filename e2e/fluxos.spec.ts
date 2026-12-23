@@ -679,6 +679,17 @@ test('golfista: surt a l\'inici, es personalitza, es desa i mai no és a la pant
   expect(await page.locator('img[src^="data:image"], .escenari, .golfista').count()).toBe(0);
 });
 
+test('golfista: canviar-li l\'aspecte no repeteix el swing ni torna a muntar l\'escena', async ({ page }) => {
+  await configura(page); await page.goto('./#/golfista');
+  const e = page.locator('.escenari-3d'), tresD = page.getByRole('button', { name: "Veure'l en 3D" }); await expect(page.locator('.escenari')).toBeVisible(); if (await tresD.isVisible()) await tresD.tap(); await expect(e).toHaveAttribute('data-llest', 'golfista', { timeout: 40_000 }); await expect(e).toHaveAttribute('data-gest', 'repos');
+  await page.getByRole('button', { name: 'Swing' }).tap(); await expect(e).toHaveAttribute('data-gest', 'swing');
+  await expect(e).toHaveAttribute('data-gest', 'repos', { timeout: 40_000 });
+  const gestos = await page.evaluate(() => { const c = document.querySelector('.escenari-3d')! as HTMLElement, l: string[] = []; new MutationObserver(() => l.push(c.dataset.gest!)).observe(c, { attributeFilter: ['data-gest'] }); (window as unknown as { gestos: string[] }).gestos = l; return l.length; }); expect(gestos).toBe(0);
+  const toca = async (g: string, n: number) => { const abans = Number((await e.getAttribute('data-vestits')) ?? 0); await page.getByRole('radiogroup', { name: g }).getByRole('radio').nth(n).tap(); await expect.poll(async () => Number(await e.getAttribute('data-vestits')), { timeout: 30_000 }).toBeGreaterThan(abans); };
+  await toca('Polo', 3); await toca('Pantalons', 2); await page.getByRole('radio', { name: 'Cabell', exact: true }).tap(); await toca('Cabell', 5); await toca('Barba', 3);
+  expect(await page.evaluate(() => (window as unknown as { gestos: string[] }).gestos)).toEqual([]); await expect(e).toHaveAttribute('data-escenes', '1');
+});
+
 test('inici: portada amb accés a la partida, dreceres i cap barra repetida', async ({ page }) => {
   await configura(page);
   await expect(page.locator('.coberta')).toBeVisible();
