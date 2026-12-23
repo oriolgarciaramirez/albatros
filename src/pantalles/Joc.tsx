@@ -15,6 +15,7 @@ import { vibraSiPot } from '../lib/resposta';
 import { ambResultat, foratsDeRonda, gir, indexForat, jugat, NOM_RESULTAT, totals, troba, type ForatJugat } from '../lib/ronda';
 import { afegeixPas, desfaPas, posaAlDia } from '../lib/activitat';
 import { obreRonda } from '../lib/rondaViva';
+import { obreLaser } from '../lib/sensors';
 import { informaPosicio, useViu } from '../lib/viu';
 import { Discrepancies, TiraViva } from '../ui/Directe';
 import { enrere, ves } from '../lib/encaminador';
@@ -30,7 +31,7 @@ import { Icona } from '../ui/Icona';
 import { Targeta } from './Ronda';
 import { tr } from '../lib/i18n';
 
-const MapaForat = lazy(() => import('../ui/MapaForat'));
+const Telemetre = lazy(() => import('../ui/Laser')), MapaForat = lazy(() => import('../ui/MapaForat'));
 export const PRECISIO_MAX = PRECISIO_BONA;
 const CAP_PAL: Pal[] = [];
 /** Més enllà d'això, el telèfon no és en aquest forat */
@@ -54,7 +55,7 @@ function Pista({ inicial, perfil }: { inicial: Ronda; perfil: Perfil }) {
   const historia = useRef<Pas[]>([]);
   const [nHist, setNHist] = useState(0);
   const [errDesa, setErrDesa] = useState(false);
-  const [full, setFull] = useState<null | 'forats' | 'opcions' | 'mapa' | 'pal' | 'final' | 'historial' | 'cops' | 'laser'>(null);
+  const [full, setFull] = useState<null | 'forats' | 'opcions' | 'mapa' | 'pal' | 'final' | 'historial' | 'cops' | 'laser' | 'escriuLaser'>(null);
   const [gpsActiu, setGpsActiu] = useState(() => localStorage.getItem('gps') === '1');
   const [mesura, setMesura_] = useState<Mesura | null>(() => llegeixMesura(inicial.id));
   const mesuraAra = useRef(mesura);
@@ -228,7 +229,7 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
       </section>
 
       <Gps r={r} pos={pos} gps={gps} actiu={gpsActiu} activa={activaGps} perfil={perfil} mesura={aqui} laser={laser?.forat === f.numero ? laser : null}
-        obreMapa={() => setFull('mapa')} obreLaser={() => setFull('laser')} obreCops={() => setFull('cops')} cops={r.cops.filter((c) => c.numeroForat === f.numero).length}
+        obreMapa={() => setFull('mapa')} obreLaser={() => void obreLaser(() => setFull('laser'))} obreCops={() => setFull('cops')} cops={r.cops.filter((c) => c.numeroForat === f.numero).length}
         marcant={marcant} pica={() => void pica()} bola={() => void bola()}
         cancella={() => { recorda(); setMesura(null); torrada(tr`Punt de sortida esborrat`); }} />
 
@@ -300,7 +301,8 @@ Només funciona amb l'app oberta i la pantalla encesa, i gasta més bateria.`, a
       {full === 'mapa' && <FullMapa campId={r.campId} clau={`${r.recorregutId}:${foratReal(r.copia.recorregut, f.numero)}`} f={f} pos={pos} gps={gps} centreCamp={r.copia} perfil={perfil} competicio={r.competicio} desa={desaPosicions} tanca={() => setFull(null)}
         objectiu={(punt) => { objectiu.current = { forat: f.numero, punt }; if (aqui) setMesura({ ...aqui, objectiu: punt }); }} />}
       {full === 'cops' && <Traca r={r} perfil={perfil} inicial={f.numero} canvia={(cops) => { const abans = actual.current.cops; desa({ ...actual.current, cops }); setMesura(mesuraSenseCops(mesuraAra.current, abans, cops)); }} tanca={() => setFull(null)} />}
-      {full === 'laser' && <FullLaser perfil={perfil} ara={laser?.forat === f.numero ? laser.metres : null} posa={(metres) => { setLaser(metres === null ? null : { forat: f.numero, metres, des: gps.punt }); setFull(null); }} tanca={() => setFull(null)} />}
+      {full === 'escriuLaser' && <FullLaser perfil={perfil} ara={laser?.forat === f.numero ? laser.metres : null} posa={(metres) => { setLaser(metres === null ? null : { forat: f.numero, metres, des: gps.punt }); setFull(null); }} tanca={() => setFull(null)} />}
+      {full === 'laser' && <Suspense fallback={null}><Telemetre perfil={perfil} forat={{ campId: r.campId, pos }} competicio={r.competicio} manual={() => setFull('escriuLaser')} posa={(metres) => { setLaser({ forat: f.numero, metres, des: gps.punt }); setFull(null); torrada(tr`Bandera a ${dist(metres, perfil.unitat)}`); }} tanca={() => setFull(null)} /></Suspense>}
       {full === 'pal' && copPendent && <TriaPal metres={distancia(copPendent.inici.punt, copPendent.final)} precisio={Math.max(copPendent.inici.precisio, copPendent.precisio)} perfil={perfil} tria={acabaCop} tanca={() => { setCopPendent(null); setFull(null); }} />}
       {full === 'final' && <Final r={r} tanca={() => setFull(null)} />}
     </main>
@@ -366,7 +368,7 @@ function Gps({ r, pos, gps, actiu, activa, perfil, mesura, marcant, laser, cops,
         </details>
       )}
       {r.competicio && <p className="nota" style={{ marginTop: 8 }}>{tr`Mode competició. Consulta les regles locals: poden prohibir els mesuradors de distància.`}</p>}
-      {!actiu ? <div className="gps-botons"><button className="boto petit suau" onClick={activa}><Icona nom="mira" mida={20} />{tr`Activa GPS`}</button><button className="boto petit suau" onClick={obreMapa}><Icona nom="mapa" mida={20} />{tr`Mapa`}</button></div> : <>
+      {!actiu ? <div className="gps-botons tres"><button className="boto petit suau" onClick={activa}><Icona nom="mira" mida={20} />{tr`Activa GPS`}</button><button className="boto petit suau" onClick={obreMapa}><Icona nom="mapa" mida={20} />{tr`Mapa`}</button><button className="boto petit suau" onClick={obreLaser}><Icona nom="laser" mida={20} />{tr`Làser`}</button></div> : <>
         <div className="marca-cop">
           {mesura ? <><button className="boto" disabled={!!marcant} aria-busy={!!marcant} onClick={bola}><Icona nom="bola" mida={20} />{marcant ? tr`Buscant la posició…` : tr`La bola és aquí: ${p ? dist(fins, perfil.unitat) : '…'}`}</button><button className="rodo" onClick={cancella} aria-label={tr`Esborra el punt de sortida`}><Icona nom="x" /></button></>
             : <button className="boto suau" disabled={!!marcant} aria-busy={!!marcant} onClick={pica}><Icona nom="diana" mida={20} />{marcant ? tr`Buscant la posició…` : tr`Pico aquí`}</button>}

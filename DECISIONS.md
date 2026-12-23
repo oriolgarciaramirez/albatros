@@ -193,3 +193,11 @@ Mentrestant, la ronda de 9 forats es desa, surt a les estadístiques i explica p
 - **Es mou com una persona:** respira, canvia el pes de cama, mira el camp, parpelleja i somriu quan ho celebra.
 - **Sense targeta gràfica** la pantalla comença amb la imatge fixa. Si el telèfon va just, baixa la resolució i, si cal, es queda quiet en repòs.
 - El cinturó ja no es tria: el polo el tapa. En lloc seu es tria la sola de les sabates.
+
+## 2.12.0 · Làser dins de l'app (23/12/2026)
+
+- **Què és i què no.** Safari no deixa que una app web faci servir el LiDAR ni cap làser del telèfon. L'app ho diu i mesura de dues maneres reals: apuntant (GPS, brúixola i contorns del forat) i amb òptica (els píxels que ocupa una bandera de 2,13 m a la imatge).
+- **Sempre amb marge.** Sense calibrar, la focal es dona per 26 mm equivalents amb un 10 % de marge. El calibratge fa servir la inclinació del telèfon entre dues línies i el baixa a l'1,5 %.
+- **Brúixola de l'iPhone.** Només es llegeix amb el telèfon inclinat, que és quan és fiable; després se segueix el gir amb el giroscopi. Amb «Miro la bandera» s'alinea a mà.
+- **Sense desnivell.** El làser mostra distància real i prou, també en mode competició.
+- Rècords deixa el lloc a Làser a l'inici. Continua a Estadístiques.

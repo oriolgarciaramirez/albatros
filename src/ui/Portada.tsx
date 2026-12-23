@@ -1,3 +1,4 @@
+import { obreLaser } from '../lib/sensors';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import type { Camp, Perfil, Ronda } from '../tipus';
 import { ves } from '../lib/encaminador';
@@ -43,7 +44,7 @@ export function Dreceres({ rondes }: { rondes: number }) {
     <div className="accions dreceres">
       <button onClick={() => ves('/rondes')}><Icona nom="llista" />{rondes ? plural(rondes, tr`ronda`, tr`rondes`) : tr`Rondes`}</button>
       <button onClick={() => ves('/coach')}><Icona nom="video" />{tr`Coach`}</button>
-      <button onClick={() => ves('/reptes')}><Icona nom="trofeu" />{tr`Rècords`}</button>
+      <button onClick={() => void obreLaser(() => ves('/laser'))}><Icona nom="laser" />{tr`Làser`}</button>
       <button onClick={() => ves('/golfista')}><Icona nom="persona" />{tr`Golfista`}</button>
     </div>
   );

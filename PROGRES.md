@@ -1,6 +1,6 @@
 # Estat dels requisits
 
-Versió 2.11.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
+Versió 2.12.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat en proves automàtiques amb mides d'iPhone, amb Chromium i amb el motor de Safari (WebKit per a Linux). El que només es pot comprovar en un iPhone de veritat és a l'última secció.
 
 | Requisit | Estat | Notes |
 | --- | --- | --- |
@@ -22,6 +22,7 @@ Versió 2.11.0, actualitzat el 23/12/2026. **Fet** vol dir construït i executat
 | Mode competició | Fet | |
 | Marcar i encadenar cops, mesura lliure, traça, dispersió | Parcial | Fet i provat amb ubicació simulada. Falta el camp |
 | Relleu, perfil, 3D, vol, caigudes del green, distància ajustada | Fet | Validat amb punts coneguts |
+| Làser: apuntar amb GPS i brúixola, i mesurar la bandera amb la càmera | Parcial | Provat amb càmera i sensors simulats, amb distàncies conegudes. Falta provar-lo al camp amb un iPhone |
 | Coach: vídeo, anàlisi, comparació, pla, escalfament, rutina, metrònom, jocs | Parcial | Provat amb vídeos sintètics i càmera simulada. Falta un swing de veritat i l'iPhone |
 | Vídeo de la ronda | Parcial | MP4 de 22 s creat amb Chromium. Falta crear-ne un a l'iPhone |
 | Rècords i reptes | Fet | |

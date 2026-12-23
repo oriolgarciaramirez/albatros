@@ -135,7 +135,7 @@ export function Avis({ to = 'avis', icona, children }: { to?: 'avis' | 'info' | 
   return <div className={`avis-caixa ${to}`} role={to === 'mal' ? 'alert' : undefined}><Icona nom={icona ?? (to === 'info' ? 'info' : 'avis')} mida={20} /><div>{children}</div></div>;
 }
 
-function useDialeg(tanca: () => void) {
+export function useDialeg(tanca: () => void) {
   const ref = useRef<HTMLDivElement>(null);
   const t = useRef(tanca);
   t.current = tanca;

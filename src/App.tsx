@@ -2,7 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { useRegisterSW } from 'virtual:pwa-register/react';
 import { bd, inicialitza } from './lib/bd';
-import { arrel, useRuta, ves } from './lib/encaminador';
+import { arrel, enrere, useRuta, ves } from './lib/encaminador';
 import { usePerfil } from './lib/ganxos';
 import { Avis, Carregant, Estat, Pantalla, ProveidorAvisos } from './ui/components';
 import { Icona, type NomIcona } from './ui/Icona';
@@ -33,11 +33,12 @@ const Activitat = lazy(() => import('./pantalles/Activitat').then((m) => ({ defa
 const progres = () => import('./pantalles/Progres'), Compara = lazy(() => progres().then((m) => ({ default: m.Compara }))), MapaCops = lazy(() => progres().then((m) => ({ default: m.MapaCops }))), Objectius = lazy(() => progres().then((m) => ({ default: m.Objectius }))), PerForats = lazy(() => progres().then((m) => ({ default: m.PerForats })));
 const Espera = <main className="pantalla"><Carregant /></main>;
 const Golfista = lazy(() => import('./pantalles/Golfista'));
+const Telemetre = lazy(() => import('./ui/Laser'));
 const Coach = lazy(() => import('./pantalles/Coach'));
 const pestanyes = (): { r: string; t: string; i: NomIcona }[] => [
   { r: '/', t: tr`Inici`, i: 'casa' }, { r: '/camps', t: tr`Camps`, i: 'mapa' }, { r: '/jugar', t: tr`Jugar`, i: 'bandera' }, { r: '/estadistiques', t: tr`Estadístiques`, i: 'grafic' }, { r: '/bossa', t: tr`Bossa`, i: 'bossa' },
 ];
-const PARE: Record<string, string> = { '/camp-nou': '/camps', '/ronda': '/', '/rondes': '/', '/directe': '/jugar', '/ajustos': '/', '/jugadors': '/', '/golfista': '/', '/privacitat': '/', '/coach': '/estadistiques', '/reptes': '/estadistiques', '/repte': '/estadistiques' };
+const PARE: Record<string, string> = { '/camp-nou': '/camps', '/ronda': '/', '/rondes': '/', '/directe': '/jugar', '/ajustos': '/', '/jugadors': '/', '/golfista': '/', '/laser': '/', '/privacitat': '/', '/coach': '/estadistiques', '/reptes': '/estadistiques', '/repte': '/estadistiques' };
 
 function Actualitzacio({ jugant }: { jugant: boolean }) {
   const { needRefresh: [cal], updateServiceWorker } = useRegisterSW({ onRegisteredSW: (_u, r) => { if (r) setInterval(() => { if (navigator.onLine && !document.hidden) void r.update().catch(() => {}); }, 60 * 60 * 1000); } });
@@ -119,6 +120,7 @@ export function App() {
       case 'reptes': return <Reptes perfil={perfil} />;
       case 'repte': return <RepteRebut consulta={consulta} perfil={perfil} />;
       case 'golfista': return <Suspense fallback={<main className="pantalla"><Carregant /></main>}><Golfista perfil={perfil} /></Suspense>;
+      case 'laser': return <Suspense fallback={Espera}><Telemetre perfil={perfil} tanca={() => enrere('/')} /></Suspense>;
       case 'jugadors': return <Jugadors />;
       case 'privacitat': return <Privacitat />;
     }
