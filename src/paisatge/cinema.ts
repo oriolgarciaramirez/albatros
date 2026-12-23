@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { creaFigura, type FiguraViva, type Opcions } from '../avatar/figura';
+import { RUTINA } from '../avatar/swing';
 import type { Pal, Punt, Ronda, Unitat } from '../tipus';
 import { data, dist, nombre, plural, respectePar } from '../lib/format';
 import { pla } from '../lib/geo';
@@ -39,7 +40,7 @@ function actor(op: Opcions) {
     /** `gira`: angle de la càmera al voltant; `zoom`: més a prop; `dx`, `dy`: on queda dins de la pantalla */
     pinta(x: X, gest: 'swing' | 'celebra', t: number, gira: number, zoom: number, dx = 0, dy = 0) {
       if (!f) return; if (gestAra !== gest) { f.gest(gest); f.pinta(0.6); gestAra = gest; }
-      f.enquadra('sol', VW / VH); const c = f.camera, d = c.position.clone().sub(f.centre).multiplyScalar(1 / zoom); d.applyAxisAngle(V(0, 1, 0), gira); c.position.copy(f.centre).add(d); c.lookAt(f.centre); f.pinta(t); x.drawImage(cv, dx, dy);
+      f.enquadra('sol', VW / VH); const c = f.camera, d = c.position.clone().sub(f.centre).multiplyScalar(1 / zoom); d.applyAxisAngle(V(0, 1, 0), gira); c.position.copy(f.centre).add(d); c.lookAt(f.centre); f.pinta(gest === 'swing' ? t + RUTINA - 0.7 : t); x.drawImage(cv, dx, dy);
     },
     llenca() { f?.llenca(); f = null; },
   };

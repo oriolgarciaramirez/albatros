@@ -6,6 +6,7 @@ import { teixit } from './materials';
 export type Cos = {
   grup: T.Group; ossos: Record<string, T.Bone>; repos: Record<string, T.Vector3>; f: Figura; llenca: () => void;
   /** Canvia només els colors: cap malla ni cap textura no es torna a fer */ pinta: (a: Avatar) => void;
+  /** Cap on miren els ulls, en radians: costat (positiu, cap a +X) i alçada */ mirada: (costat: number, alt: number) => void;
   /** 0 a 1: parpelles tancades i somriure */ cara: (tanca: number, somriu: number) => void;
 };
 const PENGEN = new Set(['llarg', 'cua', 'mitja']);
@@ -76,12 +77,14 @@ export async function creaCos(a: Avatar): Promise<Cos> {
     normal: '{ vec3 mapN; mapN.xy = (texture2D(normalMap, vNormalMapUv).xy * 2. - 1.) * normalScale * .8; mapN.z = sqrt(max(.05, 1. - dot(mapN.xy, mapN.xy))); normal = normalize(tbn * mapN); }' });
   const guant = mat(a.colors.guant, { roughness: 0.62, side: T.DoubleSide, sheen: 0.3 });
   // Ulls: esclera i iris de la textura. L'iris és gris i pren el color triat
-  const uIris = { value: lin(a.ulls) }, ull = mat('#ffffff', { map: tUll, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.4 });
-  retoca(ull, 'ull2', { uIris, uUll, uUllR }, { color: `{ vec4 q = texture2D(map, vMapUv); float d = min(distance(vMapUv, vec2(.2925, .29)), distance(vMapUv, vec2(.7075, .7025))), m = smoothstep(.121, .106, d), l = dot(q.rgb, vec3(.5, .4, .1)); float nina = smoothstep(.034, .040, d); q.rgb = mix(q.rgb * vec3(1.02, .99, .97), uIris * (.35 + l * 9.) * (.55 + .45 * smoothstep(.115, .085, d)), m); q.rgb *= mix(1., nina, step(d, .06)); float ombraP = 1. - smoothstep(uUll.y - uUllR * .1, uUll.y + uUllR * .75, vRep.y); diffuseColor.rgb *= q.rgb * mix(.34, .8, ombraP); }` });
+  const uIris = { value: lin(a.ulls) }, uMirada = { value: new T.Vector3() }, ull = mat('#ffffff', { map: tUll, roughness: 0.18, clearcoat: 1, clearcoatRoughness: 0.05, envMapIntensity: 0.4 });
+  retoca(ull, 'ull3', { uIris, uUll, uUllR, uMirada }, { vertex: `{ vec3 cu = vec3(sign(position.x) * uUll.x, uUll.yz), qu = transformed - cu; float ca = cos(uMirada.x), sa = sin(uMirada.x), cb = cos(uMirada.y), sb = sin(uMirada.y); qu = vec3(qu.x, cb * qu.y + sb * qu.z, -sb * qu.y + cb * qu.z); qu = vec3(ca * qu.x + sa * qu.z, qu.y, -sa * qu.x + ca * qu.z); transformed = cu + qu; }`, color: `{ vec4 q = texture2D(map, vMapUv); float d = min(distance(vMapUv, vec2(.2925, .29)), distance(vMapUv, vec2(.7075, .7025))), m = smoothstep(.121, .106, d), l = dot(q.rgb, vec3(.5, .4, .1)); float nina = smoothstep(.034, .040, d); q.rgb = mix(q.rgb * vec3(1.02, .99, .97), uIris * (.35 + l * 9.) * (.55 + .45 * smoothstep(.115, .085, d)), m); q.rgb *= mix(1., nina, step(d, .06)); float ombraP = 1. - smoothstep(uUll.y - uUllR * .1, uUll.y + uUllR * .75, vRep.y); diffuseColor.rgb *= q.rgb * mix(.34, .8, ombraP); }` });
   const cornia = mat('#ffffff', { transparent: true, opacity: 0.02, roughness: 0.03, clearcoat: 0.6, clearcoatRoughness: 0.02, depthWrite: false, envMapIntensity: 0.6 });
 
   const M: Record<string, T.Material | null> = { pell, polo, coll, pantalo: pant, sabates: sab, guantL: guant, celles, pestanyes, ulls: ull, pel: null }, gestos: T.SkinnedMesh[] = [];
   const penja = (g: T.BufferGeometry, m: T.Material, nom: string, ombra = true) => { const x = new T.SkinnedMesh(g, m); x.bind(esq, new T.Matrix4()); x.castShadow = ombra; x.receiveShadow = true; x.frustumCulled = false; x.name = nom; grup.add(x); if (g.morphAttributes.position) gestos.push(x); return x; };
+  if (f.parts.pell && f.parts.polo) amaga(f.parts.pell, f.parts.polo, f);
+  if (f.parts.sabates && f.parts.pantalo) mitjons(f.parts.sabates, f.parts.pantalo, f);
   const y0 = cap.ulls[1] + 0.34 * u;
   for (const [n, g] of Object.entries(f.parts)) {
     reg(g); const esCab = n.startsWith('cab_'), m = esCab ? cabell : M[n];
@@ -110,20 +113,36 @@ export async function creaCos(a: Avatar): Promise<Cos> {
   const ossos = Object.fromEntries(os.map((b) => [b.name, b])), repos = Object.fromEntries(f.ossos.map((n, i) => [n, new T.Vector3(...f.meta.j[i]!)]));
   // Peces rígides: posicions de repòs convertides a l'espai de l'os
   const enganxa = (o: T.Object3D, on: string) => { o.position.sub(repos[on]!); ossos[on]!.add(o); o.traverse((x) => { if (x instanceof T.Mesh) { x.castShadow = true; reg(x.geometry); } }); };
-  const boto = mat('#f4f1ea', { roughness: 0.35 });
+  const boto = mat('#f4f1ea', { roughness: 0.35 }), folres: T.MeshPhysicalMaterial[] = [];
   for (const b of f.meta.botons) { const m = new T.Mesh(new T.CylinderGeometry(0.05, 0.05, 0.03, 14), boto); m.rotation.x = Math.PI / 2 - 0.25; m.position.set(...b); enganxa(m, 'col3'); }
   const telaB = mat(a.colors.barret, { side: T.DoubleSide, roughness: 0.82, normalMap: tex('sarja', 7, 4), normalScale: new T.Vector2(0.4, 0.4), sheen: 0.4, sheenColor: lin(a.colors.barret).lerp(lin('#fff'), 0.4) }), foscB = mat('#000', { roughness: 0.9 });
+  // Farciment a l'aixella: la samarreta hi té una costura oberta que, amb el braç endavant, deixava veure-hi a través
+  if (f.parts.polo) { const folre = mat(a.colors.polo, { roughness: 0.9 }); folres.push(folre); const p = f.parts.polo.attributes.position!, v = new T.Vector3(); for (const s of ['L', 'R']) { const A = repos[`bra.${s}`]!, c = A.clone().add(new T.Vector3((s === 'L' ? -1 : 1) * 0.12, -0.35, 0)); const d: number[] = []; for (let i = 0; i < p.count; i++) { const q = v.fromBufferAttribute(p, i).distanceTo(c); if (q < 1.6) d.push(q); } d.sort((x, y) => x - y); const m = new T.Mesh(new T.SphereGeometry((d[Math.floor(d.length * 0.06)] ?? 0.7) * 0.97, 20, 14), folre); m.position.copy(c); enganxa(m, `clav.${s}`); m.castShadow = false; } }
   if (ambBarret) enganxa(barret(a, cap, telaB, foscB), 'cap');
   if (a.ulleres !== 'cap') enganxa(ulleres(a, cap, ulls, mat), 'cap');
   const pinta = (b: Avatar) => {
     pell.color.set(b.pell); pell.sheenColor.set(b.pell).lerp(lin('#ffb49c'), 0.25); uPel.value.set(b.colorCabell); uCab.value.set(b.colorCabell); uIris.value.set(b.ulls); uSola.value.set(b.colors.sola); foscB.color.set(b.colors.barret).multiplyScalar(0.72);
     for (const [m, c] of [[polo, b.colors.polo], [pant, b.colors.pantalo], [coll, b.colors.coll], [telaB, b.colors.barret]] as const) { m.color.set(c); m.sheenColor.set(c).lerp(lin('#fff'), 0.35); }
-    sab.color.set(b.colors.sabata); guant.color.set(b.colors.guant); for (const m of [cabell, cabellVel]) m?.sheenColor.set(b.colorCabell).lerp(lin('#fff'), 0.3);
+    for (const m of folres) m.color.set(b.colors.polo).multiplyScalar(0.8); sab.color.set(b.colors.sabata); guant.color.set(b.colors.guant); for (const m of [cabell, cabellVel]) m?.sheenColor.set(b.colorCabell).lerp(lin('#fff'), 0.3);
   };
   pinta(a);
-  return { grup, ossos, repos, f, pinta, cara: (tanca, somriu) => { for (const m of gestos) { m.morphTargetInfluences![0] = tanca; m.morphTargetInfluences![1] = somriu; } }, llenca: () => llença.forEach((x) => x.dispose()) };
+  return { grup, ossos, repos, f, pinta, mirada: (x, y) => { uMirada.value.set(x, y, 0); }, cara: (tanca, somriu) => { for (const m of gestos) { m.morphTargetInfluences![0] = tanca; m.morphTargetInfluences![1] = somriu; } }, llenca: () => llença.forEach((x) => x.dispose()) };
 }
 
+/** Sota la màniga i a l'espatlla, la pell s'enfonsa una mica: en aixecar els braços no ha de travessar la roba */
+function amaga(pell: T.BufferGeometry, polo: T.BufferGeometry, f: Figura) {
+  const J = (n: string) => new T.Vector3(...f.meta.j[f.ossos.indexOf(n)]!), v = new T.Vector3(), q = new T.Vector3();
+  for (const s of ['L', 'R']) {
+    const A = J(`bra.${s}`), B = J(`avant.${s}`), d = B.clone().sub(A), l2 = d.lengthSq(), mira = (g: T.BufferGeometry, fes: (i: number, u: number, r: number) => void) => { const p = g.attributes.position!; for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const u = v.clone().sub(A).dot(d) / l2, r = v.distanceTo(q.copy(A).addScaledVector(d, u)); if (u > -0.45 && u < 1 && r < 1.5) fes(i, u, r); } };
+    let fi = 0; mira(polo, (_, u, r) => { if (r < 1.1) fi = Math.max(fi, u); }); if (fi < 0.2) continue;
+    const p = pell.attributes.position!; mira(pell, (i, u) => { const w = Math.min(1, Math.max(0, (fi - 0.1 - u) / 0.12)); if (!w || p.getY(i) > A.y + 0.75) return; q.copy(A).addScaledVector(d, Math.max(0, u)); v.fromBufferAttribute(p, i).lerp(q, 0.24 * w); p.setXYZ(i, v.x, v.y, v.z); });
+  }
+}
+/** Els mitjons que queden dins del pantaló s'aprimen, perquè en doblegar el genoll no surtin per fora */
+function mitjons(sab: T.BufferGeometry, pant: T.BufferGeometry, f: Figura) {
+  const b = pant.attributes.position!, p = sab.attributes.position!; let y0 = Infinity; for (let i = 0; i < b.count; i++) y0 = Math.min(y0, b.getY(i));
+  for (const s of ['L', 'R']) { const A = f.meta.j[f.ossos.indexOf(`peu.${s}`)]!, B = f.meta.j[f.ossos.indexOf(`cama.${s}`)]!; for (let i = 0; i < p.count; i++) { const y = p.getY(i), w = Math.min(1, Math.max(0, (y - y0 - 0.12) / 0.2)); if (!w || Math.sign(p.getX(i)) !== Math.sign(A[0])) continue; const u = (y - A[1]) / (B[1] - A[1]), cx = A[0] + (B[0] - A[0]) * u, cz = A[2] + (B[2] - A[2]) * u; p.setX(i, p.getX(i) + (cx - p.getX(i)) * 0.4 * w); p.setZ(i, p.getZ(i) + (cz - p.getZ(i)) * 0.4 * w); } }
+}
 /** Separa els triangles en dos grups que comparteixen els punts */
 function parteix(g: T.BufferGeometry, fora: (uv: T.BufferAttribute, i: number) => boolean): [T.BufferGeometry, T.BufferGeometry] {
   const uv = g.attributes.uv as T.BufferAttribute, ix = g.index!, a: number[] = [], b: number[] = []; for (let i = 0; i < ix.count; i += 3) { const v = [ix.getX(i), ix.getX(i + 1), ix.getX(i + 2)]; (v.every((q) => fora(uv, q)) ? b : a).push(...v); }

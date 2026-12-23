@@ -26,6 +26,8 @@ export class Esquelet {
     const eix = p.clone().cross(n).normalize(), r1 = this.r(b).clone().sub(this.r(a)).normalize(), r2 = this.r(fi).clone().sub(this.r(b)).normalize();
     this.posa(a, alinea(r1, eixRepos, d1, eix)); this.posa(b, alinea(r2, eixRepos, d2, eix));
   }
+  /** On és un os i cap on mira, amb l'última postura aplicada */
+  mon(n: string) { return { p: this.on(n), q: this.q[n]!.clone() }; }
   aplica(p: Postura) {
     const E = (e: T.Euler) => new T.Quaternion().setFromEuler(e), root = this.c.ossos.arrel!;
     root.position.copy(this.r('arrel')).add(p.maluc);
@@ -39,7 +41,7 @@ export class Esquelet {
       const gir = new T.Quaternion().setFromEuler(new T.Euler(0, pe.gir * k, 0)), pq = gir.clone().multiply(new T.Quaternion().setFromAxisAngle(V(1), pe.talo));
       // En aixecar el taló, el peu gira sobre la punta
       const punta = this.r(`puntera.${s}`).clone().sub(this.r(`peu.${s}`)).setY(-alt), turm = V(pe.x, alt, pe.z).add(punta.clone().applyQuaternion(gir)).sub(punta.clone().applyQuaternion(pq));
-      this.dosOssos(`cuixa.${s}`, `cama.${s}`, `peu.${s}`, turm, V(0.25 * k * Math.cos(pe.gir), 0, 1).applyQuaternion(gir), V(1));
+      this.dosOssos(`cuixa.${s}`, `cama.${s}`, `peu.${s}`, turm, V(0.3 * k * Math.cos(pe.gir), 0, 1).applyQuaternion(gir), V(1));
       this.posa(`peu.${s}`, pq); this.posa(`puntera.${s}`, gir);
       // Braços
       const ma = p.mans[i]!, g = this.c.f.meta.grip[i]!, can = this.r(`ma.${s}`), gc = V(...g.c).sub(can), ge = V(...g.eix), gd = gc.clone().addScaledVector(ge, -gc.dot(ge)).normalize();

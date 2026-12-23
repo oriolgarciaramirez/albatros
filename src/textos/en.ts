@@ -2011,6 +2011,14 @@ const UI: Record<string, string> = {
   "Bogeys": "Bogeys",
   "Doble o més": "Double or worse",
   "{0}, {1} sense acabar": "{0}, {1} not finished",
+  "Ferro llarg": "Long iron",
+  "Ferro mitjà": "Mid iron",
+  "Ferro curt": "Short iron",
+  "Pitch": "Pitch",
+  "Chip": "Chip",
+  "Lob": "Lob",
+  "Putt": "Putt",
+  "Un model general del moviment, no una anàlisi del teu. Per al teu, grava't al Coach.": "A general model of the movement, not an analysis of yours. For yours, record yourself in the Coach.",
 };
 /** Textos de les fitxes dels camps */
 export const DADES: Record<string, string> = {
