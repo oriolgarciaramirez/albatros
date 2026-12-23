@@ -6,3 +6,4 @@ playwright-report/
 *.local
 *-debug.log
 eines/.osm/
+__pycache__/
