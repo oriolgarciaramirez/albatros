@@ -1,13 +1,13 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { esIos } from '../lib/ganxos';
 import { tr } from '../lib/i18n';
-import { dinsDunaApp, esAndroid, estatInstalacio, installa } from '../lib/installa';
+import { botoSafari, dinsDunaApp, esAndroid, estatInstalacio, installa } from '../lib/installa';
 import { Avis } from './components';
 import { Icona } from './Icona';
 
 /** Els passos, amb un telèfon dibuixat que ensenya on s'ha de tocar a cada un */
 export function Installacio() {
-  const ua = navigator.userAgent, android = esAndroid(ua), [estat, setEstat] = useState(estatInstalacio), [pas, setPas] = useState(0), [sol, setSol] = useState(true), [copiat, setCopiat] = useState(false);
+  const ua = navigator.userAgent, android = esAndroid(ua), safari = botoSafari(ua), [estat, setEstat] = useState(estatInstalacio), [pas, setPas] = useState(0), [sol, setSol] = useState(true), [copiat, setCopiat] = useState(false);
   useEffect(() => { const f = () => setEstat(estatInstalacio()); addEventListener('installacio', f); return () => removeEventListener('installacio', f); }, []);
   const quiet = matchMedia('(prefers-reduced-motion: reduce)').matches;
   useEffect(() => { if (!sol || quiet) return; // Mentre la presentació tapa la pantalla, els passos esperen: així es comencen a veure pel primer
@@ -28,6 +28,10 @@ export function Installacio() {
     <>{tr`A Chrome, prem el menú`} <b>⋮</b>.</>,
     <>{tr`Tria`} <b>{tr`Instal·la l'aplicació`}</b> {tr`o bé`} <b>{tr`Afegeix a la pantalla d'inici`}</b>.</>,
     <>{tr`Confirma i obre l'app des de la icona nova.`}</>,
+  ] : safari === 'punts' ? [
+    <>{tr`Prem`} <b>•••</b> {tr`i després`} <b>{tr`Comparteix`}</b> <Icona nom="comparteix" mida={20} />.</>,
+    <>{tr`Tria`} <b>{tr`Afegeix a la pantalla d'inici`}</b>. {tr`Potser has de desplaçar la llista cap avall.`}</>,
+    <>{tr`Prem`} <b>{tr`Afegeix`}</b> {tr`i obre l'app des de la icona nova.`}</>,
   ] : [
     <>{tr`A Safari, prem`} <b>{tr`Comparteix`}</b> <Icona nom="comparteix" mida={20} />. {tr`Si no el veus, prem abans el botó dels tres punts.`}</>,
     <>{tr`Tria`} <b>{tr`Afegeix a la pantalla d'inici`}</b>. {tr`Potser has de desplaçar la llista cap avall.`}</>,
@@ -39,7 +43,7 @@ export function Installacio() {
       <div className={`maqueta p${pas}`} aria-hidden>
         <div className="maq-web" key={`w${pas}`}>
           <img src={icona} alt="" /><i /><i />
-          <div className="maq-barra"><span className="maq-adreca">{location.hostname.split('.').slice(-2).join('.')}</span><span className="maq-boto">{android ? '⋮' : <Icona nom="comparteix" mida={20} />}</span><span className="maq-dit" /></div>
+          <div className="maq-barra"><span className="maq-adreca">{location.hostname.split('.').slice(-2).join('.')}</span><span className="maq-boto">{android ? '⋮' : safari === 'punts' ? '•••' : <Icona nom="comparteix" mida={20} />}</span><span className="maq-dit" /></div>
         </div>
         <div className="maq-full">
           <i /><div className="maq-fila tria"><span>{android ? tr`Instal·la l'aplicació` : tr`Afegeix a la pantalla d'inici`}</span><b>+</b><span className="maq-dit" /></div><i /><i />
@@ -49,6 +53,7 @@ export function Installacio() {
       <ol className="passos vius">
         {passos.map((p, i) => <li key={i} className={pas === i ? 'ara' : ''} onClick={() => { setSol(false); setPas(i); }}><span>{p}</span></li>)}
       </ol>
+      {safari && <div className={`aqui ${safari}`} aria-hidden><span>{tr`Comença aquí`}</span><i /></div>}
     </>
   );
 }

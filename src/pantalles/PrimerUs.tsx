@@ -9,6 +9,7 @@ import type { Perfil } from '../tipus';
 import { FilaText, FilaTria, Grup, Segment } from '../ui/components';
 import { Installacio } from '../ui/Installacio';
 import { Obertura, presenta, type Mode } from '../ui/Obertura';
+import { Targeta } from '../ui/Targeta';
 import { FormCompte } from './Compte';
 
 export const COLORS_TEE = () => [['negre', tr`Negres`], ['blanc', tr`Blanques`], ['groc', tr`Grogues`], ['blau', tr`Blaves`], ['vermell', tr`Vermelles`], ['rosa', tr`Roses`], ['taronja', tr`Taronges`], ['verd', tr`Verdes`]].map(([v, t]) => ({ v: v!, t: t! }));
@@ -33,8 +34,8 @@ export function PrimerUs({ perfil }: { perfil: Perfil }) {
     <>
       <main className="pantalla instal" inert={obertura}>
         <TriaIdioma />
-        <h1 className="titol-gran">{tr`Posa Riu's Golf a la pantalla d'inici`}</h1>
-        <p className="instal-text">{tr`Fes-ho abans de començar. L'app instal·lada i Safari desen les dades per separat, i el que apuntis aquí no passaria a l'app.`}</p>
+        <h1 className="titol-gran">{tr`Instal·la'l, ${perfil.nom.trim() || 'Albert'}`}</h1>
+        <p className="instal-text">{tr`Fes-ho ara: el que apuntis aquí al navegador no passa a l'app.`}</p>
         <Installacio />
         <button className="boto suau" onClick={() => { try { sessionStorage.setItem('navegador', '1'); } catch { /* mode privat */ } setPas(comptesActius && !sessio ? 'compte' : 'dades'); }}>{tr`Continua al navegador igualment`}</button>
         <p className="nota" style={{ marginTop: 10, textAlign: 'center' }}>{tr`Només per fer-hi un cop d'ull. Safari pot esborrar aquestes dades si passes dies sense obrir-la.`}</p>
@@ -60,7 +61,8 @@ export function PrimerUs({ perfil }: { perfil: Perfil }) {
 }
 
 function Dades({ perfil }: { perfil: Perfil }) {
-  const [nom, setNom] = useState(perfil.nom);
+  // L'app és un regal per a ell: el nom ja hi és, i es pot canviar
+  const [nom, setNom] = useState(perfil.nom || 'Albert');
   const [hi, setHi] = useState('');
   const [tee, setTee] = useState(perfil.teeColor);
   const [genere, setGenere] = useState(perfil.genere);
@@ -69,6 +71,7 @@ function Dades({ perfil }: { perfil: Perfil }) {
   return (
     <main className="pantalla">
       <div style={{ height: 'calc(var(--sat) + 28px)' }} />
+      <Targeta petita nom={nom.trim()} hcp={hi.trim() && !malament ? hi.trim() : undefined} tee={COLORS_TEE().find((c) => c.v === tee)?.t} />
       <h1 className="titol-gran">{tr`Qui juga?`}</h1>
       <p className="subtitol">{tr`Quatre dades per calcular bé la targeta. Ho pots canviar tot després a Ajustos.`}</p>
       {!comptesActius && <TriaIdioma />}
@@ -82,7 +85,7 @@ function Dades({ perfil }: { perfil: Perfil }) {
       </Grup>
       <Grup titol={tr`Distàncies`}><div className="fila"><span className="fila-cos"><Segment etiqueta={tr`Unitat de distància`} opcions={[{ v: 'm', t: tr`Metres` }, { v: 'yd', t: tr`Iardes` }]} valor={unitat} onCanvi={setUnitat} /></span></div></Grup>
       <button className="boto" disabled={malament} onClick={async () => {
-        presenta({ mode: 'final', nom: nom.trim() });
+        presenta({ mode: 'final', nom: nom.trim(), hcp: hi.trim() || tr`Sense`, tee: COLORS_TEE().find((c) => c.v === tee)?.t });
         await canviaPerfil({ nom: nom.trim(), hi: h, teeColor: tee, genere, unitat, configurat: true });
         void navigator.storage?.persist?.();
       }}>{tr`Comença`}</button>

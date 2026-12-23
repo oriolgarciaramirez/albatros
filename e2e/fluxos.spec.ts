@@ -7,7 +7,7 @@ test.beforeEach(async ({ page }) => { await simulaXarxa(page); });
 test('primer ús: explica la instal·lació abans de desar res', async ({ page }) => {
   await page.goto('./');
   await salta(page);
-  await expect(page.getByRole('heading', { name: /pantalla d'inici/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: "Instal·la'l, Albert" })).toBeVisible();
   await expect(page.locator('.passos').getByText("Afegeix a la pantalla d'inici")).toBeVisible();
   await configura(page);
   await page.reload();
@@ -96,7 +96,7 @@ test('exportar, esborrar i importar recupera les mateixes dades', async ({ page 
   await page.getByRole('button', { name: 'Esborra-ho tot' }).click();
   await expect(page.getByRole('heading', { name: /Qui juga|Benvingut/ })).toBeVisible();
   if (await page.getByRole('button', { name: 'Continua sense compte' }).isVisible()) await page.getByRole('button', { name: 'Continua sense compte' }).click();
-  await page.getByRole('button', { name: 'Comença', exact: true }).click();
+  await page.getByRole('button', { name: 'Comença', exact: true }).click(); await salta(page);
   await page.goto('./#/ajustos');
   await page.getByTestId('importa').setInputFiles(cami);
   await page.getByRole('button', { name: 'Substitueix' }).click();
@@ -466,9 +466,9 @@ test('amb la xarxa lenta, mana l\'últim idioma triat', async ({ page }) => {
   await salta(page);
   await page.getByRole('radio', { name: 'English' }).click();
   await page.getByRole('radio', { name: 'Castellano' }).click();
-  await expect(page.locator('h1').first()).toContainText('Pon Riu');
+  await expect(page.locator('h1').first()).toContainText('Instálala');
   await page.waitForTimeout(2000);
-  await expect(page.locator('h1').first()).toContainText('Pon Riu');
+  await expect(page.locator('h1').first()).toContainText('Instálala');
 });
 
 test('relleu: perfil, vista 3D amb vol i caigudes del green, també en el mode competició', async ({ page }) => {
@@ -744,7 +744,7 @@ test('mapa: tres capes, terreny en 3D i fitxa del camp', async ({ page }) => {
 
 test('la primera vegada l\'app surt en castellà, i qui havia triat un altre idioma el conserva', async ({ browser }) => {
   for (const [desat, codi] of [[{}, 'es'], [{ idioma: 'ca' }, 'es'], [{ idioma: 'ca', 'idioma-triat': '1' }, 'ca'], [{ idioma: 'en' }, 'en']] as const) {
-    const c = await browser.newContext({ storageState: { cookies: [], origins: [{ origin: 'http://localhost:4173', localStorage: Object.entries(desat).map(([name, value]) => ({ name, value })) }] } }), p = await c.newPage(); await p.goto('http://localhost:4173/albatros/'); await expect(p.locator('html')).toHaveAttribute('lang', codi); await expect(p.locator('h1').first()).toContainText({ es: 'Pon', ca: 'Posa', en: 'Riu' }[codi]); await c.close();
+    const c = await browser.newContext({ storageState: { cookies: [], origins: [{ origin: 'http://localhost:4173', localStorage: Object.entries(desat).map(([name, value]) => ({ name, value })) }] } }), p = await c.newPage(); await p.goto('http://localhost:4173/albatros/'); await expect(p.locator('html')).toHaveAttribute('lang', codi); await expect(p.locator('h1').first()).toContainText({ es: 'Instálala', ca: "Instal·la'l", en: 'Install' }[codi]); await c.close();
   }
 });
 

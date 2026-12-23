@@ -1,5 +1,5 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
-import { acaba, comencaRonda, configura, obreOpcions, simulaXarxa, saltaSiHiEs } from './ajuda';
+import { acaba, comencaRonda, configura, obreOpcions, salta, simulaXarxa, saltaSiHiEs } from './ajuda';
 
 // Contra l'emulador oficial de Firebase, amb les mateixes regles que es publiquen
 const correu = (n: string) => `${n}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}@exemple.cat`;
@@ -17,10 +17,10 @@ async function primerCop(page: Page, mode: 'Crea un compte' | 'Ja en tinc', c: s
   await expect(b.or(page.getByLabel('Correu electrònic'))).toBeVisible();
   if (await b.isVisible()) await b.click();
   await omple(page, mode, c);
-  if (nom) { await page.getByLabel('Nom').fill(nom); await page.getByRole('button', { name: 'Comença', exact: true }).click(); await expect(page.getByRole('heading', { name: `Hola, ${nom}` })).toBeVisible(); }
+  if (nom) { await page.getByLabel('Nom').fill(nom); await page.getByRole('button', { name: 'Comença', exact: true }).click(); await salta(page); await expect(page.getByRole('heading', { name: `Hola, ${nom}` })).toBeVisible(); }
 }
 const sincronitza = async (page: Page) => { await page.goto('./#/ajustos/compte'); await page.getByRole('button', { name: 'Sincronitza ara' }).click(); await expect(page.locator('.fila', { hasText: 'Sincronització' }).first()).toContainText('Al dia', { timeout: 15_000 }); };
-const surt = async (page: Page) => { await page.goto('./#/ajustos/compte'); await page.getByRole('button', { name: 'Tanca la sessió' }).click(); await page.getByRole('alertdialog').getByRole('button', { name: 'Tanca la sessió' }).click(); await saltaSiHiEs(page, page.getByRole('heading', { name: /Posa Riu's Golf|Benvingut/ })); };
+const surt = async (page: Page) => { await page.goto('./#/ajustos/compte'); await page.getByRole('button', { name: 'Tanca la sessió' }).click(); await page.getByRole('alertdialog').getByRole('button', { name: 'Tanca la sessió' }).click(); await saltaSiHiEs(page, page.getByRole('heading', { name: /Instal·la'l, |Benvingut/ })); };
 const altre = async (c: BrowserContext) => { const cx = await c.browser()!.newContext({ baseURL: 'http://localhost:4173/albatros/', viewport: { width: 393, height: 659 }, hasTouch: true }); const p = await cx.newPage(); await simulaXarxa(p); return p; };
 
 test.beforeEach(async ({ page }) => { await simulaXarxa(page); });
@@ -114,7 +114,7 @@ test('contrasenya equivocada, recuperació i esborrar el compte amb tot', async 
   expect(await docs()).toBeGreaterThan(10);
   await page.getByRole('dialog').getByLabel('Contrasenya').fill(CLAU);
   await page.getByRole('button', { name: 'Esborra-ho tot' }).click();
-  await saltaSiHiEs(page, page.getByRole('heading', { name: /Benvingut|Posa Riu/ }));
+  await saltaSiHiEs(page, page.getByRole('heading', { name: /Benvingut|Instal·la'l, / }));
   expect(await docs()).toBe(0);
   const c = page.getByRole('button', { name: 'Continua al navegador igualment' });
   if (await c.isVisible()) await c.click();
@@ -135,7 +135,7 @@ test('tancar la sessió no queda encallat si el servidor no respon, i no es perd
   const d = page.getByRole('alertdialog');
   await expect(d).toContainText('es quedaran en aquest telèfon', { timeout: 12_000 });
   await d.getByRole('button', { name: 'Tanca la sessió' }).click();
-  await saltaSiHiEs(page, page.getByRole('heading', { name: /Posa Riu's Golf|Benvingut/ }));
+  await saltaSiHiEs(page, page.getByRole('heading', { name: /Instal·la'l, |Benvingut/ }));
   await page.unroute(/:8085\//);
   await primerCop(page, 'Ja en tinc', a);
   await expect(page.getByRole('button', { name: 'Continuar ronda' })).toBeVisible();

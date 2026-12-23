@@ -125,7 +125,7 @@ test('10.3 el punt de sortida es desa per usuari', async ({ page }) => {
   await page.getByRole('button', { name: 'Continua al navegador igualment' }).click();
   const sense = page.getByRole('button', { name: 'Continua sense compte' }), nom = page.getByLabel('Nom');
   await expect(sense.or(nom)).toBeVisible(); if (await sense.isVisible()) await sense.click();
-  await nom.fill('Anna'); await page.getByRole('button', { name: 'Comença', exact: true }).click();
+  await nom.fill('Anna'); await page.getByRole('button', { name: 'Comença', exact: true }).click(); await salta(page);
   await comencaRonda(page, 'terramar');
   await page.getByRole('button', { name: 'Activa GPS' }).tap(); await page.getByRole('button', { name: 'Activa', exact: true }).tap();
   await expect(page.locator('.gps-peu')).toContainText('±6 m');

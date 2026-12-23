@@ -265,3 +265,12 @@ Tot surt de dos encàrrecs de l'usuari. El segon, sobre els avatars Mii, mana so
 - Sempre es pot saltar. Amb el moviment reduït del telèfon es mostra un sol fotograma fix.
 - El repositori és públic: la salutació diu "Riu", que ja és el nom de l'app, fins que la persona escriu el seu nom, que es desa només al telèfon.
 - L'iPhone no deixa instal·lar des d'un botó: es dibuixa un telèfon que ensenya on tocar a cada pas. A Android, quan el navegador ho ofereix, hi ha un botó d'un sol toc.
+
+## 2.18.0 · El cop de l'Albert (23/12/2026)
+
+- La bola entrava tres vegades: la mateixa escena sortia al navegador, a l'app instal·lada i al final. Ara el cop es veu una sola vegada, al navegador; l'app instal·lada i el final ensenyen la targeta de jugador.
+- El cop el fa ell (dit cap amunt o botó); si no toca res, surt sol al cap de 8 segons. Quatre plans: tee, seguiment de la bola, primer pla de la copa i camp en repòs.
+- Els sons es generen al moment, només després d'un toc; l'interruptor de silenci de l'iPhone els calla.
+- La salutació i el camp del nom diuen "Albert" per defecte, a petició de l'usuari. El nom de pila queda visible al repositori públic; el cognom no s'hi escriu enlloc més que al nom de l'app.
+- Al Safari de l'iPhone una fletxa assenyala on és el botó de debò (dins dels tres punts des del Safari 26).
+- La pantalla final ja no s'aparta sola: la targeta es queda fins que es toca.
